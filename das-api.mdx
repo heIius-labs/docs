@@ -382,13 +382,10 @@ These methods allow for more specialized asset queries, including transaction hi
       return result;
     };
     
-    // Example: Search for NFTs with specific traits
+    // Example: Search for NFTs in a collection
     searchAssets({
       ownerAddress: "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
       grouping: ["collection", "J1S9H3QjnRtBbbuD4HjPV6RpRhwuk4zKbxsnCHuTgh9w"],
-      traits: [
-        { trait_type: "Background", values: ["Blue"] }
-      ],
       limit: 100
     });
     ```
