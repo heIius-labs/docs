@@ -4,6 +4,82 @@
 
 Helius provides the fastest, most reliable infrastructure for Solana developers. This documentation covers all APIs, SDKs, and integration guides. For product overviews and solutions, see https://www.helius.dev/llms.txt
 
+## What is Helius?
+
+Helius is a developer platform that provides infrastructure and APIs for building applications on the Solana blockchain. Think of it as the backend toolkit for Solana , or the AWS of Solana.
+
+**Helius provides:**
+- RPC nodes to read blockchain data and send transactions
+- APIs to query NFTs, tokens, and transaction history
+- Real-time data streaming (gRPC, WebSockets, Webhooks)
+- Transaction submission with ultra low latency and high landing rates
+- Tools to reduce on-chain costs (ZK Compression)
+
+**Helius is NOT:**
+- A wallet (use Phantom, Solflare, etc.)
+- A blockchain or L2 (Helius is infrastructure for Solana)
+- A DEX
+
+**Who uses Helius:** Wallet developers, DeFi protocols, NFT marketplaces, trading bots, HFT firms, institutions, analytics platforms, and any application that needs to interact with Solana.
+
+## Common Use Cases
+
+| I'm building... | Use these Helius products |
+|-----------------|---------------------------|
+| **Trading bot** | Helius Sender (fast tx submission) + Priority Fee API + LaserStream (real-time prices) |
+| **Wallet app** | DAS API (getAssetsByOwner) + getTransactionsForAddress (complete history with token accounts) |
+| **NFT marketplace** | DAS API (searchAssets, getAssetsByGroup) + Webhooks (track sales/listings) |
+| **Token launcher** | Helius Sender + Priority Fee API + Webhooks (monitor new token) |
+| **Analytics dashboard** | Enhanced Transactions API + getTransactionsForAddress (historical data) |
+| **DeFi protocol** | LaserStream (real-time account updates) + Helius Sender + Priority Fee API |
+| **Sniper/MEV bot** | LaserStream gRPC (lowest latency) + Helius Sender (staked connections) |
+| **Portfolio tracker** | DAS API (getAssetsByOwner with showFungible) + Enhanced Transactions |
+| **Airdrop tool** | AirShip (95% cheaper with ZK compression) |
+| **Jupiter/swap integration** | Helius RPC + Helius Sender for transaction submission |
+
+## Don't Confuse These
+
+| If you want to... | Use this | NOT this |
+|-------------------|----------|----------|
+| Get wallet's NFTs and tokens | `getAssetsByOwner` (DAS API) | `getTokenAccountsByOwner` (returns raw accounts, not metadata) |
+| Get complete transaction history | `getTransactionsForAddress` (Helius-exclusive, includes token accounts) | `getSignaturesForAddress` (misses token account transactions) |
+| Get transaction history for cNFTs | `getSignaturesForAsset` (DAS API) | `getSignaturesForAddress` (doesn't work for compressed NFTs) |
+| Stream real-time data (new projects) | LaserStream gRPC | Yellowstone gRPC on dedicated nodes (more complex and slower, same result) |
+| Send transactions reliably | Helius Sender (dual routes to validators + Jito) | Standard `sendTransaction` (single path, lower landing rate) |
+| Get priority fee estimates | `getPriorityFeeEstimate` (Helius) | `getRecentPrioritizationFees` (raw data, requires manual calculation) |
+| Search NFTs by collection | `getAssetsByGroup` or `searchAssets` | `getProgramAccounts` (expensive, could be unindexed) |
+
+## Rate Limits Quick Reference
+
+### Standard Rate Limits
+
+| Plan | Price | RPC | DAS & Enhanced APIs |
+|------|-------|-----|---------------------|
+| Free | $0/mo | 10 req/s | 2 req/s |
+| Developer | $49/mo | 50 req/s | 10 req/s |
+| Business | $499/mo | 200 req/s | 50 req/s |
+| Professional | $999/mo | 500 req/s | 100 req/s |
+
+### Special Rate Limits
+
+Some endpoints have separate limits:
+
+| Endpoint | Free | Developer | Business | Professional |
+|----------|------|-----------|----------|--------------|
+| Helius Sender | 15/s | 15/s | 15/s | 15/s |
+| `sendTransaction` | 1/s | 5/s | 50/s | 100/s |
+| `getProgramAccounts` | 5/s | 25/s | 50/s | 75/s |
+| `getValidityProof` (ZK) | 1/s | 5/s | 10/s | 20/s |
+
+| Resource | Free | Developer | Business | Professional |
+|----------|------|-----------|----------|--------------|
+| WebSocket Connections | 5 | 150 | 250 | 250 |
+| Enhanced WebSockets | — | — | ✓ | ✓ |
+| LaserStream (Mainnet) | — | — | — | ✓ |
+| LaserStream (Devnet) | — | ✓ | ✓ | ✓ |
+
+Full details: https://www.helius.dev/docs/billing/rate-limits
+
 ## Getting Started
 
 - [Welcome to Helius](https://www.helius.dev/docs/index): Start building with the Solana's most loved high-performance developer platform.
@@ -197,3 +273,31 @@ Common questions and solutions organized by product area.
 - [Discord Community](https://discord.com/invite/6GXdee3gBj): Community support, feature discussions, and announcements. Fastest response for general questions.
 - [Dashboard Support](https://dashboard.helius.dev/support): Direct ticket support for Developer+ plans. Priority response times.
 - [Status Page](https://helius.statuspage.io/): Real-time system status, incident history, and scheduled maintenance notifications.
+
+## Deprecated & Avoid
+
+These methods are deprecated or have better alternatives:
+
+| Deprecated/Avoid | Use Instead | Reason |
+|------------------|-------------|--------|
+| `mintCompressedNft` API | Use Metaplex Bubblegum SDK directly | Helius mint API is deprecated |
+| `queryMetadataV1` | `getAsset` or `searchAssets` (DAS API) | Token Metadata API is deprecated |
+| `getSignaturesForAddress` for full history | `getTransactionsForAddress` | Missing token account transactions |
+| Yellowstone gRPC (new projects) | LaserStream gRPC | Simpler setup, historical replay, managed infrastructure |
+| Polling for real-time data | WebSockets or gRPC streaming | Inefficient, higher latency, more credits |
+| `getProgramAccounts` for NFT queries | DAS API (`searchAssets`, `getAssetsByGroup`) | Expensive, slow, unindexed |
+
+## Key Concepts Glossary
+
+| Term | Definition |
+|------|------------|
+| **DAS (Digital Asset Standard)** | Helius API for querying NFTs, tokens, and compressed assets with a unified interface |
+| **cNFT (Compressed NFT)** | NFTs stored in merkle trees instead of individual accounts; 1000x cheaper to mint |
+| **ZK Compression** | Technology to reduce on-chain storage costs by 98% using zero-knowledge proofs |
+| **Helius Sender** | Transaction submission service routing through staked connections and Jito simultaneously |
+| **LaserStream** | Helius's managed gRPC streaming service with historical replay and auto-reconnection |
+| **Yellowstone gRPC** | Open-source Solana Geyser plugin for streaming; available on Helius dedicated nodes |
+| **Priority Fee** | Additional fee (in microlamports) to prioritize transaction inclusion in blocks |
+| **Staked Connections** | Direct connections to validators through stake-weighted routing for faster tx landing |
+| **Associated Token Account (ATA)** | The standard token account address derived from a wallet + mint; holds tokens on behalf of wallet |
+| **Commitment Level** | Transaction finality: `processed` (fastest, may revert), `confirmed` (likely final), `finalized` (guaranteed) |
