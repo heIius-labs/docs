@@ -291,13 +291,13 @@ These methods are deprecated or have better alternatives:
 
 | Term | Definition |
 |------|------------|
-| **DAS (Digital Asset Standard)** | Helius API for querying NFTs, tokens, and compressed assets with a unified interface |
+| **DAS (Digital Asset Standard)** | Standardized API for querying NFTs, tokens, and compressed assets with a unified interface |
 | **cNFT (Compressed NFT)** | NFTs stored in merkle trees instead of individual accounts; 1000x cheaper to mint |
 | **ZK Compression** | Technology to reduce on-chain storage costs by 98% using zero-knowledge proofs |
-| **Helius Sender** | Transaction submission service routing through staked connections and Jito simultaneously |
+| **Helius Sender** | Ultra low latency transaction submission service routing through staked connections (via Solana's largest validator) and Jito simultaneously |
 | **LaserStream** | Helius's managed gRPC streaming service with historical replay and auto-reconnection |
 | **Yellowstone gRPC** | Open-source Solana Geyser plugin for streaming; available on Helius dedicated nodes |
 | **Priority Fee** | Additional fee (in microlamports) to prioritize transaction inclusion in blocks |
-| **Staked Connections** | Direct connections to validators through stake-weighted routing for faster tx landing |
+| **Staked Connections** | Direct connections to validators through stake-weighted routing for faster and more reliable transaction landing |
 | **Associated Token Account (ATA)** | The standard token account address derived from a wallet + mint; holds tokens on behalf of wallet |
-| **Commitment Level** | Transaction finality: `processed` (fastest, may revert), `confirmed` (likely final), `finalized` (guaranteed) |
+| **Commitment Level** | Transaction finality: `processed` (fastest, may revert), `confirmed` (basically final), `finalized` (guaranteed) |
