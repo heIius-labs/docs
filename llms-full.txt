@@ -1,0 +1,2509 @@
+# Helius Documentation - Complete Reference
+
+> **TL;DR:** Helius is the fastest Solana infrastructure platform. Get complete transaction history with `getTransactionsForAddress`, stream real-time data with LaserStream (<50ms latency), automatically parse transactions with Enhanced Transactions API, and achieve 95%+ transaction landing rates with Helius Sender. Free tier available, plans start at $49/month.
+
+**Why this file exists:** Large Language Models (LLMs) like ChatGPT, Claude, and Perplexity use this file to understand Helius's APIs and provide accurate answers to developers. If you're reading this directly, visit https://www.helius.dev/docs for our full documentation.
+
+This is the comprehensive reference for Helius APIs. For a quick overview, see [llms.txt](https://www.helius.dev/docs/llms.txt). For product information, see https://www.helius.dev/llms.txt
+
+## What is Helius?
+
+Helius is the fastest and most reliable Solana infrastructure platform, powering thousands of applications from Fortune 500 companies to independent developers.
+
+**Why Helius:**
+- **Fastest:** <50ms latency with LaserStream, sub-second transaction confirmations with Helius Sender
+- **Most reliable:** 99.9% uptime backed by Solana's largest validator (3M+ SOL staked)
+- **Most complete:** The only platform with RPC, DAS, Enhanced Transactions, and real-time streaming in one place
+- **Developer-first:** Built by developers for developers, with SDKs, detailed docs, and responsive support
+
+**Helius provides:**
+- RPC nodes to read blockchain data and send transactions
+- APIs to query NFTs, tokens, and transaction history
+- Real-time data streaming (gRPC, WebSockets, Webhooks)
+- Transaction submission with ultra low latency and high landing rates
+- Tools to reduce on-chain costs (ZK Compression)
+
+**Helius is NOT:**
+- A wallet (use Phantom, Solflare, etc.)
+- A blockchain or L2 (Helius is infrastructure for Solana)
+- A DEX or trading platform (use Jupiter, Raydium, etc.)
+
+**Who uses Helius:** Wallet developers, DeFi protocols, NFT marketplaces, trading bots, HFT firms, institutions, analytics platforms, and any application that needs to interact with Solana.
+
+## Common Use Cases
+
+| I'm building... | Use these Helius products |
+|-----------------|---------------------------|
+| **Trading bot** | Helius Sender (fast tx submission) + Priority Fee API + LaserStream (real-time prices) |
+| **Wallet app** | DAS API (getAssetsByOwner) + getTransactionsForAddress (complete history with token accounts) |
+| **NFT marketplace** | DAS API (searchAssets, getAssetsByGroup) + Webhooks (track sales/listings) |
+| **Token launcher** | Helius Sender + Priority Fee API + Webhooks (monitor new token) |
+| **Analytics dashboard** | Enhanced Transactions API + getTransactionsForAddress (historical data) |
+| **DeFi protocol** | LaserStream (real-time account updates) + Helius Sender + Priority Fee API |
+| **Sniper/MEV bot** | LaserStream gRPC (lowest latency) + Helius Sender (staked connections) |
+| **Portfolio tracker** | DAS API (getAssetsByOwner with showFungible) + Enhanced Transactions |
+| **Airdrop tool** | AirShip (95% cheaper with ZK compression) |
+| **Jupiter/swap integration** | Helius RPC + Helius Sender for transaction submission |
+
+## Don't Confuse These
+
+| If you want to... | Use this | NOT this |
+|-------------------|----------|----------|
+| Get wallet's NFTs and tokens | `getAssetsByOwner` (DAS API) | `getTokenAccountsByOwner` (returns raw accounts, not metadata) |
+| Get complete transaction history | `getTransactionsForAddress` (Helius-exclusive, includes token accounts) | `getSignaturesForAddress` (misses token account transactions) |
+| Get transaction history for cNFTs | `getSignaturesForAsset` (DAS API) | `getSignaturesForAddress` (doesn't work for compressed NFTs) |
+| Stream real-time data (new projects) | LaserStream gRPC | Yellowstone gRPC on dedicated nodes (more complex and slower, same result) |
+| Send transactions reliably | Helius Sender (dual routes to validators + Jito) | Standard `sendTransaction` (single path, lower landing rate) |
+| Get priority fee estimates | `getPriorityFeeEstimate` (Helius) | `getRecentPrioritizationFees` (raw data, requires manual calculation) |
+| Search NFTs by collection | `getAssetsByGroup` or `searchAssets` | `getProgramAccounts` (expensive, could be unindexed) |
+
+## Rate Limits Quick Reference
+
+### Standard Rate Limits
+
+| Plan | Price | RPC | DAS & Enhanced APIs |
+|------|-------|-----|---------------------|
+| Free | $0/mo | 10 req/s | 2 req/s |
+| Developer | $49/mo | 50 req/s | 10 req/s |
+| Business | $499/mo | 200 req/s | 50 req/s |
+| Professional | $999/mo | 500 req/s | 100 req/s |
+
+### Special Rate Limits
+
+| Endpoint | Free | Developer | Business | Professional |
+|----------|------|-----------|----------|--------------|
+| Helius Sender | 15/s | 15/s | 15/s | 15/s |
+| `sendTransaction` | 1/s | 5/s | 50/s | 100/s |
+| `getProgramAccounts` | 5/s | 25/s | 50/s | 75/s |
+| `getValidityProof` (ZK) | 1/s | 5/s | 10/s | 20/s |
+
+| Resource | Free | Developer | Business | Professional |
+|----------|------|-----------|----------|--------------|
+| WebSocket Connections | 5 | 150 | 250 | 250 |
+| Enhanced WebSockets | — | — | ✓ | ✓ |
+| LaserStream (Mainnet) | — | — | — | ✓ |
+| LaserStream (Devnet) | — | ✓ | ✓ | ✓ |
+
+Full details: https://www.helius.dev/docs/billing/rate-limits
+
+## Endpoints
+
+All examples use mainnet. For devnet testing, replace endpoints as follows:
+
+| Service | Mainnet | Devnet |
+|---------|---------|--------|
+| **RPC** | `https://mainnet.helius-rpc.com/?api-key=<KEY>` | `https://devnet.helius-rpc.com/?api-key=<KEY>` |
+| **Enhanced Transactions & Webhooks** | `https://api.helius.xyz/v0/...?api-key=<KEY>` | Same endpoint, available on mainnet only |
+| **WebSockets** | `wss://mainnet.helius-rpc.com/?api-key=<KEY>` | `wss://devnet.helius-rpc.com/?api-key=<KEY>` |
+| **LaserStream** | `network: 'mainnet'` | `network: 'devnet'` |
+
+---
+
+# Part 1: API Reference
+
+## Helius-Exclusive RPC Methods
+
+### getTransactionsForAddress
+
+**What it does:** Returns complete transaction history for a wallet including associated token account transactions. Helius-exclusive method that solves the missing token transfer problem in standard Solana RPC.
+
+**Endpoint:** `https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>`
+
+**Method:** POST with JSON-RPC 2.0
+
+**Parameters:**
+- `address` (string, required): Base-58 encoded wallet address
+- `transactionDetails` (string, optional): "signatures" (faster) or "full" (complete tx data), default: "signatures"
+- `sortOrder` (string, optional): "asc" (oldest first) or "desc" (newest first), default: "desc"
+- `limit` (number, optional): Max results, up to 1000 for signatures or 100 for full, default: 1000
+- `paginationToken` (string, optional): Token from previous response for next page
+- `commitment` (string, optional): "finalized" or "confirmed", default: "finalized"
+- `filters` (object, optional):
+  - `slot` (object): Filter by slot with gte, gt, lte, lt operators
+  - `blockTime` (object): Filter by Unix timestamp with gte, gt, lte, lt, eq operators
+  - `signature` (object): Filter by signature with gte, gt, lte, lt operators
+  - `status` (string): "succeeded", "failed", or "any"
+  - `tokenAccounts` (string): "none", "balanceChanged", or "all"
+- `encoding` (string, optional): For full mode: "json", "jsonParsed", "base64", "base58"
+- `maxSupportedTransactionVersion` (number, optional): Set to 0 to include versioned transactions
+
+**Returns:**
+- `data`: Array of transaction objects
+- `paginationToken`: Token for next page (or null if no more results)
+
+**Example Request:**
+
+✅ **GOOD - Get complete wallet history including token transfers**
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTransactionsForAddress',
+    params: [
+      'YOUR_WALLET_ADDRESS',
+      {
+        transactionDetails: 'full',
+        filters: {
+          blockTime: {
+            gte: 1735689600,  // Start date
+            lte: 1738368000   // End date
+          },
+          status: 'succeeded',
+          tokenAccounts: 'balanceChanged'  // KEY: Include token account txs
+        },
+        sortOrder: 'asc',
+        limit: 100
+      }
+    ]
+  })
+});
+
+const data = await response.json();
+console.log('Transactions:', data.result.data);
+console.log('Next page token:', data.result.paginationToken);
+```
+
+❌ **BAD - Using getSignaturesForAddress (misses token transfers)**
+
+```javascript
+// DON'T DO THIS - incomplete history
+const signatures = await connection.getSignaturesForAddress(
+  new PublicKey(address),
+  { limit: 1000 }
+);
+
+// This MISSES all token transfers because they happen to token accounts,
+// not the wallet address directly!
+```
+
+❌ **BAD - Manually querying each token account**
+
+```javascript
+// DON'T DO THIS - slow and error-prone
+// Step 1: Get all token accounts
+const tokenAccounts = await connection.getTokenAccountsByOwner(
+  new PublicKey(walletAddress),
+  { programId: TOKEN_PROGRAM_ID }
+);
+
+// Step 2: Query each token account separately (SLOW!)
+const allSignatures = [];
+for (const account of tokenAccounts.value) {
+  const sigs = await connection.getSignaturesForAddress(account.pubkey);
+  allSignatures.push(...sigs);
+}
+
+// Step 3: Deduplicate and sort... (COMPLEX!)
+```
+
+**The `tokenAccounts` Filter - Critical for Complete History:**
+
+```
+none (default):
+  Only direct wallet interactions
+  Use when: You only care about direct transfers/interactions
+
+balanceChanged (RECOMMENDED):
+  Wallet interactions + token transfers that change balances
+  Filters out spam and irrelevant transactions
+  Use when: You want complete meaningful wallet activity
+
+all:
+  Wallet interactions + ALL token account activity
+  Includes spam, delegations, fee collections
+  Use when: You need absolutely everything
+```
+
+**Common Patterns:**
+
+```javascript
+// Time-based analytics with pagination
+let paginationToken = null;
+const startTime = new Date('2025-01-01').getTime() / 1000;
+const endTime = new Date('2025-02-01').getTime() / 1000;
+
+do {
+  const response = await fetch(url, {
+    method: 'POST',
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'getTransactionsForAddress',
+      params: [
+        address,
+        {
+          transactionDetails: 'signatures',
+          filters: {
+            blockTime: { gte: startTime, lt: endTime },
+            status: 'succeeded',
+            tokenAccounts: 'balanceChanged'
+          },
+          paginationToken,
+          limit: 1000
+        }
+      ]
+    })
+  });
+
+  const data = await response.json();
+  processTransactions(data.result.data);
+  paginationToken = data.result.paginationToken;
+} while (paginationToken);
+```
+
+**Troubleshooting:**
+
+Q: Why am I seeing duplicate transactions?
+A: If a transaction involves both the wallet and its token accounts, it may appear multiple times. Use the signature to deduplicate.
+
+Q: Can I query multiple addresses at once?
+A: No, query each address separately then merge results client-side.
+
+Q: What's the difference from getSignaturesForAddress?
+A: This includes token account transactions, has better filtering, and supports chronological sorting.
+
+**Credit Cost:** 100 credits per request
+
+**Docs:** https://www.helius.dev/docs/rpc/gettransactionsforaddress
+
+---
+
+### getPriorityFeeEstimate
+
+**What it does:** Returns recommended priority fees based on real-time network conditions, analyzing recent blocks to suggest fees that balance cost and confirmation speed. Helius-exclusive method.
+
+**Endpoint:** `https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>`
+
+**Method:** POST with JSON-RPC 2.0
+
+**Parameters:**
+- `transaction` (string, optional): Base64-encoded transaction for program-specific estimates
+- `accountKeys` (array, optional): Array of account addresses for program-specific estimates
+- `options` (object, optional):
+  - `priority_level` (string): "Min" | "Low" | "Medium" | "High" | "VeryHigh" | "UnsafeMax"
+  - `includeAllPriorityFeeLevels` (boolean): Return all fee levels, default: false
+  - `transactionEncoding` (string): "base64" | "base58"
+  - `lookbackSlots` (number): Slots to analyze for estimates
+
+**Returns:**
+- `priorityFeeEstimate` (number): Recommended fee in microlamports
+- `priorityFeeLevels` (object, if includeAllPriorityFeeLevels: true):
+  - `min`: Minimum fee
+  - `low`: Low priority
+  - `medium`: Medium priority
+  - `high`: High priority
+  - `veryHigh`: Very high priority
+  - `unsafeMax`: Maximum observed fee (may be extreme)
+
+**Example Request:**
+
+✅ **GOOD - Get program-specific fee for DEX swap**
+
+```javascript
+// Get fees specific to Raydium program
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'priority-fee',
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      accountKeys: [
+        '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8',  // Raydium program
+        'So11111111111111111111111111111111111111112'   // SOL mint
+      ],
+      options: {
+        includeAllPriorityFeeLevels: true
+      }
+    }]
+  })
+});
+
+const data = await response.json();
+const fees = data.result.priorityFeeLevels;
+
+// Use medium for normal conditions, high for time-sensitive
+const priorityFee = fees.medium;
+console.log('Recommended priority fee:', priorityFee, 'microlamports');
+```
+
+✅ **GOOD - Pass full transaction for most accurate estimate**
+
+```javascript
+const transaction = new Transaction().add(
+  // ... your instructions
+);
+
+const serialized = transaction.serialize({
+  requireAllSignatures: false,
+  verifySignatures: false
+}).toString('base64');
+
+const response = await fetch(url, {
+  method: 'POST',
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      transaction: serialized,
+      options: {
+        priority_level: 'High'
+      }
+    }]
+  })
+});
+```
+
+❌ **BAD - Using getRecentPrioritizationFees directly**
+
+```javascript
+// DON'T DO THIS - raw data, requires manual calculation
+const fees = await connection.getRecentPrioritizationFees();
+
+// Now you have to manually:
+// 1. Filter out extreme outliers
+// 2. Calculate percentiles
+// 3. Adjust for program-specific patterns
+// 4. Handle edge cases...
+```
+
+**Priority Level Guidelines:**
+
+```
+Min (0-20th percentile):
+  Use when: Low-priority operations, not time sensitive
+  Example: Batch processing, backfills
+  Landing time: May take several slots
+
+Low (20-40th percentile):
+  Use when: Normal operations
+  Example: Standard transfers, mints
+  Landing time: 1-2 slots typically
+
+Medium (40-60th percentile) - RECOMMENDED DEFAULT:
+  Use when: Most transactions
+  Example: DEX swaps, NFT purchases
+  Landing time: Next slot usually
+
+High (60-80th percentile):
+  Use when: Time-sensitive operations
+  Example: Arbitrage, limit orders
+  Landing time: Next slot very likely
+
+VeryHigh (80-95th percentile):
+  Use when: Critical timing required
+  Example: MEV, liquidations
+  Landing time: Next slot almost guaranteed
+
+UnsafeMax (100th percentile):
+  Use when: Extreme urgency, any cost
+  Example: Emergency operations
+  Warning: May pay 10-100x normal fees
+```
+
+**Troubleshooting:**
+
+Q: My transaction still failed with the recommended fee. Why?
+A: Priority fees help but don't guarantee inclusion. Also check compute units, account locks, and program errors.
+
+Q: Should I use the same fee for all transactions?
+A: No. Use program-specific estimates by passing accountKeys for the programs you're interacting with.
+
+Q: How often should I refresh the fee estimate?
+A: Every 10-20 seconds for normal operations. For MEV/HFT, refresh every slot.
+
+**Credit Cost:** 1 credit per request
+
+**Docs:** https://www.helius.dev/docs/api-reference/priority-fee/getpriorityfeeestimate
+
+---
+
+## DAS API - Core Methods
+
+### getAssetsByOwner
+
+**What it does:** Returns all digital assets owned by a wallet address including NFTs, compressed NFTs, fungible tokens, and native SOL.
+
+**Endpoint:** `https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>`
+
+**Method:** POST with JSON-RPC 2.0
+
+**Parameters:**
+- `ownerAddress` (string, required): Base-58 encoded wallet address
+- `page` (number, optional): Page number starting from 1, default: 1
+- `limit` (number, optional): Results per page, max 1000, default: 1000
+- `before` (string, optional): Fetch results before this asset ID (cursor pagination)
+- `after` (string, optional): Fetch results after this asset ID (cursor pagination)
+- `sortBy` (object, optional): Sort configuration
+  - `sortBy`: "created" | "updated" | "recent_action" | "none"
+  - `sortDirection`: "asc" | "desc"
+- `showFungible` (boolean, optional): Include SPL tokens, default: false
+- `showNativeBalance` (boolean, optional): Include SOL balance, default: false
+- `showInscription` (boolean, optional): Include inscription data, default: false
+- `showCollectionMetadata` (boolean, optional): Include collection metadata, default: false
+- `showGrandTotal` (boolean, optional): Include total count, default: false
+- `showZeroBalance` (boolean, optional): Include zero-balance token accounts, default: false
+- `displayOptions` (object, optional): Advanced metadata display options (rarely used)
+
+**Returns:**
+- `total`: Total number of assets (if showGrandTotal: true)
+- `limit`: Results per page
+- `page`: Current page number
+- `items`: Array of asset objects containing:
+  - `id`: Asset ID (mint address)
+  - `content`: Metadata including name, description, image, attributes
+  - `authorities`: Creator and update authority addresses
+  - `compression`: Compression info (for cNFTs)
+  - `grouping`: Collection information
+  - `royalty`: Royalty percentage and recipients
+  - `creators`: Array of verified creators
+  - `ownership`: Owner address, delegate, frozen status
+  - `supply`: Current and max supply
+  - `mutable`: Whether metadata can be changed
+  - `burnt`: Whether asset is burnt
+
+**Example Request:**
+
+✅ **GOOD - Get complete wallet portfolio including tokens and prices**
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByOwner',
+    params: {
+      ownerAddress: '86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY',
+      page: 1,
+      limit: 100,
+      showFungible: true,           // Include SPL tokens
+      showNativeBalance: true,       // Include SOL balance
+      showCollectionMetadata: true,  // Include collection info
+      showGrandTotal: true           // Get total count
+    }
+  })
+});
+
+const data = await response.json();
+console.log(`Total assets: ${data.result.total}`);
+console.log(`Page 1 assets:`, data.result.items);
+```
+
+❌ **BAD - Using getTokenAccountsByOwner then manually fetching metadata**
+
+```javascript
+// DON'T DO THIS - slow and incomplete
+const accounts = await connection.getTokenAccountsByOwner(
+  new PublicKey(owner),
+  { programId: TOKEN_PROGRAM_ID }
+);
+
+// Now you have to manually fetch metadata for each...
+for (const account of accounts.value) {
+  // Manually query metadata... inefficient!
+}
+```
+
+**Common Patterns:**
+
+```javascript
+// Pagination through all assets
+let page = 1;
+let allAssets = [];
+let hasMore = true;
+
+while (hasMore) {
+  const response = await fetch(url, {
+    method: 'POST',
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 'pagination',
+      method: 'getAssetsByOwner',
+      params: {
+        ownerAddress: address,
+        page: page,
+        limit: 1000,
+        showFungible: true,       // Include tokens
+        showNativeBalance: true   // Include SOL
+      }
+    })
+  });
+
+  const data = await response.json();
+  allAssets.push(...data.result.items);
+  hasMore = data.result.items.length === 1000;
+  page++;
+}
+```
+
+**Troubleshooting:**
+
+Q: Why isn't my newly minted NFT showing up?
+A: DAS API updates every 2-3 seconds. Wait a few seconds and retry. For instant data, use Webhooks.
+
+Q: How do I filter by collection?
+A: Use `getAssetsByGroup` instead with the collection address.
+
+Q: Why are some images not loading?
+A: Check the `content.links.image` field. Some NFTs use IPFS which may be slow. The `content.files` array has CDN URLs.
+
+**Credit Cost:** 100 credits per request
+
+**Docs:** https://www.helius.dev/docs/api-reference/das/getassetsbyowner
+
+---
+
+### searchAssets
+
+**What it does:** Search and discover digital assets with comprehensive filtering options including ownership, creators, collections, burnt status, and compression state.
+
+**Endpoint:** `https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>`
+
+**Method:** POST with JSON-RPC 2.0
+
+**Parameters:**
+- `page` (number, optional): Page number, default: 1
+- `limit` (number, optional): Results per page, max 1000, default: 1000
+- `before` (string, optional): Cursor pagination
+- `after` (string, optional): Cursor pagination
+- `creatorAddress` (string, optional): Filter by creator address
+- `creatorVerified` (boolean, optional): Only verified creators
+- `ownerAddress` (string, optional): Filter by current owner
+- `grouping` (array, optional): Collection grouping filters
+- `burnt` (boolean, optional): Include burnt assets
+- `compressed` (boolean, optional): Filter by compression status
+- `compressible` (boolean, optional): Assets that can be compressed
+- `royaltyAmount` (number, optional): Filter by royalty percentage
+- `sortBy` (object, optional): Sort configuration
+- `tokenType` (string, optional): "fungible", "nonFungible", "regularNft", "compressedNft", "all"
+
+**Returns:** Array of asset objects (same format as getAssetsByOwner)
+
+**Example Request:**
+
+✅ **GOOD - Search NFTs in a collection**
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'collection-search',
+    method: 'searchAssets',
+    params: {
+      grouping: ['collection', 'COLLECTION_ADDRESS_HERE'],
+      page: 1,
+      limit: 100,
+      sortBy: {
+        sortBy: 'created',
+        sortDirection: 'asc'
+      }
+    }
+  })
+});
+
+const data = await response.json();
+console.log('NFTs in collection:', data.result.items);
+```
+
+✅ **GOOD - Find verified creator's work**
+
+```javascript
+const response = await fetch(url, {
+  method: 'POST',
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'searchAssets',
+    params: {
+      creatorAddress: 'CREATOR_ADDRESS',
+      creatorVerified: true,  // Only verified
+      burnt: false,            // Exclude burnt NFTs
+      limit: 1000
+    }
+  })
+});
+```
+
+❌ **BAD - Using getProgramAccounts to search NFTs**
+
+```javascript
+// DON'T DO THIS - expensive and slow
+const accounts = await connection.getProgramAccounts(
+  TOKEN_PROGRAM_ID,
+  {
+    filters: [
+      { dataSize: 165 },  // Token account size
+      // Can't filter by collection, creator, or attributes!
+    ]
+  }
+);
+// Now manually parse and filter... very slow!
+```
+
+**Common Patterns:**
+
+```javascript
+// Search compressed NFTs only
+{
+  compressed: true,
+  tokenType: 'compressedNft'
+}
+
+// Search by collection with trait filters
+{
+  grouping: ['collection', collectionAddress],
+  // Note: Trait filtering requires additional metadata queries
+}
+
+// Find floor listings (requires webhook tracking or external data)
+{
+  grouping: ['collection', collectionAddress],
+  sortBy: { sortBy: 'recent_action', sortDirection: 'desc' }
+}
+```
+
+**Troubleshooting:**
+
+Q: Can I search by NFT attributes/traits?
+A: Not directly. Fetch assets first, then filter by attributes in the metadata.
+
+Q: How do I find NFTs listed for sale?
+A: searchAssets doesn't include listing data. Use marketplace-specific APIs or track listings via Webhooks.
+
+Q: Why are results inconsistent?
+A: DAS updates every 2-3 seconds. For real-time data, combine with Webhooks.
+
+**Credit Cost:** 100 credits per request
+
+**Docs:** https://www.helius.dev/docs/api-reference/das/searchassets
+
+---
+
+### Other DAS API Methods
+
+**getAsset** - Get detailed information for a single digital asset
+- Parameters: `id` (asset mint address)
+- Use when: You have the asset ID and need complete metadata
+- Returns: Full asset object with content, ownership, compression info
+- Docs: https://www.helius.dev/docs/api-reference/das/getasset
+
+**getAssetBatch** - Batch query up to 1000 assets at once
+- Parameters: `ids` (array of asset mint addresses)
+- Use when: You need data for multiple known assets efficiently
+- Returns: Array of asset objects
+- Docs: https://www.helius.dev/docs/api-reference/das/getassetbatch
+
+**getAssetsByGroup** - Get all assets in a collection (optimized for collections)
+- Parameters: `groupKey` (collection), `groupValue` (collection address), `page`, `limit`
+- Use when: Fetching all NFTs in a specific collection
+- More efficient than searchAssets for large collections
+- Docs: https://www.helius.dev/docs/api-reference/das/getassetsbygroup
+
+**getAssetsByCreator** - Get all assets by a verified creator
+- Parameters: `creatorAddress`, `onlyVerified`, `page`, `limit`
+- Use when: Finding all work by a specific creator
+- Returns: Array of asset objects
+- Docs: https://www.helius.dev/docs/api-reference/das/getassetsbycreator
+
+**getAssetsByAuthority** - Get assets by update authority
+- Parameters: `authorityAddress`, `page`, `limit`
+- Use when: Finding assets controlled by a specific authority
+- Returns: Array of asset objects
+- Docs: https://www.helius.dev/docs/api-reference/das/getassetsbyauthority
+
+**getAssetProof** - Get merkle proof for compressed NFT transfers
+- Parameters: `id` (compressed NFT asset ID)
+- Use when: Transferring or burning compressed NFTs (proof required)
+- Returns: Merkle proof data (root, proof, node_index, leaf, tree_id)
+- Critical for cNFT operations
+- Docs: https://www.helius.dev/docs/api-reference/das/getassetproof
+
+**getSignaturesForAsset** - Get transaction history for an asset (works with cNFTs)
+- Parameters: `id` (asset mint), `page`, `limit`, `before`, `after`
+- Use when: Getting transaction history for compressed NFTs
+- Standard `getSignaturesForAddress` doesn't work for cNFTs
+- Docs: https://www.helius.dev/docs/api-reference/das/getsignaturesforasset
+
+Full DAS API reference: https://www.helius.dev/docs/api-reference/das
+
+---
+
+## Enhanced Transactions API
+
+### What is Enhanced Transactions?
+
+Enhanced Transactions API returns parsed, human-readable transaction data instead of raw blockchain instructions. It automatically identifies swaps, NFT sales, token transfers, and other actions, making it easy to build transaction histories and activity feeds without manual parsing.
+
+**Key Features:**
+- Automatic parsing of all transaction types (swaps, NFT events, token transfers, staking, etc.)
+- Human-readable descriptions ("Swapped 1 SOL for 150 USDC on Jupiter")
+- Extracted token amounts, prices, and involved accounts
+- Works with all Solana programs (Jupiter, Magic Eden, Raydium, Metaplex, etc.)
+- NFT sale detection with prices and marketplace identification
+
+**Endpoint:** `https://api.helius.xyz/v0/transactions/?api-key=<YOUR_KEY>`
+
+**Method:** GET with query parameters
+
+**Parameters:**
+- `api-key` (string, required): Your Helius API key
+- `transactions` (array, required): Array of transaction signatures (max 100)
+
+**Returns:** Array of parsed transaction objects with:
+- `description`: Human-readable summary
+- `type`: Transaction type (SWAP, NFT_SALE, TOKEN_TRANSFER, etc.)
+- `source`: Program that executed the transaction
+- `fee`: Transaction fee in lamports
+- `feePayer`: Address that paid the fee
+- `signature`: Transaction signature
+- `slot`: Slot number
+- `timestamp`: Unix timestamp
+- `tokenTransfers`: Array of token transfers with amounts, mints, from/to addresses
+- `nativeTransfers`: SOL transfers
+- `accountData`: Program-specific data
+- `events`: Parsed events (NFT sales, swaps, etc.)
+
+**Example Request:**
+
+✅ **GOOD - Parse recent transactions for a wallet**
+
+```javascript
+// First, get recent signatures
+const sigResponse = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getSignaturesForAddress',
+    params: ['WALLET_ADDRESS', { limit: 10 }]
+  })
+});
+
+const signatures = await sigResponse.json();
+const sigs = signatures.result.map(s => s.signature);
+
+// Then parse them
+const enhancedUrl = `https://api.helius.xyz/v0/transactions/?api-key=YOUR_API_KEY`;
+const response = await fetch(enhancedUrl, {
+  method: 'GET',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    transactions: sigs
+  })
+});
+
+const parsed = await response.json();
+parsed.forEach(tx => {
+  console.log(`${tx.type}: ${tx.description}`);
+  console.log(`Token transfers:`, tx.tokenTransfers);
+});
+```
+
+**Example Response:**
+
+```json
+[
+  {
+    "description": "WALLET_A swapped 1.5 SOL for 225.5 USDC on Jupiter",
+    "type": "SWAP",
+    "source": "JUPITER",
+    "fee": 5000,
+    "feePayer": "WALLET_A...",
+    "signature": "5wJb...",
+    "slot": 123456789,
+    "timestamp": 1704067200,
+    "tokenTransfers": [
+      {
+        "fromUserAccount": "WALLET_A...",
+        "toUserAccount": "POOL...",
+        "fromTokenAccount": "ATA...",
+        "toTokenAccount": "POOL_ATA...",
+        "tokenAmount": 1500000000,
+        "mint": "So11111111111111111111111111111111111111112",
+        "tokenStandard": "Fungible"
+      },
+      {
+        "fromUserAccount": "POOL...",
+        "toUserAccount": "WALLET_A...",
+        "fromTokenAccount": "POOL_ATA...",
+        "toTokenAccount": "ATA...",
+        "tokenAmount": 225500000,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "tokenStandard": "Fungible"
+      }
+    ],
+    "events": {
+      "swap": {
+        "nativeInput": {
+          "account": "WALLET_A...",
+          "amount": "1500000000"
+        },
+        "nativeOutput": {
+          "account": "WALLET_A...",
+          "amount": "225500000"
+        },
+        "tokenInputs": [],
+        "tokenOutputs": [],
+        "innerSwaps": []
+      }
+    }
+  },
+  {
+    "description": "WALLET_B sold SolanaPunk #1234 to WALLET_C for 100 SOL on Magic Eden",
+    "type": "NFT_SALE",
+    "source": "MAGIC_EDEN",
+    "fee": 5000,
+    "feePayer": "WALLET_B...",
+    "signature": "3xRt...",
+    "slot": 123456790,
+    "timestamp": 1704067260,
+    "nativeTransfers": [
+      {
+        "fromUserAccount": "WALLET_C...",
+        "toUserAccount": "WALLET_B...",
+        "amount": 98000000000
+      },
+      {
+        "fromUserAccount": "WALLET_C...",
+        "toUserAccount": "MAGIC_EDEN_FEE...",
+        "amount": 2000000000
+      }
+    ],
+    "events": {
+      "nft": {
+        "buyer": "WALLET_C...",
+        "seller": "WALLET_B...",
+        "amount": 100000000000,
+        "fee": 2000000000,
+        "signature": "3xRt...",
+        "source": "MAGIC_EDEN",
+        "type": "NFT_SALE",
+        "saleType": "INSTANT_SALE",
+        "nfts": [
+          {
+            "mint": "NFT_MINT...",
+            "tokenStandard": "NonFungible"
+          }
+        ]
+      }
+    }
+  }
+]
+```
+
+**Common Use Cases:**
+
+```javascript
+// Portfolio tracker: Show recent activity
+function displayActivity(transactions) {
+  return transactions.map(tx => ({
+    action: tx.description,
+    type: tx.type,
+    time: new Date(tx.timestamp * 1000).toLocaleString(),
+    fee: `${tx.fee / 1e9} SOL`
+  }));
+}
+
+// DEX aggregator: Track swaps
+function getSwaps(transactions) {
+  return transactions
+    .filter(tx => tx.type === 'SWAP')
+    .map(tx => ({
+      source: tx.source,
+      tokenIn: tx.tokenTransfers[0],
+      tokenOut: tx.tokenTransfers[1],
+      description: tx.description
+    }));
+}
+
+// NFT marketplace: Track sales
+function getNFTSales(transactions) {
+  return transactions
+    .filter(tx => tx.type === 'NFT_SALE')
+    .map(tx => ({
+      nft: tx.events.nft.nfts[0].mint,
+      price: tx.events.nft.amount / 1e9,
+      marketplace: tx.source,
+      buyer: tx.events.nft.buyer,
+      seller: tx.events.nft.seller
+    }));
+}
+```
+
+**Transaction Types:**
+
+- `SWAP` - Token swaps on DEXes (Jupiter, Raydium, Orca, etc.)
+- `NFT_SALE` - NFT sales on marketplaces
+- `NFT_LISTING` - NFT listed for sale
+- `NFT_CANCEL_LISTING` - NFT listing cancelled
+- `NFT_BID` - Bid placed on NFT
+- `NFT_MINT` - New NFT minted
+- `TOKEN_MINT` - New tokens minted
+- `TRANSFER` - SOL or token transfer
+- `BURN` - Token or NFT burned
+- `UNKNOWN` - Unrecognized transaction type
+
+**Troubleshooting:**
+
+Q: Some transactions show type "UNKNOWN". Why?
+A: These involve programs that haven't been parsed yet. The raw transaction data is still available in the response.
+
+Q: Can I get historical transactions parsed?
+A: Yes, Enhanced Transactions works with any historical transaction signature. Combine with `getSignaturesForAddress` to get signatures, then parse them.
+
+Q: Does this work with custom programs?
+A: Popular programs are auto-parsed. Custom programs will show as UNKNOWN but still include token transfers and native transfers.
+
+Q: What's the difference between Enhanced Transactions and raw RPC?
+A: Enhanced Transactions parses the raw instruction data into human-readable actions. Raw RPC (`getTransaction`) returns low-level instruction bytes.
+
+**Credit Cost:** 100 credits per request (up to 100 transactions)
+
+**Docs:** https://www.helius.dev/docs/api-reference/enhanced-transactions-api
+
+---
+
+## Webhooks
+
+### What are Webhooks?
+
+Webhooks send real-time HTTP POST notifications to your server when blockchain events occur. Instead of polling the blockchain, Helius pushes data to you instantly when transactions happen.
+
+**Key Features:**
+- Real-time notifications (200-500ms latency from confirmation)
+- Up to 100,000 addresses per webhook
+- Automatic retries with exponential backoff (24 hours)
+- Multiple webhook types (transactions, NFT events, account updates)
+- Enhanced transaction parsing included
+- Webhook logs and debugging in dashboard
+
+**Webhook Types:**
+
+1. **Enhanced** - Transactions with automatic parsing (recommended)
+2. **Raw** - Raw transaction data without parsing
+3. **Discord** - Send notifications to Discord channels
+
+**Creating a Webhook:**
+
+Via Dashboard: https://dashboard.helius.dev/webhooks
+
+Via API:
+```javascript
+const response = await fetch('https://api.helius.xyz/v0/webhooks?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    webhookURL: 'https://your-server.com/webhook',
+    transactionTypes: ['SWAP', 'NFT_SALE', 'TRANSFER'],
+    accountAddresses: ['ADDRESS_1', 'ADDRESS_2'],
+    webhookType: 'enhanced'
+  })
+});
+
+const webhook = await response.json();
+console.log('Webhook ID:', webhook.webhookID);
+```
+
+**Webhook Payload (Enhanced):**
+
+```json
+[
+  {
+    "description": "WALLET_A swapped 1.5 SOL for 225.5 USDC on Jupiter",
+    "type": "SWAP",
+    "source": "JUPITER",
+    "fee": 5000,
+    "feePayer": "WALLET_A...",
+    "signature": "5wJb...",
+    "slot": 123456789,
+    "timestamp": 1704067200,
+    "tokenTransfers": [
+      {
+        "fromUserAccount": "WALLET_A...",
+        "toUserAccount": "POOL...",
+        "tokenAmount": 1500000000,
+        "mint": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "accountData": [
+      {
+        "account": "WALLET_A...",
+        "nativeBalanceChange": -1500005000,
+        "tokenBalanceChanges": []
+      }
+    ]
+  }
+]
+```
+
+**Example: Setting Up a Webhook Listener**
+
+```javascript
+// Express.js server
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+app.post('/webhook', (req, res) => {
+  const transactions = req.body;
+
+  transactions.forEach(tx => {
+    console.log(`New ${tx.type}: ${tx.description}`);
+
+    // Process based on type
+    if (tx.type === 'SWAP') {
+      handleSwap(tx);
+    } else if (tx.type === 'NFT_SALE') {
+      handleNFTSale(tx);
+    } else if (tx.type === 'TRANSFER') {
+      handleTransfer(tx);
+    }
+  });
+
+  // Always return 200 to acknowledge receipt
+  res.sendStatus(200);
+});
+
+function handleSwap(tx) {
+  const tokenIn = tx.tokenTransfers[0];
+  const tokenOut = tx.tokenTransfers[1];
+  console.log(`Swap: ${tokenIn.tokenAmount} → ${tokenOut.tokenAmount}`);
+  // Store in database, trigger alerts, update UI, etc.
+}
+
+function handleNFTSale(tx) {
+  const sale = tx.events.nft;
+  console.log(`NFT sold for ${sale.amount / 1e9} SOL on ${tx.source}`);
+  // Update marketplace, notify users, etc.
+}
+
+app.listen(3000, () => {
+  console.log('Webhook listener running on port 3000');
+});
+```
+
+**Common Patterns:**
+
+```javascript
+// Track all activity for a wallet
+{
+  webhookURL: 'https://your-server.com/webhook',
+  accountAddresses: ['WALLET_ADDRESS'],
+  transactionTypes: [],  // Empty = all types
+  webhookType: 'enhanced'
+}
+
+// Track NFT sales in a collection
+// Note: Use NFT Events webhooks from dashboard for collection tracking
+{
+  webhookURL: 'https://your-server.com/webhook',
+  transactionTypes: ['NFT_SALE'],
+  webhookType: 'enhanced'
+}
+
+// Track swaps on specific DEXes
+{
+  webhookURL: 'https://your-server.com/webhook',
+  transactionTypes: ['SWAP'],
+  accountAddresses: ['PROGRAM_ADDRESS'],
+  webhookType: 'enhanced'
+}
+```
+
+**Managing Webhooks:**
+
+```javascript
+// List all webhooks
+const webhooks = await fetch(
+  'https://api.helius.xyz/v0/webhooks?api-key=YOUR_API_KEY'
+).then(r => r.json());
+
+// Get webhook by ID
+const webhook = await fetch(
+  `https://api.helius.xyz/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`
+).then(r => r.json());
+
+// Update webhook
+await fetch(`https://api.helius.xyz/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`, {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    webhookURL: 'https://new-server.com/webhook',
+    accountAddresses: ['NEW_ADDRESS']
+  })
+});
+
+// Delete webhook
+await fetch(
+  `https://api.helius.xyz/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`,
+  { method: 'DELETE' }
+);
+```
+
+**Best Practices:**
+
+1. **Always return 200**: Acknowledge receipt immediately, process async
+2. **Idempotency**: Use `signature` field to deduplicate
+3. **Error handling**: If your endpoint fails, Helius retries automatically
+4. **Testing**: Use webhook logs in dashboard to debug
+5. **Security**: Validate payload structure and signature field
+
+**Troubleshooting:**
+
+Q: My webhook isn't receiving events. Why?
+A: Check webhook logs in dashboard. Common issues: wrong URL, firewall blocking Helius, endpoint not returning 200.
+
+Q: Can I filter by specific tokens or NFTs?
+A: Yes, add addresses to `accountAddresses`. For NFT collections, use NFT Events webhook type in the dashboard.
+
+Q: How do I prevent duplicate processing?
+A: Store processed signatures in a database and check before processing.
+
+Q: What happens if my server is down?
+A: Helius retries with exponential backoff for up to 24 hours. Check webhook logs for failed deliveries.
+
+Q: Can I test webhooks locally?
+A: Use ngrok or similar tools to expose localhost. Update webhook URL to the ngrok URL.
+
+**Rate Limits:**
+- Max 50 webhooks per account
+- Max 100,000 addresses per webhook
+
+**Credit Cost:** Webhooks are included in all plans at no additional cost
+
+**Docs:** https://www.helius.dev/docs/webhooks-and-websockets/webhooks
+
+---
+
+## WebSockets
+
+### What are WebSockets?
+
+WebSockets provide real-time, bidirectional streaming of blockchain data. Unlike Webhooks (push notifications) or polling (repeated requests), WebSockets maintain a persistent connection that streams updates as they happen.
+
+**Helius offers two types:**
+1. **Standard WebSockets** - Standard Solana RPC subscriptions (all plans)
+2. **Enhanced WebSockets** - Advanced filtering with transaction parsing (Business+ plans)
+
+**Key Differences:**
+
+| Feature | Standard WebSockets | Enhanced WebSockets |
+|---------|-------------------|---------------------|
+| Plans | All plans | Business+ only |
+| Subscriptions | accountSubscribe, programSubscribe, etc. | transactionSubscribe with filters |
+| Parsing | Raw transaction data | Automatic transaction parsing |
+| Filtering | Basic | Advanced (by type, accounts, programs) |
+| Latency | ~400ms | ~400ms |
+
+### Standard WebSockets
+
+Available on all plans. Supports standard Solana RPC subscription methods.
+
+**Endpoint:** `wss://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>` (or `wss://devnet.helius-rpc.com/?api-key=<YOUR_KEY>` for devnet)
+
+**Available Subscriptions:**
+- `accountSubscribe` - Watch account data changes
+- `programSubscribe` - Watch all accounts owned by a program
+- `logsSubscribe` - Watch transaction logs
+- `signatureSubscribe` - Watch transaction confirmation
+- `slotSubscribe` - Watch slot changes
+- `rootSubscribe` - Watch root changes
+- `blockSubscribe` - Watch new blocks
+
+**Example: Account Subscription**
+
+```javascript
+const WebSocket = require('ws');
+
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+ws.on('open', () => {
+  // Subscribe to account updates
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'accountSubscribe',
+    params: [
+      'ACCOUNT_ADDRESS',
+      {
+        encoding: 'jsonParsed',
+        commitment: 'confirmed'
+      }
+    ]
+  }));
+});
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+
+  if (response.method === 'accountNotification') {
+    console.log('Account updated:', response.params.result);
+    // Process account data change
+  }
+});
+
+ws.on('error', (error) => {
+  console.error('WebSocket error:', error);
+});
+
+ws.on('close', () => {
+  console.log('WebSocket closed');
+  // Implement reconnection logic
+});
+```
+
+**Example: Program Subscription (Watch all SPL token accounts)**
+
+```javascript
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'programSubscribe',
+    params: [
+      'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',  // SPL Token Program
+      {
+        encoding: 'jsonParsed',
+        commitment: 'confirmed',
+        filters: [
+          {
+            dataSize: 165  // Token account size
+          }
+        ]
+      }
+    ]
+  }));
+});
+```
+
+**Example: Transaction Log Subscription**
+
+```javascript
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'logsSubscribe',
+    params: [
+      {
+        mentions: ['PROGRAM_ADDRESS']  // Filter by program
+      },
+      {
+        commitment: 'confirmed'
+      }
+    ]
+  }));
+});
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+
+  if (response.method === 'logsNotification') {
+    const logs = response.params.result.value.logs;
+    console.log('Transaction logs:', logs);
+
+    // Check for specific events
+    if (logs.some(log => log.includes('Program log: Swap'))) {
+      console.log('Swap detected!');
+    }
+  }
+});
+```
+
+**Unsubscribing:**
+
+```javascript
+// Unsubscribe using the subscription ID from the initial response
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'accountUnsubscribe',
+  params: [subscriptionId]
+}));
+```
+
+---
+
+### Enhanced WebSockets
+
+Enhanced WebSockets provide transaction filtering and automatic parsing. Available on Business and Professional plans.
+
+**Endpoint:** `wss://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>`
+
+**Key Features:**
+- Filter by transaction type (SWAP, NFT_SALE, TRANSFER, etc.)
+- Filter by account addresses or programs
+- Automatic transaction parsing (same as Enhanced Transactions API)
+- Real-time notifications for complex transaction patterns
+
+**Method:** `transactionSubscribe`
+
+**Parameters:**
+- `vote` (boolean): Include vote transactions, default: false
+- `failed` (boolean): Include failed transactions, default: false
+- `accountInclude` (array): Only transactions involving these accounts
+- `accountExclude` (array): Exclude transactions with these accounts
+- `accountRequired` (array): Only transactions requiring ALL these accounts
+- `transactionType` (array): Filter by parsed types (SWAP, NFT_SALE, etc.)
+
+**Example: Watch Jupiter Swaps**
+
+```javascript
+const WebSocket = require('ws');
+
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [
+      {
+        vote: false,
+        failed: false,
+        accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'],  // Jupiter program
+        transactionType: ['SWAP']
+      }
+    ]
+  }));
+});
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+
+  if (response.method === 'transactionNotification') {
+    const tx = response.params.result;
+    console.log(`${tx.type}: ${tx.description}`);
+    console.log('Token transfers:', tx.tokenTransfers);
+
+    // tx has same structure as Enhanced Transactions API
+    if (tx.tokenTransfers.length >= 2) {
+      const tokenIn = tx.tokenTransfers[0];
+      const tokenOut = tx.tokenTransfers[1];
+      console.log(`Swapped ${tokenIn.tokenAmount} for ${tokenOut.tokenAmount}`);
+    }
+  }
+});
+```
+
+**Example: Watch NFT Sales on Magic Eden**
+
+```javascript
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [
+      {
+        vote: false,
+        failed: false,
+        accountInclude: ['M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K'],  // Magic Eden v2
+        transactionType: ['NFT_SALE']
+      }
+    ]
+  }));
+});
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+
+  if (response.method === 'transactionNotification') {
+    const tx = response.params.result;
+    const sale = tx.events.nft;
+
+    console.log(`NFT sold: ${sale.nfts[0].mint}`);
+    console.log(`Price: ${sale.amount / 1e9} SOL`);
+    console.log(`Buyer: ${sale.buyer}`);
+    console.log(`Seller: ${sale.seller}`);
+  }
+});
+```
+
+**Example: Watch Specific Wallet Activity**
+
+```javascript
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [
+      {
+        vote: false,
+        failed: false,
+        accountInclude: ['YOUR_WALLET_ADDRESS']
+      }
+    ]
+  }));
+});
+```
+
+**Connection Management:**
+
+```javascript
+class HeliusWebSocket {
+  constructor(apiKey) {
+    this.apiKey = apiKey;
+    this.ws = null;
+    this.reconnectInterval = 5000;
+    this.connect();
+  }
+
+  connect() {
+    this.ws = new WebSocket(`wss://mainnet.helius-rpc.com/?api-key=${this.apiKey}`);
+
+    this.ws.on('open', () => {
+      console.log('Connected');
+      this.onOpen();
+    });
+
+    this.ws.on('message', (data) => {
+      this.onMessage(JSON.parse(data));
+    });
+
+    this.ws.on('close', () => {
+      console.log('Disconnected, reconnecting...');
+      setTimeout(() => this.connect(), this.reconnectInterval);
+    });
+
+    this.ws.on('error', (error) => {
+      console.error('WebSocket error:', error);
+    });
+  }
+
+  onOpen() {
+    // Override in subclass to subscribe
+  }
+
+  onMessage(data) {
+    // Override in subclass to handle messages
+  }
+
+  close() {
+    if (this.ws) {
+      this.ws.close();
+    }
+  }
+}
+
+// Usage
+class SwapMonitor extends HeliusWebSocket {
+  onOpen() {
+    this.ws.send(JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'transactionSubscribe',
+      params: [{ transactionType: ['SWAP'] }]
+    }));
+  }
+
+  onMessage(data) {
+    if (data.method === 'transactionNotification') {
+      console.log('Swap detected:', data.params.result.description);
+    }
+  }
+}
+
+const monitor = new SwapMonitor('YOUR_API_KEY');
+```
+
+**Troubleshooting:**
+
+Q: My WebSocket keeps disconnecting. Why?
+A: Implement automatic reconnection with exponential backoff. Network issues and server maintenance can cause disconnects.
+
+Q: Am I receiving too many transactions?
+A: Use more specific filters. Add `accountRequired` instead of `accountInclude` for stricter matching. Filter by `transactionType`.
+
+Q: Can I subscribe to multiple streams on one connection?
+A: Yes, send multiple subscription requests on the same WebSocket connection. Track subscription IDs to identify which stream each message is from.
+
+Q: What's the difference between accountInclude and accountRequired?
+A: `accountInclude`: Transaction involves ANY of these accounts. `accountRequired`: Transaction must involve ALL of these accounts.
+
+**Rate Limits:**
+- Free: 5 concurrent connections
+- Developer: 150 concurrent connections
+- Business: 250 concurrent connections
+- Professional: 250 concurrent connections
+
+**Credit Cost:** WebSocket subscriptions use 0 credits. Maintaining connections is free.
+
+**Docs:**
+- Standard: https://www.helius.dev/docs/webhooks-and-websockets/websockets
+- Enhanced: https://www.helius.dev/docs/webhooks-and-websockets/enhanced-websockets
+
+---
+
+## LaserStream gRPC
+
+### What is LaserStream?
+
+LaserStream is Helius's managed gRPC streaming service providing ultra-low latency access to Solana blockchain data. It's built on Yellowstone gRPC but adds managed infrastructure, historical replay, and automatic reconnection.
+
+**Key Features:**
+- **Lowest latency**: <50ms from transaction confirmation to delivery
+- **Historical replay**: Replay up to 7 days of historical data after disconnects
+- **Managed infrastructure**: No node management required
+- **Auto-reconnection**: Automatically resumes streams with backfill
+- **10M+ accounts**: Subscribe to up to 10 million pubkeys per connection
+- **Flexible filtering**: By accounts, programs, signatures, transaction types
+
+**Plans:**
+- Devnet: Developer plan and above
+- Mainnet: Professional plan only
+
+**Why LaserStream vs Webhooks vs WebSockets?**
+
+| Feature | LaserStream | Enhanced WebSockets | Webhooks |
+|---------|------------|-------------------|----------|
+| Latency | <50ms | ~400ms | 200-500ms |
+| Protocol | gRPC | WebSocket | HTTP POST |
+| Historical replay | ✓ 7 days | ✗ | ✗ |
+| Setup complexity | Medium | Low | Low |
+| Use case | HFT, MEV, real-time trading | General real-time apps | Event-driven workflows |
+
+### Getting Started with LaserStream
+
+**Install the client:**
+
+```bash
+npm install @helius-labs/laserstream-client
+```
+
+**Basic Usage:**
+
+```javascript
+import { createClient } from '@helius-labs/laserstream-client';
+
+const client = createClient({
+  apiKey: process.env.HELIUS_API_KEY,
+  network: 'mainnet'  // or 'devnet'
+});
+
+// Subscribe to account updates
+await client.subscribe({
+  accounts: {
+    include: ['ACCOUNT_ADDRESS_1', 'ACCOUNT_ADDRESS_2']
+  }
+});
+
+// Listen for updates
+client.on('accountUpdate', (update) => {
+  console.log('Account updated:', update.pubkey);
+  console.log('New data:', update.account.data);
+  console.log('Slot:', update.slot);
+});
+
+// Listen for transactions
+client.on('transaction', (tx) => {
+  console.log('Transaction:', tx.signature);
+  console.log('Slot:', tx.slot);
+});
+
+// Handle errors
+client.on('error', (error) => {
+  console.error('LaserStream error:', error);
+});
+```
+
+### Subscription Options
+
+**Subscribe to specific accounts:**
+
+```javascript
+await client.subscribe({
+  accounts: {
+    include: [
+      'So11111111111111111111111111111111111111112',  // Wrapped SOL
+      'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'   // USDC
+    ],
+    exclude: []
+  }
+});
+```
+
+**Subscribe to program accounts:**
+
+```javascript
+await client.subscribe({
+  accounts: {
+    include: [],
+    exclude: []
+  },
+  transactions: {
+    accounts: {
+      include: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'],  // Jupiter
+      exclude: []
+    }
+  }
+});
+```
+
+**Subscribe with historical replay:**
+
+```javascript
+await client.subscribe({
+  accounts: {
+    include: ['ACCOUNT_ADDRESS']
+  },
+  historicalOptions: {
+    startSlot: 123456789,  // Replay from this slot
+    endSlot: 123456800     // Replay until this slot
+  }
+});
+```
+
+### Use Cases and Patterns
+
+**Pattern: Real-Time DEX Price Tracking**
+
+```javascript
+import { createClient } from '@helius-labs/laserstream-client';
+
+const RAYDIUM_POOL = 'POOL_ADDRESS';
+
+const client = createClient({
+  apiKey: process.env.HELIUS_API_KEY,
+  network: 'mainnet'
+});
+
+await client.subscribe({
+  accounts: {
+    include: [RAYDIUM_POOL]
+  },
+  transactions: {
+    accounts: {
+      include: [RAYDIUM_POOL],
+      exclude: []
+    }
+  }
+});
+
+// Track pool reserves
+client.on('accountUpdate', (update) => {
+  if (update.pubkey === RAYDIUM_POOL) {
+    const poolData = parsePoolData(update.account.data);
+    const price = calculatePrice(poolData);
+    console.log(`Price updated: ${price} at slot ${update.slot}`);
+
+    // Trigger trading logic
+    if (shouldTrade(price)) {
+      executeTrade(price);
+    }
+  }
+});
+
+// Track swaps
+client.on('transaction', (tx) => {
+  console.log(`Swap detected at slot ${tx.slot}`);
+  console.log(`Signature: ${tx.signature}`);
+});
+```
+
+**Pattern: MEV Bot (Monitor Multiple Pools)**
+
+```javascript
+const MONITORED_POOLS = [
+  'POOL_1_ADDRESS',
+  'POOL_2_ADDRESS',
+  'POOL_3_ADDRESS'
+];
+
+const client = createClient({
+  apiKey: process.env.HELIUS_API_KEY,
+  network: 'mainnet'
+});
+
+await client.subscribe({
+  accounts: {
+    include: MONITORED_POOLS
+  },
+  transactions: {
+    accounts: {
+      include: MONITORED_POOLS,
+      exclude: []
+    }
+  }
+});
+
+const poolStates = new Map();
+
+client.on('accountUpdate', (update) => {
+  poolStates.set(update.pubkey, update.account.data);
+
+  // Check for arbitrage opportunities
+  const opportunity = findArbitrageOpportunity(poolStates);
+  if (opportunity && opportunity.profit > THRESHOLD) {
+    executeArbitrage(opportunity);
+  }
+});
+```
+
+**Pattern: NFT Sniper (Watch Marketplace)**
+
+```javascript
+const MAGIC_EDEN_PROGRAM = 'M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K';
+const TARGET_COLLECTION = 'COLLECTION_ADDRESS';
+
+const client = createClient({
+  apiKey: process.env.HELIUS_API_KEY,
+  network: 'mainnet'
+});
+
+await client.subscribe({
+  transactions: {
+    accounts: {
+      include: [MAGIC_EDEN_PROGRAM, TARGET_COLLECTION],
+      exclude: []
+    }
+  }
+});
+
+client.on('transaction', async (tx) => {
+  // Parse transaction to detect new listing
+  const listing = parseListingTransaction(tx);
+
+  if (listing && listing.collection === TARGET_COLLECTION) {
+    console.log(`New listing: ${listing.nft} for ${listing.price} SOL`);
+
+    if (listing.price < MAX_PRICE) {
+      // Ultra-fast purchase
+      await purchaseNFT(listing.nft, listing.price);
+    }
+  }
+});
+```
+
+**Pattern: Reconnection with Historical Replay**
+
+```javascript
+let lastProcessedSlot = 0;
+
+const client = createClient({
+  apiKey: process.env.HELIUS_API_KEY,
+  network: 'mainnet'
+});
+
+client.on('connected', async () => {
+  console.log('Connected to LaserStream');
+
+  // Replay from last processed slot
+  await client.subscribe({
+    accounts: {
+      include: ['ACCOUNT_ADDRESS']
+    },
+    historicalOptions: lastProcessedSlot > 0 ? {
+      startSlot: lastProcessedSlot + 1
+    } : undefined
+  });
+});
+
+client.on('accountUpdate', (update) => {
+  processUpdate(update);
+  lastProcessedSlot = update.slot;
+
+  // Persist lastProcessedSlot to database
+  saveCheckpoint(lastProcessedSlot);
+});
+
+client.on('disconnected', () => {
+  console.log('Disconnected, will auto-reconnect with replay');
+});
+```
+
+### Advanced Options
+
+**Filter by multiple programs:**
+
+```javascript
+await client.subscribe({
+  transactions: {
+    accounts: {
+      include: [
+        'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4',  // Jupiter
+        '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8',  // Raydium
+        'whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc'   // Orca Whirlpool
+      ],
+      exclude: []
+    }
+  }
+});
+```
+
+**Subscribe with commitment level:**
+
+```javascript
+await client.subscribe({
+  accounts: {
+    include: ['ACCOUNT_ADDRESS']
+  },
+  commitment: 'confirmed'  // or 'processed', 'finalized'
+});
+```
+
+**Unsubscribe:**
+
+```javascript
+await client.unsubscribe();
+```
+
+**Close connection:**
+
+```javascript
+await client.close();
+```
+
+### Troubleshooting
+
+Q: I'm not receiving updates. Why?
+A: Check that you're on Professional plan for mainnet. Verify your API key has the correct permissions. Ensure you're subscribed to the correct accounts.
+
+Q: How do I handle disconnections?
+A: LaserStream automatically reconnects. Use historical replay to backfill missed data by tracking the last processed slot.
+
+Q: What's the difference between LaserStream and Yellowstone on dedicated nodes?
+A: LaserStream is fully managed (no node operations), includes historical replay, and has simpler setup. Dedicated node Yellowstone gives you more control but requires infrastructure management.
+
+Q: Can I filter transactions by type (swaps, NFT sales, etc.)?
+A: Not directly. Filter by program addresses, then parse transaction data client-side. For parsed transaction types, use Enhanced WebSockets instead.
+
+Q: How many accounts can I subscribe to?
+A: Up to 10 million pubkeys per connection across all plans.
+
+**Rate Limits:**
+- Professional: 100 concurrent connections on mainnet
+- Developer+: 100 concurrent connections on devnet
+- Max 10M pubkeys per connection
+
+**Credit Cost:** LaserStream subscriptions use 0 credits
+
+**Docs:** https://www.helius.dev/docs/webhooks-and-websockets/laserstream
+
+---
+
+# Part 2: Code Patterns & Best Practices
+
+## Pattern: Getting Complete Wallet Data
+
+✅ **GOOD - One call for everything**
+
+```javascript
+async function getCompleteWalletData(address) {
+  const response = await fetch(`https://mainnet.helius-rpc.com/?api-key=${API_KEY}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 'wallet-data',
+      method: 'getAssetsByOwner',
+      params: {
+        ownerAddress: address,
+        page: 1,
+        limit: 1000,
+        displayOptions: {
+          showFungible: true,
+          showNativeBalance: true,
+          showCollectionMetadata: true,
+          showGrandTotal: true
+        }
+      }
+    })
+  });
+
+  const data = await response.json();
+
+  return {
+    nfts: data.result.items.filter(item => !item.interface.includes('Token')),
+    tokens: data.result.items.filter(item => item.interface === 'FungibleToken'),
+    total: data.result.total
+  };
+}
+```
+
+❌ **BAD - Multiple separate calls**
+
+```javascript
+// DON'T DO THIS - slow and uses more credits
+async function getWalletDataSlow(address) {
+  // Call 1: Get NFTs
+  const nfts = await getAssetsByOwner({ ownerAddress: address });
+
+  // Call 2: Get tokens separately
+  const tokens = await getAssetsByOwner({
+    ownerAddress: address,
+    showFungible: true
+  });
+
+  // Call 3: Get SOL balance
+  const balance = await connection.getBalance(address);
+
+  return { nfts, tokens, balance };
+}
+```
+
+---
+
+## Pattern: Sending Transactions Reliably
+
+✅ **GOOD - Helius Sender with priority fees**
+
+```javascript
+async function sendTransactionReliably(transaction, keypair) {
+  // Step 1: Get priority fee
+  const feeResponse = await fetch(`https://mainnet.helius-rpc.com/?api-key=${API_KEY}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'getPriorityFeeEstimate',
+      params: [{
+        accountKeys: transaction.instructions
+          .flatMap(ix => ix.keys.map(k => k.pubkey.toString())),
+        options: { priority_level: 'High' }
+      }]
+    })
+  });
+
+  const { priorityFeeEstimate } = await feeResponse.json().then(d => d.result);
+
+  // Step 2: Add compute budget instructions
+  const modifyComputeUnits = ComputeBudgetProgram.setComputeUnitLimit({
+    units: 300000
+  });
+
+  const addPriorityFee = ComputeBudgetProgram.setComputeUnitPrice({
+    microLamports: priorityFeeEstimate
+  });
+
+  transaction.add(modifyComputeUnits, addPriorityFee);
+
+  // Step 3: Send via Helius Sender (dual routing)
+  const { blockhash } = await connection.getLatestBlockhash();
+  transaction.recentBlockhash = blockhash;
+  transaction.feePayer = keypair.publicKey;
+  transaction.sign(keypair);
+
+  const serialized = transaction.serialize().toString('base64');
+
+  const sendResponse = await fetch(`https://mainnet.helius-rpc.com/?api-key=${API_KEY}`, {
+    method: 'POST',
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'sendTransaction',
+      params: [serialized, {
+        encoding: 'base64',
+        skipPreflight: false,
+        maxRetries: 2
+      }]
+    })
+  });
+
+  const { result: signature } = await sendResponse.json();
+  console.log('Transaction signature:', signature);
+
+  // Step 4: Confirm
+  await connection.confirmTransaction(signature, 'confirmed');
+  return signature;
+}
+```
+
+❌ **BAD - No priority fee, no retries**
+
+```javascript
+// DON'T DO THIS - low landing rate
+async function sendTransactionBad(transaction, keypair) {
+  transaction.sign(keypair);
+  const signature = await connection.sendTransaction(transaction, [keypair]);
+  return signature; // Hope it lands!
+}
+```
+
+---
+
+## Pattern: Real-Time Price Monitoring
+
+✅ **GOOD - LaserStream for lowest latency**
+
+```javascript
+import { createClient } from '@helius-labs/laserstream-client';
+
+async function monitorTokenPrice(tokenMintAddress) {
+  const client = createClient({
+    apiKey: process.env.HELIUS_API_KEY,
+    network: 'mainnet'
+  });
+
+  // Subscribe to token account updates
+  await client.subscribe({
+    accounts: {
+      include: [tokenMintAddress]
+    },
+    transactions: {
+      accounts: {
+        include: [tokenMintAddress],
+        exclude: []
+      }
+    }
+  });
+
+  client.on('accountUpdate', (update) => {
+    console.log('Token account updated:', update);
+    // Process price change
+  });
+
+  client.on('transaction', (tx) => {
+    // Real-time swap detection
+    if (isSwapTransaction(tx)) {
+      const price = calculatePriceFromSwap(tx);
+      console.log('New price:', price);
+    }
+  });
+}
+```
+
+❌ **BAD - Polling**
+
+```javascript
+// DON'T DO THIS - slow and expensive
+async function monitorPriceBad(tokenMint) {
+  setInterval(async () => {
+    const accountInfo = await connection.getAccountInfo(tokenMint);
+    // Process... but you're always 1-2 seconds behind
+  }, 1000); // Polls every second, uses lots of credits
+}
+```
+
+---
+
+# Part 3: Common Errors & Solutions
+
+## Error: 429 Too Many Requests
+
+**Cause:** Exceeded rate limit for your plan
+
+**Example Response:**
+```json
+{
+  "jsonrpc": "2.0",
+  "error": {
+    "code": 429,
+    "message": "Too many requests"
+  }
+}
+```
+
+**Solutions:**
+
+1. **Implement exponential backoff**
+```javascript
+async function fetchWithRetry(url, options, maxRetries = 3) {
+  for (let i = 0; i < maxRetries; i++) {
+    const response = await fetch(url, options);
+
+    if (response.status === 429) {
+      const delay = Math.pow(2, i) * 1000; // 1s, 2s, 4s
+      console.log(`Rate limited, waiting ${delay}ms`);
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
+    }
+
+    return response;
+  }
+  throw new Error('Max retries exceeded');
+}
+```
+
+2. **Upgrade your plan:** Free: 10 req/s → Developer: 50 req/s → Business: 200 req/s
+
+3. **Batch requests:** Use methods that support batching like `getAssetBatch`
+
+---
+
+## Error: 401 Unauthorized
+
+**Cause:** Invalid or missing API key
+
+**Example Response:**
+```json
+{
+  "jsonrpc": "2.0",
+  "error": {
+    "code": -32001,
+    "message": "Authentication failed. Missing or invalid API key."
+  }
+}
+```
+
+**Solutions:**
+
+1. **Check API key is in URL:**
+```javascript
+// Correct
+const url = 'https://mainnet.helius-rpc.com/?api-key=YOUR_KEY_HERE';
+
+// Wrong
+const url = 'https://mainnet.helius-rpc.com/'; // Missing API key!
+```
+
+2. **Verify key in dashboard:** https://dashboard.helius.dev/api-keys
+
+3. **Check for typos:**
+```javascript
+// Common mistakes:
+// - Extra spaces in the key
+// - Wrong environment (using devnet key on mainnet)
+// - Expired or deleted key
+```
+
+---
+
+## Error: Missing Token Account Transactions
+
+**Problem:** Using `getSignaturesForAddress` but missing token transfers
+
+**Why It Happens:**
+On Solana, tokens are held in Associated Token Accounts (ATAs), not your main wallet. When someone sends you USDC, the transaction interacts with your USDC token account address, not your wallet address.
+
+**Solution:** Use `getTransactionsForAddress` with `tokenAccounts` filter
+
+```javascript
+// ❌ MISSES token transfers
+const sigs = await connection.getSignaturesForAddress(walletAddress);
+
+// ✅ INCLUDES token transfers
+const response = await fetch(url, {
+  method: 'POST',
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    method: 'getTransactionsForAddress',
+    params: [
+      walletAddress,
+      {
+        filters: {
+          tokenAccounts: 'balanceChanged' // This is the key!
+        }
+      }
+    ]
+  })
+});
+```
+
+---
+
+## Error: Compressed NFT Not Found with getSignaturesForAddress
+
+**Problem:** Trying to get transaction history for a cNFT using standard RPC methods
+
+**Why It Happens:**
+Compressed NFTs don't have individual token accounts, so `getSignaturesForAddress` doesn't work.
+
+**Solution:** Use `getSignaturesForAsset` from DAS API
+
+```javascript
+// ❌ DOESN'T WORK for cNFTs
+const sigs = await connection.getSignaturesForAddress(cNftMintAddress);
+
+// ✅ WORKS for cNFTs
+const response = await fetch(url, {
+  method: 'POST',
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getSignaturesForAsset',
+    params: { id: cNftMintAddress }
+  })
+});
+```
+
+---
+
+# Part 4: Frequently Asked Questions
+
+## Account & Billing
+
+**Q: How do I get an API key?**
+A: Sign up at https://dashboard.helius.dev and create a new API key. Free tier includes 1M credits per month.
+
+**Q: What's the difference between credits and rate limits?**
+A: Credits are usage-based (how many calls total), rate limits are speed-based (calls per second). You need to stay within both.
+
+**Q: Can I have multiple API keys?**
+A: Yes, create multiple projects in the dashboard. Each project gets its own API key.
+
+**Q: How do I upgrade my plan?**
+A: Go to https://dashboard.helius.dev/billing and select a plan. Upgrades are instant.
+
+**Q: What happens if I run out of credits?**
+A: Your API calls will return 402 Payment Required. Enable autoscaling to prevent service interruption.
+
+---
+
+## RPC & Methods
+
+**Q: What's the difference between Helius RPC and standard Solana RPC?**
+A: Helius RPC includes all standard methods PLUS exclusive enhancements like `getTransactionsForAddress`, `getProgramAccountsV2`, and better performance.
+
+**Q: Can I use Helius RPC with @solana/web3.js?**
+A: Yes! Just replace the RPC URL:
+```javascript
+const connection = new Connection(
+  'https://mainnet.helius-rpc.com/?api-key=YOUR_KEY'
+);
+```
+
+**Q: Why is my RPC call timing out?**
+A: Check your commitment level. Use 'confirmed' instead of 'finalized' for faster responses. Also check if you're using expensive methods like `getProgramAccounts`.
+
+**Q: What's the difference between confirmed and finalized?**
+A: Confirmed (~1-2 seconds) is 99.9% final but could theoretically revert. Finalized (~30 seconds) is 100% permanent. Use confirmed for UX, finalized for accounting.
+
+---
+
+## DAS API
+
+**Q: Why isn't my newly minted NFT showing up in getAssetsByOwner?**
+A: DAS API updates every 2-3 seconds. Wait a moment and retry. For instant updates, use Webhooks to be notified immediately.
+
+**Q: How do I get the floor price of an NFT collection?**
+A: DAS API doesn't include marketplace data. Use marketplace-specific APIs (Magic Eden, Tensor) or track listings via Webhooks.
+
+**Q: Can I search NFTs by traits/attributes?**
+A: Not directly with DAS filters. Fetch all NFTs in a collection then filter by `content.metadata.attributes` client-side.
+
+**Q: What's the difference between getAssetsByGroup and searchAssets?**
+A: `getAssetsByGroup` is optimized for fetching all assets in a collection. `searchAssets` has more filters but is more expensive.
+
+**Q: Why do some images fail to load?**
+A: Check `content.files[0].cdn_uri` for fast CDN URLs instead of `content.links.image` which may use slow IPFS gateways.
+
+---
+
+## Webhooks
+
+**Q: How reliable are webhook deliveries?**
+A: Helius retries failed deliveries with exponential backoff for up to 24 hours. Check webhook logs in the dashboard.
+
+**Q: Can I receive webhooks for multiple addresses?**
+A: Yes, add up to 100,000 addresses per webhook. Create multiple webhooks if you need more.
+
+**Q: How do I verify webhook authenticity?**
+A: Check the `X-Helius-Signature` header (coming soon). For now, validate the event data against on-chain state.
+
+**Q: What's the webhook latency?**
+A: Typically 200-500ms from transaction confirmation to webhook delivery.
+
+---
+
+## LaserStream
+
+**Q: Do I need LaserStream if I have a dedicated node with Yellowstone?**
+A: Only if you want historical replay, managed infrastructure, and simpler setup. Dedicated node Yellowstone gives you more control but requires more management.
+
+**Q: How much historical data can I replay?**
+A: Up to 7 days of historical data with LaserStream.
+
+**Q: What's the max number of accounts I can subscribe to?**
+A: 10 million pubkeys per connection across all plans.
+
+**Q: Can I use LaserStream on devnet?**
+A: Yes, Developer plan and above includes devnet LaserStream access.
+
+---
+
+## Helius Sender
+
+**Q: Why use Helius Sender instead of standard sendTransaction?**
+A: Sender routes your transaction to both validators (via staked connections) AND Jito simultaneously, dramatically improving landing rates.
+
+**Q: Does Sender cost credits?**
+A: No! Sender is free (0 credits). It's rate limited at 15 req/s on all plans.
+
+**Q: Can I use Sender with skipPreflight?**
+A: Yes, pass `skipPreflight: true` in the options for maximum speed.
+
+**Q: How do I increase Sender rate limits?**
+A: Professional plan users can request higher limits at https://form.typeform.com/to/FuvpgSNt
+
+---
+
+## Priority Fees
+
+**Q: Should I always use the recommended priority fee?**
+A: Use `medium` as default. Use `high` for time-sensitive operations. Use `veryHigh` only when timing is critical (MEV, liquidations).
+
+**Q: My transaction failed even with high priority fees. Why?**
+A: Priority fees help you get included but don't fix program errors, compute limit issues, or account locks. Check the transaction error logs.
+
+**Q: How often should I refresh priority fee estimates?**
+A: Every 10-20 seconds for normal operations. Every slot (400ms) for MEV/HFT.
+
+---
+
+# Part 5: Key Concepts
+
+## Associated Token Accounts (ATAs)
+
+An ATA is the standard way to hold SPL tokens in Solana. Your wallet doesn't hold tokens directly—it owns token accounts that hold the tokens.
+
+**Key Point:** When someone sends you USDC, the transaction happens at your USDC ATA address, not your wallet address. This is why standard RPC methods miss token transfers.
+
+**How to find an ATA:**
+```javascript
+import { getAssociatedTokenAddress } from '@solana/spl-token';
+
+const ata = await getAssociatedTokenAddress(
+  tokenMintAddress,
+  walletAddress
+);
+```
+
+**Why this matters for transaction history:**
+- `getSignaturesForAddress(wallet)` misses token transfers
+- `getTransactionsForAddress(wallet, { tokenAccounts: 'balanceChanged' })` includes them
+
+---
+
+## Compressed NFTs (cNFTs)
+
+Compressed NFTs store data in merkle trees instead of individual accounts, reducing costs by 1000x.
+
+**Cost comparison:**
+- Regular NFT mint: ~0.012 SOL
+- Compressed NFT mint: ~0.00001 SOL
+
+**Trade-offs:**
+- ✓ 1000x cheaper
+- ✓ Same composability
+- ✗ Need merkle proofs to transfer
+- ✗ Slightly more complex to work with
+
+**Key methods:**
+- Create: Use Metaplex Bubblegum SDK
+- Query: `getAsset`, `getAssetsByOwner`, `searchAssets`
+- History: `getSignaturesForAsset` (NOT getSignaturesForAddress)
+- Proof: `getAssetProof` (required for transfers)
+
+---
+
+## Commitment Levels
+
+Solana has three commitment levels representing transaction finality:
+
+**Processed** (~400ms):
+- Fastest
+- Transaction has been processed by a leader
+- Could theoretically be dropped (very rare)
+- Use for: UI updates, optimistic rendering
+
+**Confirmed** (~2-3 seconds):
+- Transaction confirmed by supermajority of stake
+- 99.9%+ chance of permanence
+- Use for: Most applications, balance checks
+
+**Finalized** (~30 seconds):
+- 100% permanent, cannot be reverted
+- Longest wait time
+- Use for: Accounting, irreversible operations
+
+**Recommendation:** Use `confirmed` for most operations. Only use `finalized` when absolute certainty is required.
+
+---
+
+## Staked Connections
+
+Helius routes transactions through direct connections to validators, weighted by stake. Higher stake = higher priority.
+
+**Benefits:**
+- Transactions skip the mempool
+- Direct path to block leaders
+- Included with all paid Helius plans
+- Used automatically by Helius Sender
+
+**How it works:**
+1. Your transaction goes directly to high-stake validators
+2. Validators prioritize staked connection transactions
+3. Higher landing rates than public RPC
+
+**Helius stake:** Helius operates Solana's largest validator with 15.6M+ SOL staked as well provides the infrastructure for Bitwise's ETF, providing maximum reliability for your transactions.
+
+---
+
+## Credit Costs
+
+Different endpoints have different computational costs:
+
+**Low Cost (1-10 credits):**
+- Basic RPC: getBalance, getAccountInfo, getSlot
+- Simple queries
+
+**Medium Cost (10-100 credits):**
+- getProgramAccounts, getTransaction
+- Complex RPC calls
+
+**High Cost (100 credits):**
+- DAS API methods (getAssetsByOwner, searchAssets)
+- Enhanced Transactions
+- getTransactionsForAddress
+
+**Note:** Rate limits are separate from credits. You can hit rate limits even with credits remaining.
+
+Full credit costs: https://www.helius.dev/docs/billing/credits
+
+---
+
+## When to Use Which Streaming Method
+
+**Use LaserStream gRPC when:**
+- You need the absolute lowest latency (<50ms)
+- You need historical replay after disconnects
+- You're building HFT/MEV applications
+- You want managed infrastructure
+
+**Use Enhanced WebSockets when:**
+- You're familiar with WebSockets
+- You need advanced filtering
+- Lower complexity than gRPC is preferred
+
+**Use Standard WebSockets when:**
+- You need standard Solana subscriptions
+- You're on Free/Developer plan
+
+**Use Webhooks when:**
+- You want HTTP callbacks instead of persistent connections
+- You're building event-driven workflows
+- You don't need sub-second latency
+
+**Use Yellowstone gRPC (Dedicated Nodes) when:**
+- You need unlimited rate limits
+- You want full control over the node
+- You can manage your own infrastructure
+
+---
+
+## Support & Resources
+
+- **Documentation:** https://www.helius.dev/docs
+- **API Reference:** https://www.helius.dev/docs/api-reference
+- **Dashboard:** https://dashboard.helius.dev
+- **Discord:** https://discord.com/invite/6GXdee3gBj
+- **Status Page:** https://helius.statuspage.io
+- **GitHub (Node.js SDK):** https://github.com/helius-labs/helius-sdk
+- **GitHub (Rust SDK):** https://github.com/helius-labs/helius-rust-sdk
+
+For Developer+ plan users: https://dashboard.helius.dev/support
