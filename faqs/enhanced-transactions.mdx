@@ -10,7 +10,7 @@ The [Enhanced Transactions API](/api-reference/enhanced-transactions/gettransact
 </Accordion>
 
 <Accordion title="What types of transactions can be parsed with the Enhanced Transactions API?">
-Currently, the [Enhanced Transactions API](/api-reference/enhanced-transactions/gettransactions) only parses NFT, and SPL-related transactions. Do not rely on these parsers for non-NFT, and SPL transactions. See the [transaction types documentation](https://www.helius.dev/docs/webhooks/transaction-types) for the full list of supported types.
+The [Enhanced Transactions API](/api-reference/enhanced-transactions/gettransactions) parses a wide range of transaction types including NFT sales/mints, token swaps, SPL token transfers, DeFi operations, and more. We're actively expanding parser coverage. See the [transaction types documentation](https://www.helius.dev/docs/webhooks/transaction-types) for the full list of supported types.
 </Accordion>
 
 <Accordion title="How do I authenticate Enhanced Transaction API requests?">
@@ -22,7 +22,7 @@ Transaction types are returned in the `type` field of the API response (e.g., `N
 </Accordion>
 
 <Accordion title="What is the difference between V1 and V2 for the Enhanced Transactions API?">
-Enhanced Transaction API V1 won't be updated while we are working on V2. V2 will introduce additional parsing capabilities and improvements. The current API is V1, and we recommend staying updated for V2 announcements.
+Enhanced Transaction API V1 is actively being improved with new parser types to expand coverage. V2 is planned for the near future and will introduce a complete overhaul with enhanced capabilities. The current API is V1, and we recommend staying updated for V2 announcements.
 </Accordion>
 
 ## Rate Limits
@@ -34,7 +34,7 @@ Enhanced Transaction API V1 won't be updated while we are working on V2. V2 will
 ## Troubleshooting Enhanced Transactions
 
 <Accordion title="Why don't I get all transactions for the Enhanced Transaction History call?">
-[Enhanced Transactions API](/api-reference/enhanced-transactions/gettransactions) only returns parsed transactions for supported types (NFT and SPL-related). Other transaction types are filtered out. Additionally, check your pagination parameters and ensure you're using the correct address format. Large transaction histories may require multiple paginated requests.
+The [Enhanced Transactions API](/api-reference/enhanced-transactions/gettransactions) returns parsed transactions for supported types. If a transaction type isn't yet supported, it may not appear in results. Check your pagination parameters and ensure you're using the correct address format. Large transaction histories may require multiple paginated requests.
 </Accordion>
 
 ---
