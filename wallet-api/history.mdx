@@ -1,0 +1,451 @@
+---
+title: "How to Fetch Wallet Transaction History"
+sidebarTitle: "Transaction History"
+description: "Get complete transaction history for any Solana wallet with balance changes for each transaction. Perfect for portfolio trackers, accounting tools, and analytics platforms."
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change.
+</Note>
+
+## Overview
+
+The Transaction History endpoint retrieves the complete transaction history for a Solana wallet, including balance changes for every transaction. See exactly which tokens moved in and out of the wallet, making it ideal for portfolio tracking, accounting, and analytics.
+
+<Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/history">
+  View detailed API documentation for transaction history
+</Card>
+
+## When to Use This
+
+Use the Transaction History API when you need to:
+
+- **Display Transaction Feed**: Show users their complete transaction history
+- **Calculate P&L**: Track gains and losses across all transactions
+- **Tax & Accounting**: Generate complete transaction reports for tax filing
+- **Portfolio Analytics**: Analyze trading patterns and activity
+- **Audit Trails**: Maintain complete records of wallet activity
+- **Balance Reconstruction**: Rebuild current balances from historical data
+
+## Quickstart
+
+### Basic History Query
+
+Get the most recent transactions with balance changes:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getTransactionHistory = async (address) => {
+      const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY`;
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      console.log(`Found ${data.data.length} transactions`);
+
+      // Display recent transactions
+      data.data.forEach(tx => {
+        const date = new Date(tx.timestamp * 1000).toLocaleString();
+        const status = tx.error ? 'Failed' : 'Success';
+
+        console.log(`\n${status} - ${date}`);
+        console.log(`Signature: ${tx.signature.slice(0, 20)}...`);
+        console.log(`Fee: ${tx.fee} SOL`);
+
+        // Show balance changes
+        tx.balanceChanges.forEach(change => {
+          const sign = change.amount > 0 ? '+' : '';
+          console.log(`  ${sign}${change.amount} ${change.mint === 'SOL' ? 'SOL' : change.mint.slice(0, 8)}...`);
+        });
+      });
+
+      return data;
+    };
+
+    getTransactionHistory("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import requests
+    from datetime import datetime
+
+    def get_transaction_history(address: str):
+        url = f"https://wallet-api.helius.dev/v1/{address}/history"
+        headers = {"X-Api-Key": "YOUR_API_KEY"}
+
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+
+        data = response.json()
+
+        print(f"Found {len(data['data'])} transactions")
+
+        # Display recent transactions
+        for tx in data['data']:
+            date = datetime.fromtimestamp(tx['timestamp']).strftime('%Y-%m-%d %H:%M:%S')
+            status = 'Failed' if tx.get('error') else 'Success'
+
+            print(f"\n{status} - {date}")
+            print(f"Signature: {tx['signature'][:20]}...")
+            print(f"Fee: {tx['fee']} SOL")
+
+            # Show balance changes
+            for change in tx['balanceChanges']:
+                sign = '+' if change['amount'] > 0 else ''
+                mint_display = 'SOL' if change['mint'] == 'SOL' else change['mint'][:8] + '...'
+                print(f"  {sign}{change['amount']} {mint_display}")
+
+        return data
+
+    get_transaction_history("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY")
+    ```
+  </Tab>
+  <Tab title="cURL">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/history?api-key=YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+### Pagination for Complete History
+
+Fetch all transactions using pagination:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getAllTransactionHistory = async (address) => {
+      let allTransactions = [];
+      let cursor = null;
+
+      do {
+        const url = cursor
+          ? `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&cursor=${cursor}`
+          : `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        allTransactions = allTransactions.concat(data.data);
+        cursor = data.pagination.hasMore ? data.pagination.nextCursor : null;
+
+        console.log(`Fetched ${allTransactions.length} transactions so far...`);
+
+      } while (cursor);
+
+      console.log(`\nTotal transactions: ${allTransactions.length}`);
+      return allTransactions;
+    };
+
+    getAllTransactionHistory("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    def get_all_transaction_history(address: str):
+        all_transactions = []
+        cursor = None
+
+        while True:
+            url = f"https://wallet-api.helius.dev/v1/{address}/history"
+            params = {"api-key": "YOUR_API_KEY"}
+
+            if cursor:
+                params["cursor"] = cursor
+
+            response = requests.get(url, params=params, headers={"X-Api-Key": "YOUR_API_KEY"})
+            response.raise_for_status()
+
+            data = response.json()
+            all_transactions.extend(data['data'])
+
+            print(f"Fetched {len(all_transactions)} transactions so far...")
+
+            if not data['pagination']['hasMore']:
+                break
+
+            cursor = data['pagination']['nextCursor']
+
+        print(f"\nTotal transactions: {len(all_transactions)}")
+        return all_transactions
+
+    get_all_transaction_history("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY")
+    ```
+  </Tab>
+</Tabs>
+
+## Query Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `limit` | integer | 50 | Maximum number of transactions to return (1-100) |
+| `cursor` | string | - | Pagination cursor from previous response |
+
+## Response Format
+
+```json
+{
+  "data": [
+    {
+      "signature": "5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE",
+      "timestamp": 1704067200,
+      "slot": 250000000,
+      "fee": 0.000005,
+      "feePayer": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+      "error": null,
+      "balanceChanges": [
+        {
+          "mint": "SOL",
+          "amount": -0.05,
+          "decimals": 9
+        },
+        {
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": 50.0,
+          "decimals": 6
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "hasMore": true,
+    "nextCursor": "5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE"
+  }
+}
+```
+
+## Use Cases
+
+### Calculate Total Trading Volume
+
+Sum all transfers to get trading volume:
+
+```javascript
+const calculateTradingVolume = async (address, tokenMint) => {
+  const transactions = await getAllTransactionHistory(address);
+
+  let totalVolume = 0;
+
+  transactions.forEach(tx => {
+    tx.balanceChanges.forEach(change => {
+      if (change.mint === tokenMint) {
+        totalVolume += Math.abs(change.amount);
+      }
+    });
+  });
+
+  console.log(`Total ${tokenMint} volume: ${totalVolume}`);
+  return totalVolume;
+};
+
+// Example: Calculate total USDC volume
+calculateTradingVolume(
+  "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" // USDC
+);
+```
+
+### Generate Tax Report
+
+Create a transaction report for tax filing:
+
+```javascript
+const generateTaxReport = async (address, year) => {
+  const transactions = await getAllTransactionHistory(address);
+
+  const startDate = new Date(`${year}-01-01`).getTime() / 1000;
+  const endDate = new Date(`${year}-12-31`).getTime() / 1000;
+
+  const taxableTransactions = transactions
+    .filter(tx => tx.timestamp >= startDate && tx.timestamp <= endDate)
+    .map(tx => ({
+      date: new Date(tx.timestamp * 1000).toISOString(),
+      signature: tx.signature,
+      fee: tx.fee,
+      balanceChanges: tx.balanceChanges,
+      explorerUrl: `https://orbmarkets.io/tx/${tx.signature}`
+    }));
+
+  console.log(`Found ${taxableTransactions.length} transactions in ${year}`);
+
+  // Export as JSON
+  const report = {
+    address,
+    year,
+    transactionCount: taxableTransactions.length,
+    transactions: taxableTransactions
+  };
+
+  console.log(JSON.stringify(report, null, 2));
+  return report;
+};
+
+generateTaxReport("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY", 2024);
+```
+
+### Track Failed Transactions
+
+Find all failed transactions to understand errors:
+
+```javascript
+const getFailedTransactions = async (address) => {
+  const data = await getTransactionHistory(address);
+
+  const failed = data.data.filter(tx => tx.error !== null);
+
+  console.log(`Found ${failed.length} failed transactions`);
+
+  failed.forEach(tx => {
+    const date = new Date(tx.timestamp * 1000).toLocaleString();
+    console.log(`\n${date}`);
+    console.log(`Signature: ${tx.signature}`);
+    console.log(`Error: ${tx.error}`);
+    console.log(`Fee Paid: ${tx.fee} SOL`);
+  });
+
+  return failed;
+};
+```
+
+### Reconstruct Historical Balance
+
+Calculate what the balance was at a specific point in time:
+
+```javascript
+const getHistoricalBalance = async (address, targetTimestamp) => {
+  const transactions = await getAllTransactionHistory(address);
+
+  // Filter to transactions before target date
+  const relevantTxs = transactions.filter(tx => tx.timestamp <= targetTimestamp);
+
+  // Sum all balance changes
+  const balances = {};
+
+  relevantTxs.forEach(tx => {
+    tx.balanceChanges.forEach(change => {
+      if (!balances[change.mint]) {
+        balances[change.mint] = 0;
+      }
+      balances[change.mint] += change.amount;
+    });
+  });
+
+  console.log(`Historical balances as of ${new Date(targetTimestamp * 1000).toLocaleString()}:`);
+  Object.entries(balances).forEach(([mint, balance]) => {
+    console.log(`${mint}: ${balance}`);
+  });
+
+  return balances;
+};
+
+// Example: Get balances on Jan 1, 2024
+getHistoricalBalance(
+  "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+  new Date("2024-01-01").getTime() / 1000
+);
+```
+
+### Analyze Transaction Fees
+
+Calculate total fees paid:
+
+```javascript
+const analyzeFees = async (address) => {
+  const transactions = await getAllTransactionHistory(address);
+
+  const totalFees = transactions.reduce((sum, tx) => sum + tx.fee, 0);
+  const avgFee = totalFees / transactions.length;
+
+  const successfulTxs = transactions.filter(tx => !tx.error);
+  const failedTxs = transactions.filter(tx => tx.error);
+
+  const wastedFees = failedTxs.reduce((sum, tx) => sum + tx.fee, 0);
+
+  console.log(`Total Transactions: ${transactions.length}`);
+  console.log(`Successful: ${successfulTxs.length}`);
+  console.log(`Failed: ${failedTxs.length}`);
+  console.log(`Total Fees Paid: ${totalFees.toFixed(6)} SOL`);
+  console.log(`Average Fee: ${avgFee.toFixed(6)} SOL`);
+  console.log(`Wasted on Failed Txs: ${wastedFees.toFixed(6)} SOL`);
+
+  return {
+    totalFees,
+    avgFee,
+    wastedFees,
+    successRate: (successfulTxs.length / transactions.length) * 100
+  };
+};
+```
+
+## Understanding Balance Changes
+
+Each transaction includes an array of `balanceChanges` showing how the wallet's holdings changed:
+
+- **Positive amount** (`+`): Tokens received
+- **Negative amount** (`-`): Tokens sent or spent
+- **`mint` field**: Token mint address (or `"SOL"` for native SOL)
+- **`decimals` field**: Number of decimals for the token
+
+### Example Balance Changes
+
+```javascript
+// Swap: Sold 0.05 SOL, received 50 USDC
+{
+  "balanceChanges": [
+    { "mint": "SOL", "amount": -0.05, "decimals": 9 },
+    { "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "amount": 50.0, "decimals": 6 }
+  ]
+}
+
+// Simple transfer: Sent 10 USDC
+{
+  "balanceChanges": [
+    { "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "amount": -10.0, "decimals": 6 }
+  ]
+}
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use Pagination for Complete History">
+    Always implement pagination when fetching complete transaction history. Some wallets have hundreds of thousands of transactions.
+  </Accordion>
+
+  <Accordion title="Cache Historical Data">
+    Historical transactions never change. Cache them locally and only fetch new transactions.
+  </Accordion>
+
+  <Accordion title="Handle Failed Transactions">
+    Check the `error` field to distinguish between successful and failed transactions. Failed transactions still incur fees.
+  </Accordion>
+
+  <Accordion title="Use Timestamps for Date Filtering">
+    Timestamps are in Unix seconds. Convert to local dates for display and filtering.
+  </Accordion>
+</AccordionGroup>
+
+## Common Errors
+
+| Error Code | Description | Solution |
+|------------|-------------|----------|
+| 400 | Invalid wallet address format | Verify the address is a valid base58 Solana address |
+| 401 | Missing or invalid API key | Check your API key is included in the request |
+| 429 | Rate limit exceeded | Reduce request frequency or upgrade your plan |
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/wallet-api/history">
+    View detailed API specs with request/response schemas
+  </Card>
+  <Card title="Contact Support" icon="headset" href="/support/contact-support">
+    Get help from our team
+  </Card>
+</CardGroup>

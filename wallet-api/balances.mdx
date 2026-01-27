@@ -1,0 +1,413 @@
+---
+title: "How to Get Wallet Balances"
+sidebarTitle: "Wallet Balances"
+description: "Retrieve all token and NFT balances for any Solana wallet with real-time USD values, logos, and metadata. Sorted by value for easy portfolio tracking."
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change.
+</Note>
+
+## Overview
+
+The Wallet Balances endpoint retrieves all token and NFT holdings for a Solana wallet in a single request. Get SOL, SPL tokens, Token-2022, and NFTs with real-time USD pricing, logos, and metadata—all sorted by value.
+
+<Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/balances">
+  View detailed API documentation for wallet balances
+</Card>
+
+## When to Use This
+
+Use the Wallet Balances API when you need to:
+
+- **Display Portfolio Holdings**: Show users their complete token and NFT holdings
+- **Calculate USD Values**: Get real-time portfolio valuations
+- **Build Wallet UIs**: Power wallet dashboards and asset lists
+- **Track Token Holdings**: Monitor specific token balances across wallets
+- **Portfolio Analytics**: Analyze holdings distribution and concentration
+- **Tax Reporting**: Generate holdings snapshots for tax purposes
+
+## Quickstart
+
+### Basic Balance Query
+
+Get all token balances for a wallet with USD values:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getWalletBalances = async (address) => {
+      const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY`;
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      console.log(`SOL Balance: ${data.sol.balance} SOL ($${data.sol.usdValue})`);
+      console.log(`Total Portfolio Value: $${data.totalUsdValue}`);
+      console.log(`Token Count: ${data.tokens.length}`);
+
+      // Display top holdings
+      data.tokens.slice(0, 5).forEach(token => {
+        console.log(`${token.symbol}: ${token.balance} ($${token.usdValue || 'N/A'})`);
+      });
+
+      return data;
+    };
+
+    getWalletBalances("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import requests
+
+    def get_wallet_balances(address: str):
+        url = f"https://wallet-api.helius.dev/v1/{address}/balances"
+        headers = {"X-Api-Key": "YOUR_API_KEY"}
+
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+
+        data = response.json()
+
+        print(f"SOL Balance: {data['sol']['balance']} SOL (${data['sol']['usdValue']})")
+        print(f"Total Portfolio Value: ${data['totalUsdValue']}")
+        print(f"Token Count: {len(data['tokens'])}")
+
+        # Display top holdings
+        for token in data['tokens'][:5]:
+            usd_value = token.get('usdValue', 'N/A')
+            print(f"{token['symbol']}: {token['balance']} (${usd_value})")
+
+        return data
+
+    get_wallet_balances("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY")
+    ```
+  </Tab>
+  <Tab title="cURL">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+### Include NFTs in Results
+
+Get both tokens and NFTs in a single request:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getWalletWithNfts = async (address) => {
+      const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNfts=true`;
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      console.log(`Tokens: ${data.tokens.length}`);
+      console.log(`NFTs: ${data.nfts?.length || 0}`);
+
+      // Display NFTs
+      data.nfts?.forEach(nft => {
+        console.log(`NFT: ${nft.name || 'Unnamed'} (${nft.collectionName || 'Unknown Collection'})`);
+      });
+
+      return data;
+    };
+
+    getWalletWithNfts("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    def get_wallet_with_nfts(address: str):
+        url = f"https://wallet-api.helius.dev/v1/{address}/balances"
+        params = {
+            "api-key": "YOUR_API_KEY",
+            "showNfts": "true"
+        }
+
+        response = requests.get(url, params=params)
+        response.raise_for_status()
+
+        data = response.json()
+
+        print(f"Tokens: {len(data['tokens'])}")
+        print(f"NFTs: {len(data.get('nfts', []))}")
+
+        # Display NFTs
+        for nft in data.get('nfts', []):
+            name = nft.get('name', 'Unnamed')
+            collection = nft.get('collectionName', 'Unknown Collection')
+            print(f"NFT: {name} ({collection})")
+
+        return data
+
+    get_wallet_with_nfts("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY")
+    ```
+  </Tab>
+</Tabs>
+
+### Filter Options
+
+Customize the results with query parameters:
+
+<Tabs>
+  <Tab title="Hide Zero Balances">
+    ```javascript
+    // Only show tokens with non-zero balances
+    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showZeroBalance=false`;
+    ```
+  </Tab>
+  <Tab title="Hide Native SOL">
+    ```javascript
+    // Exclude native SOL from results
+    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNative=false`;
+    ```
+  </Tab>
+  <Tab title="Limit Results">
+    ```javascript
+    // Get only top 10 tokens by value
+    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=10`;
+    ```
+  </Tab>
+</Tabs>
+
+## Query Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `limit` | integer | 1000 | Maximum number of tokens to return (1-1000) |
+| `cursor` | string | - | Pagination cursor from previous response |
+| `showZeroBalance` | boolean | false | Include tokens with zero balance |
+| `showNative` | boolean | true | Include native SOL in results |
+| `showNfts` | boolean | false | Include NFTs in results |
+
+## Response Format
+
+```json
+{
+  "sol": {
+    "balance": 1.5,
+    "usdValue": 217.98
+  },
+  "tokens": [
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Wrapped SOL",
+      "balance": 0.5,
+      "decimals": 9,
+      "pricePerToken": 145.32,
+      "usdValue": 72.66,
+      "logoUri": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+      "tokenProgram": "spl-token"
+    }
+  ],
+  "nfts": [
+    {
+      "mint": "7Xq8wXyXVqfBPPqVJjPDwG9zN5wCVxBYZ6z7vPYBzr6F",
+      "name": "Degen Ape #1234",
+      "imageUri": "https://example.com/nft.png",
+      "collectionName": "Degen Ape Academy",
+      "collectionAddress": "DegN1dXmU2uYa4n7U9qTh7YNYpK4u8L9qXx7XqYqJfGH",
+      "compressed": false
+    }
+  ],
+  "totalUsdValue": 290.64
+}
+```
+
+## Use Cases
+
+### Build a Portfolio Dashboard
+
+Display user holdings with USD values:
+
+```javascript
+const renderPortfolio = async (address) => {
+  const { sol, tokens, totalUsdValue } = await getWalletBalances(address);
+
+  console.log(`Total Portfolio Value: $${totalUsdValue.toLocaleString()}`);
+  console.log(`\nTop Holdings:`);
+
+  // Show SOL
+  console.log(`1. SOL: ${sol.balance.toFixed(4)} ($${sol.usdValue.toFixed(2)})`);
+
+  // Show top tokens
+  tokens.slice(0, 9).forEach((token, i) => {
+    if (token.usdValue) {
+      console.log(`${i + 2}. ${token.symbol}: ${token.balance.toFixed(4)} ($${token.usdValue.toFixed(2)})`);
+    }
+  });
+};
+```
+
+### Calculate Token Concentration
+
+Analyze portfolio diversification:
+
+```javascript
+const analyzeConcentration = async (address) => {
+  const { tokens, totalUsdValue } = await getWalletBalances(address);
+
+  const tokensWithValue = tokens.filter(t => t.usdValue);
+  const topToken = tokensWithValue[0];
+
+  const concentration = (topToken.usdValue / totalUsdValue) * 100;
+
+  console.log(`Largest Position: ${topToken.symbol} (${concentration.toFixed(1)}%)`);
+
+  if (concentration > 50) {
+    console.log(`Warning: Portfolio is highly concentrated in ${topToken.symbol}`);
+  }
+};
+```
+
+### Track Specific Token Balance
+
+Monitor a specific token across multiple wallets:
+
+```javascript
+const getTokenBalance = async (address, tokenMint) => {
+  const { tokens } = await getWalletBalances(address);
+
+  const token = tokens.find(t => t.mint === tokenMint);
+
+  if (!token) {
+    console.log(`Token not found in wallet`);
+    return null;
+  }
+
+  console.log(`${token.symbol} Balance: ${token.balance}`);
+  console.log(`USD Value: $${token.usdValue || 'N/A'}`);
+
+  return token;
+};
+
+// Example: Check USDC balance
+getTokenBalance(
+  "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" // USDC mint
+);
+```
+
+### Export Holdings for Tax Reporting
+
+Generate a holdings snapshot:
+
+```javascript
+const exportHoldingsSnapshot = async (address) => {
+  const { sol, tokens, totalUsdValue } = await getWalletBalances(address);
+
+  const snapshot = {
+    date: new Date().toISOString(),
+    address,
+    totalValueUSD: totalUsdValue,
+    holdings: [
+      {
+        symbol: "SOL",
+        balance: sol.balance,
+        usdValue: sol.usdValue
+      },
+      ...tokens
+        .filter(t => t.usdValue)
+        .map(t => ({
+          symbol: t.symbol,
+          mint: t.mint,
+          balance: t.balance,
+          pricePerToken: t.pricePerToken,
+          usdValue: t.usdValue
+        }))
+    ]
+  };
+
+  console.log(JSON.stringify(snapshot, null, 2));
+  return snapshot;
+};
+```
+
+## Token Program Support
+
+The Wallet API supports both token standards:
+
+| Token Program | Description | Support |
+|---------------|-------------|---------|
+| `spl-token` | Legacy SPL Token standard | Full support |
+| `token-2022` | New Token Extensions standard | Full support |
+
+The `tokenProgram` field in the response indicates which standard each token uses.
+
+## Pagination
+
+For wallets with many tokens (>1000), use pagination:
+
+```javascript
+const getAllBalances = async (address) => {
+  let allTokens = [];
+  let cursor = null;
+
+  do {
+    const url = cursor
+      ? `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&cursor=${cursor}`
+      : `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    allTokens = allTokens.concat(data.tokens);
+    cursor = data.pagination?.nextCursor;
+
+  } while (cursor);
+
+  console.log(`Total tokens: ${allTokens.length}`);
+  return allTokens;
+};
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Filter Zero Balances for Cleaner UI">
+    Use `showZeroBalance=false` to hide tokens the wallet no longer holds. This prevents cluttered portfolio views.
+  </Accordion>
+
+  <Accordion title="Include NFTs When Needed">
+    NFTs are excluded by default for performance. Only set `showNfts=true` when you need to display them.
+  </Accordion>
+
+  <Accordion title="Handle Missing Price Data">
+    Not all tokens have USD pricing. Check if `pricePerToken` and `usdValue` are `null` before displaying.
+  </Accordion>
+
+  <Accordion title="Cache Aggressively">
+    Balance data can be cached for several seconds without issue. Reduce API calls by caching responses.
+  </Accordion>
+
+  <Accordion title="Use Pagination for Large Wallets">
+    Some wallets hold thousands of tokens. Implement pagination to handle large datasets efficiently.
+  </Accordion>
+</AccordionGroup>
+
+## Common Errors
+
+| Error Code | Description | Solution |
+|------------|-------------|----------|
+| 400 | Invalid wallet address format | Verify the address is a valid base58 Solana address |
+| 401 | Missing or invalid API key | Check your API key is included in the request |
+| 429 | Rate limit exceeded | Reduce request frequency or upgrade your plan |
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/wallet-api/balances">
+    View detailed API specs with request/response schemas
+  </Card>
+  <Card title="Contact Support" icon="headset" href="/support/contact-support">
+    Get help from our team
+  </Card>
+</CardGroup>

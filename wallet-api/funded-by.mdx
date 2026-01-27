@@ -1,0 +1,470 @@
+---
+title: "How to See Who Funded a Wallet"
+sidebarTitle: "Wallet Funding Source"
+description: "Discover the original funding source of any Solana wallet by tracing its first incoming SOL transfer. Identify exchange funding, attribution, and wallet relationships."
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change.
+</Note>
+
+## Overview
+
+The Wallet Funding Source endpoint identifies who originally funded a Solana wallet by analyzing its first incoming SOL transfer. This is valuable for attribution, compliance, understanding wallet relationships, and identifying exchange-funded wallets.
+
+<Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/funded-by">
+  View detailed API documentation for funding source lookup
+</Card>
+
+## When to Use This
+
+Use the Wallet Funding Source API when you need to:
+
+- **Wallet Attribution**: Track where new wallets are being funded from
+- **Exchange Detection**: Identify wallets funded directly from centralized exchanges
+- **Compliance & AML**: Flag wallets funded by known entities for compliance checks
+- **Bot Detection**: Identify bot farms funded from the same source
+- **Airdrop Analysis**: Track which wallets received initial funding from a project
+- **Sybil Detection**: Find clusters of wallets funded by the same address
+
+## Quickstart
+
+### Basic Funding Lookup
+
+Find out who funded a wallet:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getWalletFundingSource = async (address) => {
+      const url = `https://wallet-api.helius.dev/v1/${address}/funded-by?api-key=YOUR_API_KEY`;
+
+      const response = await fetch(url);
+
+      if (response.status === 404) {
+        console.log('No funding transaction found for this wallet');
+        return null;
+      }
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const funding = await response.json();
+
+      console.log(`Funding Source: ${funding.funderName || funding.funder}`);
+      console.log(`Funder Type: ${funding.funderType || 'Unknown'}`);
+      console.log(`Initial Amount: ${funding.amount} SOL`);
+      console.log(`Date: ${new Date(funding.timestamp * 1000).toLocaleString()}`);
+      console.log(`Transaction: ${funding.explorerUrl}`);
+
+      return funding;
+    };
+
+    getWalletFundingSource("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import requests
+    from datetime import datetime
+
+    def get_wallet_funding_source(address: str):
+        url = f"https://wallet-api.helius.dev/v1/{address}/funded-by"
+        headers = {"X-Api-Key": "YOUR_API_KEY"}
+
+        response = requests.get(url, headers=headers)
+
+        if response.status_code == 404:
+            print('No funding transaction found for this wallet')
+            return None
+
+        response.raise_for_status()
+        funding = response.json()
+
+        print(f"Funding Source: {funding.get('funderName') or funding['funder']}")
+        print(f"Funder Type: {funding.get('funderType', 'Unknown')}")
+        print(f"Initial Amount: {funding['amount']} SOL")
+        print(f"Date: {datetime.fromtimestamp(funding['timestamp']).strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Transaction: {funding['explorerUrl']}")
+
+        return funding
+
+    get_wallet_funding_source("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY")
+    ```
+  </Tab>
+  <Tab title="cURL">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/funded-by?api-key=YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+## Response Format
+
+### Successful Response
+
+```json
+{
+  "funder": "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S",
+  "funderName": "Coinbase 2",
+  "funderType": "exchange",
+  "amount": 0.05,
+  "signature": "5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE",
+  "timestamp": 1704067200,
+  "slot": 250000000,
+  "explorerUrl": "https://orbmarkets.io/tx/5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE"
+}
+```
+
+### 404 Response (No Funding Found)
+
+If a wallet has never received SOL, the API returns a 404:
+
+```json
+{
+  "error": "No funding transaction found",
+  "code": 404
+}
+```
+
+## Understanding Funding Data
+
+- **`funder`**: The address that sent the first SOL transfer to this wallet
+- **`funderName`**: Human-readable name if the funder is a known entity (i.e., exchange, protocol, etc.)
+- **`funderType`**: Category of the funder (e.g., "exchange", "defi-protocol", etc.)
+- **`amount`**: Initial SOL amount received (in SOL, not lamports)
+- **`signature`**: Transaction signature of the funding transfer
+- **`timestamp`**: Unix timestamp (in seconds) when the wallet was funded
+- **`explorerUrl`**: Direct link to view the transaction on Orb
+
+## Use Cases
+
+### Detect Exchange-Funded Wallets
+
+Identify wallets funded directly from centralized exchanges:
+
+```javascript
+const isExchangeFunded = async (address) => {
+  try {
+    const funding = await getWalletFundingSource(address);
+
+    if (!funding) {
+      console.log('Wallet has no funding transaction');
+      return false;
+    }
+
+    if (funding.funderType === 'exchange') {
+      console.log(`Wallet was funded by ${funding.funderName}`);
+      console.log(`This is likely a retail user withdrawing from an exchange`);
+      return true;
+    }
+
+    console.log(`Wallet was not funded by an exchange`);
+    return false;
+
+  } catch (error) {
+    console.error('Error checking funding source:', error);
+    return false;
+  }
+};
+
+isExchangeFunded("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
+```
+
+### Find Wallet Clusters (Sybil Detection)
+
+Identify groups of wallets funded by the same source:
+
+```javascript
+const findWalletClusters = async (walletAddresses) => {
+  const fundingData = await Promise.all(
+    walletAddresses.map(async address => {
+      try {
+        const funding = await getWalletFundingSource(address);
+        return { address, funder: funding?.funder };
+      } catch {
+        return { address, funder: null };
+      }
+    })
+  );
+
+  // Group by funder
+  const clusters = {};
+
+  fundingData.forEach(({ address, funder }) => {
+    if (funder) {
+      if (!clusters[funder]) {
+        clusters[funder] = [];
+      }
+      clusters[funder].push(address);
+    }
+  });
+
+  // Report clusters
+  Object.entries(clusters).forEach(([funder, wallets]) => {
+    if (wallets.length > 1) {
+      console.log(`\n🚨 Found cluster: ${wallets.length} wallets funded by ${funder.slice(0, 8)}...`);
+      wallets.forEach(wallet => console.log(`  - ${wallet}`));
+    }
+  });
+
+  return clusters;
+};
+
+// Example: Check list of wallets for clusters
+const suspiciousWallets = [
+  "Wallet1...",
+  "Wallet2...",
+  "Wallet3..."
+];
+
+findWalletClusters(suspiciousWallets);
+```
+
+### Track Airdrop Recipients
+
+Analyze where airdrop recipients came from:
+
+```javascript
+const analyzeAirdropRecipients = async (airdropWallets) => {
+  const fundingSources = await Promise.all(
+    airdropWallets.map(async address => {
+      try {
+        return await getWalletFundingSource(address);
+      } catch {
+        return null;
+      }
+    })
+  );
+
+  const stats = {
+    total: airdropWallets.length,
+    exchangeFunded: 0,
+    unknown: 0,
+    byExchange: {}
+  };
+
+  fundingSources.forEach(funding => {
+    if (!funding) {
+      stats.unknown++;
+      return;
+    }
+
+    if (funding.funderType === 'exchange') {
+      stats.exchangeFunded++;
+      const exchange = funding.funderName || 'Unknown Exchange';
+      stats.byExchange[exchange] = (stats.byExchange[exchange] || 0) + 1;
+    }
+  });
+
+  console.log('Airdrop Recipient Analysis:');
+  console.log(`Total Recipients: ${stats.total}`);
+  console.log(`Exchange-Funded: ${stats.exchangeFunded} (${(stats.exchangeFunded / stats.total * 100).toFixed(1)}%)`);
+  console.log(`Unknown Source: ${stats.unknown}`);
+  console.log('\nBy Exchange:');
+  Object.entries(stats.byExchange).forEach(([exchange, count]) => {
+    console.log(`  ${exchange}: ${count}`);
+  });
+
+  return stats;
+};
+```
+
+### Build Wallet Timeline
+
+Create a timeline starting from the wallet's creation:
+
+```javascript
+const buildWalletTimeline = async (address) => {
+  const funding = await getWalletFundingSource(address);
+
+  if (!funding) {
+    console.log('No funding data available');
+    return null;
+  }
+
+  const creationDate = new Date(funding.timestamp * 1000);
+  const ageInDays = Math.floor((Date.now() - creationDate.getTime()) / (1000 * 60 * 60 * 24));
+
+  console.log('Wallet Timeline:');
+  console.log(`Created: ${creationDate.toLocaleString()} (${ageInDays} days ago)`);
+  console.log(`Initial Funding: ${funding.amount} SOL`);
+  console.log(`Funded By: ${funding.funderName || funding.funder.slice(0, 8) + '...'}`);
+
+  if (funding.funderType === 'exchange') {
+    console.log(`This wallet was likely created by withdrawing from ${funding.funderName}`);
+  }
+
+  return {
+    creationDate,
+    ageInDays,
+    initialFunding: funding.amount,
+    fundedBy: funding.funderName || funding.funder
+  };
+};
+```
+
+### Compliance Risk Scoring
+
+Assign risk scores based on funding source:
+
+```javascript
+const assessWalletRisk = async (address) => {
+  const funding = await getWalletFundingSource(address);
+
+  if (!funding) {
+    return { riskLevel: 'UNKNOWN', score: 50, reason: 'No funding data available' };
+  }
+
+  let score = 0;
+  let reasons = [];
+
+  // Low risk: Funded by known exchange
+  if (funding.funderType === 'exchange') {
+    score = 20;
+    reasons.push(`Funded by known exchange (${funding.funderName})`);
+  }
+  // Medium risk: Unknown funder
+  else if (!funding.funderName) {
+    score = 50;
+    reasons.push('Funded by unknown wallet');
+  }
+  // High risk: Funded by flagged address
+  else if (funding.funderType === 'flagged') {
+    score = 90;
+    reasons.push('Funded by flagged address');
+  }
+
+  // Age factor: New wallets are higher risk
+  const ageInDays = (Date.now() / 1000 - funding.timestamp) / (60 * 60 * 24);
+  if (ageInDays < 7) {
+    score += 20;
+    reasons.push('Wallet is less than 7 days old');
+  }
+
+  // Amount factor: Very small initial funding is suspicious
+  if (funding.amount < 0.01) {
+    score += 10;
+    reasons.push('Very small initial funding amount');
+  }
+
+  const riskLevel = score < 30 ? 'LOW' : score < 60 ? 'MEDIUM' : 'HIGH';
+
+  console.log(`Risk Assessment for ${address}:`);
+  console.log(`Risk Level: ${riskLevel} (Score: ${score}/100)`);
+  reasons.forEach(reason => console.log(`  - ${reason}`));
+
+  return { riskLevel, score, reasons };
+};
+```
+
+### Attribution Tracking
+
+Track which sources are creating the most new wallets:
+
+```javascript
+const trackNewWalletSources = async (recentWallets) => {
+  const fundingSources = await Promise.all(
+    recentWallets.map(async address => {
+      try {
+        const funding = await getWalletFundingSource(address);
+        return {
+          address,
+          funder: funding?.funder,
+          funderName: funding?.funderName,
+          funderType: funding?.funderType
+        };
+      } catch {
+        return { address, funder: null };
+      }
+    })
+  );
+
+  // Count by source
+  const sourceStats = {};
+
+  fundingSources.forEach(({ funderName, funderType }) => {
+    const sourceName = funderName || funderType || 'Unknown';
+    sourceStats[sourceName] = (sourceStats[sourceName] || 0) + 1;
+  });
+
+  // Sort by count
+  const sorted = Object.entries(sourceStats)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 10);
+
+  console.log('Top Wallet Funding Sources:');
+  sorted.forEach(([source, count]) => {
+    console.log(`${source}: ${count} wallets`);
+  });
+
+  return sourceStats;
+};
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Handle 404 Responses">
+    Wallets that have never received SOL will return 404. This is expected for newly created but unfunded wallets.
+  </Accordion>
+
+  <Accordion title="Combine with Identity API">
+    The funding data includes `funderName` and `funderType`, but you can use the Identity API on the `funder` address for more details.
+  </Accordion>
+
+  <Accordion title="Cache Funding Data">
+    A wallet's funding source never changes. Cache this data permanently to avoid repeated API calls.
+  </Accordion>
+
+  <Accordion title="Check Age for Context">
+    The `timestamp` tells you when the wallet was created. Combine age with funding source for better context.
+  </Accordion>
+
+  <Accordion title="Batch Requests Responsibly">
+    If checking many wallets, implement rate limiting and error handling to avoid overwhelming the API.
+  </Accordion>
+</AccordionGroup>
+
+## Funder Types
+
+Common funder type values:
+
+| Type | Description | Examples |
+|------|-------------|----------|
+| `exchange` | Centralized exchange | Binance, Coinbase, Kraken |
+| `defi-protocol` | DeFi protocol address | DEX routers, lending protocols |
+| `institution` | Known institutional wallet | Market makers, funds |
+| `bridge` | Cross-chain bridge | Wormhole, Allbridge |
+| `null` | Unknown funder | Regular wallet, not in database |
+
+## Common Errors
+
+| Error Code | Description | Solution |
+|------------|-------------|----------|
+| 400 | Invalid wallet address format | Verify the address is a valid base58 Solana address |
+| 401 | Missing or invalid API key | Check your API key is included in the request |
+| 404 | No funding transaction found | This wallet has never received SOL |
+| 429 | Rate limit exceeded | Reduce request frequency or upgrade your plan |
+
+## Limitations
+
+<Warning>
+**Important Limitations**:
+- This endpoint only tracks the **first SOL transfer** to a wallet
+- If a wallet was created via airdrop or program initialization without a SOL transfer, it won't have funding data
+- The funding source represents the **immediate** funder, not necessarily the ultimate source of funds
+- Historical data is only available for wallets created after this feature was deployed
+</Warning>
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/wallet-api/funded-by">
+    View detailed API specs with request/response schemas
+  </Card>
+  <Card title="Contact Support" icon="headset" href="/support/contact-support">
+    Get help from our team
+  </Card>
+</CardGroup>

@@ -1,0 +1,158 @@
+---
+title: "Wallet API Overview"
+sidebarTitle: "Overview"
+description: "Query Solana wallet data with the Wallet API. Get balances, transaction history, transfers, identity information, and funding sources in a single request."
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change. This is an experimental API that we're actively improving coverage and adding new features to.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Wallet Identity" icon="fingerprint" href="/wallet-api/identity" iconType="duotone">
+    Look up wallet identities and known addresses
+  </Card>
+  <Card title="Wallet Balances" icon="wallet" href="/wallet-api/balances" iconType="duotone">
+    Get token and NFT balances with USD values
+  </Card>
+  <Card title="Transaction History" icon="clock-rotate-left" href="/wallet-api/history" iconType="duotone">
+    Fetch complete transaction history with balance changes
+  </Card>
+  <Card title="Token Transfers" icon="right-left" href="/wallet-api/transfers" iconType="duotone">
+    See all token transfers with sender/recipient info
+  </Card>
+  <Card title="Funding Source" icon="money-bill-transfer" href="/wallet-api/funded-by" iconType="duotone">
+    Discover who originally funded a wallet
+  </Card>
+</CardGroup>
+
+<Note>
+**Quick Reference**:
+- `GET /v1/{wallet}/identity` - Get wallet identity information
+- `POST /v1/identity` - Batch identity lookup (up to 100 addresses)
+- `GET /v1/{wallet}/balances` - Get all token and NFT balances
+- `GET /v1/{wallet}/history` - Get transaction history with balance changes
+- `GET /v1/{wallet}/transfers` - Get all token transfer activity
+- `GET /v1/{wallet}/funded-by` - Find the original funding source
+- **Base URL**: `https://wallet-api.helius.dev`
+</Note>
+
+## Overview
+
+The Wallet API provides high-performance REST endpoints for querying comprehensive Solana wallet data. Instead of making multiple RPC and third-party API calls and parsing raw blockchain data, get structured, human-readable information in a single request.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Complete Wallet Profiles" icon="address-card">
+    Get everything about a wallet: balances, history, transfers, and identity in structured format
+  </Card>
+  <Card title="USD Pricing" icon="dollar-sign">
+    All token balances include real-time USD values and portfolio totals
+  </Card>
+  <Card title="Identity Resolution" icon="magnifying-glass">
+    Identify known wallets (exchanges, protocols, institutions) automatically
+  </Card>
+  <Card title="Fast & Efficient" icon="bolt">
+    Optimized queries return data in milliseconds, not seconds
+  </Card>
+  <Card title="Pagination Support" icon="arrows-rotate">
+    Efficiently fetch large datasets with cursor-based pagination
+  </Card>
+  <Card title="Human-Readable" icon="book-open">
+    Get clear, structured data instead of raw blockchain instructions
+  </Card>
+</CardGroup>
+
+## What You Get
+
+The Wallet API provides:
+
+- **Token Balances**: All SPL tokens and Token-2022 with USD values, logos, and metadata
+- **NFT Holdings**: Compressed and uncompressed NFTs with collection information
+- **Transaction History**: Complete history with balance changes for each transaction
+- **Transfer Activity**: All incoming and outgoing transfers with counterparty information
+- **Identity Data**: Names and categories for known wallets (exchanges, protocols, etc.)
+- **Funding Analysis**: Original funding source and amount for wallet attribution
+
+## Use Cases
+
+The Wallet API is ideal for:
+
+- **Wallet Applications**: Display portfolio balances and transaction history to users
+- **Payment Processors**: Track payment history and verify transactions for merchants
+- **Portfolio Trackers**: Show real-time holdings with USD values and P&L calculations
+- **Tax & Accounting**: Generate complete transaction reports for tax filing
+- **Compliance & AML**: Monitor wallet activity and identify exchange funding sources
+- **Analytics Platforms**: Track whale wallets, smart money, and on-chain behavior
+- **Trading Bots**: Analyze wallet holdings and activity patterns
+- **DeFi Dashboards**: Display user positions across protocols
+
+## Authentication
+
+All Wallet API requests require an API key. You can pass it in two ways:
+
+<Tabs>
+  <Tab title="Query Parameter">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/{wallet}/balances?api-key=YOUR_API_KEY"
+    ```
+  </Tab>
+  <Tab title="Header">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/{wallet}/balances" \
+      -H "X-Api-Key: YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+## Network Support
+
+| Network | Supported | Notes |
+|---------|-----------|-------|
+| Mainnet | Yes | Full support for all endpoints |
+| Devnet | No | Coming soon |
+| Testnet | No | Not planned |
+
+## Getting Started
+
+<Steps>
+<Step title="Get Your API Key">
+  Sign up at [dashboard.helius.dev](https://dashboard.helius.dev) to get your API key.
+</Step>
+
+<Step title="Choose Your Endpoint">
+  Select the endpoint that matches your use case:
+  - **Identity**: Identify known wallets (exchanges, protocols)
+  - **Balances**: Get portfolio holdings with USD values
+  - **History**: Fetch complete transaction history
+  - **Transfers**: Track all token movements
+  - **Funding**: Find original funding source
+</Step>
+
+<Step title="Make Your First Request">
+  Start with a simple balance query:
+  ```bash
+  curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
+  ```
+</Step>
+
+<Step title="Handle the Response">
+  Parse the JSON response and display the data in your application.
+</Step>
+</Steps>
+
+## Rate Limits
+
+Wallet API usage follows Helius's standard rate-limiting policies based on your plan tier. See the [Rate Limits](/billing/rate-limits) page for specific limits.
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/wallet-api">
+    View detailed API documentation with request/response schemas
+  </Card>
+  <Card title="Contact Support" icon="headset" href="/support/contact-support">
+    Get help from our team through Discord, chat, or email
+  </Card>
+</CardGroup>

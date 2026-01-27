@@ -252,6 +252,17 @@
                     ]
                   },
                   {
+                    "group": "Wallet API (Beta)",
+                    "pages": [
+                      "wallet-api/overview",
+                      "wallet-api/identity",
+                      "wallet-api/balances",
+                      "wallet-api/history",
+                      "wallet-api/transfers",
+                      "wallet-api/funded-by"
+                    ]
+                  },
+                  {
                     "group": "Digital Asset Standard (DAS)",
                     "pages": [
                       "das-api",

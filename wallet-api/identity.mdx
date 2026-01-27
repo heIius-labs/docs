@@ -1,0 +1,321 @@
+---
+title: "How to Look Up Wallet Identity"
+sidebarTitle: "Wallet Identity"
+description: "Identify known Solana wallets including exchanges, protocols, and institutions. Look up single addresses or batch process up to 100 wallets at once."
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change.
+</Note>
+
+## Overview
+
+The Wallet Identity endpoint identifies known wallet addresses on Solana, including centralized exchanges, DeFi protocols, institutions, and other recognized entities. This is useful for compliance, analytics, and displaying human-readable names for known addresses.
+
+<Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/identity">
+  View detailed API documentation for wallet identity lookup
+</Card>
+
+<Info>
+This endpoint uses the same wallet tagging system that powers [Orb](https://orbmarkets.io/), our Solana block explorer. Our identity database is continuously growing and will be updated over time as our tagging coverage improves.
+</Info>
+
+## When to Use This
+
+Use the Wallet Identity API when you need to:
+
+- **Identify Exchange Wallets**: Determine if a wallet belongs to Binance, Coinbase, Kraken, etc.
+- **Track Protocol Activity**: Identify DeFi protocol wallets and treasury addresses
+- **Compliance & AML**: Flag transactions involving known entities
+- **Analytics**: Categorize wallet types in your data pipeline
+- **User Experience**: Display "Sent to Binance 1" instead of a raw address
+- **Batch Processing**: Look up hundreds of addresses efficiently
+
+## Quickstart
+
+### Single Wallet Lookup
+
+Look up identity information for a single wallet address:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const getWalletIdentity = async (address) => {
+      const url = `https://wallet-api.helius.dev/v1/${address}/identity?api-key=YOUR_API_KEY`;
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        if (response.status === 404) {
+          console.log("No identity found for this address");
+          return null;
+        }
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const identity = await response.json();
+      console.log(`Found: ${identity.name} (${identity.category})`);
+      return identity;
+    };
+
+    // Example: Binance wallet
+    getWalletIdentity("HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664");
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import requests
+
+    def get_wallet_identity(address: str):
+        url = f"https://wallet-api.helius.dev/v1/{address}/identity"
+        headers = {"X-Api-Key": "YOUR_API_KEY"}
+
+        response = requests.get(url, headers=headers)
+
+        if response.status_code == 404:
+            print("No identity found for this address")
+            return None
+
+        response.raise_for_status()
+        identity = response.json()
+        print(f"Found: {identity['name']} ({identity['category']})")
+        return identity
+
+    # Example: Binance wallet
+    get_wallet_identity("HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664")
+    ```
+  </Tab>
+  <Tab title="cURL">
+    ```bash
+    curl "https://wallet-api.helius.dev/v1/HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664/identity?api-key=YOUR_API_KEY"
+    ```
+  </Tab>
+</Tabs>
+
+### Batch Lookup (Up to 100 Addresses)
+
+Look up multiple addresses in a single request for better performance:
+
+<Tabs>
+  <Tab title="JavaScript">
+    ```javascript
+    const batchIdentityLookup = async (addresses) => {
+      const url = "https://wallet-api.helius.dev/v1/identity?api-key=YOUR_API_KEY";
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ addresses })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const identities = await response.json();
+      return identities;
+    };
+
+    // Example: Look up multiple addresses
+    const addresses = [
+      "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664", // Binance
+      "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S"  // Binance
+    ];
+
+    batchIdentityLookup(addresses).then(identities => {
+      identities.forEach(identity => {
+        console.log(`${identity.address}: ${identity.name}`);
+      });
+    });
+    ```
+  </Tab>
+  <Tab title="Python">
+    ```python
+    import requests
+
+    def batch_identity_lookup(addresses: list[str]):
+        url = "https://wallet-api.helius.dev/v1/identity"
+        headers = {
+            "X-Api-Key": "YOUR_API_KEY",
+            "Content-Type": "application/json"
+        }
+
+        response = requests.post(
+            url,
+            headers=headers,
+            json={"addresses": addresses}
+        )
+
+        response.raise_for_status()
+        return response.json()
+
+    # Example: Look up multiple addresses
+    addresses = [
+        "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664",  # Binance
+        "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S"   # Binance
+    ]
+
+    identities = batch_identity_lookup(addresses)
+    for identity in identities:
+        print(f"{identity['address']}: {identity['name']}")
+    ```
+  </Tab>
+  <Tab title="cURL">
+    ```bash
+    curl -X POST "https://wallet-api.helius.dev/v1/identity?api-key=YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "addresses": [
+          "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664",
+          "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S"
+        ]
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+## Response Format
+
+### Successful Response
+
+```json
+{
+  "address": "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664",
+  "type": "exchange",
+  "name": "Binance 1",
+  "category": "Centralized Exchange",
+  "tags": ["Centralized Exchange"]
+}
+```
+
+### 404 Response (Unknown Wallet)
+
+If a wallet is not in our database, the API returns a 404:
+
+```json
+{
+  "error": "No identity information available for this address",
+  "code": 404
+}
+```
+
+## Identity Categories
+
+Wallets can be classified into various categories:
+
+| Category | Description | Examples |
+|----------|-------------|----------|
+| Centralized Exchange | CEX wallets | Binance, Coinbase, Kraken |
+| Decentralized Exchange | DEX protocol addresses | Jupiter, Raydium, Orca |
+| DeFi Protocol | Lending, staking, etc. | Marinade, Jito, Kamino |
+| Institution | Known institutional wallets | Jump, Wintermute |
+| Treasury | Project treasury addresses | Solana Foundation |
+| Bridge | Cross-chain bridge addresses | Wormhole, AllBridge |
+
+## Use Cases
+
+### Flag Exchange Deposits
+
+Identify when funds are sent to a centralized exchange:
+
+```javascript
+const checkIfExchange = async (address) => {
+  try {
+    const identity = await getWalletIdentity(address);
+    if (identity && identity.category === "Centralized Exchange") {
+      console.log(`Funds sent to ${identity.name}`);
+      return true;
+    }
+  } catch (error) {
+    // Not a known exchange
+  }
+  return false;
+};
+```
+
+### Display Human-Readable Names
+
+Show friendly names in your UI instead of addresses:
+
+```javascript
+const getDisplayName = async (address) => {
+  try {
+    const identity = await getWalletIdentity(address);
+    return identity ? identity.name : shortenAddress(address);
+  } catch (error) {
+    return shortenAddress(address);
+  }
+};
+
+// Usage in UI
+const displayName = await getDisplayName("HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664");
+// Returns: "Binance 1" instead of "HXsKP...G664"
+```
+
+### Batch Process Transaction Counterparties
+
+Efficiently identify all counterparties in a list of transactions:
+
+```javascript
+const identifyTransactionCounterparties = async (transactions) => {
+  // Extract all unique addresses
+  const addresses = [...new Set(
+    transactions.map(tx => tx.counterparty)
+  )];
+
+  // Batch lookup (up to 100 at a time)
+  const identities = await batchIdentityLookup(addresses);
+
+  // Create a map for quick lookup
+  const identityMap = new Map(
+    identities.map(id => [id.address, id])
+  );
+
+  // Enrich transactions with identity info
+  return transactions.map(tx => ({
+    ...tx,
+    counterpartyName: identityMap.get(tx.counterparty)?.name || "Unknown"
+  }));
+};
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Use Batch Endpoint for Multiple Lookups">
+    When looking up more than one address, always use the batch endpoint (`POST /v1/identity`). It's significantly faster and more efficient than making individual requests.
+  </Accordion>
+
+  <Accordion title="Handle 404 Responses Gracefully">
+    Not all wallets will have identity information. Design your application to handle 404 responses and fall back to displaying the raw address.
+  </Accordion>
+
+  <Accordion title="Cache Results">
+    Identity data changes infrequently. Cache results locally to reduce API calls and improve performance.
+  </Accordion>
+
+  <Accordion title="Batch Size Limits">
+    The batch endpoint supports up to 100 addresses per request. For larger datasets, chunk your requests accordingly.
+  </Accordion>
+</AccordionGroup>
+
+## Common Errors
+
+| Error Code | Description | Solution |
+|------------|-------------|----------|
+| 400 | Invalid wallet address format | Verify the address is a valid base58 Solana address |
+| 401 | Missing or invalid API key | Check your API key is included in the request |
+| 404 | No identity found | This wallet is not in our database of known entities |
+| 429 | Rate limit exceeded | Reduce request frequency or upgrade your plan |
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/wallet-api/identity">
+    View detailed API specs with request/response schemas
+  </Card>
+  <Card title="Contact Support" icon="headset" href="/support/contact-support">
+    Get help from our team
+  </Card>
+</CardGroup>
