@@ -16,7 +16,7 @@ Unlike standard Solana RPC nodes, LaserStream is specifically designed for strea
 
 <CardGroup cols={2}>
   <Card title="Historical Replay" icon="clock-rotate-left">
-    Automatically backfill missed data by specifying a starting slot, ensuring data continuity even after disconnections.
+    Automatically backfill missed data from the last 24 hours by specifying a starting slot, ensuring data continuity even after disconnections.
   </Card>
   <Card title="Multi-Node Reliability" icon="server">
     Stream from multiple aggregated nodes simultaneously, eliminating single points of failure and ensuring maximum uptime.
@@ -32,7 +32,7 @@ Unlike standard Solana RPC nodes, LaserStream is specifically designed for strea
 ## LaserStream vs. Shred Delivery: Quick Comparison
 
 <Tip>
-**TL;DR**: LaserStream delivers **processed data** with commitment-level guarantees (processed, confirmed, finalized), making it turnkey and production-ready. For the **earliest possible raw data** before any processing occurs, see [Shred Delivery](/shred-delivery)—but you must implement custom deshredding logic.
+**TL;DR**: LaserStream delivers **processed data** with commitment-level guarantees (processed, confirmed, finalized), making it turnkey and production-ready. For the **earliest possible raw data** before any processing occurs, see [Shred Delivery](/shred-delivery) (requires custom deshredding logic). For decoded shreds, see [Pre-processed Transactions (beta)](/laserstream/preprocessed-transactions).
 </Tip>
 
 | Feature | LaserStream | Shred Delivery |
@@ -44,7 +44,7 @@ Unlike standard Solana RPC nodes, LaserStream is specifically designed for strea
 | **Setup** | Developer-friendly SDKs, drop-in replacement | White glove provisioning (beta access required) |
 
 <Card title="Learn About Shred Delivery" icon="bolt" href="/shred-delivery">
-  See how Shred Delivery provides the earliest possible on-chain signal with raw shreds
+  Learn how to receive the earliest possible on-chain signals with Shred Delivery
 </Card>
 
 ## Easy Migration
@@ -92,6 +92,10 @@ const config = {
 await subscribe(config, subscriptionRequest, handleData, handleError);
 ```
 
+<Card title="LaserStream SDK is 40x Faster vs. JavaScript Yellowstone Clients" icon="bolt" href="https://www.helius.dev/blog/laserstream-sdks">
+  Learn how we used Rust Core with zero-copy NAPI bindings to maximize JavaScript SDK performance
+</Card>
+
 ## Key Features
 
 ### Automatic Reconnection & Catch-up
@@ -101,7 +105,6 @@ The [LaserStream SDK](https://github.com/helius-labs/laserstream-sdk) automatica
 - Reconnects with minimal delay
 - Re-streams any data that was missed during the downtime
 - Continues streaming without intervention
-
 
 ### Advanced Filtering
 
@@ -166,12 +169,11 @@ For applications consuming massive amounts of real-time data, LaserStream Plus t
 
 <CardGroup cols={2}>
   <Card title="Cost Transformation" icon="chart-line">
-    **From:** Pay-per-use at 3 credits per 0.1 MB  
+    **From:** Pay-per-use at 3 credits/0.1 MB  
     **To:** Fixed monthly cost + included data allowance
   </Card>
   <Card title="Multiple Tiers Available" icon="layer-group">
-    **5TB to 100TB+** monthly allowances  
-    [View detailed pricing](/billing/plans)
+    **5TB to 100TB+** monthly allowances. Visit our [plans](/billing/plans) page for full pricing details.
   </Card>
 </CardGroup>
 
@@ -183,12 +185,12 @@ For applications consuming massive amounts of real-time data, LaserStream Plus t
 ## Getting Started
 
 <Card title="gRPC" icon="bolt" href="/laserstream/grpc">
-  High-performance streaming optimized for backend services and high-throughput applications
+  Performance-optimized streaming for backend services and high-throughput apps
 </Card>
 
-For applications that need to catch up on historical data or implement fault-tolerant connections:
+For apps that need to catch up on historical data or need fault-tolerant connections:
 
-<Card title="Historical Replay" icon="clock-rotate-left" href="/laserstream/historical-replay">
+<Card title="24-Hour Historical Replay" icon="clock-rotate-left" href="/laserstream/historical-replay">
   Learn how to implement historical replay to ensure data continuity
 </Card>
 
@@ -196,7 +198,7 @@ For applications that need to catch up on historical data or implement fault-tol
 
 | Feature | LaserStream | Standard Solana WebSocket | Yellowstone gRPC |
 |---------|-------------|---------------------|------------------|
-| **Historical replay** | ✅ Up to 3000 slots (approx. 20 minutes) | ❌ Not available | ❌ Limited |
+| **Historical replay** | ✅ Up to 216,000 slots (approx. 24 hours) | ❌ Not available | ❌ Limited |
 | **Auto-reconnect** | ✅ Built-in with SDK | ❌ Manual implementation | ❌ Manual implementation |
 | **Multi-node failover** | ✅ Automatic | ❌ Manual implementation | ❌ Manual implementation |
 | **gRPC support** | ✅ Enhanced | ❌ Not available | ✅ Standard |
