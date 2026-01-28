@@ -486,6 +486,15 @@
                     ]
                   },
                   {
+                    "group": "Wallet API",
+                    "icon": "wallet",
+                    "pages": [
+                      {
+                        "openapi": "openapi/wallet-api/openapi.yaml"
+                      }
+                    ]
+                  },
+                  {
                     "group": "ZK Compression",
                     "icon": "arrows-to-circle",
                     "pages": [
