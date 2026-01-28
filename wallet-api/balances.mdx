@@ -256,8 +256,13 @@ const analyzeConcentration = async (address) => {
   const { tokens, totalUsdValue } = await getWalletBalances(address);
 
   const tokensWithValue = tokens.filter(t => t.usdValue);
-  const topToken = tokensWithValue[0];
 
+  if (tokensWithValue.length === 0) {
+    console.log('No tokens with USD pricing data available');
+    return null;
+  }
+
+  const topToken = tokensWithValue[0];
   const concentration = (topToken.usdValue / totalUsdValue) * 100;
 
   console.log(`Largest Position: ${topToken.symbol} (${concentration.toFixed(1)}%)`);
@@ -265,6 +270,8 @@ const analyzeConcentration = async (address) => {
   if (concentration > 50) {
     console.log(`Warning: Portfolio is highly concentrated in ${topToken.symbol}`);
   }
+
+  return { topToken, concentration };
 };
 ```
 

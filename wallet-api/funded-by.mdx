@@ -314,7 +314,7 @@ const assessWalletRisk = async (address) => {
   const funding = await getWalletFundingSource(address);
 
   if (!funding) {
-    return { riskLevel: 'UNKNOWN', score: 50, reason: 'No funding data available' };
+    return { riskLevel: 'UNKNOWN', score: 50, reasons: ['No funding data available'] };
   }
 
   let score = 0;

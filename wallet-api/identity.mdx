@@ -265,11 +265,16 @@ const identifyTransactionCounterparties = async (transactions) => {
   )];
 
   // Batch lookup (up to 100 at a time)
-  const identities = await batchIdentityLookup(addresses);
+  const allIdentities = [];
+  for (let i = 0; i < addresses.length; i += 100) {
+    const chunk = addresses.slice(i, i + 100);
+    const identities = await batchIdentityLookup(chunk);
+    allIdentities.push(...identities);
+  }
 
   // Create a map for quick lookup
   const identityMap = new Map(
-    identities.map(id => [id.address, id])
+    allIdentities.map(id => [id.address, id])
   );
 
   // Enrich transactions with identity info
