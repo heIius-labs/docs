@@ -5,23 +5,23 @@ description: "Recover from disconnections and backfill missing Solana blockchain
 ---
 
 <Info>
-**Never miss a beat**: LaserStream's Historical Replay ensures you can recover from disconnections and backfill missing data from the last 20 minutes of blockchain activity.
+**Never miss a beat**: LaserStream's Historical Replay ensures you can recover from disconnections and backfill missing data from the last 24 hours of blockchain activity.
 </Info>
 
 ## What is Historical Replay?
 
-Historical Replay is LaserStream's feature that lets you replay recent blockchain data from up to 3000 slots in the past (approximately 20 minutes of blockchain activity). This is particularly useful for handling disconnections and ensuring data continuity in real-time applications.
+Historical Replay is LaserStream's feature that lets you replay recent blockchain data from up to 216,000 slots in the past (approximately 24 hours of blockchain activity). This is particularly useful for handling disconnections and ensuring data continuity in real-time applications.
 
 <Warning>
-**Limited Time Window**: Historical replay is currently limited to the last 3000 slots (approximately 20 minutes of blockchain activity). You cannot replay data from arbitrary points in the past.
+**Limited Time Window**: Historical replay is currently limited to the last 24 hours of blockchain activity. You cannot replay data from arbitrary points in the past.
 </Warning>
 
 <CardGroup cols={2}>
   <Card title="Handle Disconnections" icon="clock-rotate-left">
-    Recover data lost during brief disconnections (up to 20 minutes)
+    Recover data lost during brief disconnections (up to 24 hours)
   </Card>
   <Card title="Bootstrap Applications" icon="rocket">
-    Start applications with recent context from the last 20 minutes
+    Start applications with recent context from the last 24 hours
   </Card>
   <Card title="Analyze Recent Events" icon="magnifying-glass">
     Review recent transactions and account changes
@@ -35,7 +35,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
 
 <Steps>
   <Step title="Specify Starting Point">
-    Use the `fromSlot` parameter to set your replay starting point (must be within last 3000 slots)
+    Use the `fromSlot` parameter to set your replay starting point (must be within last ~216,000 slots)
   </Step>
   <Step title="Stream Historical Data">
     LaserStream delivers all events from your specified slot forward
@@ -74,7 +74,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
       blocksMeta: {},
       entry: {},
       accountsDataSlice: [],
-      fromSlot: '224339000' // Start replay from this slot (must be within last 3000 slots)
+      fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
     };
 
     const config: LaserstreamConfig = {
@@ -109,7 +109,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
           }
         },
         commitment: 'confirmed',
-        fromSlot: '224339000' // Start replay from this slot (must be within last 3000 slots)
+        fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
       }
     };
 
@@ -128,18 +128,18 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
 ## Configuration Options
 
 <ParamField path="fromSlot" type="string" required>
-  The slot number to start replaying from. Must be within the replay window (last 3000 slots from current slot).
+  The slot number to start replaying from. Must be within the replay window (last ~216,000 slots from current slot).
   
   **Example**: `"224339000"`
   
-  **Important**: The slot must be recent enough to fall within the 20-minute replay window.
+  **Important**: The slot must be recent enough to fall within the 24-hour replay window.
 </ParamField>
 
 ## Use Cases
 
 <AccordionGroup>
   <Accordion title="Reconnection After Brief Disconnection">
-    When your application reconnects after a short disconnection (under 20 minutes), you can use Historical Replay to ensure no data is missed:
+    When your application reconnects after a short disconnection (under 24 hours), you can use Historical Replay to ensure no data is missed:
 
     ```typescript
     // Store the last processed slot
@@ -147,7 +147,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
 
     // Check if the slot is still within the replay window
     const currentSlot = await getCurrentSlot();
-    const maxReplaySlot = currentSlot - 3000;
+    const maxReplaySlot = currentSlot - 216000;
 
     if (lastProcessedSlot < maxReplaySlot) {
       console.warn('Disconnection too long, some data may be lost');
@@ -174,7 +174,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
     Start your application with recent context from the last few minutes:
 
     ```typescript
-    // Get a slot from 10 minutes ago (within the 20-minute window)
+    // Get a slot from 10 minutes ago (within the 24-hour window)
     const currentSlot = await getCurrentSlot();
     const startSlot = currentSlot - 1500; // ~10 minutes ago
 
@@ -186,7 +186,7 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
   </Accordion>
 
   <Accordion title="Testing with Recent Data">
-    Use recent historical data for testing (limited to last 20 minutes):
+    Use recent historical data for testing (limited to last 24 hours):
 
     ```typescript
     // Test with data from the last 5 minutes
