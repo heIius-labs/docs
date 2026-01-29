@@ -1,28 +1,36 @@
 ---
 title: "LaserStream gRPC: High-Performance Data Streaming"
 sidebarTitle: "gRPC"
-description: "Stream real-time Solana blockchain data with LaserStream gRPC. Highly configurable low-latency streams with historical replay and multi-region support."
+description: "Stream real-time Solana blockchain data. Highly configurable low-latency streams with 24-hour historical replay and multi-region support."
 ---
 
 
 
 ## Overview
 
-LaserStream's gRPC offering builds on a Yellowstone-based interface and enhances it with features like historical replay, multi-node failover, and a fully managed environment. LaserStream uses the open source gRPC protocol, ensuring no vendor lock-in and maximum compatibility with existing gRPC implementations.
+LaserStream's gRPC offering builds on a Yellowstone-based interface and enhances it with features like historical replay, multi-node failover, and a fully managed environment. 
 
-You can connect either directly with `@yellowstone-grpc` or use the higher-level **[Helius LaserStream SDK](https://github.com/helius-labs/laserstream-sdk)** for added benefits (auto-reconnect, subscription management, error handling, etc.).
+LaserStream uses the open source gRPC protocol, ensuring no vendor lock-in and maximum compatibility with existing gRPC implementations.
+
+You can connect either directly with `@yellowstone-grpc` or use the performance-optimized **[Helius LaserStream SDK](laserstream/clients)** for added benefits including higher throughput, automatic reconnects, subscription management, error handling, and more.
+
+<Card title="LaserStream SDK is 40x Faster vs. JavaScript Yellowstone Clients" icon="bolt" href="https://www.helius.dev/blog/laserstream-sdks">
+  Learn how we used Rust Core with zero-copy NAPI bindings to maximize JavaScript SDK performance
+</Card>
 
 <Warning>
-**Performance Notice**: If you experience any lag or performance issues with your LaserStream connection, please refer to the [Troubleshooting section](#troubleshooting-%2F-faq) for common causes and solutions related to client performance and network optimization.
+**Performance Notice**: If you experience any lag or performance issues with your LaserStream connection, please refer to the [Troubleshooting section](#troubleshooting-%2F-faq) for common causes and solutions.
 </Warning>
 
 <Divider />
 
 ## Endpoints & Regions
 
-LaserStream is available in multiple regions worldwide. Choose the endpoint closest to your application for optimal performance:
+LaserStream is available in multiple regions worldwide. 
 
-### Mainnet Endpoints
+Choose the endpoint closest to your application for optimal performance:
+
+### Mainnet LaserStream Endpoints
 
 | Region | Location | Endpoint |
 |--------|----------|----------|
@@ -36,7 +44,7 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
 | **tyo** | Tokyo, Asia | `https://laserstream-mainnet-tyo.helius-rpc.com` |
 | **sgp** | Singapore, Asia | `https://laserstream-mainnet-sgp.helius-rpc.com` |
 
-### Devnet Endpoint
+### Devnet LaserStream Endpoint
 
 | Network | Location | Endpoint |
 |---------|----------|----------|
@@ -44,8 +52,8 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
 
 <Tip>
 **Network & Region Selection**: 
-- For **production applications**, choose the mainnet endpoint closest to your server for best performance. For example, if deploying in Europe, use either the Amsterdam (`ams`) or Frankfurt (`fra`) endpoint.
-- For **development and testing**, use the devnet endpoint: `https://laserstream-devnet-ewr.helius-rpc.com`.
+- For **production apps**, pick the mainnet endpoint nearest your server for best performance. For example, if deploying in Europe, use either Amsterdam (`ams`) or Frankfurt (`fra`).
+- For **testing**, use: `https://laserstream-devnet-ewr.helius-rpc.com`.
 </Tip>
 
 ## Quickstart
@@ -66,10 +74,12 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
     ```
   </Step>
   <Step title="Obtain Your API Key">
-    Generate a key from the [Helius Dashboard](https://dashboard.helius.dev/). This key will serve as your authentication token for LaserStream.
+    Generate a key from the [Helius Dashboard](https://dashboard.helius.dev/). 
+    
+    This key will serve as your authentication token for LaserStream.
     
     <Note>
-    **Plan Requirements**: LaserStream devnet requires a Developer or Business plan. LaserStream mainnet requires a Professional plan. Ensure your Helius account has the appropriate plan to access LaserStream features.
+    **Plan Requirements**: LaserStream devnet requires a Developer or Business [plan](/billing/plans). LaserStream mainnet requires a Professional plan.
     </Note>
   </Step>
   <Step title="Create a Subscription Script">
@@ -99,7 +109,7 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
         accountsDataSlice: [],
         // Optionally, you can replay missed data by specifying a fromSlot:
         // fromSlot: '224339000'
-        // Note: Currently, you can only replay data from up to 3000 slots in the past.
+        // Note: Currently, you can only replay data from up to 216000 slots in the past (24 hours).
       };
     
     // Replace the values below with your actual LaserStream API key and endpoint
@@ -135,11 +145,12 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
 
     **Network & Region Selection Examples:**
     - **For Production (Mainnet)**:
-      - Europe: Use `fra` (Frankfurt) or `ams` (Amsterdam)
+      - Europe: Use `fra` (Frankfurt), `ams` (Amsterdam), or `lon` (London)
       - US East: Use `ewr` (New York)
-      - US West: Use `slc` (Salt Lake City)
+      - US West: Use `slc` (Salt Lake City) or `lax` (Los Angeles)
       - Asia: Use `tyo` (Tokyo) or `sgp` (Singapore)
-    - **For Development (Devnet)**: Use `https://laserstream-devnet-ewr.helius-rpc.com`
+    - **For Development (Devnet)**: 
+      - Use `https://laserstream-devnet-ewr.helius-rpc.com`
   </Step>
   <Step title="Run and View Results">
     ```bash
@@ -157,7 +168,7 @@ LaserStream is available in multiple regions worldwide. Choose the endpoint clos
 In the subscribe request, you need to include the following general parameters:
 
 <Note>
-  **Historical Replay:** You can optionally include a `fromSlot: string` field in the main `SubscribeRequest` object to replay data from a specific slot onwards. Currently, replay is supported for up to 3000 slots in the past.
+  **Historical Replay:** You can optionally include a `fromSlot: string` field in the main `SubscribeRequest` object to replay data from a specific slot onwards. Currently, replay is supported for up to 216,000 slots (24 hours) in the past.
 </Note>
 
 <ParamField type="enum">
@@ -584,7 +595,7 @@ For other languages or custom implementations, you can use the [Yellowstone gRPC
 <Accordion title="Q: I'm experiencing lag or slow performance with my LaserStream connection. What could be causing this?">
   **A:** Performance issues with LaserStream connections are typically caused by:
   
-  - **Javascript Client Slowness**: The JavaScript client may lag behind when processing too many messages or consuming too much bandwidth. Consider filtering your subscriptions more narrowly to reduce message volume or using another language.
+  - **Javascript Client Slowness**: The JavaScript client may lag behind when processing too many messages or consuming too much bandwidth. Consider filtering your subscriptions more narrowly to reduce message volume, switch to the [LaserStream JavaScript SDK](/laserstream/clients), or try using another language.
   
   - **Limited local bandwidth**: Heavy subscriptions can overwhelm clients with limited network bandwidth. Monitor your network usage and consider upgrading your connection or reducing subscription scope.
   

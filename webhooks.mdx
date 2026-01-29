@@ -20,13 +20,21 @@ Webhook events are charged at **1 credit** when Helius processes and sends the e
 
 We currently offer several types of webhooks tailored to different needs:
 
-* **Enhanced Transaction Webhooks**: Provide human-readable, parsed data for specific transaction types (e.g., NFT sales) related to the addresses you monitor. This is ideal if you want filtered, actionable insights.
-* **Raw Transaction Webhooks**: This option delivers raw transaction data for all transactions involving the addresses you monitor. It does not allow filtering by transaction type.
-* **Discord Webhooks**: Stream updates for specific transaction types directly to a designated Discord channel as formatted messages. To use this option, you must submit your Discord Webhook URL.
+### Enhanced Transaction Webhooks
+
+Provide human-readable, parsed data for specific transaction types (e.g., NFT sales) related to the addresses you monitor. This is ideal if you want filtered, actionable insights.
+
+### Raw Transaction Webhooks
+
+This option delivers raw transaction data for all transactions involving the addresses you monitor. It does not allow filtering by transaction type.
 
 <Info>
 Raw Transaction Webhooks offer lower latency since they do not involve parsing event types.
 </Info>
+
+### Discord Webhooks
+
+Stream updates for specific transaction types directly to a designated Discord channel as formatted messages. To use this option, you must submit your Discord Webhook URL.
 
 ### Event Payload Example
 
@@ -614,17 +622,28 @@ The SDKs provide powerful abstractions that enhance the functionality of webhook
 
 ## Example Uses
 
-* **Bots**
-  * When an NFT is listed on marketplace X, trigger an "NFT buy" action.
-  * When a margin position is unhealthy, trigger a "liquidation" action.
-* **Monitoring & Alerts**
-  * When a program emits a certain log, it triggers PagerDuty integration.
-  * When a token account balance changes by more than X%, use Dialect to communicate a warning action.
-* **Event-driven Indexing**
-  * When any transaction occurs for a given program, send it directly to your database or backend.
-* **Notifications & Activity Tracking**
-  * When transferring from wallet X to wallet Y — send a Slack notification or email.
-* **Analytics & Logs**
-  * When event X happens, send it to an ETL pipeline or persist it directly on Helius to view trends over time.
-* **Workflow Automation**
-  * When event X happens, trigger any set of actions.
+### Bots
+
+- When an NFT is listed on marketplace X, trigger an "NFT buy" action.
+- When a margin position is unhealthy, trigger a "liquidation" action.
+
+### Monitoring & Alerts
+
+- When a program emits a certain log, it triggers PagerDuty integration.
+- When a token account balance changes by more than X%, use Dialect to communicate a warning action.
+
+### Event-driven Indexing
+
+- When any transaction occurs for a given program, send it directly to your database or backend.
+
+### Notifications & Activity Tracking
+
+- When transferring from wallet X to wallet Y — send a Slack notification or email.
+
+### Analytics & Logs
+
+- When event X happens, send it to an ETL pipeline or persist it directly on Helius to view trends over time.
+
+### Workflow Automation
+
+- When event X happens, trigger any set of actions.
