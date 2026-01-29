@@ -489,9 +489,12 @@
                     "group": "Wallet API",
                     "icon": "wallet",
                     "pages": [
-                      {
-                        "openapi": "openapi/wallet-api/openapi.yaml"
-                      }
+                      "api-reference/wallet-api",
+                      "api-reference/wallet-api/identity",
+                      "api-reference/wallet-api/balances",
+                      "api-reference/wallet-api/history",
+                      "api-reference/wallet-api/transfers",
+                      "api-reference/wallet-api/funded-by"
                     ]
                   },
                   {
