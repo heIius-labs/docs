@@ -1,0 +1,15 @@
+{
+  "name": "llms-full-generator",
+  "version": "1.0.0",
+  "description": "Auto-generate llms-full.txt from Helius documentation",
+  "scripts": {
+    "generate": "node generate-llms-full-poc.js",
+    "test": "node generate-llms-full-poc.js"
+  },
+  "dependencies": {
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {},
+  "author": "Helius",
+  "license": "MIT"
+}

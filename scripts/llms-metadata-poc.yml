@@ -1,0 +1,476 @@
+# LLMs Full Metadata Configuration - Complete Version
+# Auto-generates llms-full.txt from documentation source files
+
+# Metadata for individual pages
+metadata:
+  # ===== Getting Started =====
+  quickstart:
+    file: quickstart.mdx
+    section: Getting Started
+    type: Guide
+    use_case: Essential onboarding - make your first API call and build your first Solana application
+
+  data_streaming_overview:
+    file: data-streaming.mdx
+    section: Data Streaming
+    type: Guide
+    use_case: Compare streaming solutions and choose the right approach for your needs
+
+  # ===== DAS API Guides =====
+  das_guide_getnfts:
+    file: das/get-nfts.mdx
+    section: DAS API
+    type: Guide
+    use_case: Learn how to query NFTs and tokens with code examples
+
+  das_guide_fungible:
+    file: das/fungible-token-extension.mdx
+    section: DAS API
+    type: Guide
+    use_case: Query SPL tokens and Token-2022 assets
+
+  das_guide_pagination:
+    file: das/pagination.mdx
+    section: DAS API
+    type: Guide
+    use_case: Pagination strategies for large result sets
+
+  # ===== DAS API Endpoints (OpenAPI) =====
+  das_getasset:
+    file: api-reference/das/getasset.mdx
+    section: DAS API
+    endpoint: getAsset
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get metadata for a single NFT or token
+
+  das_getassetsbyowner:
+    file: api-reference/das/getassetsbyowner.mdx
+    section: DAS API
+    endpoint: getAssetsByOwner
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get all NFTs and tokens owned by a wallet
+
+  das_getassetsbygroup:
+    file: api-reference/das/getassetsbygroup.mdx
+    section: DAS API
+    endpoint: getAssetsByGroup
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get all assets in a collection
+
+  das_getassetsbycreator:
+    file: api-reference/das/getassetsbycreator.mdx
+    section: DAS API
+    endpoint: getAssetsByCreator
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get all assets by a specific creator
+
+  das_searchassets:
+    file: api-reference/das/searchassets.mdx
+    section: DAS API
+    endpoint: searchAssets
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Search and filter digital assets
+
+  das_getassetproof:
+    file: api-reference/das/getassetproof.mdx
+    section: DAS API
+    endpoint: getAssetProof
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get merkle proof for compressed NFT
+
+  das_getassetbatch:
+    file: api-reference/das/getassetbatch.mdx
+    section: DAS API
+    endpoint: getAssetBatch
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Fetch up to 1000 assets by ID
+
+  das_gettokenaccounts:
+    file: api-reference/das/gettokenaccounts.mdx
+    section: DAS API
+    endpoint: getTokenAccounts
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get SPL token accounts
+
+  das_getnfteditions:
+    file: api-reference/das/getnfteditions.mdx
+    section: DAS API
+    endpoint: getNftEditions
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get all edition prints from master NFT
+
+  das_getsignaturesforasset:
+    file: api-reference/das/getsignaturesforasset.mdx
+    section: DAS API
+    endpoint: getSignaturesForAsset
+    type: DAS API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get transaction history for compressed NFT
+
+  # ===== Enhanced Transactions =====
+  enhanced_transactions:
+    file: enhanced-transactions/overview.mdx
+    section: Enhanced Transactions API
+    type: Enhanced API
+    auth: API Key Required
+    credits: 100
+    use_case: Parse transactions into human-readable format
+
+  enhanced_parsetransactions:
+    file: enhanced-transactions/parse-transactions.mdx
+    section: Enhanced Transactions API
+    type: Guide
+    auth: API Key Required
+    credits: 100
+    use_case: Parse up to 100 transactions by signature with decoded instructions and token transfers
+
+  enhanced_transactionhistory:
+    file: enhanced-transactions/transaction-history.mdx
+    section: Enhanced Transactions API
+    type: Guide
+    auth: API Key Required
+    credits: 100
+    use_case: Get parsed transaction history with filtering by type and source
+
+  # ===== Real-Time Data Streaming =====
+  laserstream:
+    file: laserstream.mdx
+    section: LaserStream gRPC
+    type: Real-time Streaming
+    auth: API Key Required
+    credits: 3 per 0.1 MB
+    latency: <50ms
+    plans: Professional (mainnet), Developer+ (devnet)
+    use_case: Ultra-low latency streaming for HFT/MEV applications
+
+  enhanced_websockets:
+    file: enhanced-websockets.mdx
+    section: Enhanced WebSockets
+    type: Real-time Streaming
+    auth: API Key Required
+    credits: 3 per 0.1 MB
+    plans: Business+
+    use_case: High-performance WebSockets with advanced filtering
+
+  webhooks:
+    file: webhooks.mdx
+    section: Webhooks
+    type: Real-time Notifications
+    auth: API Key Required
+    credits: 1 per event, 100 for management
+    use_case: Receive HTTP POST notifications for blockchain events
+
+  # ===== Priority Fee API =====
+  priority_fee_guide:
+    file: priority-fee-api.mdx
+    section: Priority Fee API
+    type: Guide
+    use_case: Learn how to estimate optimal priority fees for fast transaction confirmation
+
+  priority_fee_estimate:
+    file: api-reference/priority-fee/getpriorityfeeestimate.mdx
+    section: Priority Fee API
+    endpoint: getPriorityFeeEstimate
+    type: API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 1
+    use_case: Get recommended priority fees at six levels (min, low, medium, high, veryHigh, unsafeMax)
+
+  # ===== Sending Transactions =====
+  sending_overview:
+    file: sending-transactions/overview.mdx
+    section: Sending Transactions
+    type: Guide
+    use_case: Learn about transaction sending strategies including staked connections and Helius Sender
+
+  helius_sender:
+    file: sending-transactions/sender.mdx
+    section: Sending Transactions
+    type: Service
+    auth: API Key Required
+    credits: 0
+    latency: Ultra-low
+    use_case: Ultra-low latency transaction submission with dual routing to validators and Jito
+
+  sending_optimization:
+    file: sending-transactions/optimizing-transactions.mdx
+    section: Sending Transactions
+    type: Guide
+    use_case: Optimize transactions for maximum landing rates with compute units and priority fees
+
+  # ===== Key RPC Methods =====
+  rpc_gettransactionsforaddress:
+    file: rpc/gettransactionsforaddress.mdx
+    section: RPC Methods
+    endpoint: getTransactionsForAddress
+    type: RPC (Helius-exclusive)
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 100
+    use_case: Get complete transaction history with associated token accounts included
+
+  # ===== ZK Compression =====
+  zk_compression_intro:
+    file: zk-compression/introduction.mdx
+    section: ZK Compression
+    type: Guide
+    use_case: Reduce on-chain storage costs by 95%+ using zero-knowledge proofs
+
+  zk_getcompressedaccount:
+    file: api-reference/zk-compression/getcompressedaccount.mdx
+    section: ZK Compression
+    endpoint: getCompressedAccount
+    type: ZK Compression API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get compressed account data by address or hash
+
+  zk_getcompressedaccountsbyowner:
+    file: api-reference/zk-compression/getcompressedaccountsbyowner.mdx
+    section: ZK Compression
+    endpoint: getCompressedAccountsByOwner
+    type: ZK Compression API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get all compressed accounts owned by an address
+
+  zk_getcompressedtokenaccountsbyowner:
+    file: api-reference/zk-compression/getcompressedtokenaccountsbyowner.mdx
+    section: ZK Compression
+    endpoint: getCompressedTokenAccountsByOwner
+    type: ZK Compression API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 10
+    use_case: Get compressed SPL token accounts for a wallet
+
+  zk_getvalidityproof:
+    file: api-reference/zk-compression/getvalidityproof.mdx
+    section: ZK Compression
+    endpoint: getValidityProof
+    type: ZK Compression API
+    method: POST
+    url: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY>
+    auth: API Key Required
+    credits: 100
+    use_case: Generate a ZK proof for compressed account operations
+
+  # ===== AirShip =====
+  airship_overview:
+    file: airship/overview.mdx
+    section: AirShip
+    type: Tool
+    use_case: Reduce airdrop costs by 95%+ using ZK compressed token accounts
+
+  airship_getting_started:
+    file: airship/getting-started.mdx
+    section: AirShip
+    type: Guide
+    use_case: Step-by-step guide to running a compressed token airdrop
+
+  # ===== SDKs =====
+  sdks:
+    file: sdks.mdx
+    section: SDKs
+    type: Developer Tools
+    use_case: TypeScript and Rust SDKs for all Helius APIs
+
+  # ===== Billing & Plans =====
+  billing_plans:
+    file: billing/plans.mdx
+    section: Billing & Plans
+    type: Reference
+    use_case: Pricing tiers and plan features from free to enterprise
+
+  billing_credits:
+    file: billing/credits.mdx
+    section: Billing & Plans
+    type: Reference
+    use_case: Credit costs per endpoint and API call pricing
+
+# Structure definition - what goes into llms-full.txt and in what order
+structure:
+  - part: "Getting Started"
+    sections:
+      - name: "Quickstart"
+        description: "Build your first Solana application with Helius"
+        pages:
+          - metadata_key: quickstart
+
+  - part: "Part 1: API Reference"
+    sections:
+      - name: "DAS API - Guides"
+        description: "Learn how to work with Solana NFTs and tokens"
+        pages:
+          - metadata_key: das_guide_getnfts
+          - metadata_key: das_guide_fungible
+          - metadata_key: das_guide_pagination
+
+      - name: "DAS API - Core Methods"
+        description: "Digital Asset Standard API for querying NFTs and tokens"
+        pages:
+          - metadata_key: das_getasset
+          - metadata_key: das_getassetsbyowner
+          - metadata_key: das_getassetsbygroup
+          - metadata_key: das_getassetsbycreator
+          - metadata_key: das_searchassets
+          - metadata_key: das_getassetproof
+          - metadata_key: das_getassetbatch
+          - metadata_key: das_gettokenaccounts
+          - metadata_key: das_getnfteditions
+          - metadata_key: das_getsignaturesforasset
+
+      - name: "Enhanced Transactions API"
+        description: "Parsed transaction data with human-readable descriptions"
+        pages:
+          - metadata_key: enhanced_transactions
+          - metadata_key: enhanced_parsetransactions
+          - metadata_key: enhanced_transactionhistory
+
+      - name: "Priority Fee API"
+        description: "Smart fee estimation for optimal transaction confirmation"
+        pages:
+          - metadata_key: priority_fee_guide
+          - metadata_key: priority_fee_estimate
+
+      - name: "Key RPC Methods"
+        description: "Essential Helius-exclusive RPC methods"
+        pages:
+          - metadata_key: rpc_gettransactionsforaddress
+
+  - part: "Part 2: Transaction Submission"
+    sections:
+      - name: "Sending Transactions"
+        description: "Reliable transaction submission strategies"
+        pages:
+          - metadata_key: sending_overview
+          - metadata_key: helius_sender
+          - metadata_key: sending_optimization
+
+  - part: "Part 3: Real-Time Data Streaming"
+    sections:
+      - name: "Data Streaming Overview"
+        description: "Compare streaming solutions and choose the right approach"
+        pages:
+          - metadata_key: data_streaming_overview
+
+      - name: "LaserStream gRPC"
+        description: "Ultra-low latency streaming with historical replay"
+        pages:
+          - metadata_key: laserstream
+
+      - name: "Enhanced WebSockets"
+        description: "High-performance WebSockets with advanced filtering"
+        pages:
+          - metadata_key: enhanced_websockets
+
+      - name: "Webhooks"
+        description: "Event-driven HTTP notifications"
+        pages:
+          - metadata_key: webhooks
+
+  - part: "Part 4: ZK Compression"
+    sections:
+      - name: "ZK Compression Overview"
+        description: "Reduce storage costs by 95%+ with zero-knowledge proofs"
+        pages:
+          - metadata_key: zk_compression_intro
+
+      - name: "ZK Compression API"
+        description: "Query and manage compressed accounts"
+        pages:
+          - metadata_key: zk_getcompressedaccount
+          - metadata_key: zk_getcompressedaccountsbyowner
+          - metadata_key: zk_getcompressedtokenaccountsbyowner
+          - metadata_key: zk_getvalidityproof
+
+      - name: "AirShip - Compressed Airdrops"
+        description: "Run cost-effective token airdrops with ZK compression"
+        pages:
+          - metadata_key: airship_overview
+          - metadata_key: airship_getting_started
+
+  - part: "Part 5: Developer Tools & Resources"
+    sections:
+      - name: "SDKs"
+        description: "Official TypeScript and Rust SDKs"
+        pages:
+          - metadata_key: sdks
+
+      - name: "Billing & Plans"
+        description: "Pricing, credits, and plan features"
+        pages:
+          - metadata_key: billing_plans
+          - metadata_key: billing_credits
+
+# Quick reference section at the top
+quick_reference:
+  enabled: true
+  faq:
+    - question: "What's the fastest way to get real-time data?"
+      answer: "LaserStream gRPC (<50ms latency) — Professional plan for mainnet"
+
+    - question: "How much does each API call cost?"
+      answer: "Basic RPC: 1-10 credits, DAS: 10 credits, Enhanced Transactions: 100 credits, Webhooks: 1 credit for events, 100 credits for webhook management, LaserStream: 3 credits/0.1MB"
+
+    - question: "How do I get all NFTs owned by a wallet?"
+      answer: "Use getAssetsByOwner with the wallet address - returns NFTs, compressed NFTs, and optionally SPL tokens"
+
+    - question: "What's the difference between LaserStream and Enhanced WebSockets?"
+      answer: "LaserStream offers lower latency (<50ms) via gRPC with historical replay, while Enhanced WebSockets are easier to integrate for general use cases"
+
+    - question: "What priority fee level should I use?"
+      answer: "Use 'medium' for most cases (fast confirmation). Use 'high' or 'veryHigh' for time-sensitive operations like trading or competitive mints. Use 'min' or 'low' for non-urgent transactions to save costs."
+
+    - question: "How much does ZK Compression save?"
+      answer: "ZK Compression reduces storage costs by 95%+ compared to regular Solana accounts. For example, creating 1M compressed accounts costs ~5 SOL vs ~2,000 SOL for regular accounts."
+
+    - question: "Which Helius plan do I need?"
+      answer: "Free tier (1M credits) is great for testing. Developer ($49/mo, 10M credits) suits most production apps. Business ($499/mo, 100M credits) includes Enhanced WebSockets. Professional ($999/mo, 200M credits) adds LaserStream mainnet access."
