@@ -41,14 +41,17 @@ We offer multiple streaming options to match your app's specific needs, from sim
 
 [Shred Delivery](/shred-delivery) is a specialized, ultra-low latency feed of raw Solana shreds delivered via UDP.
 
-**Key Features:**
-- **Earliest Access**: Raw shreds delivered as they're produced by the network
-- **Unprocessed Data**: Raw format allows for custom processing tailored to your trading strategies  
-- **Validator Advantage**: Helius is a [top validator](https://www.helius.dev/validator) by stake and receives shreds faster than validators with less stake and non-staked RPC nodes
-- **White Glove Provisioning**: Managed access with dedicated engineering support
-- **Beta Access Only**: Currently limited to qualified teams and HFTs
+#### Key Features
 
-**Best For:** High-frequency trading desks, arbitrage traders, liquidation systems, and other latency-critical strategies where milliseconds determine profitability
+- Earliest Access: Raw shreds delivered as they're produced by the network
+- Unprocessed Data: Raw format allows for custom processing tailored to your trading strategies
+- Validator Advantage: Helius is a [top validator](https://www.helius.dev/validator) by stake and receives shreds faster than validators with less stake and non-staked RPC nodes
+- White Glove Provisioning: Managed access with dedicated engineering support
+- Beta Access Only: Currently limited to qualified teams and HFTs
+
+#### Best For
+
+High-frequency trading desks, arbitrage traders, liquidation systems, and other latency-critical strategies where milliseconds determine profitability
 
 <Card title="Preprocessed Transactions (Beta)" icon="rocket" href="/laserstream/preprocessed-transactions">
   Receive decoded shreds delivered via LaserStream
@@ -58,50 +61,62 @@ We offer multiple streaming options to match your app's specific needs, from sim
 
 LaserStream provides ultra low-latency data streaming via gRPC, and includes advanced features such as historical replay, automatic reconnects, and multi-node reliability.
 
-**Key Features:**
-- **Turnkey**: Get faster gRPC streams without the headaches of managing hardware or upgrades
-- **24-Hour Historical Replay**: Automatically backfill up to 24 hours of missed data
-- **Auto-Reconnection**: Built-in connection management with intelligent retry logic
-- **Global Endpoints**: Available in [9 regions](/laserstream#mainnet-endpoints) worldwide for optimal latency
-- **Drop-in Replacement**: Compatible with existing Yellowstone gRPC implementations
+#### Key Features
 
-**Best For:** Backend services, high-throughput applications, mission-critical systems requiring guaranteed data delivery
+- Turnkey: Get faster gRPC streams without the headaches of managing hardware or upgrades
+- 24-Hour Historical Replay: Automatically backfill up to 24 hours of missed data
+- Auto-Reconnection: Built-in connection management with intelligent retry logic
+- Global Endpoints: Available in [9 regions](/laserstream#mainnet-endpoints) worldwide for optimal latency
+- Drop-in Replacement: Compatible with existing Yellowstone gRPC implementations
+
+#### Best For
+
+Backend services, high-throughput applications, mission-critical systems requiring guaranteed data delivery
 
 ### Enhanced WebSockets (Business+)
 
 [Enhanced WSS](/enhanced-websockets) are performance-optimized WebSockets [powered by the same infrastructure](https://www.helius.dev/blog/introducing-next-generation-enhanced-websockets) that powers LaserStream. Enhanced WSS include advanced filtering, and account and transaction subscriptions.
 
-**Key Features:**
-- **Faster Response Times**: Optimized for lower latency than standard WebSockets
-- **Enhanced Filtering**: Advanced subscription options for precise data targeting
-- **Account & Transaction Subscriptions**: Monitor specific accounts or transaction patterns
-- **Next-gen Infrastructure**: Powered by the same high-performance streaming backend thats used by LaserStream
+#### Key Features
 
-**Best For:** Real-time frontend apps, moderate-volume backends, custom filtering requirements
+- Faster Response Times: Optimized for lower latency than standard WebSockets
+- Enhanced Filtering: Advanced subscription options for precise data targeting
+- Account & Transaction Subscriptions: Monitor specific accounts or transaction patterns
+- Next-gen Infrastructure: Powered by the same high-performance streaming backend thats used by LaserStream
+
+#### Best For
+
+Real-time frontend apps, moderate-volume backends, custom filtering requirements
 
 ### Standard WebSockets
 
 Standard [Solana WebSocket API](/rpc/websocket) enhanced with Helius infrastructure reliability.
 
-**Key Features:**
-- **Full Compatibility**: Works with any Solana WebSocket client library
-- **Standard Methods**: All supported Solana subscription types (accounts, programs, logs, signatures, slots)
-- **Multiple Networks**: Available on mainnet and devnet
-- **Helius Reliability**: Enhanced uptime and performance over standard RPC nodes
+#### Key Features
 
-**Best For:** Existing applications, standard use cases, broad compatibility requirements
+- Full Compatibility: Works with any Solana WebSocket client library
+- Standard Methods: All supported Solana subscription types (accounts, programs, logs, signatures, slots)
+- Multiple Networks: Available on mainnet and devnet
+- Helius Reliability: Enhanced uptime and performance over standard RPC nodes
+
+#### Best For
+
+Existing applications, standard use cases, broad compatibility requirements
 
 ### Webhooks
 
 Event-driven, server-to-server [webhook](/webhooks) notifications for on-chain activities delivered to your endpoints.
 
-**Key Features:**
-- **Parsed Event Data**: Human-readable transaction data for sales, swaps, and more
-- **Multiple Types**: Enhanced, raw, and Discord webhook options
-- **Transaction Filtering**: Subscribe to specific event types and addresses
-- **Reliable Delivery**: Automatic retries and delivery confirmations
+#### Key Features
 
-**Best For:** Event-driven architectures, notifications, integrations with external services
+- Parsed Event Data: Human-readable transaction data for sales, swaps, and more
+- Multiple Types: Enhanced, raw, and Discord webhook options
+- Transaction Filtering: Subscribe to specific event types and addresses
+- Reliable Delivery: Automatic retries and delivery confirmations
+
+#### Best For
+
+Event-driven architectures, notifications, integrations with external services
 
 ## Getting Started
 

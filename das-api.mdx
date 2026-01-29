@@ -559,13 +559,13 @@ getTokensWithPrices("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
 
 ### Compressed NFTs
 
-State-compressed NFTs (cNFTs) require special handling for operations like retrieving Merkle proofs and transaction history:
+State-compressed NFTs (cNFTs) require special handling for operations like retrieving Merkle proofs and transaction history.
+
+#### Getting Compressed NFT Data
 
 ```typescript
-// Common operations with compressed NFTs
 const url = `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`;
 
-// 1. Get a compressed NFT
 const getCompressedNft = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -577,12 +577,17 @@ const getCompressedNft = async (id) => {
       params: { id },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
+```
 
-// 2. Get Merkle proof for verification
+#### Retrieving Merkle Proofs
+
+Merkle proofs are required for verifying and performing on-chain operations with compressed NFTs like transfers and burns.
+
+```typescript
 const getProof = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -594,12 +599,15 @@ const getProof = async (id) => {
       params: { id },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
+```
 
-// 3. Get transaction history
+#### Checking Transaction History
+
+```typescript
 const getTransactionHistory = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -608,14 +616,14 @@ const getTransactionHistory = async (id) => {
       jsonrpc: '2.0',
       id: 'my-request-id',
       method: 'getSignaturesForAsset',
-      params: { 
+      params: {
         id,
         page: 1,
         limit: 100
       },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
