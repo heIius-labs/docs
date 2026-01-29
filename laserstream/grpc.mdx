@@ -594,13 +594,21 @@ For other languages or custom implementations, you can use the [Yellowstone gRPC
 
 <Accordion title="Q: I'm experiencing lag or slow performance with my LaserStream connection. What could be causing this?">
   **A:** Performance issues with LaserStream connections are typically caused by:
-  
+
   - **Javascript Client Slowness**: The JavaScript client may lag behind when processing too many messages or consuming too much bandwidth. Consider filtering your subscriptions more narrowly to reduce message volume, switch to the [LaserStream JavaScript SDK](/laserstream/clients), or try using another language.
-  
+
   - **Limited local bandwidth**: Heavy subscriptions can overwhelm clients with limited network bandwidth. Monitor your network usage and consider upgrading your connection or reducing subscription scope.
-  
-  - **Geographic distance**: Running subscriptions against servers that are geographically far away can cause performance issues. TCP packets may get dropped on long routes, and you're limited by the slowest intermediate network path. **Solution**: Choose the LaserStream endpoint closest to your server location from our available regions (see [Endpoints & Regions](#mainnet-endpoints) above).
-  
+
+  - **Geographic distance**: Long network routes increase latency and packet loss. Use the [endpoint closest to your server](#mainnet-endpoints). For high-latency connections, increase your network read buffer sizes (can improve bandwidth by 5x+):
+    ```bash
+    sudo sysctl -w net.core.rmem_max=67108864 net.ipv4.tcp_rmem="4096 87380 67108864"
+    ```
+    To persist across reboots, add to `/etc/sysctl.conf`:
+    ```bash
+    net.core.rmem_max=67108864
+    net.ipv4.tcp_rmem=4096 87380 67108864
+    ```
+
   - **Client-side processing bottlenecks**: Ensure your message processing logic is optimized and doesn't block the main thread for extended periods.
 
 
@@ -626,5 +634,5 @@ The output returns the max network capacity between your server and the Laserstr
 </Accordion>
 
 <Accordion title="Q: Does LaserStream support consumer groups?">
-  **A:** We don’t implement consumer groups. Instead, LaserStream delivers the same outcomes teams want: resume, replay, and multi-node reliability without a coordination layer (and the latency/overhead that comes with it). We believe consumer groups are not needed for most workloads and they add latency and operational overhead. As an example a single LaserStream gRPC connection can emit up to 10× Solana’s transaction + account data, and most clients subscribe to a small, filtered slice. Using consumer groups in this case burns performance headroom and introduces another point of failure.
+  **A:** We don't implement consumer groups. Instead, LaserStream delivers the same outcomes teams want: resume, replay, and multi-node reliability without a coordination layer (and the latency/overhead that comes with it). We believe consumer groups are not needed for most workloads and they add latency and operational overhead. As an example a single LaserStream gRPC connection can emit up to 10× Solana's transaction + account data, and most clients subscribe to a small, filtered slice. Using consumer groups in this case burns performance headroom and introduces another point of failure.
 </Accordion>
