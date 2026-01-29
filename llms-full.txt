@@ -141,7 +141,7 @@ A: Sign up free at https://dashboard.helius.dev
 A: 1M credits/month, 10 RPC req/s, 2 DAS req/s
 
 **Q: How much does each API call cost?**
-A: Basic RPC: 1-10 credits, DAS/Enhanced: 100 credits, Webhooks/WebSockets: 0 credits
+A: Basic RPC: 1-10 credits, getTransactionsForAddress: 100 credits, DAS: 10 credits, Enhanced Transactions: 100 credits, Webhooks: 1 credit for events, 100 credits for webhook management, LaserStream: 3 credits/0.1MB, Enhanced WebSockets: 3 credits/0.1MB, Standard WebSockets: 0 credits, ZK Compression RPC: 10 credits and getValidityProofs 100 credits
 
 **Q: What plan do I need for LaserStream mainnet?**
 A: Professional ($999/month)
@@ -834,7 +834,7 @@ A: Every 10-20 seconds for normal operations. For MEV/HFT, refresh every slot.
 <!-- METHOD: POST -->
 <!-- URL: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY> -->
 <!-- AUTH: API Key Required -->
-<!-- CREDITS: 100 -->
+<!-- CREDITS: 10 -->
 <!-- USE_CASE: Get all NFTs and tokens owned by a wallet -->
 ### getAssetsByOwner
 
@@ -965,7 +965,7 @@ A: Use `getAssetsByGroup` instead with the collection address.
 Q: Why are some images not loading?
 A: Check the `content.links.image` field. Some NFTs use IPFS which may be slow. The `content.files` array has CDN URLs.
 
-**Credit Cost:** 100 credits per request
+**Credit Cost:** 10 credits per request
 
 **Docs:** https://www.helius.dev/docs/api-reference/das/getassetsbyowner
 
@@ -976,7 +976,7 @@ A: Check the `content.links.image` field. Some NFTs use IPFS which may be slow. 
 <!-- METHOD: POST -->
 <!-- URL: https://mainnet.helius-rpc.com/?api-key=<YOUR_KEY> -->
 <!-- AUTH: API Key Required -->
-<!-- CREDITS: 100 -->
+<!-- CREDITS: 10 -->
 <!-- USE_CASE: Search and filter digital assets -->
 ### searchAssets
 
@@ -1100,7 +1100,7 @@ A: searchAssets doesn't include listing data. Use marketplace-specific APIs or t
 Q: Why are results inconsistent?
 A: DAS updates every 2-3 seconds. For real-time data, combine with Webhooks.
 
-**Credit Cost:** 100 credits per request
+**Credit Cost:** 10 credits per request
 
 **Docs:** https://www.helius.dev/docs/api-reference/das/searchassets
 
@@ -1151,7 +1151,9 @@ A: DAS updates every 2-3 seconds. For real-time data, combine with Webhooks.
 - Standard `getSignaturesForAddress` doesn't work for cNFTs
 - Docs: https://www.helius.dev/docs/api-reference/das/getsignaturesforasset
 
-Full DAS API reference: https://www.helius.dev/docs/api-reference/das
+**Docs:**
+- DAS API Overview: https://www.helius.dev/docs/das-api
+- DAS API Reference: https://www.helius.dev/docs/api-reference/das
 
 ---
 
@@ -1395,14 +1397,16 @@ A: Enhanced Transactions parses the raw instruction data into human-readable act
 
 **Credit Cost:** 100 credits per request (up to 100 transactions)
 
-**Docs:** https://www.helius.dev/docs/api-reference/enhanced-transactions-api
+**Docs:**
+- Enhanced Transactions Overview: https://www.helius.dev/docs/enhanced-transactions/overview
+- Enhanced Transactions API Reference: https://www.helius.dev/docs/api-reference/enhanced-transactions/overview
 
 ---
 
 <!-- SECTION: Webhooks -->
 <!-- TYPE: Real-time Notifications -->
 <!-- AUTH: API Key Required -->
-<!-- CREDITS: 0 (included in plan) -->
+<!-- CREDITS: 1 per event, 100 for management -->
 <!-- USE_CASE: Receive HTTP POST notifications for blockchain events -->
 ## Webhooks
 
@@ -1611,9 +1615,13 @@ A: Use ngrok or similar tools to expose localhost. Update webhook URL to the ngr
 - Max 50 webhooks per account
 - Max 100,000 addresses per webhook
 
-**Credit Cost:** Webhooks are included in all plans at no additional cost
+**Credit Cost:**
+- Webhook events: 1 credit per event delivered
+- Webhook management: 100 credits per API request (create, edit, delete)
 
-**Docs:** https://www.helius.dev/docs/webhooks-and-websockets/webhooks
+**Docs:**
+- Webhooks Guide: https://www.helius.dev/docs/webhooks
+- Webhooks API Reference: https://www.helius.dev/docs/api-reference/webhooks
 
 ---
 
@@ -1643,7 +1651,16 @@ WebSockets provide real-time, bidirectional streaming of blockchain data. Unlike
 | Filtering | Basic | Advanced (by type, accounts, programs) |
 | Latency | ~400ms | ~400ms |
 
-### Standard WebSockets
+---
+
+<!-- SECTION: Standard WebSockets -->
+<!-- TYPE: Real-time Streaming -->
+<!-- URL: wss://mainnet.helius-rpc.com/?api-key=<YOUR_KEY> -->
+<!-- AUTH: API Key Required -->
+<!-- CREDITS: 0 -->
+<!-- PLANS: All plans -->
+<!-- USE_CASE: Standard Solana RPC subscriptions for real-time data -->
+## Standard WebSockets
 
 Available on all plans. Supports standard Solana RPC subscription methods.
 
@@ -1772,7 +1789,14 @@ ws.send(JSON.stringify({
 
 ---
 
-### Enhanced WebSockets
+<!-- SECTION: Enhanced WebSockets -->
+<!-- TYPE: Real-time Streaming -->
+<!-- URL: wss://mainnet.helius-rpc.com/?api-key=<YOUR_KEY> -->
+<!-- AUTH: API Key Required -->
+<!-- CREDITS: 3 per 0.1 MB -->
+<!-- PLANS: Business, Professional -->
+<!-- USE_CASE: Advanced WebSocket subscriptions with transaction filtering and parsing -->
+## Enhanced WebSockets
 
 Enhanced WebSockets provide transaction filtering and automatic parsing. Available on Business and Professional plans.
 
@@ -1980,15 +2004,16 @@ A: `accountInclude`: Transaction involves ANY of these accounts. `accountRequire
 **Credit Cost:** WebSocket subscriptions use 0 credits. Maintaining connections is free.
 
 **Docs:**
-- Standard: https://www.helius.dev/docs/webhooks-and-websockets/websockets
-- Enhanced: https://www.helius.dev/docs/webhooks-and-websockets/enhanced-websockets
+- Standard WebSockets Overview: https://www.helius.dev/docs/rpc/websocket
+- Standard WebSockets API Reference: https://www.helius.dev/docs/api-reference/rpc/websocket-methods
+- Enhanced WebSockets Overview: https://www.helius.dev/docs/enhanced-websockets
 
 ---
 
 <!-- SECTION: LaserStream gRPC -->
 <!-- TYPE: Real-time Streaming -->
 <!-- AUTH: API Key Required -->
-<!-- CREDITS: 0 -->
+<!-- CREDITS: 3 per 0.1 MB -->
 <!-- PLANS: Professional (mainnet), Developer+ (devnet) -->
 <!-- LATENCY: <50ms -->
 <!-- USE_CASE: Ultra-low latency streaming for HFT/MEV applications -->
@@ -2000,7 +2025,7 @@ LaserStream is Helius's managed gRPC streaming service providing ultra-low laten
 
 **Key Features:**
 - **Lowest latency**: <50ms from transaction confirmation to delivery
-- **Historical replay**: Replay up to 7 days of historical data after disconnects
+- **Historical replay**: Replay up to 24 hours (~216,000 slots) of historical data after disconnects
 - **Managed infrastructure**: No node management required
 - **Auto-reconnection**: Automatically resumes streams with backfill
 - **10M+ accounts**: Subscribe to up to 10 million pubkeys per connection
@@ -2016,7 +2041,7 @@ LaserStream is Helius's managed gRPC streaming service providing ultra-low laten
 |---------|------------|-------------------|----------|
 | Latency | <50ms | ~400ms | 200-500ms |
 | Protocol | gRPC | WebSocket | HTTP POST |
-| Historical replay | ✓ 7 days | ✗ | ✗ |
+| Historical replay | ✓ 24 hours (~216k slots) | ✗ | ✗ |
 | Setup complexity | Medium | Low | Low |
 | Use case | HFT, MEV, real-time trading | General real-time apps | Event-driven workflows |
 
@@ -2333,9 +2358,9 @@ A: Up to 10 million pubkeys per connection across all plans.
 - Developer+: 100 concurrent connections on devnet
 - Max 10M pubkeys per connection
 
-**Credit Cost:** LaserStream subscriptions use 0 credits
+**Credit Cost:** 3 credits per 0.1 MB of streamed data (uncompressed)
 
-**Docs:** https://www.helius.dev/docs/webhooks-and-websockets/laserstream
+**Docs:** https://www.helius.dev/docs/laserstream
 
 ---
 
@@ -2745,9 +2770,6 @@ A: Helius retries failed deliveries with exponential backoff for up to 24 hours.
 **Q: Can I receive webhooks for multiple addresses?**
 A: Yes, add up to 100,000 addresses per webhook. Create multiple webhooks if you need more.
 
-**Q: How do I verify webhook authenticity?**
-A: Check the `X-Helius-Signature` header (coming soon). For now, validate the event data against on-chain state.
-
 **Q: What's the webhook latency?**
 A: Typically 200-500ms from transaction confirmation to webhook delivery.
 
@@ -2759,7 +2781,7 @@ A: Typically 200-500ms from transaction confirmation to webhook delivery.
 A: Only if you want historical replay, managed infrastructure, and simpler setup. Dedicated node Yellowstone gives you more control but requires more management.
 
 **Q: How much historical data can I replay?**
-A: Up to 7 days of historical data with LaserStream.
+A: Up to 24 hours (~216,000 slots) of historical data with LaserStream.
 
 **Q: What's the max number of accounts I can subscribe to?**
 A: 10 million pubkeys per connection across all plans.
@@ -2896,11 +2918,11 @@ Different endpoints have different computational costs:
 - Simple queries
 
 **Medium Cost (10-100 credits):**
+- DAS API methods (getAssetsByOwner, searchAssets) - 10 credits
 - getProgramAccounts, getTransaction
 - Complex RPC calls
 
 **High Cost (100 credits):**
-- DAS API methods (getAssetsByOwner, searchAssets)
 - Enhanced Transactions
 - getTransactionsForAddress
 
@@ -2941,6 +2963,8 @@ Full credit costs: https://www.helius.dev/docs/billing/credits
 
 ## Support & Resources
 
+- **Website:** https://www.helius.dev
+- **Contact:** https://www.helius.dev/contact
 - **Documentation:** https://www.helius.dev/docs
 - **API Reference:** https://www.helius.dev/docs/api-reference
 - **Dashboard:** https://dashboard.helius.dev
@@ -2948,5 +2972,4 @@ Full credit costs: https://www.helius.dev/docs/billing/credits
 - **Status Page:** https://helius.statuspage.io
 - **GitHub (Node.js SDK):** https://github.com/helius-labs/helius-sdk
 - **GitHub (Rust SDK):** https://github.com/helius-labs/helius-rust-sdk
-
-For Developer+ plan users: https://dashboard.helius.dev/support
+- **Support:** https://dashboard.helius.dev/support
