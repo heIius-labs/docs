@@ -1,0 +1,55 @@
+---
+title: 'Wallet API'
+sidebarTitle: 'Overview'
+description: 'REST API endpoints for querying Solana wallet data including balances, transaction history, transfers, and identity information.'
+---
+
+<Note>
+**Beta**: The Wallet API is currently in beta. APIs and response formats may change.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="identity" href="/api-reference/wallet-api/identity">
+    Get wallet identity information for known addresses
+  </Card>
+  <Card title="balances" href="/api-reference/wallet-api/balances">
+    Retrieve all token and NFT balances with USD values
+  </Card>
+  <Card title="history" href="/api-reference/wallet-api/history">
+    Fetch transaction history with balance changes
+  </Card>
+  <Card title="transfers" href="/api-reference/wallet-api/transfers">
+    Get all token transfer activity with sender/recipient info
+  </Card>
+  <Card title="funded-by" href="/api-reference/wallet-api/funded-by">
+    Discover the original funding source for a wallet
+  </Card>
+</CardGroup>
+
+## Authentication
+
+All Wallet API requests require authentication via API key:
+
+```bash
+# Query parameter
+GET https://wallet-api.helius.dev/v1/{wallet}/balances?api-key=YOUR_API_KEY
+
+# Header (recommended)
+GET https://wallet-api.helius.dev/v1/{wallet}/balances
+X-Api-Key: YOUR_API_KEY
+```
+
+## Base URL
+
+```
+https://wallet-api.helius.dev
+```
+
+## Quick Reference
+
+- `GET /v1/{wallet}/identity` - Get wallet identity information
+- `POST /v1/identity` - Batch identity lookup (up to 100 addresses)
+- `GET /v1/{wallet}/balances` - Get all token and NFT balances
+- `GET /v1/{wallet}/history` - Get transaction history with balance changes
+- `GET /v1/{wallet}/transfers` - Get all token transfer activity
+- `GET /v1/{wallet}/funded-by` - Find the original funding source
