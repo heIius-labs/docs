@@ -260,7 +260,8 @@ const generateTaxReport = async (address, year) => {
   const transactions = await getAllTransactionHistory(address);
 
   const startDate = new Date(`${year}-01-01`).getTime() / 1000;
-  const endDate = new Date(`${year}-12-31`).getTime() / 1000;
+  // Set to end of December 31st (23:59:59.999) to include all transactions from that day
+  const endDate = new Date(`${year}-12-31T23:59:59.999Z`).getTime() / 1000;
 
   const taxableTransactions = transactions
     .filter(tx => tx.timestamp >= startDate && tx.timestamp <= endDate)
