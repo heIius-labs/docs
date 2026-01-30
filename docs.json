@@ -258,8 +258,7 @@
                       "das/fungible-token-extension",
                       "das/pagination"
                     ]
-                  },
-                  "rpc/managed-backfill"
+                  }
                 ]
               },
               {
@@ -830,8 +829,7 @@
                       "zh/das/fungible-token-extension",
                       "zh/das/pagination"
                     ]
-                  },
-                  "zh/rpc/managed-backfill"
+                  }
                 ]
               },
               {
