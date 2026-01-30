@@ -152,7 +152,7 @@ import { StreamManager } from './stream-manager'; // From quickstart guide
 async function monitorLargeUSDCHolders() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleLargeHolderUpdate
   );
 
@@ -213,7 +213,7 @@ async function monitorProgramAccounts() {
   
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleProgramAccountUpdate
   );
 
@@ -252,7 +252,7 @@ Track when new accounts are created:
 async function monitorNewAccounts() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleNewAccountCreation
   );
 

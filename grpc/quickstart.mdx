@@ -269,7 +269,7 @@ By the end of this guide, you'll have a working gRPC stream that monitors Solana
 
         // Configuration
         const ENDPOINT = "your-grpc-endpoint"; // LaserStream or Dedicated Node endpoint
-        const API_KEY = "your-api-key";
+        const API_KEY = "YOUR_API_KEY";
 
         // USDC Token Mint for example
         const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -355,7 +355,7 @@ By the end of this guide, you'll have a working gRPC stream that monitors Solana
         #[tokio::main]
         async fn main() -> anyhow::Result<()> {
             let endpoint = "your-grpc-endpoint"; // Replace with your endpoint
-            let token = Some("your-api-key".to_string()); // Replace with your API key
+            let token = Some("YOUR_API_KEY".to_string()); // Replace with your API key
             
             let mut client = GeyserGrpcClient::connect(endpoint, token, None).await?;
             
@@ -439,7 +439,7 @@ By the end of this guide, you'll have a working gRPC stream that monitors Solana
 
         func main() {
             endpoint := "your-grpc-endpoint" // Replace with your endpoint
-            apiKey := "your-api-key"         // Replace with your API key
+            apiKey := "YOUR_API_KEY"         // Replace with your API key
             
             client, err := grpc.NewGrpcConnection(context.Background(), endpoint)
             if err != nil {
