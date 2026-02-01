@@ -46,12 +46,13 @@ Get all token balances for a wallet with USD values:
 
       const data = await response.json();
 
-      console.log(`SOL Balance: ${data.sol.balance} SOL ($${data.sol.usdValue})`);
+      const solBalance = data.balances[0]; // SOL is always first when showNative=true
+      console.log(`SOL Balance: ${solBalance.balance} SOL ($${solBalance.usdValue})`);
       console.log(`Total Portfolio Value: $${data.totalUsdValue}`);
-      console.log(`Token Count: ${data.tokens.length}`);
+      console.log(`Token Count: ${data.balances.length}`);
 
       // Display top holdings
-      data.tokens.slice(0, 5).forEach(token => {
+      data.balances.slice(0, 5).forEach(token => {
         console.log(`${token.symbol}: ${token.balance} ($${token.usdValue || 'N/A'})`);
       });
 
@@ -74,12 +75,13 @@ Get all token balances for a wallet with USD values:
 
         data = response.json()
 
-        print(f"SOL Balance: {data['sol']['balance']} SOL (${data['sol']['usdValue']})")
+        sol_balance = data['balances'][0]  # SOL is always first when showNative=true
+        print(f"SOL Balance: {sol_balance['balance']} SOL (${sol_balance['usdValue']})")
         print(f"Total Portfolio Value: ${data['totalUsdValue']}")
-        print(f"Token Count: {len(data['tokens'])}")
+        print(f"Token Count: {len(data['balances'])}")
 
         # Display top holdings
-        for token in data['tokens'][:5]:
+        for token in data['balances'][:5]:
             usd_value = token.get('usdValue', 'N/A')
             print(f"{token['symbol']}: {token['balance']} (${usd_value})")
 
@@ -108,7 +110,7 @@ Get both tokens and NFTs in a single request:
       const response = await fetch(url);
       const data = await response.json();
 
-      console.log(`Tokens: ${data.tokens.length}`);
+      console.log(`Tokens: ${data.balances.length}`);
       console.log(`NFTs: ${data.nfts?.length || 0}`);
 
       // Display NFTs
@@ -191,20 +193,27 @@ Customize the results with query parameters:
 
 ```json
 {
-  "sol": {
-    "balance": 1.5,
-    "usdValue": 217.98
-  },
-  "tokens": [
+  "balances": [
     {
       "mint": "So11111111111111111111111111111111111111112",
       "symbol": "SOL",
-      "name": "Wrapped SOL",
-      "balance": 0.5,
+      "name": "Solana",
+      "balance": 1.5,
       "decimals": 9,
       "pricePerToken": 145.32,
-      "usdValue": 72.66,
+      "usdValue": 217.98,
       "logoUri": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+      "tokenProgram": "spl-token"
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "balance": 1000.5,
+      "decimals": 6,
+      "pricePerToken": 1.0,
+      "usdValue": 1000.5,
+      "logoUri": "https://example.com/usdc-logo.png",
       "tokenProgram": "spl-token"
     }
   ],
@@ -218,7 +227,7 @@ Customize the results with query parameters:
       "compressed": false
     }
   ],
-  "totalUsdValue": 290.64
+  "totalUsdValue": 1218.48
 }
 ```
 
@@ -230,18 +239,15 @@ Display user holdings with USD values:
 
 ```javascript
 const renderPortfolio = async (address) => {
-  const { sol, tokens, totalUsdValue } = await getWalletBalances(address);
+  const { balances, totalUsdValue } = await getWalletBalances(address);
 
   console.log(`Total Portfolio Value: $${totalUsdValue.toLocaleString()}`);
   console.log(`\nTop Holdings:`);
 
-  // Show SOL
-  console.log(`1. SOL: ${sol.balance.toFixed(4)} ($${sol.usdValue.toFixed(2)})`);
-
-  // Show top tokens
-  tokens.slice(0, 9).forEach((token, i) => {
+  // Display top 10 holdings (SOL is first, then other tokens sorted by value)
+  balances.slice(0, 10).forEach((token, i) => {
     if (token.usdValue) {
-      console.log(`${i + 2}. ${token.symbol}: ${token.balance.toFixed(4)} ($${token.usdValue.toFixed(2)})`);
+      console.log(`${i + 1}. ${token.symbol}: ${token.balance.toFixed(4)} ($${token.usdValue.toFixed(2)})`);
     }
   });
 };
@@ -253,9 +259,9 @@ Analyze portfolio diversification:
 
 ```javascript
 const analyzeConcentration = async (address) => {
-  const { tokens, totalUsdValue } = await getWalletBalances(address);
+  const { balances, totalUsdValue } = await getWalletBalances(address);
 
-  const tokensWithValue = tokens.filter(t => t.usdValue);
+  const tokensWithValue = balances.filter(t => t.usdValue);
 
   if (tokensWithValue.length === 0) {
     console.log('No tokens with USD pricing data available');
@@ -281,9 +287,9 @@ Monitor a specific token across multiple wallets:
 
 ```javascript
 const getTokenBalance = async (address, tokenMint) => {
-  const { tokens } = await getWalletBalances(address);
+  const { balances } = await getWalletBalances(address);
 
-  const token = tokens.find(t => t.mint === tokenMint);
+  const token = balances.find(t => t.mint === tokenMint);
 
   if (!token) {
     console.log(`Token not found in wallet`);
@@ -309,28 +315,21 @@ Generate a holdings snapshot:
 
 ```javascript
 const exportHoldingsSnapshot = async (address) => {
-  const { sol, tokens, totalUsdValue } = await getWalletBalances(address);
+  const { balances, totalUsdValue } = await getWalletBalances(address);
 
   const snapshot = {
     date: new Date().toISOString(),
     address,
     totalValueUSD: totalUsdValue,
-    holdings: [
-      {
-        symbol: "SOL",
-        balance: sol.balance,
-        usdValue: sol.usdValue
-      },
-      ...tokens
-        .filter(t => t.usdValue)
-        .map(t => ({
-          symbol: t.symbol,
-          mint: t.mint,
-          balance: t.balance,
-          pricePerToken: t.pricePerToken,
-          usdValue: t.usdValue
-        }))
-    ]
+    holdings: balances
+      .filter(t => t.usdValue)
+      .map(t => ({
+        symbol: t.symbol,
+        mint: t.mint,
+        balance: t.balance,
+        pricePerToken: t.pricePerToken,
+        usdValue: t.usdValue
+      }))
   };
 
   console.log(JSON.stringify(snapshot, null, 2));
@@ -355,7 +354,7 @@ For wallets with many tokens (>1000), use pagination:
 
 ```javascript
 const getAllBalances = async (address) => {
-  let allTokens = [];
+  let allBalances = [];
   let cursor = null;
 
   do {
@@ -366,13 +365,13 @@ const getAllBalances = async (address) => {
     const response = await fetch(url);
     const data = await response.json();
 
-    allTokens = allTokens.concat(data.tokens);
+    allBalances = allBalances.concat(data.balances);
     cursor = data.pagination?.nextCursor;
 
   } while (cursor);
 
-  console.log(`Total tokens: ${allTokens.length}`);
-  return allTokens;
+  console.log(`Total tokens: ${allBalances.length}`);
+  return allBalances;
 };
 ```
 
