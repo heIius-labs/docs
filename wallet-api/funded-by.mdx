@@ -416,7 +416,7 @@ const trackNewWalletSources = async (recentWallets) => {
 
 <AccordionGroup>
   <Accordion title="Handle 404 Responses">
-    Wallets that have never received SOL will return 404. This is expected for newly created but unfunded wallets.
+    Wallets that have never received SOL will return a 404. This is expected for newly created but unfunded wallets.
   </Accordion>
 
   <Accordion title="Combine with Identity API">
@@ -429,10 +429,6 @@ const trackNewWalletSources = async (recentWallets) => {
 
   <Accordion title="Check Age for Context">
     The `timestamp` tells you when the wallet was created. Combine age with funding source for better context.
-  </Accordion>
-
-  <Accordion title="Batch Requests Responsibly">
-    If checking many wallets, implement rate limiting and error handling to avoid overwhelming the API.
   </Accordion>
 </AccordionGroup>
 
