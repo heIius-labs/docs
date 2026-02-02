@@ -71,4 +71,15 @@ logCurrentInflationRate();
 *   **Annualized Rates:** The rates are typically expressed as annualized percentages, even though they apply to the current epoch.
 *   **Dynamic Values:** While the underlying inflation schedule (`getInflationGovernor`) changes infrequently, the calculated `getInflationRate` will vary epoch by epoch as the overall inflation tapers.
 
-This guide explains how to use the `getInflationRate` RPC method to get a snapshot of the current epoch's inflation distribution. 
+This guide explains how to use the `getInflationRate` RPC method to get a snapshot of the current epoch's inflation distribution.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getInflationGovernor" href="/api-reference/rpc/http/getinflationgovernor">
+    Get the underlying inflation parameters
+  </Card>
+  <Card title="getInflationReward" href="/api-reference/rpc/http/getinflationreward">
+    Get inflation rewards for specific addresses
+  </Card>
+</CardGroup> 

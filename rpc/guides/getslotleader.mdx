@@ -117,4 +117,15 @@ getConfirmedSlotLeader();
 *   **Leader Schedule:** The sequence of slot leaders is determined by a leader schedule, which is calculated at the beginning of each epoch. Our guide on [Slots, Blocks, and Epochs](https://www.helius.dev/blog/solana-slots-blocks-and-epochs) provides more details on this process. For a more comprehensive view of upcoming leaders, use `getLeaderSchedule`.
 *   **Node's Perspective:** The returned slot leader is based on the information available to the specific RPC node you are querying. Different nodes might have slightly different views due to network latency.
 
-`getSlotLeader` provides a quick way to identify the validator currently responsible for producing blocks. For a broader view of the leader rotation, consider `getLeaderSchedule`. 
+`getSlotLeader` provides a quick way to identify the validator currently responsible for producing blocks. For a broader view of the leader rotation, consider `getLeaderSchedule`.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getLeaderSchedule" href="/api-reference/rpc/http/getleaderschedule">
+    Get the full leader schedule for an epoch
+  </Card>
+  <Card title="getSlotLeaders" href="/api-reference/rpc/http/getslotleaders">
+    Get leaders for a range of upcoming slots
+  </Card>
+</CardGroup> 

@@ -118,4 +118,15 @@ getBlocksWithLimitAndCommitment(commitStartSlot, commitLimit);
 *   **Block Confirmation:** This method returns *confirmed* blocks. The exact set of blocks can vary slightly depending on the chosen `commitment` level and which node you query, especially for very recent slots.
 *   **Use Case Specificity:** `getBlocksWithLimit` is ideal when you know the starting point and need a fixed number of subsequent blocks. If you need all blocks in a known slot range, `getBlocks` might be more appropriate.
 
-This guide provides a clear overview of how to use the `getBlocksWithLimit` RPC method to list a specific number of confirmed block slots on the Solana network. 
+This guide provides a clear overview of how to use the `getBlocksWithLimit` RPC method to list a specific number of confirmed block slots on the Solana network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getBlocks" href="/api-reference/rpc/http/getblocks">
+    Get all blocks within a slot range
+  </Card>
+  <Card title="getBlock" href="/api-reference/rpc/http/getblock">
+    Get detailed information for a specific block
+  </Card>
+</CardGroup> 

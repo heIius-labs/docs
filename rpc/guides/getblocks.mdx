@@ -161,4 +161,15 @@ getBlocksWithCommitment(commitStartSlot, commitEndSlot);
 *   **Complement to `getBlock`:** `getBlocks` is often used as a first step to identify relevant block slots before using `getBlock` to retrieve the full details of individual blocks within that list.
 *   **Pagination Alternative:** Since `getBlocks` has a range limit, if you need to scan a very large portion of the chain, you'll need to make multiple calls to `getBlocks`, chunking your desired total range into segments of 500,000 slots or less.
 
-This guide provides a clear overview of how to use the `getBlocks` RPC method to list confirmed block slots on the Solana network. 
+This guide provides a clear overview of how to use the `getBlocks` RPC method to list confirmed block slots on the Solana network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getBlock" href="/api-reference/rpc/http/getblock">
+    Get detailed information for a specific block
+  </Card>
+  <Card title="getBlocksWithLimit" href="/api-reference/rpc/http/getblockswithlimit">
+    Get a fixed number of blocks starting from a slot
+  </Card>
+</CardGroup> 

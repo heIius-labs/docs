@@ -192,4 +192,15 @@ fetchParsedTokenAccounts();
 *   **`dataSlice` for Large Accounts:** For very large accounts (e.g., some program state accounts), use `dataSlice` to fetch only the necessary bytes to avoid excessive data transfer.
 *   **Error Handling:** Be prepared to handle `null` entries in the response `value` array, indicating that an account was not found or could not be fetched.
 
-By leveraging `getMultipleAccounts`, you can build more performant and scalable Solana applications. 
+By leveraging `getMultipleAccounts`, you can build more performant and scalable Solana applications.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getAccountInfo" href="/api-reference/rpc/http/getaccountinfo">
+    Fetch detailed information for a single account
+  </Card>
+  <Card title="getProgramAccounts" href="/api-reference/rpc/http/getprogramaccounts">
+    Get all accounts owned by a specific program
+  </Card>
+</CardGroup>

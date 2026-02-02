@@ -144,4 +144,12 @@ getRecentBlockhashAndCheck();
 *   **Alternative for Older Nodes:** For nodes running Solana versions prior to 1.9, use `getFeeCalculatorForBlockhash("<YOUR_BLOCKHASH>")`. If this method returns successfully, the blockhash is valid. If it errors (typically because the blockhash is not found or too old), then the blockhash is invalid.
 *   **Network Confirmation:** Even if `isBlockhashValid` returns `true`, a transaction is only finalized once it reaches the desired commitment level on the network after submission.
 
-This guide provides the necessary details to use the `isBlockhashValid` RPC method effectively when building Solana applications. 
+This guide provides the necessary details to use the `isBlockhashValid` RPC method effectively when building Solana applications.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getLatestBlockhash" href="/api-reference/rpc/http/getlatestblockhash">
+    Get a fresh blockhash for new transactions
+  </Card>
+</CardGroup> 

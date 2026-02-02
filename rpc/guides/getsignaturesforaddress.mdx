@@ -250,4 +250,15 @@ paginateSignatures();
 *   **Transaction Details:** This method only returns signatures and basic information. To get full transaction details, you would use the `getTransaction` method with each signature.
 *   **Token Account Limitation:** This method only returns transactions that directly reference the provided address. It does not include transactions involving token accounts owned by the address. For complete token history including associated token accounts, use [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) with the `tokenAccounts` filter.
 
-By using `getSignaturesForAddress` with its pagination options, you can effectively retrieve and manage transaction histories for any Solana address. 
+By using `getSignaturesForAddress` with its pagination options, you can effectively retrieve and manage transaction histories for any Solana address.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getTransactionsForAddress" href="/rpc/gettransactionsforaddress">
+    Advanced filtering, sorting, and token account history
+  </Card>
+  <Card title="getTransaction" href="/api-reference/rpc/http/gettransaction">
+    Get full transaction details from a signature
+  </Card>
+</CardGroup> 

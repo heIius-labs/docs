@@ -110,4 +110,15 @@ estimateTransactionFee();
 *   **Lamports:** The fee is returned in lamports (1 SOL = 1,000,000,000 lamports).
 *   **Null Value:** A `null` value for the fee can indicate issues with the message (e.g., invalid blockhash, malformed message) or that the node cannot calculate a fee for it at the given commitment level or slot.
 
-This guide provides the necessary steps to utilize the `getFeeForMessage` RPC method for estimating transaction fees on the Solana network. 
+This guide provides the necessary steps to utilize the `getFeeForMessage` RPC method for estimating transaction fees on the Solana network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getLatestBlockhash" href="/api-reference/rpc/http/getlatestblockhash">
+    Get a recent blockhash for constructing messages
+  </Card>
+  <Card title="getRecentPrioritizationFees" href="/api-reference/rpc/http/getrecentprioritizationfees">
+    Estimate priority fees for faster processing
+  </Card>
+</CardGroup> 

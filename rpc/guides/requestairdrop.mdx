@@ -129,4 +129,15 @@ if (myDevnetWallet === 'REPLACE_WITH_YOUR_DEVNET_WALLET_ADDRESS') {
 *   **Amount Limits:** There might be limits on the amount of SOL you can request per airdrop or per time period.
 *   **Confirmation:** After `requestAirdrop` returns a signature, the transaction still needs to be processed and confirmed by the network. You can use `confirmTransaction` (from `@solana/web3.js`) or poll `getSignatureStatuses` to wait for confirmation.
 
-This guide explains how to use `requestAirdrop` to fund your test accounts on Solana's development networks. 
+This guide explains how to use `requestAirdrop` to fund your test accounts on Solana's development networks.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getBalance" href="/api-reference/rpc/http/getbalance">
+    Check the SOL balance after receiving an airdrop
+  </Card>
+  <Card title="getSignatureStatuses" href="/api-reference/rpc/http/getsignaturestatuses">
+    Poll transaction status to confirm the airdrop
+  </Card>
+</CardGroup> 
