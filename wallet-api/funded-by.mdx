@@ -109,10 +109,11 @@ Find out who funded a wallet:
   "funder": "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S",
   "funderName": "Coinbase 2",
   "funderType": "exchange",
+  "mint": "So11111111111111111111111111111111111111112",
+  "symbol": "SOL",
   "amount": 0.05,
   "amountRaw": "50000000",
   "decimals": 9,
-  "symbol": "SOL",
   "date": "2024-01-01T00:00:00.000Z",
   "signature": "5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE",
   "timestamp": 1704067200,
@@ -137,10 +138,11 @@ If a wallet has never received SOL, the API returns a 404:
 - **`funder`**: The address that sent the first SOL transfer to this wallet
 - **`funderName`**: Human-readable name if the funder is a known entity (i.e., exchange, protocol, etc.)
 - **`funderType`**: Category of the funder (e.g., "exchange", "defi-protocol", etc.)
+- **`mint`**: Token mint address (`So11111111111111111111111111111111111111112` for SOL)
+- **`symbol`**: Token symbol (always "SOL" for funding transactions)
 - **`amount`**: Initial SOL amount received (human-readable, e.g., `0.05` SOL)
 - **`amountRaw`**: Raw amount in lamports as a string (e.g., `"50000000"` for 0.05 SOL)
 - **`decimals`**: Number of decimal places for the token (9 for SOL)
-- **`symbol`**: Token symbol (always "SOL" for funding transactions)
 - **`date`**: ISO 8601 formatted date string (e.g., `"2024-01-01T00:00:00.000Z"`)
 - **`signature`**: Transaction signature of the funding transfer
 - **`timestamp`**: Unix timestamp (in seconds) when the wallet was funded
