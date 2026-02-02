@@ -64,4 +64,15 @@ fetchMaxShredInsertSlot();
 *   **Relationship with `maxRetransmitSlot`:** Typically, `maxShredInsertSlot` will be less than or equal to `maxRetransmitSlot`. A node first sees shreds via retransmit and then processes and inserts them.
 *   **Constantly Updating:** As the network produces new blocks and the node processes incoming shreds, this value will continuously increase.
 
-By using `getMaxShredInsertSlot`, you can gain valuable insights into a Solana node's progress in receiving and processing block data, which is essential for monitoring its health and synchronization with the network. 
+By using `getMaxShredInsertSlot`, you can gain valuable insights into a Solana node's progress in receiving and processing block data, which is essential for monitoring its health and synchronization with the network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getSlot" href="/api-reference/rpc/http/getslot">
+    Get the current confirmed slot for finality checks
+  </Card>
+  <Card title="getMaxRetransmitSlot" href="/api-reference/rpc/http/getmaxretransmitslot">
+    Get the highest slot seen from the retransmit stage
+  </Card>
+</CardGroup> 

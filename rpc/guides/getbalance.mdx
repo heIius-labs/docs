@@ -120,4 +120,15 @@ async fn main() -> Result<()> {
 *   **Non-Existent Accounts:** If an account does not exist on-chain (has never been initialized or had SOL), `getBalance` will return `0`. This can be a quick way to check for account existence if you only care about its SOL balance.
 *   **Lamports vs. SOL:** Remember that the balance is returned in lamports. You'll need to divide by `LAMPORTS_PER_SOL` (1,000,000,000) to convert it to SOL.
 *   **Commitment Levels:** The choice of `commitment` can affect how quickly you get the balance and how confirmed that balance is. For most UI display purposes, `confirmed` offers a good balance. For critical financial transactions, `finalized` provides the highest assurance. See [Solana Commitment Levels](https://www.helius.dev/blog/solana-commitment-levels) for detailed information.
-*   **Batching with `getMultipleAccounts`:** While `getBalance` is for a single account, if you need balances for many accounts, using `getMultipleAccounts` and then extracting the lamport balance from each account's info can be more performant than many individual `getBalance` calls. 
+*   **Batching with `getMultipleAccounts`:** While `getBalance` is for a single account, if you need balances for many accounts, using `getMultipleAccounts` and then extracting the lamport balance from each account's info can be more performant than many individual `getBalance` calls.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getAccountInfo" href="/api-reference/rpc/http/getaccountinfo">
+    Get full account details including data, owner, and executable status
+  </Card>
+  <Card title="getMultipleAccounts" href="/api-reference/rpc/http/getmultipleaccounts">
+    Batch fetch multiple accounts in a single request
+  </Card>
+</CardGroup>

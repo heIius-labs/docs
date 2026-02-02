@@ -147,4 +147,15 @@ async fn main() -> Result<()> {
 *   **Rate Limits:** Be mindful of RPC node rate limits, especially when querying a large number of accounts or making frequent requests.
 *   **Cost Management:** `getAccountInfo` is generally a low-cost query, but frequent polling can add up. Optimize your query patterns.
 *   **Use `jsonParsed` Wisely:** While `jsonParsed` can be convenient, it might not support all account types, and its output can change if a program updates its data structures. For critical applications, parsing binary data with a known layout offers more stability.
-*   **Consider `dataSlice`:** If you only need a small portion of an account's data, use `dataSlice` to reduce the amount of data transferred and potentially lower query costs. 
+*   **Consider `dataSlice`:** If you only need a small portion of an account's data, use `dataSlice` to reduce the amount of data transferred and potentially lower query costs.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getMultipleAccounts" href="/api-reference/rpc/http/getmultipleaccounts">
+    Batch fetch multiple accounts in a single request for better performance
+  </Card>
+  <Card title="getBalance" href="/api-reference/rpc/http/getbalance">
+    Get just the SOL balance without full account details
+  </Card>
+</CardGroup>

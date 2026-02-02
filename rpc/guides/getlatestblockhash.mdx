@@ -113,4 +113,15 @@ fetchConfirmedBlockhash();
 *   **Transaction Fees:** Remember to also calculate and include appropriate transaction fees. The blockhash itself does not determine the fee.
 *   **Retry Logic:** If a transaction expires because its `lastValidBlockHeight` is passed, you must re-sign it with a new, more recent blockhash and resubmit.
 
-This guide provides the steps to use `getLatestBlockhash` effectively, a cornerstone for interacting with the Solana network through transactions. 
+This guide provides the steps to use `getLatestBlockhash` effectively, a cornerstone for interacting with the Solana network through transactions.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="simulateTransaction" href="/api-reference/rpc/http/simulatetransaction">
+    Simulate a transaction before sending
+  </Card>
+  <Card title="isBlockhashValid" href="/api-reference/rpc/http/isblockhashvalid">
+    Check if a blockhash is still valid
+  </Card>
+</CardGroup> 

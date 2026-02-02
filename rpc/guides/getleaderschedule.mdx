@@ -132,4 +132,15 @@ fetchValidatorEpochSchedule();
 *   **Relative Slot Indices:** Remember that the slot numbers in the response are relative to the first slot of the *requested* epoch, not absolute slot numbers on the blockchain.
 *   **Large Response:** For a full epoch schedule without an identity filter, the response can be large, listing all validators and their assigned slots.
 
-This guide provides the necessary information to use `getLeaderSchedule` to query block producer assignments for any given epoch on the Solana network. 
+This guide provides the necessary information to use `getLeaderSchedule` to query block producer assignments for any given epoch on the Solana network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getEpochInfo" href="/api-reference/rpc/http/getepochinfo">
+    Get current epoch information including slot boundaries
+  </Card>
+  <Card title="getSlotLeaders" href="/api-reference/rpc/http/getslotleaders">
+    Get leaders for a specific range of slots
+  </Card>
+</CardGroup> 

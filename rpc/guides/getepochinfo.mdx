@@ -109,4 +109,15 @@ getConfirmedEpochInfo();
 *   **`transactionCount` Availability:** The `transactionCount` field might be `null` if the node doesn't have this information readily available or if it's not tracked for the specific commitment level.
 *   **Epoch Length:** The number of `slotsInEpoch` can vary. You can use `getEpochSchedule` to get more details about the epoch schedule.
 
-This guide provides the necessary information to use the `getEpochInfo` RPC method for retrieving details about the current epoch on the Solana network. 
+This guide provides the necessary information to use the `getEpochInfo` RPC method for retrieving details about the current epoch on the Solana network.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getEpochSchedule" href="/api-reference/rpc/http/getepochschedule">
+    Get details about the epoch schedule
+  </Card>
+  <Card title="getSlot" href="/api-reference/rpc/http/getslot">
+    Get the current slot number
+  </Card>
+</CardGroup> 

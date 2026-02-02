@@ -89,4 +89,15 @@ getUpcomingSlotLeaders();
 *   **Accuracy:** The leader schedule is fixed for an epoch, so the returned leaders are generally accurate unless there are exceptional network circumstances or changes to the validator set that might affect subsequent epoch calculations.
 *   **Distinction from `getLeaderSchedule`:** While `getSlotLeaders` gives you a direct list for a range, `getLeaderSchedule` provides the full schedule for an entire epoch, mapping validator identities to all their assigned slots within that epoch. `getSlotLeaders` is more direct if you only need a sequential list for a specific, limited range.
 
-Use `getSlotLeaders` when you need to know the sequence of block producers for a defined upcoming segment of slots. 
+Use `getSlotLeaders` when you need to know the sequence of block producers for a defined upcoming segment of slots.
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getLeaderSchedule" href="/api-reference/rpc/http/getleaderschedule">
+    Get the full leader schedule for an epoch
+  </Card>
+  <Card title="getSlotLeader" href="/api-reference/rpc/http/getslotleader">
+    Get the current slot leader
+  </Card>
+</CardGroup> 
