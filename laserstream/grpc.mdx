@@ -608,6 +608,14 @@ For other languages or custom implementations, you can use the [Yellowstone gRPC
     net.core.rmem_max=67108864
     net.ipv4.tcp_rmem=4096 87380 67108864
     ```
+    Increase the HTTP/2 stream window size to 64MB to prevent flow control bottlenecks:
+    ```rust
+    // Rust (tonic)
+    Channel::from_static("https://laserstream-mainnet-ewr.helius-rpc.com")
+        .initial_stream_window_size(1024 * 1024 * 64)  // 64MB window
+        .connect()
+        .await?;
+    ```
 
   - **Client-side processing bottlenecks**: Ensure your message processing logic is optimized and doesn't block the main thread for extended periods.
 
