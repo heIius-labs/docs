@@ -1,0 +1,411 @@
+---
+url: https://www.helius.dev/docs/enhanced-websockets
+last_updated: 2026-02-02
+---
+
+# Enhanced WebSockets API
+
+Advanced WebSocket subscriptions with transaction filtering and automatic parsing. Business and Professional plans only.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Upgrade to Business or Professional plan
+3. Connect to the Enhanced WebSocket endpoint
+4. Subscribe with advanced filters
+
+Fastest setup:
+```javascript
+const WebSocket = require('ws');
+
+const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [{
+      vote: false,
+      failed: false,
+      accountInclude: ['YOUR_WALLET_ADDRESS']
+    }]
+  }));
+});
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+  if (response.method === 'transactionNotification') {
+    const tx = response.params.result;
+    console.log(`${tx.type}: ${tx.description}`);
+  }
+});
+```
+
+## Use Cases
+- Monitor DEX swaps in real-time (Jupiter, Raydium, Orca)
+- Track NFT sales across marketplaces
+- Build trading bots with parsed transaction data
+- Watch wallet activity with automatic parsing
+- Filter by transaction type (SWAP, NFT_SALE, TRANSFER)
+- Stream Pump.fun AMM data (Guide: /docs/enhanced-websockets/stream-pump-amm-data.md)
+
+## Why Helius Enhanced WebSockets
+- Automatic transaction parsing (same as Enhanced Transactions API)
+- Filter by transaction type, accounts, programs
+- Powered by LaserStream infrastructure
+- ~400ms latency
+- Human-readable transaction descriptions
+
+## Quick Reference
+- Mainnet: wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Devnet: wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Plans: Business, Professional
+- Credits: 3 per 0.1 MB streamed data
+- Latency: ~400ms
+- Guide: https://www.helius.dev/docs/enhanced-websockets.md
+
+## Rate Limits
+
+| Plan | Availability | Concurrent Connections |
+|------|-----------|------------------------|
+| Free | — | — |
+| Developer | — | — |
+| Business | ✓ | 250 |
+| Professional | ✓ | 250 |
+
+## Credits
+- 3 credits per 0.1 MB of streamed data (uncompressed)
+
+## Methods
+
+### transactionSubscribe
+
+Subscribe to transactions with advanced filtering and automatic parsing.
+
+#### Parameters
+- `vote` (optional): Include vote transactions (default: false)
+- `failed` (optional): Include failed transactions (default: false)
+- `accountInclude` (optional): Transactions involving ANY of these accounts
+- `accountExclude` (optional): Exclude transactions with these accounts
+- `accountRequired` (optional): Transactions involving ALL of these accounts
+
+#### Request
+```javascript
+const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [{
+      vote: false,
+      failed: false,
+      accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4']
+    }]
+  }));
+});
+```
+
+#### Notification
+```json
+{
+  "method": "transactionNotification",
+  "params": {
+    "result": {
+      "signature": "5wJb...",
+      "type": "SWAP",
+      "source": "JUPITER",
+      "description": "WALLET_A swapped 1.5 SOL for 225.5 USDC",
+      "fee": 5000,
+      "feePayer": "WALLET_A...",
+      "slot": 123456789,
+      "timestamp": 1704067200,
+      "tokenTransfers": [
+        {
+          "fromUserAccount": "WALLET_A...",
+          "toUserAccount": "POOL...",
+          "tokenAmount": 1500000000,
+          "mint": "So11111111111111111111111111111111111111112"
+        }
+      ],
+      "accountData": [
+        {
+          "account": "WALLET_A...",
+          "nativeBalanceChange": -1500005000,
+          "tokenBalanceChanges": []
+        }
+      ]
+    }
+  }
+}
+```
+
+### accountSubscribe
+
+Subscribe to account updates with enhanced performance.
+
+#### Parameters
+- `account` (required): Account public key
+
+#### Request
+```javascript
+const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'accountSubscribe',
+    params: [{
+      account: 'ACCOUNT_ADDRESS'
+    }]
+  }));
+});
+```
+
+#### Notification
+```json
+{
+  "method": "accountNotification",
+  "params": {
+    "subscription": 12345,
+    "result": {
+      "value": {
+        "lamports": 1000000,
+        "data": "...",
+        "owner": "PROGRAM_ID",
+        "executable": false
+      }
+    }
+  }
+}
+```
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| -32600 | 400 | Invalid request |
+| -32601 | 404 | Method not found |
+| -32602 | 400 | Invalid params |
+| -32603 | 500 | Internal error |
+
+## Common Patterns
+
+### Watch Jupiter Swaps
+```javascript
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'transactionSubscribe',
+  params: [{
+    vote: false,
+    failed: false,
+    accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4']
+  }]
+}));
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+  if (response.method === 'transactionNotification') {
+    const tx = response.params.result;
+    if (tx.type === 'SWAP') {
+      console.log(`Swap: ${tx.description}`);
+      console.log(`Token transfers:`, tx.tokenTransfers);
+    }
+  }
+});
+```
+
+### Watch NFT Sales on Magic Eden
+```javascript
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'transactionSubscribe',
+  params: [{
+    vote: false,
+    failed: false,
+    accountInclude: ['M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K']
+  }]
+}));
+
+ws.on('message', (data) => {
+  const response = JSON.parse(data);
+  if (response.method === 'transactionNotification') {
+    const tx = response.params.result;
+    if (tx.type === 'NFT_SALE') {
+      const sale = tx.events.nft;
+      console.log(`NFT sold: ${sale.nfts[0].mint}`);
+      console.log(`Price: ${sale.amount / 1e9} SOL`);
+    }
+  }
+});
+```
+
+### Watch Wallet Activity
+```javascript
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'transactionSubscribe',
+  params: [{
+    vote: false,
+    failed: false,
+    accountInclude: ['YOUR_WALLET_ADDRESS']
+  }]
+}));
+```
+
+### Watch Multiple Wallets (ANY match)
+```javascript
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'transactionSubscribe',
+  params: [{
+    vote: false,
+    failed: false,
+    accountInclude: ['WALLET_1', 'WALLET_2', 'WALLET_3']
+  }]
+}));
+```
+
+### Watch Transactions Between Specific Accounts (ALL match)
+```javascript
+ws.send(JSON.stringify({
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'transactionSubscribe',
+  params: [{
+    vote: false,
+    failed: false,
+    accountRequired: ['WALLET_A', 'WALLET_B']  // Must involve BOTH
+  }]
+}));
+```
+
+### Connection with Reconnection
+```javascript
+class EnhancedWebSocket {
+  constructor(apiKey) {
+    this.url = `wss://atlas-mainnet.helius-rpc.com/?api-key=${apiKey}`;
+    this.reconnectInterval = 5000;
+    this.pingInterval = 30000;
+    this.connect();
+  }
+
+  connect() {
+    this.ws = new WebSocket(this.url);
+
+    this.ws.on('open', () => {
+      console.log('Connected to Enhanced WebSocket');
+      this.startPing();
+      this.onOpen();
+    });
+
+    this.ws.on('message', (data) => this.onMessage(JSON.parse(data)));
+
+    this.ws.on('close', () => {
+      console.log('Disconnected, reconnecting...');
+      this.stopPing();
+      setTimeout(() => this.connect(), this.reconnectInterval);
+    });
+
+    this.ws.on('error', (err) => console.error('Error:', err));
+  }
+
+  startPing() {
+    this.pingTimer = setInterval(() => {
+      if (this.ws.readyState === WebSocket.OPEN) this.ws.ping();
+    }, this.pingInterval);
+  }
+
+  stopPing() {
+    if (this.pingTimer) clearInterval(this.pingTimer);
+  }
+
+  onOpen() { /* Override */ }
+  onMessage(data) { /* Override */ }
+}
+
+// Usage
+class SwapMonitor extends EnhancedWebSocket {
+  onOpen() {
+    this.ws.send(JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'transactionSubscribe',
+      params: [{
+        accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4']
+      }]
+    }));
+  }
+
+  onMessage(data) {
+    if (data.method === 'transactionNotification') {
+      const tx = data.params.result;
+      console.log(`${tx.type}: ${tx.description}`);
+    }
+  }
+}
+
+const monitor = new SwapMonitor('YOUR_API_KEY');
+```
+
+## Best Practices
+
+1. Use the correct endpoint: Enhanced WebSockets use `atlas-mainnet.helius-rpc.com`, not the standard endpoint
+2. Implement reconnection: WebSockets can disconnect; always auto-reconnect
+3. Send pings every 30-60 seconds: Prevents 10-minute inactivity timeout
+4. Use specific filters: `accountRequired` is stricter than `accountInclude`
+5. Process messages async: Don't block the message handler
+
+## Troubleshooting
+
+Q: My WebSocket keeps disconnecting. Why?
+A: Implement reconnection logic and send pings every 30-60 seconds. The server has a 10-minute inactivity timeout.
+
+Q: I'm receiving too many messages. How do I filter?
+A: Use `accountRequired` instead of `accountInclude` for stricter matching (requires ALL accounts vs ANY).
+
+Q: What's the difference between accountInclude and accountRequired?
+A: `accountInclude`: Transaction involves ANY of these accounts. `accountRequired`: Transaction must involve ALL accounts.
+
+Q: Can I filter by transaction type?
+A: Transaction type filtering is applied after receiving. Filter in your message handler based on `tx.type`.
+
+Q: Why am I not receiving any messages?
+A: Verify you're using the Enhanced endpoint (`atlas-mainnet.helius-rpc.com`) and that your plan supports Enhanced WebSockets.
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+// The SDK handles Enhanced WebSocket connections
+helius.connection.onAccountChange(
+  new PublicKey('ACCOUNT_ADDRESS'),
+  (accountInfo) => {
+    console.log('Account changed:', accountInfo);
+  }
+);
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Related
+- Standard WebSockets: /docs/api-reference/rpc/websocket/llms.txt
+- Webhooks (HTTP push): /docs/api-reference/webhooks/llms.txt
+- LaserStream gRPC: /docs/api-reference/laserstream/grpc/llms.txt
+- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

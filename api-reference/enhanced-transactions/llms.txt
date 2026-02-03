@@ -1,0 +1,379 @@
+---
+url: https://www.helius.dev/docs/api-reference/enhanced-transactions
+last_updated: 2026-02-02
+---
+
+# Enhanced Transactions API
+
+Transform raw Solana transactions into human-readable, structured data with automatic parsing of swaps, NFT sales, token transfers, and DeFi operations.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Choose your endpoint: parse specific signatures or fetch history by address
+3. Make your first request with a transaction signature or wallet address
+4. Receive parsed transaction data with type, description, and structured events
+
+Fastest setup:
+```javascript
+const response = await fetch(
+  'https://api-mainnet.helius-rpc.com/v0/transactions?api-key=YOUR_API_KEY',
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      transactions: ['YOUR_TRANSACTION_SIGNATURE']
+    })
+  }
+);
+const parsed = await response.json();
+console.log(parsed[0].description); // "User swapped 1.5 SOL for 225 USDC on Jupiter"
+```
+
+## Use Cases
+- Wallet transaction history with human-readable activity feeds
+- Portfolio trackers showing swap/transfer/NFT activity
+- NFT marketplace analytics showing sales, listings, bids
+- DeFi dashboards tracking swaps across DEXes
+- Tax reporting tools with categorized transactions
+
+## Why Helius Enhanced Transactions
+- Parses 500+ transaction types automatically (SWAP, NFT_SALE, TRANSFER, etc.)
+- Supports all major Solana programs: Jupiter, Magic Eden, Raydium, Orca, Tensor, Metaplex
+- Human-readable descriptions like "Alice sold NFT #1234 for 50 SOL on Magic Eden"
+- Extracts structured events with amounts, mints, buyers/sellers, and fees
+
+## Quick Reference
+- Base URL: `https://api-mainnet.helius-rpc.com` (mainnet) / `https://api-devnet.helius-rpc.com` (devnet)
+- Auth: API key as query param `?api-key=YOUR_KEY`
+- Rate limits: Standard Helius rate limits apply
+- Max batch size: 100 transactions per request
+
+## Rate Limits
+
+| Plan | Monthly Price | Requests/sec |
+|------|-------|--------------|
+| Free | $0 | 2 req/s |
+| Developer | $49 | 10 req/s |
+| Business | $499 | 50 req/s |
+| Professional | $999 | 100 req/s |
+
+## Credits
+- 100 credits per request (parsed transaction data)
+
+## Endpoints
+
+### Parse Transactions
+
+POST /v0/transactions
+
+#### Parameters
+- `transactions` (required): Array of transaction signatures (max 100)
+- `commitment` (optional): `finalized` | `confirmed` (default: `finalized`)
+
+#### Request
+```javascript
+const response = await fetch(
+  'https://api-mainnet.helius-rpc.com/v0/transactions?api-key=YOUR_API_KEY',
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      transactions: [
+        '4jzQxVTaJ4Fe4Fct9y1aaT9hmVyEjpCqE2bL8JMnuLZbzHZwaL4kZZvNEZ6bEj6fGmiAdCPjmNQHCf8v994PAgDf'
+      ]
+    })
+  }
+);
+const parsed = await response.json();
+```
+
+#### Response (200 OK)
+```json
+[
+  {
+    "description": "User swapped 1.5 SOL for 225.5 USDC on Jupiter",
+    "type": "SWAP",
+    "source": "JUPITER",
+    "fee": 5000,
+    "feePayer": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+    "signature": "4jzQxVTaJ4Fe4Fct9y1aaT9hmVyEjpCqE2bL8JMnuLZbzHZwaL4kZZvNEZ6bEj6fGmiAdCPjmNQHCf8v994PAgDf",
+    "slot": 148277128,
+    "timestamp": 1656442333,
+    "nativeTransfers": [
+      {
+        "fromUserAccount": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+        "toUserAccount": "PoolAddress...",
+        "amount": 1500000000
+      }
+    ],
+    "tokenTransfers": [
+      {
+        "fromUserAccount": "PoolAddress...",
+        "toUserAccount": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+        "fromTokenAccount": "PoolATA...",
+        "toTokenAccount": "UserATA...",
+        "tokenAmount": 225500000,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+    ],
+    "accountData": [
+      {
+        "account": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+        "nativeBalanceChange": -1500005000,
+        "tokenBalanceChanges": [
+          {
+            "userAccount": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+            "tokenAccount": "UserATA...",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "rawTokenAmount": {
+              "tokenAmount": "225500000",
+              "decimals": 6
+            }
+          }
+        ]
+      }
+    ],
+    "instructions": [
+      {
+        "accounts": ["8uX6yiUuH4UjUb1gMGJAdkXorSuKshqsFGDCFShcK88B"],
+        "data": "kdL8HQJrbbvQRGXmoadaja1Qvs",
+        "programId": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+        "innerInstructions": []
+      }
+    ],
+    "events": {
+      "swap": {
+        "nativeInput": {
+          "account": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+          "amount": "1500000000"
+        },
+        "tokenOutputs": [
+          {
+            "userAccount": "8cRrU1NzNpjL3k2BwjW3VixAcX6VFc29KHr4KZg8cs2Y",
+            "tokenAccount": "UserATA...",
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "rawTokenAmount": {
+              "tokenAmount": "225500000",
+              "decimals": 6
+            }
+          }
+        ],
+        "tokenInputs": [],
+        "nativeFees": [],
+        "tokenFees": [],
+        "innerSwaps": []
+      }
+    }
+  }
+]
+```
+
+Guide: /docs/enhanced-transactions/parse-transactions.md
+
+### Get Transactions By Address
+
+GET /v0/addresses/{address}/transactions
+
+#### Parameters
+- `address` (path, required): Wallet address to query
+- `before-signature` (optional): Paginate backwards from this signature
+- `after-signature` (optional): Paginate forwards from this signature
+- `type` (optional): Filter by transaction type (e.g., `SWAP`, `NFT_SALE`, `TRANSFER`)
+- `source` (optional): Filter by source program (e.g., `JUPITER`, `MAGIC_EDEN`)
+- `limit` (optional): Number of transactions (1-100)
+- `commitment` (optional): `finalized` | `confirmed`
+
+#### Request
+```javascript
+const address = '86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY';
+const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${address}/transactions?api-key=YOUR_API_KEY&type=SWAP&limit=10`;
+
+const response = await fetch(url);
+const transactions = await response.json();
+```
+
+#### Response (200 OK)
+```json
+[
+  {
+    "description": "User swapped 100 USDC for 0.67 SOL on Raydium",
+    "type": "SWAP",
+    "source": "RAYDIUM",
+    "fee": 5000,
+    "feePayer": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+    "signature": "abc123...",
+    "slot": 148277200,
+    "timestamp": 1656442500,
+    "nativeTransfers": [],
+    "tokenTransfers": [
+      {
+        "fromUserAccount": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "toUserAccount": "PoolAddress...",
+        "fromTokenAccount": "UserATA...",
+        "toTokenAccount": "PoolATA...",
+        "tokenAmount": 100000000,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      }
+    ],
+    "accountData": [],
+    "instructions": [],
+    "events": {}
+  }
+]
+```
+
+Guide: /docs/enhanced-transactions/transaction-history.md
+
+## Response Examples
+
+### NFT Sale Event
+```json
+{
+  "description": "User sold SolanaPunk #1234 to Buyer for 100 SOL on Magic Eden",
+  "type": "NFT_SALE",
+  "source": "MAGIC_EDEN",
+  "events": {
+    "nft": {
+      "type": "NFT_SALE",
+      "source": "MAGIC_EDEN",
+      "amount": 100000000000,
+      "fee": 2000000000,
+      "buyer": "BuyerAddress...",
+      "seller": "SellerAddress...",
+      "saleType": "INSTANT_SALE",
+      "nfts": [
+        {
+          "mint": "NFTMintAddress...",
+          "tokenStandard": "NonFungible"
+        }
+      ]
+    }
+  }
+}
+```
+
+## Transaction Types
+- `SWAP` - Token swaps on DEXes (Jupiter, Raydium, Orca)
+- `NFT_SALE` - NFT sold on marketplace
+- `NFT_LISTING` - NFT listed for sale
+- `NFT_BID` - Bid placed on NFT
+- `NFT_MINT` - New NFT minted
+- `TRANSFER` - SOL or token transfer
+- `BURN` - Token or NFT burned
+- `UNKNOWN` - Unrecognized transaction type
+
+Full list (500+ types): /docs/webhooks/transaction-types.md
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| 400 | Bad Request | Invalid parameters or malformed request |
+| 401 | Unauthorized | Missing or invalid API key |
+| 429 | Too Many Requests | Rate limit exceeded |
+| 500 | Internal Server Error | Server error |
+
+All errors return:
+```json
+{
+  "error": "<error message>"
+}
+```
+
+## Common Patterns
+
+### Build a Transaction Activity Feed
+```javascript
+async function getActivityFeed(walletAddress, limit = 20) {
+  const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${walletAddress}/transactions?api-key=YOUR_API_KEY&limit=${limit}`;
+  const response = await fetch(url);
+  const transactions = await response.json();
+  
+  return transactions.map(tx => ({
+    action: tx.description,
+    type: tx.type,
+    time: new Date(tx.timestamp * 1000).toLocaleString(),
+    fee: `${tx.fee / 1e9} SOL`
+  }));
+}
+```
+
+### Paginate Through History
+```javascript
+async function getAllTransactions(walletAddress) {
+  let allTxs = [];
+  let lastSignature = null;
+  
+  while (true) {
+    let url = `https://api-mainnet.helius-rpc.com/v0/addresses/${walletAddress}/transactions?api-key=YOUR_API_KEY&limit=100`;
+    if (lastSignature) url += `&before-signature=${lastSignature}`;
+    
+    const response = await fetch(url);
+    const batch = await response.json();
+    
+    if (batch.length === 0) break;
+    
+    allTxs = allTxs.concat(batch);
+    lastSignature = batch[batch.length - 1].signature;
+  }
+  
+  return allTxs;
+}
+```
+
+## Best Practices
+
+1. Batch requests: Parse up to 100 transactions per request to minimize API calls
+2. Use type filters: When you only need swaps or NFT sales, filter server-side with `?type=SWAP`
+3. Handle UNKNOWN types: Some transactions parse as UNKNOWN—raw data is still available in `instructions`
+
+## Troubleshooting
+
+Q: Some transactions show type "UNKNOWN". Why?
+A: These involve programs without parsers yet. Token transfers and native transfers are still extracted.
+
+Q: Can I parse old/historical transactions?
+A: Yes, Enhanced Transactions works with any historical signature. There's no time limit.
+
+Q: Why am I missing transactions in the address history?
+A: Use `getSignaturesForAddress` RPC method first to get complete signature list, then parse with `/v0/transactions`.
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+// Parse transactions
+const parsed = await helius.enhanced.getTransactions(['sig1', 'sig2']);
+
+// Get history by address
+const history = await helius.enhanced.getTransactionsByAddress('walletAddress');
+```
+
+### Rust (helius-rust-sdk)
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY");
+
+// Parse transactions
+let parsed = helius.enhanced().get_transactions(&["sig1", "sig2"]).await?;
+
+// Get history by address  
+let history = helius.enhanced().get_transactions_by_address("wallet").await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Related
+- Webhooks: /docs/api-reference/webhooks/llms.txt
+- Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

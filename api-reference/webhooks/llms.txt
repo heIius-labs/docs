@@ -1,0 +1,407 @@
+---
+url: https://www.helius.dev/docs/api-reference/webhooks
+last_updated: 2026-02-02
+---
+
+# Webhooks API
+
+Real-time HTTP POST notifications for Solana blockchain events.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Create a webhook (see Create Webhook below)
+3. Point it at your HTTPS endpoint
+4. Start receiving events in 200-500ms
+
+Fastest setup:
+```javascript
+const response = await fetch('https://api-mainnet.helius-rpc.com/v0/webhooks?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    webhookURL: 'https://your-server.com/webhook',
+    webhookType: 'enhanced',
+    accountAddresses: ['YOUR_WALLET']
+  })
+});
+```
+
+## Use Cases
+- Monitor wallet activity in real-time
+- Detect token swaps on Jupiter, Raydium, Orca
+- Build trading bots with instant notifications
+- Index program events for your dApp
+- Alert on staking/unstaking activity
+- Track NFT sales and listings across marketplaces
+- Track compressed NFT (cNFT) transfers
+
+## Why Helius Webhooks
+- Enhanced parsing included (no separate API call needed)
+- 1 credit per event (cost-effective at scale)
+- 100,000 addresses per webhook (vs 100-1,000 on competitors)
+- 24-hour retry with exponential backoff
+- Built-in dashboard logging and debugging
+
+## Quick Reference
+- Base URL: https://api-mainnet.helius-rpc.com/v0/webhooks
+- Auth: ?api-key=YOUR_API_KEY
+- Max webhooks: 50 per account (developer, business, and professional plans), 5 per free account
+- Max addresses: 100,000 per webhook
+- Latency: 200-500ms from confirmation
+- Guide: https://www.helius.dev/docs/webhooks.md
+
+## Credits
+
+- 1 credit per event
+- 100 credits per management call (create, edit, delete)
+
+## Rate Limits
+| Plan | Webhooks | Addresses per Webhook |
+|------|----------|----------------------|
+| Free | 5 | 100,000 |
+| Developer | 50 | 100,000 |
+| Business | 50 | 100,000 |
+| Professional | 50 | 100,000 |
+
+## Webhook Types
+- Enhanced: Parsed transactions (recommended)
+- Raw: Unparsed transaction data
+- Discord: Notifications to Discord channels
+
+## Key Features
+- Automatic retries with exponential backoff (24 hours)
+- Multiple webhook types (transactions, NFT events, account updates)
+- Enhanced transaction parsing included
+- Webhook logs and debugging in dashboard
+
+## Endpoints
+
+### Create Webhook
+
+POST /v0/webhooks?api-key=YOUR_API_KEY
+
+#### Parameters
+- `webhookURL` (required): Your HTTPS endpoint to receive notifications
+- `webhookType` (required): "enhanced" | "raw" | "discord" | "enhancedDevnet" | "rawDevnet" | "discordDevnet"
+- `accountAddresses` (optional): Array of addresses to monitor (max 100,000)
+- `transactionTypes` (optional): Array of types to filter (empty = all). See Transaction Types below.
+- `authHeader` (optional): Authorization header value sent with webhook requests
+- `encoding` (optional): Response encoding format
+- `txnStatus` (optional): Filter by transaction status
+
+#### Request
+
+```javascript
+const response = await fetch('https://api-mainnet.helius-rpc.com/v0/webhooks?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    webhookURL: 'https://your-server.com/webhook',
+    webhookType: 'enhanced',
+    accountAddresses: ['ADDRESS_1', 'ADDRESS_2'],
+    transactionTypes: ['SWAP', 'NFT_SALE', 'TRANSFER'],
+    authHeader: 'Bearer your-secret-token'
+  })
+});
+
+const webhook = await response.json();
+```
+
+#### Response (200 OK)
+
+```json
+{
+  "webhookID": "wh_abc123",
+  "wallet": "your-wallet-address",
+  "webhookURL": "https://your-server.com/webhook",
+  "webhookType": "enhanced",
+  "accountAddresses": ["ADDRESS_1", "ADDRESS_2"],
+  "transactionTypes": ["SWAP", "NFT_SALE", "TRANSFER"],
+  "authHeader": "Bearer your-secret-token"
+}
+```
+
+### List Webhooks
+
+GET /v0/webhooks?api-key=YOUR_API_KEY
+
+```javascript
+// List all webhooks
+const webhooks = await fetch(
+  'https://api-mainnet.helius-rpc.com/v0/webhooks?api-key=YOUR_API_KEY'
+).then(r => r.json());
+```
+#### Response
+
+```json
+[
+  { "webhookID": "wh_abc123", "webhookURL": "...", "webhookType": "enhanced", ... },
+  { "webhookID": "wh_def456", "webhookURL": "...", "webhookType": "raw", ... }
+]
+```
+
+### Get Webhook
+
+GET /v0/webhooks/{webhookID}?api-key=YOUR_API_KEY
+
+```javascript
+const webhook = await fetch(
+  `https://api-mainnet.helius-rpc.com/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`
+).then(r => r.json());
+```
+
+Response: Same shape as Create Webhook response.
+
+### Update Webhook
+
+PUT /v0/webhooks/{webhookID}?api-key=YOUR_API_KEY
+
+```javascript
+await fetch(`https://api-mainnet.helius-rpc.com/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`, {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    webhookURL: 'https://new-server.com/webhook',
+    accountAddresses: ['NEW_ADDRESS']
+  })
+});
+```
+
+Response: Returns updated webhook object.
+
+### Delete Webhook
+
+DELETE /v0/webhooks/{webhookID}?api-key=YOUR_API_KEY
+
+```javascript
+await fetch(
+  `https://api-mainnet.helius-rpc.com/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`,
+  { method: 'DELETE' }
+);
+```
+
+Response: 200 OK (no body)
+
+## Webhook Payload (Enhanced)
+
+```json
+[
+  {
+    "description": "WALLET_A swapped 1.5 SOL for 225.5 USDC on Jupiter",
+    "type": "SWAP",
+    "source": "JUPITER",
+    "fee": 5000,
+    "feePayer": "WALLET_A...",
+    "signature": "5wJb...",
+    "slot": 123456789,
+    "timestamp": 1704067200,
+    "tokenTransfers": [
+      {
+        "fromUserAccount": "WALLET_A...",
+        "toUserAccount": "POOL...",
+        "tokenAmount": 1500000000,
+        "mint": "So11111111111111111111111111111111111111112"
+      }
+    ],
+    "accountData": [
+      {
+        "account": "WALLET_A...",
+        "nativeBalanceChange": -1500005000,
+        "tokenBalanceChanges": []
+      }
+    ]
+  }
+]
+```
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| -32602 | 400 | Invalid params |
+| -32001 | 401 | Unauthorized |
+| -32003 | 403 | Forbidden |
+| -32601 | 404 | Method not found |
+| -32005 | 429 | Rate limit exceeded |
+| -32603 | 500 | Internal error |
+| -32002 | 503 | Service unavailable |
+| -32003 | 504 | Gateway timeout |
+
+All errors return:
+```json
+{
+  "jsonrpc": "2.0",
+  "error": { "code": <code>, "message": "<message>" },
+  "id": "1"
+}
+```
+
+## Transaction Types
+
+Common types:
+- TRANSFER — Token or SOL transfer
+- SWAP — DEX swap
+- NFT_SALE — NFT sold
+- NFT_LISTING — NFT listed for sale
+- NFT_MINT — NFT minted
+- NFT_BID — Bid placed on NFT
+- NFT_CANCEL_LISTING — Listing cancelled
+- BURN — Token burned
+- STAKE_TOKEN — Token staked
+- UNSTAKE_TOKEN — Token unstaked
+- COMPRESSED_NFT_MINT — cNFT minted
+- COMPRESSED_NFT_TRANSFER — cNFT transferred
+
+Full list (500+ types): /docs/webhooks/transaction-types.md
+
+## Common Patterns
+
+### Track all activity for a wallet
+
+```javascript
+{
+  webhookURL: 'https://your-server.com/webhook',
+  accountAddresses: ['WALLET_ADDRESS'],
+  transactionTypes: [],  // Empty = all types
+  webhookType: 'enhanced'
+}
+```
+
+### Track NFT sales in a collection
+
+```javascript
+// Note: Use NFT Events webhooks from dashboard for collection tracking
+{
+  webhookURL: 'https://your-server.com/webhook',
+  transactionTypes: ['NFT_SALE'],
+  webhookType: 'enhanced'
+}
+```
+
+### Track swaps on specific DEXes
+
+```javascript
+{
+  webhookURL: 'https://your-server.com/webhook',
+  transactionTypes: ['SWAP'],
+  accountAddresses: ['PROGRAM_ADDRESS'],
+  webhookType: 'enhanced'
+}
+```
+
+### Setting Up a Webhook Listener
+
+```javascript
+// Express.js server
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+app.post('/webhook', (req, res) => {
+  const transactions = req.body;
+
+  transactions.forEach(tx => {
+    console.log(`New ${tx.type}: ${tx.description}`);
+
+    // Process based on type
+    if (tx.type === 'SWAP') {
+      handleSwap(tx);
+    } else if (tx.type === 'NFT_SALE') {
+      handleNFTSale(tx);
+    } else if (tx.type === 'TRANSFER') {
+      handleTransfer(tx);
+    }
+  });
+
+  // Always return 200 to acknowledge receipt
+  res.sendStatus(200);
+});
+
+function handleSwap(tx) {
+  const tokenIn = tx.tokenTransfers[0];
+  const tokenOut = tx.tokenTransfers[1];
+  console.log(`Swap: ${tokenIn.tokenAmount} → ${tokenOut.tokenAmount}`);
+  // Store in database, trigger alerts, update UI, etc.
+}
+
+function handleNFTSale(tx) {
+  const sale = tx.events.nft;
+  console.log(`NFT sold for ${sale.amount / 1e9} SOL on ${tx.source}`);
+  // Update marketplace, notify users, etc.
+}
+
+app.listen(3000, () => {
+  console.log('Webhook listener running on port 3000');
+});
+```
+
+## Best Practices
+
+1. Always return 200: Acknowledge receipt immediately, process async
+2. Idempotency: Use `signature` field to deduplicate
+3. Error handling: If your endpoint fails, Helius retries automatically
+4. Testing: Use webhook logs in dashboard to debug
+5. Security: Validate payload structure and signature field
+
+## Troubleshooting
+
+Q: My webhook isn't receiving events. Why?
+A: Check webhook logs in dashboard. Common issues: wrong URL, firewall blocking Helius, endpoint not returning 200.
+
+Q: Can I filter by specific tokens or NFTs?
+A: Yes, add addresses to `accountAddresses`. For NFT collections, use NFT Events webhook type in the dashboard.
+
+Q: How do I prevent duplicate processing?
+A: Store processed signatures in a database and check before processing.
+
+Q: What happens if my server is down?
+A: Helius retries with exponential backoff for up to 24 hours. Check webhook logs for failed deliveries.
+
+Q: Can I test webhooks locally?
+A: Use ngrok or similar tools to expose localhost. Update webhook URL to the ngrok URL.
+
+All Webhooks FAQs: https://www.helius.dev/docs/faqs/webhooks.md
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+// Create webhook
+const webhook = await helius.createWebhook({
+  webhookURL: 'https://your-server.com/webhook',
+  transactionTypes: ['SWAP', 'NFT_SALE'],
+  accountAddresses: ['ADDRESS_1'],
+  webhookType: 'enhanced'
+});
+
+// Get all webhooks
+const webhooks = await helius.getAllWebhooks();
+
+// Delete webhook
+await helius.deleteWebhook('WEBHOOK_ID');
+```
+
+### Rust (helius-rust-sdk)
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY");
+let webhooks = helius.get_all_webhooks().await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Related
+- WebSockets: /docs/api-reference/rpc/websocket/llms.txt
+- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+
+---
+Full documentation index: /docs/llms.txt
