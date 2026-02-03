@@ -34,9 +34,9 @@ description: "Dedicated Solana nodes optimized for gRPC streaming applications. 
 <Note>
 **Important**: Dedicated nodes have specific limitations and are not suitable as standalone solutions:
 
-- **`sendTransaction` Poor Landing Rates**: While supported, not optimized - most transactions will not land
+- **[`sendTransaction`](/api-reference/rpc/http/sendtransaction) Poor Landing Rates**: While supported, not optimized - most transactions will not land
 - **No Archival Data**: Historical data access is not available
-- **`getProgramAccounts` Performance Risk**: While supported, heavy usage can impact node performance or cause node failure
+- **[`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) Performance Risk**: While supported, heavy usage can impact node performance or cause node failure
 - **No Platform Features**: APIs, webhooks, and staked connections require a shared plan
 
 **Recommendation**: Use dedicated nodes for gRPC streaming in combination with a shared paid plan for comprehensive functionality.

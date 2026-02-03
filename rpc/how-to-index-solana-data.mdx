@@ -69,9 +69,9 @@ The first step to building a Solana index is getting all the historical data tha
 
 There are three main ways to do this:
 
-1. **getTransactionsForAddress** (recommended)  
-2. **getSignaturesForAddress** and **getTransaction**  
-3. **getBlock**
+1. [**getTransactionsForAddress**](/rpc/gettransactionsforaddress) (recommended)
+2. [**getSignaturesForAddress**](/api-reference/rpc/http/getsignaturesforaddress) and [**getTransaction**](/api-reference/rpc/http/gettransaction)
+3. [**getBlock**](/api-reference/rpc/http/getblock)
 
 ### Method 1: getTransactionsForAddress (recommended)
 
@@ -387,6 +387,29 @@ To update an index that stores all token transfers, you would subscribe to [`tra
   ]
 }
 ```
+
+## Related Methods
+
+<CardGroup cols={2}>
+  <Card title="getTransactionsForAddress" href="/api-reference/rpc/http/gettransactionsforaddress">
+    Fetch full transaction history for an address with filtering (recommended)
+  </Card>
+  <Card title="getSignaturesForAddress" href="/api-reference/rpc/http/getsignaturesforaddress">
+    Get transaction signatures for an address
+  </Card>
+  <Card title="getTransaction" href="/api-reference/rpc/http/gettransaction">
+    Retrieve full transaction details by signature
+  </Card>
+  <Card title="getBlock" href="/api-reference/rpc/http/getblock">
+    Fetch all transactions in a specific block
+  </Card>
+  <Card title="getTokenAccountsByOwner" href="/api-reference/rpc/http/gettokenaccountsbyowner">
+    Get all token accounts owned by a wallet
+  </Card>
+  <Card title="getTokenAccountBalance" href="/api-reference/rpc/http/gettokenaccountbalance">
+    Get the token balance for a specific account
+  </Card>
+</CardGroup>
 
 ## Get started
 
