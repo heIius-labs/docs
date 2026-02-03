@@ -78,13 +78,35 @@ Compressed account and token operations.
 | `mintCompressedNft` | Use Metaplex Bubblegum SDK directly | Helius mint API is deprecated |
 | `queryMetadataV1` | `getAsset` or `searchAssets` (DAS API) | Token Metadata API is deprecated |
 
-## Helius provides:
+## Plans
 
-- RPC nodes to read blockchain data and send transactions
-- APIs to query NFTs, tokens, and transaction history
-- Real-time data streaming (gRPC, WebSockets, Webhooks)
-- Transaction submission with ultra low latency and high landing rates
-- Tools to reduce on-chain costs (ZK Compression)
+| Feature | Free | Developer $49/mo | Business $499/mo | Professional $999/mo |
+|---------|------|------------------|------------------|----------------------|
+| Monthly credits | 1M | 10M | 100M | 200M |
+| RPC rate limit | 10 req/s | 50 req/s | 200 req/s | 500 req/s |
+| DAS API | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
+| Enhanced APIs | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
+| WebSockets | ✓ | ✓ | ✓ | ✓ |
+| Enhanced WebSockets | — | — | ✓ | ✓ |
+| LaserStream gRPC | — | Devnet | Devnet | Devnet + Mainnet |
+| Support | Community | Chat | Priority Chat | Slack/Telegram |
+
+### Data Add-ons (Professional only)
+
+- 5TB ($500/mo)
+- 10TB ($900/mo)
+- 25TB ($2,000/mo)
+- 50TB ($2,500/mo)
+- 100TB ($4,500/mo)
+
+Full details: /docs/billing/plans.md
+
+### Enterprise Plans
+
+- Custom rate limits
+- Volume discounts
+- SLA guarantees. 
+- Contact sales: https://form.typeform.com/to/KiacmxpZ
 
 ## Rate Limits
 
@@ -98,8 +120,6 @@ Compressed account and token operations.
 | Professional | $999/mo | 500 req/s | 100 req/s |
 
 ### Special Rate Limits
-
-Some endpoints have separate limits:
 
 | Endpoint | Free | Developer | Business | Professional |
 |----------|------|-----------|----------|--------------|
@@ -115,16 +135,19 @@ Some endpoints have separate limits:
 | LaserStream (Mainnet) | — | — | — | ✓ |
 | LaserStream (Devnet) | — | ✓ | ✓ | ✓ |
 
-Full details: https://www.helius.dev/docs/billing/rate-limits.md
+Full details: /docs/billing/rate-limits.md
 
-## Billing & Credits
+## Credits
 
-All API calls consume credits. Different endpoints cost different amounts based on computational complexity.
+| Credits | Service |
+|---------|---------|
+| 0 | Sender |
+| 1 | Standard RPC calls, getProgramAccountsV2, getTokenAccountsByOwnerV2, simulateBundle, Priority Fee API, sendTransaction (staked connections), Webhook events, getSignatureStatuses (with `searchTransactionHistory: false`) |
+| 3 | LaserStream gRPC (per 0.1 MB), Enhanced WebSockets (per 0.1 MB) |
+| 10 | getProgramAccounts, DAS API (all methods), ZK Compression API, getBlock, getBlocks, getBlocksWithLimit, getBlockTime, getTransaction, getSignaturesForAddress, getInflationReward, getSignatureStatuses (with `searchTransactionHistory: true`) |
+| 100 | Enhanced Transactions API, Webhook management (create/edit/delete), getTransactionsForAddress, getValidityProof |
 
-- Plans & Pricing: https://www.helius.dev/docs/billing/plans.md
-- Credits: https://www.helius.dev/docs/billing/credits.md
-- Autoscaling: https://www.helius.dev/docs/billing/autoscaling.md
-- Pay with Crypto: https://www.helius.dev/docs/billing/pay-with-crypto.md
+Full details: /docs/billing/credits.md
 
 ## Common Use Cases
 
@@ -141,7 +164,7 @@ All API calls consume credits. Different endpoints cost different amounts based 
 | Airdrop tool | AirShip (95% cheaper with ZK compression) |
 | Jupiter/swap integration | Helius RPC + Helius Sender for transaction submission |
 
-## Which API Should I Use?
+## Which API should I use?
 
 | Need | API |
 |------|-----|
@@ -189,13 +212,15 @@ All API calls consume credits. Different endpoints cost different amounts based 
 - Data Streaming quickstart: /docs/data-streaming/quickstart.md
 - Authentication: /docs/api-reference/authentication.md
 - Endpoints: /docs/api-reference/endpoints.md
+- Autoscaling: /docs/billing/autoscaling.md
+- Pay with Crypto: /docs/billing/pay-with-crypto.md
 
 ## SDKs
 Official SDKs that wrap all Helius APIs with type-safe methods and built-in error handling.
 
 - Node.js: https://github.com/helius-labs/helius-sdk
 - Rust: https://github.com/helius-labs/helius-rust-sdk
-- SDK Overview: https://www.helius.dev/docs/sdks.md
+- SDK Overview: /docs/sdks.md
 - Rust SDK Docs: https://docs.rs/helius/latest/helius/
 
 ## Developer Tools
@@ -209,8 +234,5 @@ Official SDKs that wrap all Helius APIs with type-safe methods and built-in erro
 - Status: https://helius.statuspage.io
 - Discord: https://discord.com/invite/6GXdee3gBj
 - Support: https://dashboard.helius.dev/support
-- FAQs: https://www.helius.dev/docs/faqs.md
+- FAQs: /docs/faqs.md
 - Error Codes: https://www.helius.dev/docs/faqs/error-codes.md
-
-## Chinese (中文)
-中文文档: /docs/zh/llms.txt
