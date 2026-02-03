@@ -171,7 +171,7 @@ ws.on('close', function close() {
 </Accordion>
 </AccordionGroup>
 
-### Monitoring new Jupiter DCAs using Transaction Subscribe + [getAsset](/das-api/rpc/getasset)
+### Monitoring new Jupiter DCAs using Transaction Subscribe + [getAsset](/api-reference/das/getasset)
 
 <AccordionGroup>
 <Accordion title="Code Example">
@@ -199,7 +199,7 @@ function decodeOpenDcaV2(base58Data) {
 const TOKEN_META = new Map();   // mint → { symbol, decimals }
 /**
  * Fetch symbol & decimals for a mint once then cache.
- * Uses Helius getAsset DAS method: https://docs.helius.dev/das-api/rpc/getasset
+ * Uses Helius getAsset DAS method: https://docs.helius.dev/api-reference/das/getasset
  */
 async function getMeta(mint) {
   if (TOKEN_META.has(mint)) return TOKEN_META.get(mint);
