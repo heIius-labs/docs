@@ -14,7 +14,8 @@ Standard and Helius-enhanced Solana JSON-RPC methods for querying blockchain sta
 3. Make POST requests with JSON-RPC 2.0 format
 4. Parse the response from the `result` field
 
-### Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
   method: 'POST',
@@ -1102,7 +1103,7 @@ A: RPC rate limits apply to all methods combined. Consider upgrading your plan o
 Q: What's the best practice for getting the latest blockhash?
 A: Use `getLatestBlockhash` with `confirmed` commitment. Always fetch a fresh blockhash before submitting transactions.
 
-All RPC FAQs: https://www.helius.dev/docs/faqs/rpc.md
+All RPC FAQs: /docs/faqs/rpc.md
 
 ## SDKs
 
@@ -1137,8 +1138,8 @@ SDK repos:
 - How to Get Devnet SOL: https://www.helius.dev/docs/rpc/devnet-sol.md
 
 ## Related
-- Standard RPC WebSockets: /docs/api-reference/rpc/websocket/llms.txt
-- Priority Fee API: /docs/api-reference/priority-fee/llms.txt
+- Standard WebSockets: /docs/api-reference/rpc/websocket/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

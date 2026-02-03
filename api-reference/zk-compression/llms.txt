@@ -14,7 +14,8 @@ Overview of all available ZK compression API endpoints for working with compress
 3. Include your method and parameters (e.g. account address, owner, or proof options)
 4. Receive compressed account data, proofs, balances, or signatures
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
   method: 'POST',
@@ -686,6 +687,10 @@ All errors return:
   "id": "1"
 }
 ```
+
+## FAQs
+
+See: /docs/faqs/zk-compression.md
 
 ## Related
 - DAS API: /docs/api-reference/das/llms.txt

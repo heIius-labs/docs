@@ -56,6 +56,10 @@ Always pair with a shared paid plan for sendTransaction, archival data, and plat
 
 For multi-node clusters, contact sales: https://form.typeform.com/to/KiacmxpZ
 
+## FAQs
+
+See: /docs/faqs/dedicated-nodes.md
+
 ## Guides
 
 - Yellowstone gRPC Overview: /docs/grpc.md
@@ -66,8 +70,8 @@ For multi-node clusters, contact sales: https://form.typeform.com/to/KiacmxpZ
 
 ## Related
 
-- LaserStream: /docs/laserstream/grpc/llms.txt
-- Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+- Helius LaserStream: /docs/laserstream/grpc/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

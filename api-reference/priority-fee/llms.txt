@@ -14,7 +14,8 @@ Get recommended priority fees for Solana transactions based on real-time network
 3. Choose a priority level based on your urgency (Medium recommended for most cases)
 4. Apply the returned fee to your transaction's compute budget instruction
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
   method: 'POST',
@@ -247,7 +248,7 @@ A: No. Use program-specific estimates by passing accountKeys for the programs yo
 Q: How often should I refresh the fee estimate?
 A: Every 10-20 seconds for normal operations. For MEV/HFT, refresh every slot.
 
-All Priority Fees FAQs: https://www.helius.dev/docs/faqs/priority-fee.md
+All Priority Fees FAQs: /docs/faqs/priority-fee.md
 
 ## SDKs
 
@@ -290,7 +291,7 @@ SDK repos:
 - Rust: https://github.com/helius-labs/helius-rust-sdk
 
 ## Related
-- Sender: /docs/api-reference/sender/llms.txt
+- Helius Sender: /docs/api-reference/sender/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

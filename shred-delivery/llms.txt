@@ -154,7 +154,7 @@ A: Shreds are pre-commitment—this is raw data before any processing. Transacti
 Q: How do I get access?
 A: Submit a beta access request at https://form.typeform.com/to/aE6sUFRj. The Helius team reviews applications and provisions access based on technical readiness and use case fit.
 
-## Access Request
+## Request Access
 
 Shred Delivery requires beta approval and white glove provisioning:
 

@@ -14,7 +14,8 @@ Real-time HTTP POST notifications for Solana blockchain events.
 3. Point it at your HTTPS endpoint
 4. Start receiving events in 200-500ms
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch('https://api-mainnet.helius-rpc.com/v0/webhooks?api-key=YOUR_API_KEY', {
   method: 'POST',
@@ -362,7 +363,7 @@ A: Helius retries with exponential backoff for up to 24 hours. Check webhook log
 Q: Can I test webhooks locally?
 A: Use ngrok or similar tools to expose localhost. Update webhook URL to the ngrok URL.
 
-All Webhooks FAQs: https://www.helius.dev/docs/faqs/webhooks.md
+All Webhooks FAQs: /docs/faqs/webhooks.md
 
 ## SDKs
 
@@ -401,7 +402,8 @@ SDK repos:
 
 ## Related
 - WebSockets: /docs/api-reference/rpc/websocket/llms.txt
-- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+- Helius Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

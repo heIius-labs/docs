@@ -14,7 +14,8 @@ Ultra-low latency Solana transaction submission with dual routing to both valida
 3. Send to Sender endpoint with `skipPreflight: true` and `maxRetries: 0`
 4. Transaction is routed to both validators and Jito simultaneously
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const TIP_ACCOUNTS = [
   "4ACfpUFoaSD9bfPdeu6DBt89gB6ENTeHBXCAi87NhDEE",
@@ -281,7 +282,7 @@ A: Use HTTPS (`https://sender.helius-rpc.com/fast`) for frontend/browser apps to
 Q: How do I maintain low latency during idle periods?
 A: Use the `/ping` endpoint every 30-60 seconds to keep connections warm.
 
-All Sender FAQs: https://www.helius.dev/docs/faqs/sender.md
+All Sender FAQs: /docs/faqs/sender.md
 
 ## SDKs
 
@@ -324,7 +325,8 @@ SDK repos:
 - Optimization Guide: https://www.helius.dev/docs/sending-transactions/optimizing-transactions.md
 
 ## Related
-- Priority Fee API: /docs/api-reference/priority-fee/llms.txt
+- Helius Priority Fee API: /docs/api-reference/priority-fee/llms.txt
+- RPC API: /docs/api-reference/rpc/http/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

@@ -14,7 +14,8 @@ Advanced WebSocket subscriptions with transaction filtering and automatic parsin
 3. Connect to the Enhanced WebSocket endpoint
 4. Subscribe with advanced filters
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const WebSocket = require('ws');
 
@@ -403,9 +404,8 @@ SDK repos:
 
 ## Related
 - Standard WebSockets: /docs/api-reference/rpc/websocket/llms.txt
-- Webhooks (HTTP push): /docs/api-reference/webhooks/llms.txt
+- Webhooks: /docs/api-reference/webhooks/llms.txt
 - LaserStream gRPC: /docs/api-reference/laserstream/grpc/llms.txt
-- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

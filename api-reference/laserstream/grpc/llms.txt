@@ -14,7 +14,8 @@ Next-generation Solana data streaming with ultra-low latency, historical replay,
 3. Select the endpoint closest to your server location
 4. Connect using the LaserStream SDK or existing Yellowstone gRPC code
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 import { subscribe, CommitmentLevel } from 'helius-laserstream';
 
@@ -274,7 +275,7 @@ A: Check your filters—broad subscriptions consume more data. Consider LaserStr
 Q: Can I use my existing Yellowstone gRPC code?
 A: Yes, LaserStream is a drop-in replacement. Just update your endpoint and API token.
 
-All FAQs: https://www.helius.dev/docs/faqs/laserstream.md
+All LaserStream FAQs: /docs/faqs/laserstream.md
 
 ## SDKs
 

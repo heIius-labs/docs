@@ -14,7 +14,8 @@ Unified interface for all Solana digital assets: NFTs, compressed NFTs, fungible
 3. Include your method and parameters
 4. Receive complete asset data with metadata
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
   method: 'POST',
@@ -586,7 +587,7 @@ A: Set `showFungible: true` in displayOptions. Price data is in `token_info.pric
 Q: Can I search by NFT listing price?
 A: No, DAS doesn't include marketplace listing data. Use marketplace APIs or track via Webhooks.
 
-All DAS API FAQs: https://www.helius.dev/docs/faqs/das-api.md
+All DAS API FAQs: /docs/faqs/das-api.md
 
 ## SDKs
 
@@ -632,9 +633,9 @@ SDK repos:
 - Pagination Guide: https://www.helius.dev/docs/das/pagination.md
 
 ## Related
-- Webhooks (real-time asset events): /docs/api-reference/webhooks/llms.txt
-- Enhanced Transactions (parsed history): /docs/api-reference/enhanced-transactions/llms.txt
-- ZK Compression: /docs/api-reference/zk-compression/llms.txt
+- Webhooks: /docs/api-reference/webhooks/llms.txt
+- Helius Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+- ZK Compression API: /docs/api-reference/zk-compression/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt

@@ -14,7 +14,8 @@ Transform raw Solana transactions into human-readable, structured data with auto
 3. Make your first request with a transaction signature or wallet address
 4. Receive parsed transaction data with type, description, and structured events
 
-Fastest setup:
+### Fastest Setup
+
 ```javascript
 const response = await fetch(
   'https://api-mainnet.helius-rpc.com/v0/transactions?api-key=YOUR_API_KEY',
@@ -46,7 +47,6 @@ console.log(parsed[0].description); // "User swapped 1.5 SOL for 225 USDC on Jup
 ## Quick Reference
 - Base URL: `https://api-mainnet.helius-rpc.com` (mainnet) / `https://api-devnet.helius-rpc.com` (devnet)
 - Auth: API key as query param `?api-key=YOUR_KEY`
-- Rate limits: Standard Helius rate limits apply
 - Max batch size: 100 transactions per request
 
 ## Rate Limits
@@ -338,6 +338,8 @@ A: Yes, Enhanced Transactions works with any historical signature. There's no ti
 
 Q: Why am I missing transactions in the address history?
 A: Use `getSignaturesForAddress` RPC method first to get complete signature list, then parse with `/v0/transactions`.
+
+All Enhanced Transactions FAQs: /docs/faqs/enhanced-transactions.md
 
 ## SDKs
 

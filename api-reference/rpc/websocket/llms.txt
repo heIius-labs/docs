@@ -14,7 +14,7 @@ Standard Solana RPC WebSocket subscriptions for real-time blockchain data.
 3. Send a subscription request
 4. Receive real-time updates
 
-Fastest setup:
+### Fastest Setup
 
 ```javascript
 const WebSocket = require('ws');
@@ -553,12 +553,12 @@ A: Yes, send multiple subscription requests. Track subscription IDs to identify 
 Q: How do I filter programSubscribe results?
 A: Use the `filters` parameter with `dataSize` or `memcmp` conditions.
 
-All WebSockets FAQs: https://www.helius.dev/docs/faqs/websockets.md
+All WebSockets FAQs: /docs/faqs/websockets.md
 
 ## Related
 - RPC: /docs/api-reference/rpc/http/llms.txt
-- Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
-- LaserStream gRPC: /docs/laserstream/grpc/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+- Helius LaserStream gRPC: /docs/laserstream/grpc/llms.txt
 
 ---
 Full documentation index: /docs/llms.txt
