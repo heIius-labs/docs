@@ -1,0 +1,641 @@
+---
+url: https://www.helius.dev/docs/api-reference/das
+last_updated: 2026-02-03
+---
+
+# DAS API
+
+Unified interface for all Solana digital assets: NFTs, compressed NFTs, fungible tokens, and inscriptions.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Send a POST request to the endpoint with JSON-RPC 2.0
+3. Include your method and parameters
+4. Receive complete asset data with metadata
+
+### Fastest Setup
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByOwner',
+    params: {
+      ownerAddress: 'YOUR_WALLET_ADDRESS',
+      page: 1,
+      limit: 100,
+      displayOptions: {
+        showFungible: true,
+        showNativeBalance: true
+      }
+    }
+  })
+});
+
+const { result } = await response.json();
+console.log(result.items);
+```
+
+## Use Cases
+- Build NFT marketplaces and storefronts
+- Create wallet portfolio trackers
+- Fetch all tokens and NFTs for a wallet in one call
+- Search NFTs by collection, creator, or attributes
+- Get merkle proofs for compressed NFT transfers
+- Track NFT transaction history
+- Build token-gated applications
+
+## Why Helius DAS API
+- Unified API for all Solana asset types (NFTs, cNFTs, tokens, inscriptions)
+- Complete metadata including off-chain data (Arweave, IPFS)
+- Token price data for verified tokens
+- Batch queries up to 1,000 assets
+- 2-3 second indexing latency
+- Merkle proof support for compressed NFTs
+
+## Quick Reference
+- Mainnet: https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Devnet: https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Method: POST with JSON-RPC 2.0
+- Pagination: Starts at page 1 (not 0)
+- Max limit: 1,000 per request
+
+## Credits
+
+All DAS methods cost 10 credits per request.
+
+## Rate Limits
+
+| Plan | Price | Requests/sec |
+|------|-------|--------------|
+| Free | $0/mo | 2 req/s |
+| Developer | $49/mo | 10 req/s |
+| Business | $499/mo | 50 req/s |
+| Professional | $999/mo | 100 req/s |
+
+## Endpoints
+
+### getAsset
+
+Get detailed information for a single asset.
+
+#### Parameters
+- `id` (required): Asset mint address
+- `options` (optional): Display options object:
+  - `showUnverifiedCollections`: Include unverified collection grouping (default: false)
+  - `showCollectionMetadata`: Include collection metadata (default: false)
+  - `showFungible`: Include fungible token display (default: false)
+  - `showInscription`: Include inscription details (default: false)
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAsset',
+    params: { id: 'ASSET_MINT_ADDRESS' }
+  })
+});
+```
+
+#### Response (200 OK)
+
+The response body is `{ "jsonrpc": "2.0", "id": "<request-id>", "result": { ... } }`. The `result` object includes `last_indexed_slot` (indexer slot) and `interface` (token standard), plus the asset fields below.
+
+```json
+{
+  "last_indexed_slot": 365749093,
+  "interface": "ProgrammableNFT",
+  "id": "ASSET_MINT_ADDRESS",
+  "content": {
+    "metadata": { "name": "Asset Name", "symbol": "SYM" },
+    "links": { "image": "https://..." }
+  },
+  "ownership": { "owner": "OWNER_ADDRESS" },
+  "compression": { "compressed": false },
+  "royalty": { "percent": 5 },
+  "creators": [{ "address": "...", "verified": true, "share": 100 }]
+}
+```
+
+### getAssetBatch
+
+Get multiple assets (up to 1,000) in a single request.
+
+#### Parameters
+- `ids` (required): Array of asset mint addresses (max 1,000)
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetBatch',
+    params: { ids: ['ASSET_1', 'ASSET_2', 'ASSET_3'] }
+  })
+});
+```
+
+Response: Array of asset objects.
+
+### getAssetsByOwner
+
+Get all digital assets owned by a wallet.
+
+#### Parameters
+- `ownerAddress` (required): Wallet address
+- `page` (optional): Page number, starts at 1
+- `limit` (optional): Results per page, max 1000
+- `displayOptions` (optional):
+  - `showFungible`: Include SPL tokens (default: false)
+  - `showNativeBalance`: Include SOL balance (default: false)
+  - `showCollectionMetadata`: Include collection info (default: false)
+  - `showUnverifiedCollections`: Include unverified collection grouping (default: false)
+  - `showGrandTotal`: Include total count (default: false)
+  - `showInscription`: Include inscription data (default: false)
+  - `showZeroBalance`: Include zero-balance accounts (default: false)
+- `sortBy` (optional): { sortBy: "created" | "updated" | "recent_action" | "none", sortDirection: "asc" | "desc" }
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByOwner',
+    params: {
+      ownerAddress: 'WALLET_ADDRESS',
+      page: 1,
+      limit: 100,
+      displayOptions: {
+        showFungible: true,
+        showNativeBalance: true,
+        showCollectionMetadata: true,
+        showGrandTotal: true
+      }
+    }
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "total": 150,
+  "limit": 100,
+  "page": 1,
+  "items": [
+    {
+      "id": "ASSET_ID",
+      "content": { "metadata": { "name": "...", "symbol": "..." } },
+      "ownership": { "owner": "WALLET_ADDRESS" },
+      "token_info": {
+        "balance": 1000000,
+        "decimals": 6,
+        "price_info": { "price_per_token": 1.0 }
+      }
+    }
+  ]
+}
+```
+
+### getAssetsByGroup
+
+Get all assets in a collection.
+
+#### Parameters
+- `groupKey` (required): "collection"
+- `groupValue` (required): Collection address
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByGroup',
+    params: {
+      groupKey: 'collection',
+      groupValue: 'COLLECTION_ADDRESS',
+      page: 1,
+      limit: 1000
+    }
+  })
+});
+```
+
+Response: Same shape as getAssetsByOwner.
+
+### getAssetsByCreator
+
+Get all assets by a specific creator.
+
+#### Parameters
+- `creatorAddress` (required): Creator wallet address
+- `onlyVerified` (optional): Only return verified creator assets (default: false)
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByCreator',
+    params: {
+      creatorAddress: 'CREATOR_ADDRESS',
+      onlyVerified: true,
+      page: 1,
+      limit: 1000
+    }
+  })
+});
+```
+
+Response: Same shape as getAssetsByOwner.
+
+### getAssetsByAuthority
+
+Get assets by update authority.
+
+#### Parameters
+- `authorityAddress` (required): Authority address
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetsByAuthority',
+    params: {
+      authorityAddress: 'AUTHORITY_ADDRESS',
+      page: 1,
+      limit: 1000
+    }
+  })
+});
+```
+
+Response: Same shape as getAssetsByOwner.
+
+### searchAssets
+
+Search and filter assets with complex criteria.
+
+#### Parameters
+- `page` (optional): Page number
+- `limit` (optional): Results per page, max 1000
+- `ownerAddress` (optional): Filter by owner
+- `creatorAddress` (optional): Filter by creator
+- `creatorVerified` (optional): Only verified creators
+- `grouping` (optional): ["collection", "COLLECTION_ADDRESS"]
+- `burnt` (optional): Include burnt assets
+- `compressed` (optional): Filter by compression status
+- `tokenType` (optional): "fungible" | "nonFungible" | "regularNft" | "compressedNft" | "all"
+- `sortBy` (optional): Sort configuration
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'searchAssets',
+    params: {
+      grouping: ['collection', 'COLLECTION_ADDRESS'],
+      burnt: false,
+      page: 1,
+      limit: 100,
+      sortBy: { sortBy: 'created', sortDirection: 'asc' }
+    }
+  })
+});
+```
+
+Response: Same shape as getAssetsByOwner.
+
+### getAssetProof
+
+Get merkle proof for compressed NFT operations.
+
+#### Parameters
+- `id` (required): Compressed NFT asset ID
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetProof',
+    params: { id: 'CNFT_ASSET_ID' }
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "root": "...",
+  "proof": ["...", "..."],
+  "node_index": 12345,
+  "leaf": "...",
+  "tree_id": "MERKLE_TREE_ADDRESS"
+}
+```
+
+### getAssetProofBatch
+
+Get merkle proofs for multiple compressed NFTs.
+
+#### Parameters
+- `ids` (required): Array of compressed NFT asset IDs
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getAssetProofBatch',
+    params: { ids: ['CNFT_1', 'CNFT_2'] }
+  })
+});
+```
+
+Response: Object with asset IDs as keys and proof objects as values.
+
+### getSignaturesForAsset
+
+Get transaction history for an asset (works with cNFTs).
+
+#### Parameters
+- `id` (required): Asset mint address
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getSignaturesForAsset',
+    params: {
+      id: 'ASSET_ID',
+      page: 1,
+      limit: 100
+    }
+  })
+});
+```
+
+Note: Standard getSignaturesForAddress doesn't work for cNFTs. Use this method instead.
+
+### getNftEditions
+
+Get all editions for a master NFT.
+
+#### Parameters
+- `mint` (required): Master edition mint address
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getNftEditions',
+    params: {
+      mint: 'MASTER_EDITION_MINT',
+      page: 1,
+      limit: 100
+    }
+  })
+});
+```
+
+### getTokenAccounts
+
+Get token accounts for a mint or owner.
+
+#### Parameters
+- `mint` (optional): Token mint address
+- `owner` (optional): Owner wallet address
+- `page` (optional): Page number
+- `limit` (optional): Results per page
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'my-id',
+    method: 'getTokenAccounts',
+    params: {
+      mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      page: 1,
+      limit: 100
+    }
+  })
+});
+```
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| -32602 | 400 | Invalid params |
+| -32001 | 401 | Unauthorized |
+| -32601 | 404 | Method not found |
+| -32005 | 429 | Rate limit exceeded |
+| -32603 | 500 | Internal error |
+
+All errors return:
+```json
+{
+  "jsonrpc": "2.0",
+  "error": { "code": <code>, "message": "<message>" },
+  "id": "1"
+}
+```
+
+## Common Patterns
+
+### Get complete wallet portfolio
+```javascript
+const response = await fetch(url, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 'portfolio',
+    method: 'getAssetsByOwner',
+    params: {
+      ownerAddress: 'WALLET_ADDRESS',
+      page: 1,
+      limit: 1000,
+      displayOptions: {
+        showFungible: true,
+        showNativeBalance: true,
+        showCollectionMetadata: true,
+        showGrandTotal: true
+      }
+    }
+  })
+});
+```
+
+### Paginate through all assets
+```javascript
+let page = 1;
+let allAssets = [];
+let hasMore = true;
+
+while (hasMore) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 'pagination',
+      method: 'getAssetsByOwner',
+      params: {
+        ownerAddress: 'WALLET_ADDRESS',
+        page: page,
+        limit: 1000,
+        displayOptions: { showFungible: true }
+      }
+    })
+  });
+
+  const { result } = await response.json();
+  allAssets.push(...result.items);
+  hasMore = result.items.length === 1000;
+  page++;
+}
+```
+
+### Filter tokens with price data
+```javascript
+const { result } = await response.json();
+const tokensWithPrices = result.items.filter(
+  asset => asset.token_info?.price_info
+);
+```
+
+## Best Practices
+
+- Use batch methods: getAssetBatch is more efficient than multiple getAsset calls
+- Pagination starts at 1: Not 0 like most APIs
+- Enable displayOptions: Only request the data you need
+- Cache responses: Asset metadata doesn't change frequently
+- Use getAssetsByGroup for collections: More efficient than searchAssets for large collections
+
+## Troubleshooting
+
+Q: Why isn't my newly minted NFT showing up?
+A: DAS API updates every 2-3 seconds. Wait and retry. For instant data, use Webhooks.
+
+Q: How do I filter NFTs by traits/attributes?
+A: Fetch assets first, then filter by the `content.metadata.attributes` field client-side.
+
+Q: Why doesn't getSignaturesForAddress work for my cNFT?
+A: Use `getSignaturesForAsset` instead — it's specifically designed for compressed NFTs.
+
+Q: How do I get price data for tokens?
+A: Set `showFungible: true` in displayOptions. Price data is in `token_info.price_info`.
+
+Q: Can I search by NFT listing price?
+A: No, DAS doesn't include marketplace listing data. Use marketplace APIs or track via Webhooks.
+
+All DAS API FAQs: /docs/faqs/das-api.md
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+// Get assets by owner
+const assets = await helius.rpc.getAssetsByOwner({
+  ownerAddress: 'WALLET_ADDRESS',
+  page: 1,
+  limit: 100,
+  displayOptions: { showFungible: true }
+});
+
+// Get single asset
+const asset = await helius.rpc.getAsset({ id: 'ASSET_ID' });
+
+// Search assets
+const results = await helius.rpc.searchAssets({
+  grouping: ['collection', 'COLLECTION_ADDRESS']
+});
+```
+
+### Rust (helius-rust-sdk)
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY");
+let assets = helius.rpc.get_assets_by_owner("WALLET_ADDRESS").await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Guides
+
+- Overview: https://www.helius.dev/docs/api-reference/das.md
+- Fungible Token Guide: https://www.helius.dev/docs/das/fungible-token-extension.md
+- Pagination Guide: https://www.helius.dev/docs/das/pagination.md
+
+## Related
+- Webhooks: /docs/api-reference/webhooks/llms.txt
+- Helius Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+- ZK Compression API: /docs/api-reference/zk-compression/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

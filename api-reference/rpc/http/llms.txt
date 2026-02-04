@@ -1,0 +1,1145 @@
+---
+url: https://www.helius.dev/docs/api-reference/rpc/http-methods
+last_updated: 2026-02-03
+---
+
+# Solana RPC API
+
+Standard and Helius-enhanced Solana JSON-RPC methods for querying blockchain state, submitting transactions, and interacting with accounts, blocks, tokens, and network information.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Use the RPC endpoint: `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+3. Make POST requests with JSON-RPC 2.0 format
+4. Parse the response from the `result` field
+
+### Fastest Setup
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getBalance',
+    params: ['83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri']
+  })
+});
+const { result } = await response.json();
+console.log('Balance:', result.value, 'lamports');
+```
+
+## Use Cases
+- Query account balances and data
+- Submit and track transactions
+- Fetch block and slot information
+- Query token accounts and balances
+- Monitor network health and performance
+
+## Why Helius RPC
+- Global infrastructure with automatic routing to nearest region
+- Staked connections for improved transaction delivery on all paid plans
+- Enhanced methods like `getProgramAccountsV2` and getTokenAccountsByOwnerV2 and getTransactionsForAddress
+- `changedSinceSlot` parameter support for incremental updates
+- cursor-based pagination for improved developer experience
+- SOC 2 certified infrastructure
+
+## Quick Reference
+- Base URL: `https://mainnet.helius-rpc.com/?api-key=YOUR_KEY` (mainnet)
+- Devnet URL: `https://devnet.helius-rpc.com/?api-key=YOUR_KEY`
+- Auth: API key as query param
+- Method: POST with JSON-RPC 2.0
+- Commitment levels: `processed`, `confirmed`, `finalized`
+
+## Rate Limits
+
+| Plan | Price | Monthly Credits | Requests/sec |
+|------|-------|-----------------|--------------|
+| Free | $0/mo | 1,000,000 | 10 req/s |
+| Developer | $49/mo | 10,000,000 | 50 req/s |
+| Business | $499/mo | 100,000,000 | 200 req/s |
+| Professional | $999/mo | 200,000,000 | 500 req/s |
+
+**Special limits for expensive methods:**
+
+| Method | Free | Developer | Business | Professional |
+|--------|------|-----------|----------|--------------|
+| `getProgramAccounts` | 5/s | 25/s | 50/s | 75/s |
+| `sendTransaction` | 1/s | 5/s | 50/s | 100/s |
+
+## Credits Per Method
+
+| Credits | Methods |
+|---------|---------|
+| 1 | getAccountInfo, getBalance, getBlockHeight, getBlockProduction, getBlockCommitment, getClusterNodes, getEpochInfo, getEpochSchedule, getFeeForMessage, getFirstAvailableBlock, getGenesisHash, getHealth, getHighestSnapshotSlot, getIdentity, getInflationGovernor, getInflationRate, getLargestAccounts, getLatestBlockhash, getLeaderSchedule, getMaxRetransmitSlot, getMaxShredInsertSlot, getMinimumBalanceForRentExemption, getMultipleAccounts, getProgramAccountsV2, getRecentPerformanceSamples, getRecentPrioritizationFees, getSlot, getSlotLeader, getSlotLeaders, getStakeActivation, getStakeMinimumDelegation, getSupply, getTokenAccountBalance, getTokenAccountsByDelegate, getTokenAccountsByOwner, getTokenAccountsByOwnerV2, getTokenLargestAccounts, getTokenSupply, getTransactionCount, getVersion, getVoteAccounts, isBlockhashValid, minimumLedgerSlot, requestAirdrop, sendTransaction, simulateTransaction |
+| 1 or 10 | getSignatureStatuses (10 if `searchTransactionHistory: true`) |
+| 10 | getBlock, getBlocks, getBlocksWithLimit, getBlockTime, getInflationReward, getProgramAccounts, getSignaturesForAddress, getTransaction |
+| 100 | getTransactionsForAddress (Developer plan+ only) |
+
+## Helius-enhanced Endpoints
+
+### getTransactionsForAddress
+
+Enhanced transaction history with bidirectional sorting, advanced filtering, and efficient pagination. Overcomes `getSignaturesForAddress` limitations.
+
+#### Parameters
+- `address` (required): Base-58 public key
+- `transactionDetails` (optional): `signatures` (default, limit≤1000) | `full` (limit≤100, includes full tx data)
+- `sortOrder` (optional): `desc` (default, newest first) | `asc` (oldest first)
+- `limit` (optional): Max transactions (1-1000 for signatures, 1-100 for full)
+- `paginationToken` (optional): Token from previous response (`"slot:position"` format)
+- `commitment` (optional): `confirmed` | `finalized` (no `processed` support)
+- `encoding` (optional): `json` | `jsonParsed` | `base64` | `base58` (only for `full`)
+- `maxSupportedTransactionVersion` (optional): Set to `0` for versioned transactions
+- `minContextSlot` (optional): Minimum context slot for the request
+- `filters` (optional): Object with filtering options (see below)
+
+#### Filter Options
+- `filters.slot`: `{ gte, gt, lte, lt }` - Filter by slot range
+- `filters.blockTime`: `{ gte, gt, lte, lt, eq }` - Filter by Unix timestamp
+- `filters.signature`: `{ gte, gt, lte, lt }` - Filter by signature
+- `filters.status`: `succeeded` | `failed` | `any` (default)
+- `filters.tokenAccounts`: `none` (default) | `balanceChanged` (recommended) | `all`
+
+#### Request
+```javascript
+// Get successful transactions in a time range, newest first
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTransactionsForAddress',
+    params: [
+      '83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri',
+      {
+        transactionDetails: 'signatures',
+        sortOrder: 'desc',
+        limit: 100,
+        filters: {
+          status: 'succeeded',
+          blockTime: { gte: 1704067200, lte: 1704153600 },
+          tokenAccounts: 'balanceChanged'
+        }
+      }
+    ]
+  })
+});
+```
+
+#### Response
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "data": [
+      {
+        "signature": "5h6xBEau...",
+        "slot": 1054,
+        "transactionIndex": 42,
+        "err": null,
+        "memo": null,
+        "blockTime": 1641038400,
+        "confirmationStatus": "finalized"
+      }
+    ],
+    "paginationToken": "1055:5"
+  },
+  "id": 1
+}
+```
+
+getTransactionsForAddress Guide: /docs/rpc/gettransactionsforaddress.md
+
+### getProgramAccountsV2
+
+Enhanced `getProgramAccounts` with cursor-based pagination (1-10,000 per request) and incremental updates via `changedSinceSlot`.
+
+#### Parameters
+- `programId` (required): Program public key as base-58 string
+- `encoding` (optional): `base58` | `base64` | `base64+zstd` | `jsonParsed`
+- `filters` (optional): Array of `{ dataSize }` or `{ memcmp: { offset, bytes } }`
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `limit` (optional): 1-10,000 accounts per request
+- `paginationKey` (optional): Cursor from previous response
+- `changedSinceSlot` (optional): Only return accounts modified at or after this slot
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+- `withContext` (optional): Wrap result in RpcResponse object
+- `dataSlice` (optional): { offset, length } — request a slice of account data
+
+#### Request
+```javascript
+let allAccounts = [];
+let paginationKey = null;
+
+do {
+  const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'getProgramAccountsV2',
+      params: [
+        'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
+        {
+          encoding: 'base64',
+          filters: [{ dataSize: 165 }],
+          limit: 5000,
+          ...(paginationKey && { paginationKey })
+        }
+      ]
+    })
+  });
+  const { result } = await response.json();
+  allAccounts.push(...result.accounts);
+  paginationKey = result.paginationKey;
+} while (paginationKey);
+```
+
+#### Response
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "accounts": [
+      {
+        "pubkey": "CxELquR1gPP8wHe33gZ4QxqGB3sZ9RSwsJ2KshVewkFY",
+        "account": {
+          "lamports": 15298080,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "data": ["2R9jLfiAQ9bgdcw6h8s44439", "base64"],
+          "executable": false,
+          "rentEpoch": 28,
+          "space": 165
+        }
+      }
+    ],
+    "paginationKey": "8WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
+  },
+  "id": 1
+}
+```
+
+#### Incremental Updates
+```javascript
+// Only get accounts modified since slot 150000000
+const params = [programId, { encoding: 'base64', limit: 1000, changedSinceSlot: 150000000 }];
+```
+
+**Important**: End of pagination is indicated when `paginationKey` is `null`. Fewer results than `limit` does NOT mean end of pagination (due to filtering).
+
+### getTokenAccountsByOwnerV2
+
+Enhanced `getTokenAccountsByOwner` with cursor-based pagination and `changedSinceSlot` for large portfolios.
+
+#### Parameters
+- `owner` (required): Wallet address as base-58 string
+- `filter` (required): `{ mint: "..." }` OR `{ programId: "..." }`
+- `encoding` (optional): `base58` | `base64` | `base64+zstd` | `jsonParsed`
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `limit` (optional): 1-10,000 accounts per request
+- `paginationKey` (optional): Cursor from previous response
+- `changedSinceSlot` (optional): Only return accounts modified at or after this slot
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+- `dataSlice` (optional): { offset, length } — request a slice of account data
+
+#### Request
+```javascript
+// Get all SPL token accounts for a wallet
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTokenAccountsByOwnerV2',
+    params: [
+      '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM',
+      { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' },
+      { encoding: 'jsonParsed', limit: 1000 }
+    ]
+  })
+});
+```
+
+#### Response
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "apiVersion": "2.0.15", "slot": 341197933 },
+    "value": [
+      {
+        "pubkey": "BGocb4GEpbTFm8UFV2VsDSaBXHELPfAXrvd4vtt8QWrA",
+        "account": {
+          "lamports": 2039280,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "data": {
+            "program": "spl-token",
+            "parsed": {
+              "info": {
+                "mint": "2cHr7QS3xfuSV8wdxo3ztuF4xbiarF6Nrgx3qpx3HzXR",
+                "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+                "tokenAmount": { "amount": "420000000000000", "decimals": 6, "uiAmount": 420000000 }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "paginationKey": "8WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM"
+  },
+  "id": 1
+}
+```
+
+#### Token-2022 Support
+```javascript
+// Query Token-2022 accounts (supports extensions like transfer fees, interest-bearing)
+const params = [
+  walletAddress,
+  { programId: 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb' },
+  { encoding: 'jsonParsed', limit: 1000 }
+];
+```
+
+## Standard Solana RPC Endpoints
+
+### getAccountInfo
+
+POST / (method: `getAccountInfo`)
+
+Retrieves account data including balance, owner, and stored data.
+
+#### Parameters
+- `pubkey` (required): Account public key as base-58 string
+- `encoding` (optional): `base58` | `base64` | `base64+zstd` | `jsonParsed`
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `dataSlice` (optional): `{ offset, length }` — request a slice of account data
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getAccountInfo',
+    params: [
+      '83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri',
+      { encoding: 'base58' }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "apiVersion": "2.0.15", "slot": 341197053 },
+    "value": {
+      "lamports": 88849814690250,
+      "owner": "11111111111111111111111111111111",
+      "data": ["", "base58"],
+      "executable": false,
+      "rentEpoch": 18446744073709552000,
+      "space": 0
+    }
+  },
+  "id": 1
+}
+```
+
+### getMultipleAccounts
+
+POST / (method: `getMultipleAccounts`)
+
+Retrieves information about multiple accounts in a single request.
+
+#### Parameters
+- `pubkeys` (required): Array of account public keys (max 100)
+- `encoding` (optional): `base58` | `base64` | `jsonParsed`
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+- `dataSlice` (optional): `{ offset, length }` — request a slice of account data
+- `changedSinceSlot` (optional): Only return accounts modified at or after this slot
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getMultipleAccounts',
+    params: [
+      ['pubkey1...', 'pubkey2...', 'pubkey3...'],
+      { encoding: 'base64' }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": [
+      { "lamports": 1000000, "owner": "11111111111111111111111111111111", "data": ["", "base64"], "executable": false },
+      { "lamports": 2000000, "owner": "11111111111111111111111111111111", "data": ["", "base64"], "executable": false },
+      null
+    ]
+  },
+  "id": 1
+}
+```
+
+### getBalance
+
+POST / (method: `getBalance`)
+
+Returns the SOL balance in lamports for an account.
+
+#### Parameters
+- `pubkey` (required): Account public key as base-58 string
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getBalance',
+    params: ['83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri']
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": 88849814690250
+  },
+  "id": 1
+}
+```
+
+### getProgramAccounts
+
+POST / (method: `getProgramAccounts`)
+
+Returns all accounts owned by a specific program.
+
+#### Parameters
+- `programId` (required): Program public key as base-58 string
+- `encoding` (optional): `base58` | `base64` | `jsonParsed`
+- `filters` (optional): Array of filter objects (`memcmp`, `dataSize`)
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+- `withContext` (optional): Wrap result in RpcResponse object
+- `dataSlice` (optional): `{ offset, length }` — request a slice of account data
+- `changedSinceSlot` (optional): Only return accounts modified at or after this slot
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getProgramAccounts',
+    params: [
+      'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
+      {
+        encoding: 'jsonParsed',
+        filters: [{ dataSize: 165 }]
+      }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "pubkey": "AccountPubkey1...",
+      "account": {
+        "lamports": 2039280,
+        "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "data": { "parsed": { "info": {}, "type": "account" }, "program": "spl-token" },
+        "executable": false
+      }
+    }
+  ],
+  "id": 1
+}
+```
+
+### getLatestBlockhash
+
+POST / (method: `getLatestBlockhash`)
+
+Returns the latest blockhash and last valid block height for transaction building.
+
+#### Parameters
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot for the request
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getLatestBlockhash',
+    params: [{ commitment: 'confirmed' }]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 2792 },
+    "value": {
+      "blockhash": "EkSnNWid2cvwEVnVx9aBqawnmiCNiDgp3gUdkDPTKN1N",
+      "lastValidBlockHeight": 3090
+    }
+  },
+  "id": 1
+}
+```
+
+### getBlock
+
+POST / (method: `getBlock`)
+
+Returns identity and transaction information about a confirmed block.
+
+#### Parameters
+- `slot` (required): Slot number
+- `encoding` (optional): `json` | `jsonParsed` | `base58` | `base64`
+- `transactionDetails` (optional): `full` | `accounts` | `signatures` | `none`
+- `maxSupportedTransactionVersion` (optional): Set to `0` for versioned transactions
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `rewards` (optional, default true): Whether to include the rewards array
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getBlock',
+    params: [
+      341197053,
+      { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "blockHeight": 312000000,
+    "blockTime": 1704067200,
+    "blockhash": "EkSnNWid2cvwEVnVx9aBqawnmiCNiDgp3gUdkDPTKN1N",
+    "parentSlot": 341197052,
+    "transactions": [...]
+  },
+  "id": 1
+}
+```
+
+### getBlockHeight
+
+POST / (method: `getBlockHeight`)
+
+Returns the current block height of the node.
+
+#### Parameters
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getBlockHeight'
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": 312000000,
+  "id": 1
+}
+```
+
+### sendTransaction
+
+POST / (method: `sendTransaction`)
+
+Submits a signed transaction to the cluster for processing.
+
+#### Parameters
+- `transaction` (required): Signed transaction as base58 or base64 string
+- `encoding` (optional): `base58` | `base64`
+- `skipPreflight` (optional): Skip preflight checks (default: false)
+- `preflightCommitment` (optional): Commitment for preflight simulation
+- `maxRetries` (optional): Maximum retry attempts
+- `minContextSlot` (optional): Minimum slot for transaction processing
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'sendTransaction',
+    params: [
+      'BASE64_ENCODED_SIGNED_TRANSACTION',
+      { encoding: 'base64', skipPreflight: false }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": "2id3YC2jK9G5Wo2phDx4gJVAew8DcY5NAojnVuao8rkxwPYPe8cSwE5GzhEgJA2y8fVjDEo6iR6ykBvDxrTQrtpb",
+  "id": 1
+}
+```
+
+### getTransaction
+
+POST / (method: `getTransaction`)
+
+Returns transaction details for a confirmed transaction.
+
+#### Parameters
+- `signature` (required): Transaction signature as base-58 string
+- `encoding` (optional): `json` | `jsonParsed` | `base58` | `base64`
+- `commitment` (optional): `confirmed` | `finalized`
+- `maxSupportedTransactionVersion` (optional): Set to `0` for versioned transactions
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTransaction',
+    params: [
+      '2id3YC2jK9G5Wo2phDx4gJVAew8DcY5NAojnVuao8rkxwPYPe8cSwE5GzhEgJA2y8fVjDEo6iR6ykBvDxrTQrtpb',
+      { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "slot": 341197053,
+    "blockTime": 1704067200,
+    "meta": {
+      "fee": 5000,
+      "err": null,
+      "preBalances": [100000000, 50000000],
+      "postBalances": [99995000, 50005000],
+      "logMessages": ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success"]
+    },
+    "transaction": { "message": {...}, "signatures": [...] }
+  },
+  "id": 1
+}
+```
+
+### getSignaturesForAddress
+
+POST / (method: `getSignaturesForAddress`)
+
+Returns signatures for confirmed transactions involving an address.
+
+#### Parameters
+- `address` (required): Account address as base-58 string
+- `limit` (optional): Maximum signatures to return (1-1000, default 1000)
+- `before` (optional): Start searching backwards from this signature
+- `until` (optional): Search until this signature
+- `commitment` (optional): `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getSignaturesForAddress',
+    params: [
+      '83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri',
+      { limit: 10 }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "signature": "5wJb...",
+      "slot": 341197053,
+      "blockTime": 1704067200,
+      "err": null,
+      "memo": null,
+      "confirmationStatus": "finalized"
+    }
+  ],
+  "id": 1
+}
+```
+
+### getSignatureStatuses
+
+POST / (method: `getSignatureStatuses`)
+
+Returns the statuses of a list of transaction signatures.
+
+#### Parameters
+- `signatures` (required): Array of transaction signatures (max 256)
+- `searchTransactionHistory` (optional): Search full ledger history
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getSignatureStatuses',
+    params: [
+      ['5wJb...', '3xRt...'],
+      { searchTransactionHistory: true }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": [
+      { "slot": 341197050, "confirmations": 10, "err": null, "confirmationStatus": "finalized" },
+      null
+    ]
+  },
+  "id": 1
+}
+```
+
+### simulateTransaction
+
+POST / (method: `simulateTransaction`)
+
+Simulates a transaction without submitting it.
+
+#### Parameters
+- `transaction` (required): Transaction as base58 or base64 string
+- `encoding` (optional): `base58` | `base64`
+- `sigVerify` (optional): Verify signatures (default: false)
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `skipPreflight` (optional): Skip preflight transaction checks
+- `preflightCommitment` (optional): Commitment level for preflight
+- `replaceRecentBlockhash` (optional): Replace transaction's recent blockhash with latest
+- `minContextSlot` (optional): Minimum slot for preflight checks
+- `innerInstructions` (optional): Include inner instructions in response
+- `accounts` (optional): `{ addresses: string[], encoding }` — return specified account data
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'simulateTransaction',
+    params: [
+      'BASE64_ENCODED_TRANSACTION',
+      { encoding: 'base64', commitment: 'processed' }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": {
+      "err": null,
+      "logs": ["Program 11111111111111111111111111111111 invoke [1]", "Program 11111111111111111111111111111111 success"],
+      "unitsConsumed": 150
+    }
+  },
+  "id": 1
+}
+```
+
+### getTokenAccountBalance
+
+POST / (method: `getTokenAccountBalance`)
+
+Returns the token balance of a specific token account.
+
+#### Parameters
+- `tokenAccount` (required): Token account address as base-58 string
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTokenAccountBalance',
+    params: ['3emsAVdmGKERbHjmGfQ6oZ1e35dkf5iYcS6U4CPKFVaa']
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": {
+      "amount": "1000000000",
+      "decimals": 6,
+      "uiAmount": 1000.0,
+      "uiAmountString": "1000"
+    }
+  },
+  "id": 1
+}
+```
+
+### getTokenAccountsByOwner
+
+POST / (method: `getTokenAccountsByOwner`)
+
+Returns all SPL token accounts owned by a wallet.
+
+#### Parameters
+- `owner` (required): Wallet address as base-58 string
+- `filter` (required): Either `{ mint: "..." }` or `{ programId: "..." }`
+- `encoding` (optional): `base58` | `base64` | `base64+zstd` | `jsonParsed`
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot at which the request can be evaluated
+- `dataSlice` (optional): `{ offset, length }` — request a slice of account data
+- `changedSinceSlot` (optional): Only return accounts modified at or after this slot
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getTokenAccountsByOwner',
+    params: [
+      '83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri',
+      { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' },
+      { encoding: 'jsonParsed' }
+    ]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 341197053 },
+    "value": [
+      {
+        "pubkey": "TokenAccountPubkey...",
+        "account": {
+          "lamports": 2039280,
+          "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "data": {
+            "parsed": {
+              "info": {
+                "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "owner": "83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri",
+                "tokenAmount": { "amount": "1000000", "decimals": 6, "uiAmount": 1.0 }
+              },
+              "type": "account"
+            },
+            "program": "spl-token"
+          },
+          "executable": false
+        }
+      }
+    ]
+  },
+  "id": 1
+}
+```
+
+### getSlot
+
+POST / (method: `getSlot`)
+
+Returns the current slot the node is processing.
+
+#### Parameters
+- `commitment` (optional): `processed` | `confirmed` | `finalized`
+- `minContextSlot` (optional): Minimum slot that must be reached before processing
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getSlot'
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": 341197053,
+  "id": 1
+}
+```
+
+### getHealth
+
+POST / (method: `getHealth`)
+
+Returns the health status of the node.
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getHealth'
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": "ok",
+  "id": 1
+}
+```
+
+## Helius-specific RPC Endpoints
+
+
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| -32600 | 400 | Invalid Request |
+| -32601 | 400 | Method not found |
+| -32602 | 400 | Invalid params |
+| -32603 | 500 | Internal error |
+| 429 | 429 | Too many requests |
+
+All errors return:
+```json
+{
+  "jsonrpc": "2.0",
+  "error": { "code": -32602, "message": "Invalid params" },
+  "id": "1"
+}
+```
+
+## Common Patterns
+
+### Build and Send a Transaction
+```javascript
+import { Connection, Transaction, SystemProgram, Keypair, LAMPORTS_PER_SOL } from '@solana/web3.js';
+
+const connection = new Connection('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+
+const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash('confirmed');
+
+const transaction = new Transaction().add(
+  SystemProgram.transfer({
+    fromPubkey: keypair.publicKey,
+    toPubkey: recipientPubkey,
+    lamports: 0.1 * LAMPORTS_PER_SOL
+  })
+);
+transaction.recentBlockhash = blockhash;
+transaction.feePayer = keypair.publicKey;
+transaction.sign(keypair);
+
+const signature = await connection.sendRawTransaction(transaction.serialize());
+await connection.confirmTransaction({ signature, blockhash, lastValidBlockHeight });
+```
+
+### Paginate Through Transaction History
+```javascript
+async function getAllSignatures(address) {
+  let allSignatures = [];
+  let before = undefined;
+  
+  while (true) {
+    const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'getSignaturesForAddress',
+        params: [address, { limit: 1000, before }]
+      })
+    });
+    const { result } = await response.json();
+    if (result.length === 0) break;
+    
+    allSignatures = allSignatures.concat(result);
+    before = result[result.length - 1].signature;
+  }
+  
+  return allSignatures;
+}
+```
+
+## Best Practices
+
+1. Use confirmed commitment for blockhash: Fetch blockhash with `confirmed` commitment for better transaction validity window
+2. Batch account queries: Use `getMultipleAccounts` instead of multiple `getAccountInfo` calls
+3. Set maxSupportedTransactionVersion: Always set to `0` when fetching transactions to support versioned transactions
+
+## Troubleshooting
+
+Q: My transaction isn't landing. What should I do?
+A: Use the Priority Fee API, optimize compute units, and send with `skipPreflight: true`. See the Transaction Optimization Guide: https://www.helius.dev/docs/sending-transactions/optimizing-transactions.md
+
+Q: Why am I getting rate limited?
+A: RPC rate limits apply to all methods combined. Consider upgrading your plan or optimizing request patterns.
+
+Q: What's the best practice for getting the latest blockhash?
+A: Use `getLatestBlockhash` with `confirmed` commitment. Always fetch a fresh blockhash before submitting transactions.
+
+All RPC FAQs: /docs/faqs/rpc.md
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+const balance = await helius.connection.getBalance(publicKey);
+const blockhash = await helius.connection.getLatestBlockhash();
+```
+
+### Rust (helius-rust-sdk)
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY");
+
+let balance = helius.connection().get_balance(&pubkey).await?;
+let blockhash = helius.connection().get_latest_blockhash().await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Guides
+
+- How to Protect Your Keys: https://www.helius.dev/docs/rpc/protect-your-keys.md
+- Optimization Techniques: https://www.helius.dev/docs/rpc/optimization-techniques.md
+- How to Get Devnet SOL: https://www.helius.dev/docs/rpc/devnet-sol.md
+
+## Related
+- Standard WebSockets: /docs/api-reference/rpc/websocket/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

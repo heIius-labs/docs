@@ -149,7 +149,7 @@
                   {
                     "group": "Shred Delivery",
                     "pages": [
-                      "shred-delivery"
+                      "shred-delivery/index"
                     ]
                   },
                   {
@@ -720,7 +720,7 @@
                   {
                     "group": "Shred Delivery",
                     "pages": [
-                      "zh/shred-delivery"
+                      "zh/shred-delivery/index"
                     ]
                   },
                   {

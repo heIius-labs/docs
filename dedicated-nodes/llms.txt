@@ -1,0 +1,77 @@
+---
+url: https://www.helius.dev/docs/dedicated-nodes
+last_updated: 2026-02-03
+---
+
+# Dedicated Nodes
+
+Single-tenant Solana nodes optimized for gRPC streaming. Best paired with a shared plan for complete functionality.
+
+## When to Use
+- gRPC streaming via Yellowstone Geyser (primary use case)
+- Real-time account, transaction, and block monitoring
+- High-frequency trading data feeds
+- Custom node configuration requirements
+
+Use LaserStream instead if you need:
+- 24-hour historical replay
+- Auto-reconnection and multi-node failover
+- No infrastructure management
+- Processed data with commitment guarantees
+
+Compare: /docs/laserstream/laserstream-vs-dedicated-nodes.md
+
+## Quick Reference
+
+- Node types: AMD EPYC 7443p, 7543p, 9254 (7543p/9254 best for heavy RPC)
+- Clients: Agave or Jito Labs
+- Includes: gRPC streaming, basic RPC/WebSocket, premium support
+- Order: https://dashboard.helius.dev/dedicated-nodes
+- Get started: /docs/dedicated-nodes/getting-started.md
+- Best practices: /docs/dedicated-nodes/best-practices.md
+
+## Rate Limits
+None. Dedicated nodes do not have rate limits.
+
+## Credits
+Dedicated nodes are not metered for API credits. Billing is per node.
+
+## Critical Limitations
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| gRPC streaming | Primary use case | Via Yellowstone Geyser |
+| RPC/WebSocket | Basic only | Functional but not optimized |
+| sendTransaction | Poor landing | Use shared plan instead |
+| getProgramAccounts | Risk | Heavy use can crash node |
+| Archival data | None | Use shared plan for history |
+| Webhooks, APIs | None | Requires shared plan |
+| Staked connections | None | Requires shared plan |
+
+### Recommendation
+
+Always pair with a shared paid plan for sendTransaction, archival data, and platform features.
+
+## Dedicated Fleets
+
+For multi-node clusters, contact sales: https://form.typeform.com/to/KiacmxpZ
+
+## FAQs
+
+See: /docs/faqs/dedicated-nodes.md
+
+## Guides
+
+- Yellowstone gRPC Overview: /docs/grpc.md
+- Quickstart: /docs/grpc/quickstart.md
+- Monitor Accounts: /docs/grpc/account-monitoring.md
+- Monitor Transactions: /docs/grpc/transaction-monitoring.md
+- Monitor Slots and Blocks: /docs/grpc/slot-and-block-monitoring.md
+
+## Related
+
+- Helius LaserStream: /docs/laserstream/grpc/llms.txt
+- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

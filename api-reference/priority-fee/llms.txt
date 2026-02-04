@@ -1,0 +1,297 @@
+---
+url: https://www.helius.dev/docs/api-reference/priority-fee/getpriorityfeeestimate
+last_updated: 2026-02-03
+---
+
+# Priority Fee API
+
+Get recommended priority fees for Solana transactions based on real-time network conditions, analyzing recent blocks to suggest fees that balance cost and confirmation speed.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Pass your transaction or account keys to get program-specific fee estimates
+3. Choose a priority level based on your urgency (Medium recommended for most cases)
+4. Apply the returned fee to your transaction's compute budget instruction
+
+### Fastest Setup
+
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      accountKeys: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'],
+      options: { priorityLevel: 'Medium' }
+    }]
+  })
+});
+const { result } = await response.json();
+console.log('Priority fee:', result.priorityFeeEstimate, 'microlamports');
+```
+
+## Use Cases
+- DEX swaps requiring competitive fee estimation
+- NFT minting during high-demand periods
+- Time-sensitive DeFi operations (liquidations, arbitrage)
+- Wallet applications showing users optimal fees
+- Batch transaction processing with cost optimization
+
+## Why Helius Priority Fee API
+- Helius-exclusive method with real-time network analysis
+- Program-specific estimates based on actual account keys or full transaction
+- Six priority levels from Min to UnsafeMax for precise control
+- Analyzes up to 150 recent slots for accurate recommendations
+
+## Quick Reference
+- Base URL: `https://mainnet.helius-rpc.com` (mainnet) / `https://devnet.helius-rpc.com` (devnet)
+- Auth: API key as query param `?api-key=YOUR_KEY`
+- Method: POST with JSON-RPC 2.0
+- Rate limits: Standard Helius rate limits apply
+- Credits: 1 credit per request
+- Guide: /docs/priority-fee-api.md
+
+## Rate Limits
+| Plan | Monthly Cost | Requests/s |
+|------|--------------|------------|
+| Free | $0 | 10 |
+| Developer | $49 | 50 |
+| Business | $499 | 200 |
+| Professional | $999 | 500 |
+
+See /docs/billing/rate-limits.md
+
+## Credits
+- 1 credit per request
+
+## Endpoints
+
+### getPriorityFeeEstimate
+
+POST / (JSON-RPC method: `getPriorityFeeEstimate`)
+
+#### Parameters
+- `transaction` (optional): Base58 or Base64 encoded transaction for program-specific estimates
+- `accountKeys` (optional): Array of account public keys for program-specific estimates
+- `options` (optional):
+  - `priorityLevel`: `Min` | `Low` | `Medium` | `High` | `VeryHigh` | `UnsafeMax`
+  - `includeAllPriorityFeeLevels` (boolean): Return all fee levels
+  - `transactionEncoding`: `Base58` | `Base64`
+  - `lookbackSlots` (integer): Slots to analyze (1-150)
+  - `includeVote` (boolean): Include vote transactions in calculation
+  - `recommended` (boolean): Return recommended optimal fee
+  - `evaluateEmptySlotAsZero` (boolean): Count empty slots as zero-fee
+
+#### Request
+```javascript
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      accountKeys: [
+        '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8',
+        'So11111111111111111111111111111111111111112'
+      ],
+      options: {
+        includeAllPriorityFeeLevels: true
+      }
+    }]
+  })
+});
+```
+
+#### Response (200 OK)
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "priorityFeeEstimate": 120000,
+    "priorityFeeLevels": {
+      "min": 0,
+      "low": 10000,
+      "medium": 120000,
+      "high": 500000,
+      "veryHigh": 1000000,
+      "unsafeMax": 5000000
+    }
+  },
+  "id": "1"
+}
+```
+
+### Priority Level Guidelines
+- `min` (0-20th percentile): Low-priority, not time sensitive. May take several slots.
+- `low` (20-40th percentile): Normal operations, standard transfers. 1-2 slots typically.
+- `medium` (40-60th percentile): Recommended default. DEX swaps, NFT purchases. Next slot usually.
+- `high` (60-80th percentile): Time-sensitive operations. Next slot very likely.
+- `veryHigh` (80-95th percentile): Critical timing required. Next slot almost guaranteed.
+- `unsafeMax` (100th percentile): Extreme urgency, any cost. May pay 10-100x normal fees.
+
+## Response Examples
+
+### Single Priority Level Response
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "priorityFeeEstimate": 120000
+  },
+  "id": "1"
+}
+```
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| -32600 | Invalid Request | Malformed JSON-RPC request |
+| -32601 | Method Not Found | Unknown method name |
+| -32602 | Invalid Params | Invalid parameters provided |
+| -32603 | Internal Error | Server error |
+
+All errors return:
+```json
+{
+  "jsonrpc": "2.0",
+  "error": { "code": -32602, "message": "Invalid params" },
+  "id": "1"
+}
+```
+
+## Common Patterns
+
+### Get Fee Estimate from Full Transaction
+```javascript
+import { Transaction, ComputeBudgetProgram } from '@solana/web3.js';
+
+// Build your transaction
+const transaction = new Transaction().add(
+  // ... your instructions
+);
+
+const serialized = transaction.serialize({
+  requireAllSignatures: false,
+  verifySignatures: false
+}).toString('base64');
+
+const response = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      transaction: serialized,
+      options: {
+        transactionEncoding: 'Base64',
+        priorityLevel: 'High'
+      }
+    }]
+  })
+});
+
+const { result } = await response.json();
+const priorityFee = result.priorityFeeEstimate;
+```
+
+### Apply Priority Fee to Transaction
+```javascript
+import { ComputeBudgetProgram } from '@solana/web3.js';
+
+// Get the fee estimate
+const feeResponse = await fetch('https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getPriorityFeeEstimate',
+    params: [{
+      accountKeys: ['YOUR_PROGRAM_ID'],
+      options: { priorityLevel: 'Medium' }
+    }]
+  })
+});
+const { result } = await feeResponse.json();
+
+// Add priority fee instruction to your transaction
+const priorityFeeIx = ComputeBudgetProgram.setComputeUnitPrice({
+  microLamports: result.priorityFeeEstimate
+});
+
+transaction.add(priorityFeeIx);
+```
+
+## Best Practices
+
+1. Use program-specific estimates: Pass `accountKeys` for the programs you're interacting with for more accurate fees
+2. Choose appropriate priority level: Use Medium for most transactions, High for time-sensitive operations
+3. Refresh estimates periodically: Every 10-20 seconds for normal operations, every slot for MEV/HFT
+
+## Troubleshooting
+
+Q: My transaction still failed with the recommended fee. Why?
+A: Priority fees help but don't guarantee inclusion. Also check compute units, account locks, and program errors.
+
+Q: Should I use the same fee for all transactions?
+A: No. Use program-specific estimates by passing accountKeys for the programs you're interacting with.
+
+Q: How often should I refresh the fee estimate?
+A: Every 10-20 seconds for normal operations. For MEV/HFT, refresh every slot.
+
+All Priority Fees FAQs: /docs/faqs/priority-fee.md
+
+## SDKs
+
+### Node.js (helius-sdk)
+```javascript
+import Helius from 'helius-sdk';
+
+const helius = new Helius('YOUR_API_KEY');
+
+const feeEstimate = await helius.rpc.getPriorityFeeEstimate({
+  accountKeys: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'],
+  options: {
+    priorityLevel: 'Medium',
+    includeAllPriorityFeeLevels: true
+  }
+});
+```
+
+### Rust (helius-rust-sdk)
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY");
+
+let fee_estimate = helius
+    .rpc()
+    .get_priority_fee_estimate(GetPriorityFeeEstimateRequest {
+        account_keys: Some(vec!["JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4".to_string()]),
+        options: Some(GetPriorityFeeEstimateOptions {
+            priority_level: Some(PriorityLevel::Medium),
+            ..Default::default()
+        }),
+        ..Default::default()
+    })
+    .await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Related
+- Helius Sender: /docs/api-reference/sender/llms.txt
+
+---
+Full documentation index: /docs/llms.txt
