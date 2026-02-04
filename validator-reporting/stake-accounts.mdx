@@ -697,8 +697,6 @@ console.log(`Prorated rewards: ${metrics.stake_accounts[0].rewards.total_rewards
 
 ### Proration Methodology
 
-This methodology matches the approach used in Dune Analytics queries, ensuring consistent data reconciliation:
-
 1. **Epoch rewards are indivisible** - You cannot get partial epoch data at the raw level
 2. **Proration is applied mathematically** - Each epoch's rewards × (slots in window / total epoch slots)
 3. **Edge epochs are partially included** - If your time window starts mid-epoch, only that portion of rewards is counted
