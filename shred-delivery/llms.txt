@@ -38,7 +38,7 @@ Note: Shred Delivery is currently in beta with limited access. You must have des
 
 ## Available Locations
 
-- `ams` (Amsertdam)
+- `ams` (Amsterdam)
 - `fra` (Frankfurt)
 - `ewr` (Newark)
 - `lon` (London)

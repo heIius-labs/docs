@@ -13,6 +13,15 @@ The leading Solana RPC and infrastructure platform. Fast, reliable APIs for buil
 2. Get your API key
 3. Start building with any of our APIs below
 
+## Getting Started (Agents)
+
+Programmatically create accounts and get API keys via CLI:
+```bash
+npm install -g helius-cli
+```
+
+Full instructions: https://dashboard.helius.dev/agents
+
 ## Quick Reference
 
 - Mainnet RPC: https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
@@ -180,11 +189,11 @@ Full details: /docs/billing/credits.md
 ## Don't Confuse These
 
 | If you want to... | Use this | NOT this | Why |
-|-------------------|----------|----------|
+|-------------------|----------|----------|-----|
 | Get wallet's NFTs and tokens | `getAssetsByOwner` (DAS API) | `getTokenAccountsByOwner` | `getTokenAccountsByOwner` returns raw accounts, not token metadata |
 | Get complete transaction history | `getTransactionsForAddress` | `getSignaturesForAddress` | `getTransactionsForAddress` includes token accounts and `getSignaturesForAddress` does not |
 | Get transaction history for cNFTs | `getSignaturesForAsset` (DAS API) | `getSignaturesForAddress` | `getSignaturesForAddress` doesn't work for compressed NFTs |
-| Stream real-time data (new projects) | LaserStream gRPC | Yellowstone gRPC on dedicated nodes | LaserStream is simpler, provides 24-hour reply, supports auto-reconnects | 
+| Stream real-time data (new projects) | LaserStream gRPC | Yellowstone gRPC on dedicated nodes | LaserStream is simpler, provides 24-hour replay, supports auto-reconnects | 
 | Send transactions reliably | Helius Sender (dual routes to validators + Jito) | Standard `sendTransaction` | sendTransaction uses a single path and has lower landing rates |
 | Get priority fee estimates | `getPriorityFeeEstimate` | `getRecentPrioritizationFees` | `getRecentPrioritizationFees` requires manual calculation |
 | Search NFTs by collection | DAS API `getAssetsByGroup` or `searchAssets` | `getProgramAccounts` | `getProgramAccounts` is expensive, slow, and data could be unindexed |
