@@ -117,7 +117,7 @@ import { StreamManager } from './stream-manager'; // From quickstart guide
 async function monitorNetworkHealth() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleNetworkHealth
   );
 
@@ -190,7 +190,7 @@ function handleNetworkHealth(data: any): void {
 async function monitorBlockProduction() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleBlockProduction
   );
 
@@ -239,7 +239,7 @@ function handleBlockProduction(data: any): void {
 async function monitorDEXBlocks() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleDEXBlock
   );
 

@@ -114,7 +114,7 @@ import { StreamManager } from './stream-manager'; // From quickstart guide
 async function monitorDEXTransactions() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleDEXTransaction
   );
 
@@ -172,7 +172,7 @@ function handleDEXTransaction(data: any): void {
 async function monitorFailedTransactions() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleFailedTransaction
   );
 
@@ -219,7 +219,7 @@ function handleFailedTransaction(data: any): void {
 async function monitorHighValueTransactions() {
   const streamManager = new StreamManager(
     "your-grpc-endpoint",
-    "your-api-key",
+    "YOUR_API_KEY",
     handleHighValueTransaction
   );
 
@@ -334,26 +334,26 @@ function handleHighValueTransaction(data: any): void {
 ## 过滤逻辑参考
 
 <CardGroup cols={2}>
-  <Card title="包含逻辑 (OR)" icon="plus">
+  <Card title="包含逻辑 (或)" icon="plus">
     **accountInclude:** 交易必须涉及这些账户中的任意一个
     
-    **示例：** `["A", "B"]` 匹配涉及账户A或账户B的交易
+    **示例:** `["A", "B"]` 匹配涉及账户 A 或账户 B 的交易
   </Card>
   
-  <Card title="必需逻辑 (AND)" icon="check">
+  <Card title="必需逻辑 (与)" icon="check">
     **accountRequired:** 交易必须涉及所有这些账户
     
-    **示例：** `["A", "B"]` 匹配涉及账户A和账户B的交易
+    **示例:** `["A", "B"]` 匹配涉及账户 A 和账户 B 的交易
   </Card>
   
-  <Card title="排除逻辑 (NOT)" icon="minus">
+  <Card title="排除逻辑 (非)" icon="minus">
     **accountExclude:** 交易不得涉及任何这些账户
     
-    **示例：** `["A", "B"]` 排除涉及账户A或账户B的交易
+    **示例:** `["A", "B"]` 排除涉及账户 A 或账户 B 的交易
   </Card>
   
   <Card title="组合逻辑" icon="code">
-    **最终过滤器：** `(accountInclude OR empty) AND (accountRequired AND all) AND NOT (accountExclude OR any)`
+    **最终筛选器:** `(accountInclude OR empty) AND (accountRequired AND all) AND NOT (accountExclude OR any)`
   </Card>
 </CardGroup>
 

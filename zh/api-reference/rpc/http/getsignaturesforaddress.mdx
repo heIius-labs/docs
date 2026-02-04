@@ -2,8 +2,38 @@
 title: getSignaturesForAddress
 og:title: getSignaturesForAddress Solana RPC 方法
 sidebarTitle: getSignaturesForAddress
-description: 返回包含给定地址的已确认交易的签名，这些签名在其`accountKeys`列表中。从提供的签名或最近确认的区块开始，按时间倒序返回签名。
+description: 返回包含给定地址在其列表中的确认交易的签名。从提供的签名或最近确认的区块开始，向回返回签名。
 og:description: 获取免费的 RPC 并探索 getSignaturesForAddress RPC 方法。包括请求参数、响应示例、代码片段，以及
   Solana 主网和 Devnet 的浏览器内测试。
 openapi: /zh/openapi/rpc-http/getSignaturesForAddress.yaml POST /
 ---
+
+<Tip>
+对于高级过滤、排序和代币账户历史，请使用 [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress)。请注意，`getSignaturesForAddress` 不包括与关联代币账户有关的交易。
+</Tip>
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  账户地址，使用 base-58 编码字符串
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  查询的承诺级别
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最低槽位
+</ParamField>
+
+<ParamField body="limit" type="number">
+  要返回的最大交易签名数（1-1,000）
+</ParamField>
+
+<ParamField body="before" type="string">
+  从此交易签名开始向后搜索
+</ParamField>
+
+<ParamField body="until" type="string">
+  搜索直到达到此签名
+</ParamField>

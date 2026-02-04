@@ -30,28 +30,36 @@ description: 使用 Helius 优先费用 API，通过序列化交易获取最准�
 ## 相较于账户密钥的优势
 
 <Tabs>
-  <Tab title="准确性优势">
+  <Tab title="精确性优势">
     <CardGroup cols={1}>
-      <Card title="指令特定分析" icon="code">
-        API 可以分析特定操作及其历史费用模式，而不仅仅是账户活动。
+      <Card title="特定指令分析" icon="code">
+        API可以分析特定操作及其历史费用模式，而不仅仅是账户活动。
       </Card>
-      <Card title="交易大小意识" icon="expand">
-        考虑到交易的实际大小和复杂性，以提供更准确的估算。
+      <Card title="交易大小感知" icon="expand">
+        考虑交易的实际大小和复杂性，以获得更精确的估算。
       </Card>
       <Card title="只读账户处理" icon="eye">
-        更好地分析交易上下文中的可写和只读账户。
+        更好地分析交易背景中的可写和只读账户。
       </Card>
     </CardGroup>
   </Tab>
   
-  <Tab title="实际应用优势">
-    **DeFi 交易**：为复杂的交换操作提供更准确的估算
-    
-    **NFT 铸造**：为带有特定元数据的铸造交易提供更好的估算
-    
-    **多指令交易**：为复杂的多步骤操作提供准确的费用
-    
-    **程序交互**：为特定程序调用提供更好的估算
+  <Tab title="现实世界的好处">
+    ### 去中心化金融交易
+
+    对复杂的掉期操作提供更精确的估算
+
+    ### NFT铸造
+
+    针对特定元数据的铸造交易提供更好的估算
+
+    ### 多指令交易
+
+    提供复杂的多步骤操作的准确费用
+
+    ### 程序交互
+
+    对特定程序调用提供更好的估算
   </Tab>
 </Tabs>
 
@@ -65,14 +73,14 @@ description: 使用 Helius 优先费用 API，通过序列化交易获取最准�
     将您的交易转换为序列化格式
   </Step>
   <Step title="获取费用估算">
-    使用您的序列化交易调用优先费用 API
+    使用序列化交易调用优先费用API
   </Step>
   <Step title="应用优先费用">
-    添加优先费用指令并发送您的交易
+    添加优先费指令并发送您的交易
   </Step>
 </Steps>
 
-### 快速入门示例
+### 快速开始示例
 
 <CodeGroup>
 
@@ -152,9 +160,9 @@ print(f"Priority fee: {fee} micro-lamports")
 
 </CodeGroup>
 
-## 核心实现功能
+## 核心实施功能
 
-这是一个用于从序列化交易中获取优先费用估算的可重用函数：
+以下是一个从序列化交易获取优先费用估算的可重用函数：
 
 ```javascript
 async function getPriorityFeeEstimate(connection, serializedTransaction, priorityLevel = "Medium") {
@@ -185,11 +193,11 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 }
 ```
 
-## 完整实现示例
+## 完整实施示例
 
 <Tabs>
   <Tab title="简单转账">
-    <Accordion title="展开查看完整示例">
+    <Accordion title="展开以查看完整示例">
     
 
     ```javascript
@@ -271,7 +279,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Tab>
   
   <Tab title="代币转账">
-    <Accordion title="展开查看完整示例">
+    <Accordion title="展开以查看完整示例">
     
 
     ```javascript
@@ -363,7 +371,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Tab>
   
   <Tab title="复杂多指令">
-    <Accordion title="展开查看完整示例">
+    <Accordion title="展开以查看完整示例">
     
 
     ```javascript
@@ -449,8 +457,8 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 ## 高级配置选项
 
 <AccordionGroup>
-  <Accordion title="包含所有优先级别">
-    一次性获取所有优先级别的估算：
+  <Accordion title="包含所有优先级">
+    同时获取所有优先级的估算：
 
     ```javascript
     async function getAllPriorityLevels(connection, serializedTransaction) {
@@ -520,11 +528,11 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
     }
     ```
 
-    这提供了关于费用计算的见解，包括每个账户的分析。
+    这提供了费用计算的见解，包括每个账户的分析。
   </Accordion>
 
   <Accordion title="自定义回溯期">
-    调整分析的槽位数量：
+    调整分析的插槽数量：
 
     ```javascript
     async function getCustomLookbackEstimate(connection, serializedTransaction, lookbackSlots = 50) {
@@ -564,7 +572,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 
 <CardGroup cols={1}>
   <Card title="交易序列化" icon="code">
-    **始终序列化实际交易**，而不是简化版本
+    **始终序列化您的实际交易**，而不是简化版本
     
 
     ```javascript
@@ -578,7 +586,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Card>
   
   <Card title="指令顺序" icon="list">
-    **在估算交易中包含所有指令，除了优先费用**
+    **在您的估算交易中包含除优先费用外的所有指令**
     
 
     ```javascript
@@ -702,7 +710,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 
   </Tab>
   
-  <Tab title="简单的错误处理">
+  <Tab title="简单错误处理">
 
     ```javascript
     async function safeGetPriorityFeeEstimate(connection, serializedTransaction, priorityLevel = "Medium") {
@@ -740,13 +748,13 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Tab>
 </Tabs>
 
-## 常见问题与解决方案
+## 常见问题及解决方案
 
 <AccordionGroup>
   <Accordion title="交易序列化错误">
     **问题**：序列化不完整交易时出错
     
-    **解决方案**：在序列化之前始终设置所需字段：
+    **解决方案**：序列化前始终设置所需字段：
     
 
     ```javascript
@@ -760,10 +768,10 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 
   </Accordion>
 
-  <Accordion title="过期的Blockhash问题">
-    **问题**：使用过期的blockhash导致交易失败
+  <Accordion title="过期 Blockhash 问题">
+    **问题**：使用过期的 blockhash 导致交易失败
     
-    **解决方案**：在最终发送之前始终获取新的blockhash：
+    **解决方案**：在最终发送前始终获取新的 blockhash：
     
 
     ```javascript
@@ -787,7 +795,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Accordion>
 
   <Accordion title="大型交易错误">
-    **问题**：交易过大无法序列化
+    **问题**：交易过大以至无法序列化
     
     **解决方案**：使用版本化交易或分成多个交易：
     
@@ -809,15 +817,15 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   </Accordion>
 </AccordionGroup>
 
-## 何时使用 vs 账户密钥
+## 何时使用与账户密钥
 
 <CardGroup cols={2}>
-  <Card title="使用序列化事务" icon="check">
+  <Card title="使用序列化交易" icon="check">
     **生产应用**
     - 需要最大精度
-    - 复杂的多指令事务
+    - 复杂的多指令交易
     - 关键操作
-    - 对性能敏感的应用
+    - 性能敏感应用
     
     **开发场景**
     - 最终集成测试
@@ -827,9 +835,9 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
   
   <Card title="使用账户密钥" icon="info">
     **开发与原型设计**
-    - 开发期间的快速估算
-    - 简单事务
-    - 事务前规划
+    - 开发期间快速估算
+    - 简单交易
+    - 交易前规划
     - 架构限制导致无法序列化
     
     **分析场景**
@@ -843,7 +851,7 @@ async function getPriorityFeeEstimate(connection, serializedTransaction, priorit
 
 <CardGroup cols={2}>
   <Card title="账户密钥方法" icon="key" href="/zh/priority-fee/estimating-fees-using-account-keys">
-    使用账户密钥的高级方法，适用于特殊用例
+    使用账户密钥进行高级用例的专用方法
   </Card>
   <Card title="API 参考" icon="book" href="/zh/api-reference/priority-fee/getpriorityfeeestimate">
     完整的 API 文档和参数

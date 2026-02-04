@@ -92,7 +92,7 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
 
     <Tabs>
       <Tab title="LaserStream">
-        1. 在 [dashboard.helius.dev](https://dashboard.helius.dev) 注册 Developer+ 计划（devnet）或 Professional 计划（mainnet）
+        1. 在 [dashboard.helius.dev](https://dashboard.helius.dev) 上注册 Developer+（devnet）或 Professional（mainnet）计划
         2. 从仪表板获取您的 API 密钥
         3. 选择您的区域端点：
         
@@ -105,9 +105,9 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
         **Devnet：** `https://laserstream-devnet-ewr.helius-rpc.com`
       </Tab>
       
-      <Tab title="专用节点">
+      <Tab title="Dedicated Nodes">
         1. 从 [dashboard.helius.dev](https://dashboard.helius.dev/dedicated-nodes) 订购专用节点
-        2. 一旦配置完成，您将收到：
+        2. 配置完成后，您将收到：
            - 您的 gRPC 端点（通常为 `your-node.rpc.helius.dev:2053`）
            - 您的身份验证令牌
       </Tab>
@@ -279,7 +279,7 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
 
         // Configuration
         const ENDPOINT = "your-grpc-endpoint"; // LaserStream or Dedicated Node endpoint
-        const API_KEY = "your-api-key";
+        const API_KEY = "YOUR_API_KEY";
 
         // USDC Token Mint for example
         const USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -369,7 +369,7 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
         #[tokio::main]
         async fn main() -> anyhow::Result<()> {
             let endpoint = "your-grpc-endpoint"; // Replace with your endpoint
-            let token = Some("your-api-key".to_string()); // Replace with your API key
+            let token = Some("YOUR_API_KEY".to_string()); // Replace with your API key
             
             let mut client = GeyserGrpcClient::connect(endpoint, token, None).await?;
             
@@ -457,7 +457,7 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
 
         func main() {
             endpoint := "your-grpc-endpoint" // Replace with your endpoint
-            apiKey := "your-api-key"         // Replace with your API key
+            apiKey := "YOUR_API_KEY"         // Replace with your API key
             
             client, err := grpc.NewGrpcConnection(context.Background(), endpoint)
             if err != nil {
@@ -583,14 +583,14 @@ description: 完整的设置指南，用于通过 Yellowstone gRPC 流式传输�
   - 对于LaserStream，确保你至少有开发者计划（devnet）或专业计划（mainnet）
 </Accordion>
 
-<Accordion title="未接收到数据">
-  **症状：** 流连接成功但没有账户更新出现
+<Accordion title="没有收到数据">
+  **症状：** 流连接但没有出现账户更新
   
   **解决方案：**
-  - USDC 铸币更新不频繁 - 尝试监控一个更活跃的账户
-  - 检查您的承诺级别（尝试 `PROCESSED` 以获取更频繁的更新）
-  - 验证您的账户过滤器配置
-  - 监控一个代币账户而不是铸币以获得更多活动
+  - USDC 铸币更新不频繁 - 尝试监控更活跃的账户
+  - 检查您的承诺级别（尝试 `PROCESSED` 以获取更多频繁的更新）
+  - 验证您的账户筛选配置
+  - 监控代币账户而不是铸币以获取更多活动
 </Accordion>
 
 <Accordion title="流断开连接">

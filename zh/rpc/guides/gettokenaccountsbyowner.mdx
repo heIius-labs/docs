@@ -4,11 +4,11 @@ sidebarTitle: getTokenAccountsByOwner
 description: 了解 getTokenAccountsByOwner 的使用案例、代码示例、请求参数、响应结构和提示。
 ---
 
-[`getTokenAccountsByOwner`](https://www.helius.dev/docs/api-reference/rpc/http/gettokenaccountsbyowner) RPC 方法用于检索由特定公钥拥有的所有 SPL [Token 账户](https://www.helius.dev/blog/how-to-get-token-holders-on-solana)。对于需要显示用户代币持有或与其各种代币账户交互的钱包和应用程序来说，这是一个基本方法。
+[RPC 方法](https://www.helius.dev/docs/api-reference/rpc/http/gettokenaccountsbyowner) 用于检索由特定公钥拥有的所有 SPL [代币账户](https://www.helius.dev/blog/how-to-get-token-holders-on-solana)。这是钱包和应用程序需要显示用户代币持有或与其各个代币账户交互的基本方法。
 
-您必须通过特定代币 `mint` 或 `programId`（例如，SPL Token Program 或 Token-2022 Program）来过滤查询。
+您必须通过特定的代币 `mint` 或 `programId` （例如，SPL 代币程序或 Token-2022 程序）来过滤查询。
 
-对于拥有大量代币组合的钱包，考虑使用 [`getTokenAccountsByOwnerV2`](/zh/api-reference/rpc/http/gettokenaccountsbyownerv2)，它提供基于游标的分页支持，每个请求最多可配置 10,000 个账户。
+对于拥有大量代币组合的钱包，考虑使用 [/api-reference/rpc/http/gettokenaccountsbyownerv2)](https://www.helius.dev/docs/api-reference/rpc/http/gettokenaccountsbyowner) 提供支持可配置页面大小的游标分页，每个请求最多 10,000 个账户。
 
 ## 常见用例
 
@@ -19,47 +19,47 @@ description: 了解 getTokenAccountsByOwner 的使用案例、代码示例、请
 
 ## 请求参数
 
-1.  **`ownerPubkey`**（字符串，必需）：要检索其代币账户的账户所有者的 base-58 编码公钥。
+1.  **`ownerPubkey`** (string, required): 要检索其代币账户的账户所有者的 base-58 编码公钥。
 
-2.  **`filter`**（对象，必需）：一个 JSON 对象，**必须**指定 `mint` 或 `programId`：
-    *   **`mint`**（字符串）：特定代币铸造的 base-58 编码公钥。如果提供，将仅返回由 `ownerPubkey` 拥有的此铸造的代币账户。
-    *   **`programId`**（字符串）：管理账户的 Token Program 的 base-58 编码公钥。常见值有：
-        *   SPL Token Program: `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`
-        *   Token-2022 Program: `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`
+2.  **`filter`** (object, required): 一个 JSON 对象，**必须**指定 /* INLINE_CODE_PLACEHOLDER_a4fd5a3d8817d1fb3b3b2abedaceb3fe */ 或 /* INLINE_CODE_PLACEHOLDER_d0e7ff6d24268cce4eba6844d37f400f */:
+    *   **`mint`** (string): 特定代币铸币的 base-58 编码公钥。如果提供，将仅返回由 `ownerPubkey` 拥有的此铸币的代币账户。
+    *   **`programId`** (string): 管理账户的代币程序的 base-58 编码公钥。常见值有：
+        *   SPL 代币程序: `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`
+        *   Token-2022 程序: `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`
 
 3.  **`options`** (object, optional): 一个可选的配置对象，可以包括：
-    *   **`commitment`** (string, optional): 指定[承诺级别](https://www.helius.dev/blog/solana-commitment-levels)。
-    *   **`encoding`** (string, optional): 账户数据的编码。强烈推荐使用`"jsonParsed"`。其他选项：`"base64"`, `"base64+zstd"`。默认使用`"base64"`。
-    *   **`dataSlice`** (object, optional): 用于检索账户数据的特定切片 (`offset`: usize, `length`: usize)。仅适用于`base58`, `base64`, 或`base64+zstd`编码。
-    *   **`minContextSlot`** (u64, optional): 查询的最小槽位。
+    *   **`commitment`** (string, optional): 指定 [承诺级别](https://www.helius.dev/blog/solana-commitment-levels)。
+    *   **`encoding`** (string, optional): 账户数据的编码。建议使用 `"jsonParsed"`。其他选项： `"base64"`, `"base64+zstd"`。默认为 `"base64"`。
+    *   **`dataSlice`** (object, optional): 要检索账户数据的特定切片（`offset`: usize, `length`: usize）。仅适用于 `base58`, `base64`, 或 `base64+zstd` 编码。
+    *   **`minContextSlot`** (u64, optional): 查询的最低槽位。
 
 ## 响应结构
 
-JSON-RPC 响应中的`result.value`字段是一个对象数组。每个对象对应一个由`ownerPubkey`拥有并匹配`filter`的SPL Token账户。
+JSON-RPC 响应中的 `result.value` 字段是一个对象数组。每个对象对应于一个由 `ownerPubkey` 拥有的 SPL Token 账户，并与 `filter` 匹配。
 
-`value`数组中的每个对象包含：
+`value` 数组中的每个对象包含：
 
-*   **`pubkey`** (string): Token账户本身的base-58编码公钥。
-*   **`account`** (object): Token账户的详细信息：
-    *   **`lamports`** (u64): 免租金的Lamport余额。
-    *   **`owner`** (string): 拥有程序（例如，Token Program公钥）。
-    *   **`data`**: 账户数据。如果使用`"jsonParsed"`编码，这将包含：
-        *   **`program`** (string): 例如，`"spl-token"`。
-        *   **`parsed`**: 一个包含结构化信息的对象：
+*   **`pubkey`** (字符串): 令牌账户本身的 base-58 编码公钥。
+*   **`account`** (对象): 令牌账户的详细信息：
+    *   **`lamports`** (u64): 免租金的 Lamport 余额。
+    *   **`owner`** (字符串): 所有程序（例如，Token Program 公钥）。
+    *   **`data`**: 账户数据。如果使用 `"jsonParsed"` 编码，则包含：
+        *   **`program`** (字符串): 例如，`"spl-token"`。
+        *   **`parsed`**: 包含结构化信息的对象：
             *   **`info`**: 详细信息如：
-                *   **`mint`** (string): Token的铸造地址。
-                *   **`owner`** (string): Token账户的所有者（应与请求中的`ownerPubkey`匹配）。
-                *   **`tokenAmount`** (object): Token的余额 (`amount`, `decimals`, `uiAmount`, `uiAmountString`)。
-                *   **`state`** (string): Token账户的状态（例如，`"initialized"`）。
-                *   **`isNative`** (boolean): 如果账户持有包装的SOL。
-                *   **`delegate`** (string, optional): 如果设置了委托，则为委托地址。
-                *   **`delegatedAmount`** (object, optional): 如果设置了委托，则为委托金额。
-            *   **`type`** (string): 例如，`"account"`。
-    *   **`executable`** (boolean): 账户是否可执行。
-    *   **`rentEpoch`** (u64): 下一个纪元租金到期。
-    *   **`space`** (u64, if not `jsonParsed`): 原始账户数据的字节长度。
+                *   **`mint`** (字符串): 令牌的铸造地址。
+                *   **`owner`** (字符串): 令牌账户的所有者（应与请求中的 `ownerPubkey` 匹配）。
+                *   **`tokenAmount`** (对象): 令牌余额（`amount`, `decimals`, `uiAmount`, `uiAmountString`）。
+                *   **`state`** (字符串): 令牌账户的状态（例如，`"initialized"`）。
+                *   **`isNative`** (布尔值): 如果账户持有包装的 SOL。
+                *   **`delegate`** (字符串, 可选): 如果设置了委托，委托地址。
+                *   **`delegatedAmount`** (对象, 可选): 如果设置了委托，委托的金额。
+            *   **`type`** (字符串): 例如，`"account"`。
+    *   **`executable`** (布尔值): 账户是否可执行。
+    *   **`rentEpoch`** (u64): 下个时代租金到期时间。
+    *   **`space`** (u64, 如果不是 `jsonParsed`): 原始账户数据的字节长度。
 
-**示例响应（使用 `jsonParsed` 编码，过滤条件为 `programId`）：**
+**示例响应（使用 `jsonParsed` 编码，按 `programId` 过滤）：**
 
 ```json
 {
@@ -203,22 +203,22 @@ findOwnerTokenAccounts(exampleOwner, { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWu
 
 ## 开发者提示
 
-*   **过滤要求：** 你*必须*在过滤器中提供 `mint` 或 `programId`。没有这些主要过滤器之一，无法查询所有代币类型的所有者的所有代币账户。
-*   **关联代币账户：** 此方法将返回由公钥拥有的所有代币账户，包括标准的关联代币账户（ATAs）和他们可能拥有的任何其他 SPL 代币账户（例如，来自旧钱包实现或自定义设置）。
-*   **编码：** 强烈推荐为 `encoding` 选项使用 `"jsonParsed"`。它将二进制账户数据解码为更易用的 JSON 结构。
-*   **性能：** 如果一个所有者拥有非常多的代币账户（特别是仅通过 `programId` 过滤时），响应可能会很大。在这种情况下，使用 [`getTokenAccountsByOwnerV2`](/zh/api-reference/rpc/http/gettokenaccountsbyownerv2)，它提供内置的分页支持。
-*   **Token-2022（代币扩展）：** 如果您使用的是通过 Token-2022 程序创建的代币（支持转账费用、利息等扩展），请确保使用正确的 `programId`：`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`。
+* **过滤要求：** 您*必须*在过滤器中提供 `mint` 或 `programId`。如果没有其中一个主要过滤器，不可能查询所有令牌类型的所有所有者令牌账户。
+* **关联令牌账户：** 此方法将返回由公钥拥有的所有令牌账户，包括标准的关联令牌账户（ATAs）和他们可能拥有的任何其他 SPL 令牌账户（例如，来自旧的钱包实现或自定义设置）。
+* **编码：** 强烈推荐为 `encoding` 选项使用 `"jsonParsed"`。它将二进制账户数据解码为更可用的 JSON 结构。
+* **性能：** 如果所有者拥有大量令牌账户（尤其是仅按 `programId` 过滤时），响应可能会很大。对于这种情况，使用 [`getTokenAccountsByOwnerV2`](/zh/api-reference/rpc/http/gettokenaccountsbyownerv2) 提供内置分页支持。
+* **Token-2022（令牌扩展）：** 如果您使用 Token-2022 程序（支持传输费用、利息等扩展）创建的令牌，请确保使用正确的 `programId`：`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`。
 
-本指南提供了对 `getTokenAccountsByOwner` RPC 方法的深入理解，使您能够高效地检索任何 Solana 地址的代币账户信息。
+本指南提供对 `getTokenAccountsByOwner` RPC 方法的全面理解，使您能够高效地检索任何 Solana 地址的令牌账户信息。
 
 ## 大型代币组合的分页
 
-对于持有大量代币的钱包，使用 [`getTokenAccountsByOwnerV2`](/zh/api-reference/rpc/http/gettokenaccountsbyownerv2)，它提供：
+对于持有大量令牌的钱包，请使用 [`getTokenAccountsByOwnerV2`](/zh/api-reference/rpc/http/gettokenaccountsbyownerv2) 提供：
 
 - **基于游标的分页**：设置 `limit`（1-10,000）并使用 `paginationKey` 导航结果
-- **增量更新**：使用 `changedSinceSlot` 仅获取自特定槽位以来修改的代币账户
-- **更好的性能**：防止超时并实现实时组合跟踪
-- **分页行为**：分页结束仅在没有返回代币账户时指示。由于过滤，返回的账户可能少于限制 - 继续分页直到 `paginationKey` 为 null
+- **增量更新**：使用 `changedSinceSlot` 仅获取自某个特定槽位以来修改的令牌账户
+- **更好的性能**：防止超时并实现实时投资组合跟踪
+- **分页行为**：只有在不返回令牌账户时才表示分页结束。由于过滤器，返回的账户可能少于限制 - 继续分页直到 `paginationKey` 为 null
 
 ```typescript
 // Example: Paginated query for all token accounts
@@ -249,3 +249,14 @@ if (data.result.paginationKey) {
   console.log("End of pagination - no more token accounts available");
 }
 ```
+
+## 相关方法
+
+<CardGroup cols={2}>
+  <Card title="getTokenAccountsByOwnerV2" href="/zh/api-reference/rpc/http/gettokenaccountsbyownerv2">
+    针对大型投资组合的基于游标的分页导航版本
+  </Card>
+  <Card title="getTokenAccountBalance" href="/zh/api-reference/rpc/http/gettokenaccountbalance">
+    获取特定代币账户的余额
+  </Card>
+</CardGroup>

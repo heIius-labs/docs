@@ -8,8 +8,8 @@ description: 订阅账户、交易、区块和插槽更新，以使用高性能�
 
 gRPC 服务在主网和开发网可用，使用以下 URL：
 
-- **主网** `https://laserstream-mainnet.helius-rpc.com:443`
-- **开发网** `https://laserstream-devnet.helius-rpc.com:443`
+- **Mainnet** `https://laserstream-mainnet.helius-rpc.com:443`
+- **Devnet** `https://laserstream-devnet.helius-rpc.com:443`
 </hide>
 
 ## 授权
@@ -453,21 +453,21 @@ gRPC API 支持多种订阅类型，可以在单个请求中组合：
 
 所有订阅支持以下承诺级别：
 
-- `PROCESSED`: 由当前节点处理 (0)
-- `CONFIRMED`: 由集群的超级多数确认 (1)
-- `FINALIZED`: 由集群最终确定 (2)
+- `PROCESSED`: 当前节点处理 (0)
+- `CONFIRMED`: 集群的超多数确认 (1)
+- `FINALIZED`: 集群最终确定 (2)
 
 ## 响应结构
 
 订阅响应包括：
 
 - `filters`: 匹配此更新的过滤器名称
-- 以下更新类型之一：
-  - `account`: 账户数据、所有者、lamports、可执行状态等。
-  - `slot`: 插槽信息和状态更新
-  - `transaction`: 完整的交易详情、签名和元数据
+- 下面的更新类型之一：
+  - `account`: 账户数据、拥有者、lamports、可执行状态等。
+  - `slot`: 槽信息和状态更新
+  - `transaction`: 完整交易详情、签名和元数据
   - `transaction_status`: 交易执行状态（成功/错误）
-  - `block`: 包含交易、账户、奖励等的完整区块数据
+  - `block`: 含交易、账户、奖励等的完整区块数据
   - `block_meta`: 不含完整交易详情的轻量级区块元数据
   - `entry`: 区块内的条目详情
   - `ping`/`pong`: 连接健康检查消息

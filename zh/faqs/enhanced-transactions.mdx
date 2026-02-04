@@ -9,20 +9,20 @@ description: 获取关于增强交易API的最常见问题的答案，包括使�
 [增强交易API](/zh/api-reference/enhanced-transactions/gettransactions) 提供以人类可读格式解析的交易数据。它允许您解析单个或多个交易，或获取特定地址的完整历史交易记录，将复杂的原始区块链数据转换为结构化、可读的信息。
 </Accordion>
 
-<Accordion title="增强交易API可以解析哪些类型的交易？">
-目前，[增强交易API](/zh/api-reference/enhanced-transactions/gettransactions) 仅解析NFT和SPL相关的交易。不要依赖这些解析器来处理非NFT和SPL交易。请参阅[交易类型文档](https://www.helius.dev/docs/webhooks/transaction-types)以获取支持类型的完整列表。
+<Accordion title="增强交易 API 可以解析哪些类型的交易？">
+[增强交易 API](/zh/api-reference/enhanced-transactions/gettransactions) 解析广泛范围的交易类型，包括 NFT 销售/铸造、代币交换、SPL 代币转移、DeFi 操作等。我们正在积极扩展解析器覆盖范围。请参阅[交易类型文档](https://www.helius.dev/docs/webhooks/transaction-types)以获取支持的类型完整列表。
 </Accordion>
 
-<Accordion title="如何认证增强交易API请求？">
-将您的Helius API密钥作为`?api-key=YOUR_API_KEY`查询参数添加到所有[增强交易API](/zh/api-reference/enhanced-transactions/gettransactions)请求中。
+<Accordion title="如何验证增强交易 API 请求？">
+将您的 Helius API 密钥作为 `?api-key=YOUR_API_KEY` 查询参数添加到所有[增强交易 API](/zh/api-reference/enhanced-transactions/gettransactions) 请求中。
 </Accordion>
 
 <Accordion title="此交易的类型是什么？">
-交易类型在API响应的`type`字段中返回（例如，`NFT_SALE`，`SWAP`，`TRANSFER`）。您还可以在API请求中使用`type`参数按交易类型进行过滤。请参阅我们的[交易类型文档](https://www.helius.dev/docs/webhooks/transaction-types)以获取所有可用类型。
+交易类型在 API 响应的 `type` 字段中返回（例如，`NFT_SALE`, `SWAP`, `TRANSFER`）。您还可以在 API 请求中使用 `type` 参数按交易类型进行筛选。请参阅我们的[交易类型文档](https://www.helius.dev/docs/webhooks/transaction-types)以获取所有可用类型。
 </Accordion>
 
-<Accordion title="增强交易API的V1和V2有什么区别？">
-在我们开发V2的过程中，增强交易API V1将不会更新。V2将引入额外的解析功能和改进。目前的API是V1，我们建议您关注V2的公告。
+<Accordion title="增强交易 API 的 V1 和 V2 有什么区别？">
+增强交易 API V1 正在通过新的解析器类型进行改进以扩展覆盖范围。V2 计划在不久的将来推出，将引入完全革新的增强功能。目前的 API 是 V1，我们建议关注 V2 公告的更新。
 </Accordion>
 
 ## 速率限制
@@ -33,8 +33,8 @@ description: 获取关于增强交易API的最常见问题的答案，包括使�
 
 ## 故障排除增强交易
 
-<Accordion title="为什么我没有获得增强交易历史调用的所有交易？">
-[增强交易 API](/zh/api-reference/enhanced-transactions/gettransactions) 仅返回支持类型（NFT 和 SPL 相关）的解析交易。其他交易类型会被过滤掉。此外，请检查您的分页参数并确保您使用的是正确的地址格式。大量交易历史可能需要多个分页请求。
+<Accordion title="为什么增强交易历史调用没有返回所有交易？">
+[增强交易 API](/zh/api-reference/enhanced-transactions/gettransactions) 返回支持类型的解析交易。如果某个交易类型尚未支持，它可能不会出现在结果中。检查您的分页参数并确保使用正确的地址格式。大型交易历史可能需要多个分页请求。
 </Accordion>
 
 ---

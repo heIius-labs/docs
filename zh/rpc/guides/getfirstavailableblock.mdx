@@ -4,7 +4,7 @@ sidebarTitle: getFirstAvailableBlock
 description: 了解 getFirstAvailableBlock 的使用案例、代码示例、请求参数、响应结构和提示。
 ---
 
-[`getFirstAvailableBlock`](https://www.helius.dev/docs/api-reference/rpc/http/getfirstavailableblock) RPC 方法返回尚未被查询节点从账本中清除的最低（最旧）确认区块的槽号。这对于了解特定节点当前存储的历史数据范围非常有用。
+[/* INLINE_CODE_PLACEHOLDER_46827fc1443547c533481739f5b927a4 */](https://www.helius.dev/docs/api-reference/rpc/http/getfirstavailableblock) RPC 方法返回未被查询节点从分类账中清除的最低（最旧）已确认区块的槽号。这对于了解特定节点当前存储的历史数据范围很有用。
 
 ## 常见用例
 
@@ -28,37 +28,16 @@ JSON-RPC 响应的 `result` 字段将是一个 `u64`（无符号 64 位整数）
 
 <CodeGroup>
 
-```bash cURL
-curl https://mainnet.helius-rpc.com/?api-key=<api-key> -X POST -H "Content-Type: application/json" -d \
-  '{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "method": "getFirstAvailableBlock"
-  }'
-```
+/* CODE_PLACEHOLDER_47327d1855b36021e5fdb81c31426d28 */
 
-```javascript JavaScript (using @solana/web3.js)
-const { Connection } = require('@solana/web3.js');
-
-async function logFirstAvailableBlock() {
-  const connection = new Connection('https://mainnet.helius-rpc.com/?api-key=<api-key>');
-  try {
-    const firstAvailableBlock = await connection.getFirstAvailableBlock();
-    console.log(`First Available Block Slot: ${firstAvailableBlock}`);
-  } catch (error) {
-    console.error('Error fetching first available block:', error);
-  }
-}
-
-logFirstAvailableBlock();
-```
+/* CODE_PLACEHOLDER_35c7c95c060fa1751eb861c825000f00 */
 
 </CodeGroup>
 
 ## 开发者提示
 
-*   **节点特定：** 不同 RPC 节点之间，第一个可用区块可能会有显著差异。节点可以配置以不同的速率修剪账本数据，因此一个节点可能比另一个节点有更深的历史记录。
-*   **非固定：** 由于旧槽最终会被从账本中清除以节省空间，`getFirstAvailableBlock` 返回的值会随着时间的推移而增加。
-*   **确认区块：** 此方法指的是确认区块。已处理但尚未确认或最终确定的区块不在考虑范围内。
+* **节点特定性：** 首个可用区块在不同的 RPC 节点之间可能会有很大差异。节点可以配置为以不同的速率修剪分类账数据，因此一个节点可能比另一个节点具有更深的历史。
+* **不固定：** 随着较旧的槽最终从分类账中清除以节省空间，`getFirstAvailableBlock` 返回的值将随时间增加。
+* **已确认区块：** 此方法指的是已确认的区块。那些已处理但尚未确认或完成的区块不予考虑。
 
-本指南解释了如何使用`getFirstAvailableBlock` RPC 方法来识别 Solana 节点上最早可用的区块槽。
+本指南解释了如何使用 `getFirstAvailableBlock` RPC 方法在 Solana 节点上识别最旧的可用区块槽。

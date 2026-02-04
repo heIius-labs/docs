@@ -4,7 +4,7 @@ sidebarTitle: getTransactionCount
 description: 了解 getTransactionCount 的使用案例、代码示例、请求参数、响应结构和提示。
 ---
 
-[`getTransactionCount`](https://www.helius.dev/docs/api-reference/rpc/http/gettransactioncount) RPC 方法返回自创世以来 Solana 账本在指定承诺级别下处理的当前总交易数。
+[`getTransactionCount`](https://www.helius.dev/docs/api-reference/rpc/http/gettransactioncount) RPC 方法返回自创世以来 Solana 分类账所处理的交易总数，在指定的权威级别下。
 
 ## 常见用例
 
@@ -16,13 +16,13 @@ description: 了解 getTransactionCount 的使用案例、代码示例、请求�
 
 此方法有一个可选参数：
 
-1.  **`options`**（对象，可选）：一个可选的配置对象，可以包括：
-    *   **`commitment`**（字符串，可选）：指定查询的[承诺级别](https://www.helius.dev/blog/solana-commitment-levels)（例如，`"finalized"`，`"confirmed"`，`"processed"`）。如果未提供，则使用节点的默认承诺。
-    *   **`minContextSlot`**（u64，可选）：请求可以评估的最小槽位。
+1.  **`options`** (object, optional): 一个可选配置对象，可以包括：
+    *   **`commitment`** (string, optional): 指定查询的[权威级别](https://www.helius.dev/blog/solana-commitment-levels)（例如，`"finalized"`, `"confirmed"`, `"processed"`）。如果未提供，则使用节点的默认权威级别。
+    *   **`minContextSlot`** (u64, optional): 请求可以被评估的最小槽位。
 
 ## 响应结构
 
-JSON-RPC 响应中的 `result` 字段是一个单一的 `u64` 数字，表示到由承诺级别确定的槽位为止的账本总交易数。
+JSON-RPC 响应中的 `result` 字段是一个表示分类账截止到由权威级别确定的槽位的交易总数的单一 `u64` 数字。
 
 **示例响应：**
 
@@ -90,9 +90,9 @@ getCurrentTransactionCount();
 
 ## 开发者提示
 
-*   **账本范围计数：** 此计数表示自账本创建以来处理的所有交易，而不仅仅是针对特定账户或区块。
-*   **递增值：** 交易计数是一个单调递增的值。
-*   **承诺级别：** 返回的计数取决于所选的 `commitment` 级别。`processed` 承诺可能会产生更高、更实时的计数，而 `finalized` 则提供防止回滚的保证。
-*   **不是 TPS 指标：** 虽然与网络活动相关，但此单一值在没有比较定义时间段内的计数时，不能直接转换为每秒交易数（TPS）。
+*   **分类账总计数：** 此计数代表自分类账创建以来处理的所有交易，而不仅仅是针对特定账户或区块的。
+*   **增加值：** 交易计数是一个单调增加的值。
+*   **权威级别：** 返回的计数取决于所选的 `commitment` 级别。一个 `processed` 权威级别可能会提供一个更高、更接近即时的计数，而 `finalized` 则提供防止回滚的保证。
+*   **不是 TPS 度量：** 尽管与网络活动相关，这个单一值没有在定义的时间段内比较计数时直接转化为每秒事务数 (TPS)。
 
-本指南解释了如何使用 `getTransactionCount` RPC 方法来检索 Solana 网络上的交易总数。
+本指南解释了如何使用 `getTransactionCount` RPC 方法来获取 Solana 网络上的交易总数。

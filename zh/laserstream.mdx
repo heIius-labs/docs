@@ -16,23 +16,23 @@ LaserStream 是一项下一代流服务，**专为需要可靠、低延迟 Solan
 
 <CardGroup cols={2}>
   <Card title="历史回放" icon="clock-rotate-left">
-    通过指定起始槽位自动回填丢失的数据，即使在断线后也能确保数据连续性。
+    通过指定起始槽位，自动回填过去24小时内遗漏的数据，确保即使在断开连接后数据的连续性。
   </Card>
   <Card title="多节点可靠性" icon="server">
-    同时从多个聚合节点流式传输数据，消除单点故障，确保最大正常运行时间。
+    同时从多个聚合节点进行流传输，消除单点故障，确保最大正常运行时间。
   </Card>
   <Card title="高性能" icon="bolt">
-    专为流式传输设计，优化连接处理，与标准连接相比，降低延迟并提高吞吐量。
+    专为流传输而构建，优化了连接处理，与标准连接相比，降低延迟，提高吞吐量。
   </Card>
   <Card title="协议灵活性" icon="shuffle">
-    根据您的应用需求和环境要求选择首选协议。
+    根据应用程序的需求和环境要求选择您喜欢的协议。
   </Card>
 </CardGroup>
 
 ## LaserStream 与 Shred Delivery：快速比较
 
 <Tip>
-**简而言之**：LaserStream 提供具有承诺级别保证（已处理、已确认、已完成）的**处理数据**，使其即插即用并可投入生产。对于在任何处理发生之前的**最早可能的原始数据**，请参阅 [Shred Delivery](/zh/shred-delivery)——但您必须实现自定义的去碎片化逻辑。
+**简要说明**: LaserStream 提供具有承诺级别保证（处理过、确认过、完成过）的**处理数据**，使其即插即用并可投入生产。要获取**尽早的原始数据**，请参见[Shred Delivery](/zh/shred-delivery)（需要自定义去碎片逻辑）。要获取解码后的碎片，请参见[预处理事务（测试版）](/zh/laserstream/preprocessed-transactions)。
 </Tip>
 
 | 功能 | LaserStream | Shred Delivery |
@@ -44,7 +44,7 @@ LaserStream 是一项下一代流服务，**专为需要可靠、低延迟 Solan
 | **设置** | 开发者友好的 SDK，即插即用替换 | 白手套配置（需要测试版访问） |
 
 <Card title="了解 Shred Delivery" icon="bolt" href="/zh/shred-delivery">
-  了解 Shred Delivery 如何通过原始碎片提供最早的链上信号
+  了解如何通过 Shred Delivery 接收尽早的链上信号
 </Card>
 
 ## 简易迁移
@@ -92,40 +92,44 @@ const config = {
 await subscribe(config, subscriptionRequest, handleData, handleError);
 ```
 
+<Card title="LaserStream SDK 比 JavaScript Yellowstone 客户端快40倍" icon="bolt" href="https://www.helius.dev/blog/laserstream-sdks">
+  了解我们如何使用 Rust 核心和零复制 NAPI 绑定来最大化 JavaScript SDK 性能
+</Card>
+
 ## 关键特性
 
-### 自动重连与追赶
+### 自动重连与补充
 
-[LaserStream SDK](https://github.com/helius-labs/laserstream-sdk) 自动处理连接丢失、网络问题和数据缺口。当重新连接发生时，SDK 会自动：
+[LaserStream SDK](https://github.com/helius-labs/laserstream-sdk) 自动处理断开的连接、网络问题和数据空缺。当重新连接发生时，SDK 会自动：
 
-- 以最小的延迟重新连接
-- 重新传输停机期间错过的任何数据
-- 无需干预继续流式传输
+- 以最小延迟重新连接
+- 重新传输停机期间遗漏的任何数据
+- 无需干预地继续流传输
 
 ### 高级过滤
 
 LaserStream 支持复杂的过滤选项：
 
-- **账户过滤**：包括、排除或要求特定账户
+- **账户过滤**：包含、排除或要求特定账户
 - **交易类型**：按交易状态、投票交易等进行过滤
-- **承诺级别**：选择已处理、已确认或已完成
+- **承诺级别**：选择处理过、确认过或完成过
 - **数据内容**：请求特定数据字段或完整数据
 
-### 极致可扩展性
+### 极致扩展性
 
 - **负载均衡**：连接分布在多个节点上
-- **自动扩展**：后端资源根据需求进行扩展
+- **自动扩展**：后端资源根据需求扩展
 - **高效路由**：请求自动路由到响应最快的节点
 
-## 端点与区域
+## 端点和地区
 
-LaserStream 在全球多个区域可用，以实现最佳性能。选择最接近您的应用程序位置的端点：
+LaserStream 在全球多个地区可用，以实现最佳性能。选择离您的应用程序位置最近的端点：
 
 ### 主网端点
 
-| 区域 | 位置 | 端点 |
+| 地区 | 位置 | 端点 |
 |--------|----------|----------|
-| **ewr** | 纽瓦克，新泽西（靠近纽约） | `https://laserstream-mainnet-ewr.helius-rpc.com` |
+| **ewr** | 纽瓦克，新泽西州（近纽约） | `https://laserstream-mainnet-ewr.helius-rpc.com` |
 | **pitt** | 匹兹堡，美国（中部） | `https://laserstream-mainnet-pitt.helius-rpc.com` |
 | **slc** | 盐湖城，美国（西海岸） | `https://laserstream-mainnet-slc.helius-rpc.com` |
 | **lax** | 洛杉矶，美国（西海岸） | `https://laserstream-mainnet-lax.helius-rpc.com` |
@@ -139,66 +143,66 @@ LaserStream 在全球多个区域可用，以实现最佳性能。选择最接�
 
 | 网络 | 位置 | 端点 |
 |---------|----------|----------|
-| **开发网** | 纽瓦克，新泽西（靠近纽约） | `https://laserstream-devnet-ewr.helius-rpc.com` |
+| **Devnet** | 纽瓦克，新泽西州（近纽约） | `https://laserstream-devnet-ewr.helius-rpc.com` |
 
 <Note>
-**选择您的网络和区域**：
-- 对于**生产应用程序**，使用最接近您的服务器位置的主网端点。例如，如果您的服务器在法兰克福，请使用 `https://laserstream-mainnet-fra.helius-rpc.com`。
+**选择您的网络和地区**：
+- 对于**生产应用程序**，使用靠近服务器位置的主网端点。例如，如果您的服务器在法兰克福，请使用 `https://laserstream-mainnet-fra.helius-rpc.com`。
 - 对于**开发和测试**，使用开发网端点：`https://laserstream-devnet-ewr.helius-rpc.com`。
 </Note>
 
-## 认证与可用性
+## 认证和可用性
 
 LaserStream 使用您的 Helius API 密钥进行认证。您可以从 [Helius Dashboard](https://dashboard.helius.dev/) 获取您的 API 密钥。您的 API 密钥既是您的认证令牌，也授予对 LaserStream 增强功能的访问权限。
 
 <Note>
-**计划要求**：
-- **LaserStream Devnet**：适用于开发者（每月 49 美元）和企业（每月 499 美元）计划。所有 devnet 使用每 0.1 MB 支付 3 个积分。
-- **LaserStream Mainnet**：适用于专业（每月 999 美元）计划。所有 mainnet 和 devnet 使用每 0.1 MB 支付 3 个积分。
+**计划要求**: 
+- **LaserStream Devnet**: 适用于开发者（\$49/月）和企业（\$499/月）计划。所有 devnet 使用每 0.1 MB 支付 3 个积分。
+- **LaserStream Mainnet**: 适用于专业（\$999/月）计划。所有 mainnet 和 devnet 使用每 0.1 MB 支付 3 个积分。
+
 
 您可以在 [Helius Dashboard](https://dashboard.helius.dev/) 中升级您的计划。
 </Note>
 
 ### 需要大容量流媒体？LaserStream Plus 附加组件
 
-对于消耗大量实时数据的应用程序，LaserStream Plus 将不可预测的按使用付费成本转化为可预测的每月费用，并节省大量开支。
+对于消费大量实时数据的应用程序，LaserStream Plus 将不可预测的按使用付费成本转化为可预测的月度开支，可大幅节省成本。
 
 <CardGroup cols={2}>
   <Card title="成本转化" icon="chart-line">
-    **从：** 按使用付费，每 0.1 MB 3 个积分  
-    **到：** 固定月费 + 包含的数据配额
+    **从:** 按使用付费，3 个积分/0.1 MB  
+    **到:** 固定月度成本 + 包含的数据限额
   </Card>
-  <Card title="多层次可用" icon="layer-group">
-    **5TB 到 100TB+** 每月配额  
-    [查看详细定价](/zh/billing/plans)
+  <Card title="可用的多个级别" icon="layer-group">
+    **5TB 到 100TB+** 月度限额。访问我们的[计划](/zh/billing/plans)页面了解完整的定价详情。
   </Card>
 </CardGroup>
 
-**何时考虑使用 LaserStream Plus：**
-- 您的应用程序处理完整的市场数据流（所有 DEX 交易、NFT 销售等）
+**何时考虑使用 LaserStream Plus:**
+- 您的应用程序处理完整市场数据流（所有 DEX 交易、NFT 销售等）
 - 您正在构建高频交易系统
-- 您需要对数千个钱包进行 24/7 账户监控
+- 您需要对数千个钱包进行 24/7 的账户监控
 
 ## 入门
 
 <Card title="gRPC" icon="bolt" href="/zh/laserstream/grpc">
-  针对后端服务和高吞吐量应用程序优化的高性能流媒体
+  针对后端服务和高吞吐量应用优化的性能流媒体
 </Card>
 
-对于需要追溯历史数据或实现容错连接的应用程序：
+对于需要补充历史数据或需要容错连接的应用程序：
 
-<Card title="历史重播" icon="clock-rotate-left" href="/zh/laserstream/historical-replay">
-  了解如何实现历史重播以确保数据连续性
+<Card title="24小时历史重播" icon="clock-rotate-left" href="/zh/laserstream/historical-replay">
+  了解如何实施历史重播以确保数据连续性
 </Card>
 
 ## 何时使用 LaserStream 与其他 Solana 流媒体选项
 
 | 功能 | LaserStream | 标准 Solana WebSocket | Yellowstone gRPC |
 |---------|-------------|---------------------|------------------|
-| **历史重播** | ✅ 支持最多 3000 个槽（约 20 分钟） | ❌ 不可用 | ❌ 有限 |
+| **历史重播** | ✅ 最长 216,000 个插槽（约 24 小时） | ❌ 不可用 | ❌ 限制 |
 | **自动重连** | ✅ SDK 内置 | ❌ 手动实现 | ❌ 手动实现 |
 | **多节点故障转移** | ✅ 自动 | ❌ 手动实现 | ❌ 手动实现 |
-| **gRPC 支持** | ✅ 增强 | ❌ 不可用 | ✅ 标准 |
+| **gRPC 支持** | ✅ 增强型 | ❌ 不可用 | ✅ 标准 |
 | **Shredstream 启用** | ✅ 是 | ❌ 否 | ❌ 手动 |
 
 ## 下一步
@@ -207,4 +211,4 @@ LaserStream 使用您的 Helius API 密钥进行认证。您可以从 [Helius Da
 
 ## 归因
 
-LaserStream 是 [Richat](https://github.com/lamports-dev/richat) 项目的一个自定义分支。
+LaserStream是[Richat](https://github.com/lamports-dev/richat)项目的自定义分支。

@@ -62,12 +62,12 @@ description: Helius 额度的完整指南，包括额度成本、额度的工作
 
 ---
 
-## 标准额度
+## 标准积分
 <table>
   <thead align="left">
     <tr>
       <th style={{width: '200px'}}>服务</th>
-      <th style={{width: '50px'}}>额度</th>
+      <th style={{width: '50px'}}>积分</th>
       <th style={{width: '470px'}}>备注</th>
     </tr>
   </thead>
@@ -75,12 +75,17 @@ description: Helius 额度的完整指南，包括额度成本、额度的工作
     <tr>
       <td><strong>标准 RPC 调用</strong></td>
       <td style={{textAlign: 'center'}}>1</td>
-      <td>除单独列出的以外的所有 RPC 调用</td>
+      <td>所有 RPC 调用，除非单独列出</td>
     </tr>
     <tr>
       <td><strong>getProgramAccounts</strong></td>
       <td style={{textAlign: 'center'}}>10</td>
       <td>获取由程序拥有的所有账户/数据</td>
+    </tr>
+    <tr>
+      <td><strong>getProgramAccountsV2</strong></td>
+      <td style={{textAlign: 'center'}}>1</td>
+      <td>getProgramAccounts 的分页版本</td>
     </tr>
     <tr>
       <td><strong>simulateBundle</strong></td>
@@ -98,9 +103,9 @@ description: Helius 额度的完整指南，包括额度成本、额度的工作
       <td>所有 DAS 端点</td>
     </tr>
     <tr>
-      <td><strong>增强型交易</strong></td>
+      <td><strong>增强交易</strong></td>
       <td style={{textAlign: 'center'}}>100</td>
-      <td>增强型交易解析</td>
+      <td>增强的交易解析</td>
     </tr>
   </tbody>
 </table>
@@ -109,7 +114,67 @@ description: Helius 额度的完整指南，包括额度成本、额度的工作
 <div id="historical-data"></div>
 [历史数据查询](/zh/rpc/guides/overview#historical-data-archival)，有时称为存档调用，每次消耗 **10 积分**。
 
-一个例外是 [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress)，其消耗 **100 积分**。
+一个例外是 [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress)，其成本为 **100 积分**。
+     
+ <table>
+   <thead align="left">
+     <tr>
+       <th style={{width: '200px'}}>方法</th>
+       <th style={{width: '100px', textAlign: 'center'}}>积分</th>
+       <th>描述</th>
+     </tr>
+   </thead>
+   <tbody>
+     <tr>
+       <td><code>getBlock</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>检索指定插槽的块数据和交易</td>
+     </tr>
+     <tr>
+       <td><code>getBlocks</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>获取两个插槽之间的块列表</td>
+     </tr>
+     <tr>
+       <td><code>getBlocksWithLimit</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>从给定插槽开始获取块，并设置限制</td>
+     </tr>
+     <tr>
+       <td><code>getSignaturesForAddress</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>获取地址的交易签名</td>
+     </tr>
+     <tr>
+       <td><code>getTransaction</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>检索指定签名的交易详细信息</td>
+     </tr>
+     <tr>
+       <td><code>getBlockTime</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>获取块的估计生产时间</td>
+     </tr>
+     <tr>
+       <td><code>getSignatureStatuses</code></td>
+       <td style={{textAlign: 'center'}}>10 / 1</td>
+       <td>获取交易签名的状态。成本取决于 <code>searchTransactionHistory</code> 参数：启用时（搜索历史数据）10 积分，禁用时（仅搜索最近块）1 积分</td>
+     </tr>
+     <tr>
+       <td><code>getInflationReward</code></td>
+       <td style={{textAlign: 'center'}}>10</td>
+       <td>获取一个纪元的地址列表的通货膨胀奖励</td>
+     </tr>
+     <tr>
+       <td><code>getTransactionsForAddress</code></td>
+       <td style={{textAlign: 'center'}}>100</td>
+       <td>具有高级过滤和排序功能的增强交易历史。返回100个完整交易或1,000个签名。</td>
+     </tr>
+   </tbody>
+ </table>
+     
+<Warning>
+**计划要求**: `getTransactionsForAddress` 仅适用于开发者计划及以上。免费计划用户尝试使用此端点时会收到错误。</Warning>
 
 <table>
    <thead align="left">
@@ -222,13 +287,59 @@ Solana Devnet 的 LaserStream 访问可在开发者和商业计划中使用。
 ### 数据大小
 数据流产品的计费基于未压缩的消息大小。
 
-典型大小包括：
+## 交易提交积分
+Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactions/sender)，我们为交易员和低延迟应用程序提供的专业交易着陆服务；以及 [Staked Connections](/zh/sending-transactions/overview)（默认）用于快速、可靠的着陆率。
+  <table>
+    <thead>
+      <tr>
+        <th style={{width: '300px'}}>方法</th>
+        <th style={{width: '100px'}}>积分</th>
+        <th style={{width: '320px'}}>描述</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sender</strong></td>
+        <td style={{textAlign: 'center'}}>0</td>
+        <td>超低延迟提交</td>
+      </tr>
+      <tr>
+        <td><strong>Staked Connections</strong></td>
+        <td style={{textAlign: 'center'}}>1</td>
+        <td>最高可靠性（默认）</td>
+      </tr>
+    </tbody>
+  </table>
+    
+<Info>
+**所有付费计划现在默认为 Staked Transactions**: 通过 `mainnet.helius-rpc.com` 的所有交易会自动使用 staked connections 以获取最高成功率。
+</Info>
 
-<ul>
-  <li>区块（约4MB）</li>
-  <li>账户（约0.0004MB）</li>
-  <li>交易（约0.0006MB）</li>
-</ul>
+## DAS API 积分
+所有 [DAS API](/zh/api-reference/das) 请求每次消耗 **10 积分**:
+     
+  <CardGroup cols={2}>
+       <Card title="资产信息">
+         - `getAsset`
+         - `getAssetProof`
+         - `getAssetProofBatch`
+         - `getNftEditions`
+       </Card>
+       <Card title="资产发现">
+         - `getAssetsByOwner`
+         - `getAssetsByAuthority`
+         - `getAssetsByCreator`
+         - `getAssetsByGroup`
+         - `searchAssets`
+         - `getAssetBatch`
+       </Card>
+       <Card title="交易历史">
+         - `getSignaturesForAsset`
+       </Card>
+       <Card title="账户信息">
+         - `getTokenAccounts`
+       </Card>
+     </CardGroup>
 
 ## 交易提交积分
 Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactions/sender)，我们为交易者和低延迟应用提供的专用交易着陆服务；以及 [Staked Connections](/zh/sending-transactions/overview)（默认）用于快速、可靠的着陆率。
@@ -312,7 +423,7 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
 
 有关使用 webhooks 的更多信息，请阅读我们的[快速入门指南](/zh/webhooks)。
 
-## ZK 压缩积分
+一个例外是 `getValidityProof`，每次请求需消耗 100 积分，因为它计算复杂。
 
 所有 [ZK Compression API](/zh/api-reference/zk-compression) 调用每次消耗 **10 积分**。
 

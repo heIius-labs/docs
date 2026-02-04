@@ -315,8 +315,8 @@ analyzeAccountPriorityFees();
 ## 高级配置选项
 
 <AccordionGroup>
-  <Accordion title="空槽评估">
-    `evaluateEmptySlotAsZero` 选项对于基于账户的估算特别有用：
+  <Accordion title="空插槽评估">
+    `evaluateEmptySlotAsZero` 选项对于基于帐户的估算特别有用：
 
     ```javascript
     async function compareEmptySlotHandling(accountKeys) {
@@ -363,7 +363,7 @@ analyzeAccountPriorityFees();
     ```
 
     <Note>
-    当 `true` （默认）时，没有交易的槽位被视为零费用而不是被排除。这为活动稀少的账户提供了更平衡的估算。
+    当`true`（默认）时，没有交易的插槽被视为零费用而不是被排除。这为交易稀疏的帐户提供了更平衡的估算。
     </Note>
   </Accordion>
 
