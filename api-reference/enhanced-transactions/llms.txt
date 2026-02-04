@@ -1,6 +1,6 @@
 ---
-url: https://www.helius.dev/docs/api-reference/enhanced-transactions
-last_updated: 2026-02-02
+url: https://www.helius.dev/docs/api-reference/enhanced-transactions/overview
+last_updated: 2026-02-03
 ---
 
 # Enhanced Transactions API

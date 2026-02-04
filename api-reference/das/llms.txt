@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/api-reference/das
-last_updated: 2026-02-02
+last_updated: 2026-02-03
 ---
 
 # DAS API

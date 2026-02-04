@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs
-last_updated: 2026-02-02
+last_updated: 2026-02-03
 ---
 
 # Helius Documentation
@@ -40,7 +40,7 @@ Standard Solana JSON-RPC methods with enhanced performance.
 Standard Solana RPC subscriptions for real-time data. All plans.
 /docs/api-reference/rpc/websocket/llms.txt
 
-### Solana WebSockets (Enhanced)
+### Helius Enhanced WebSockets
 Advanced filtering with automatic transaction parsing. Business+ plans.
 /docs/enhanced-websockets/llms.txt
 
@@ -244,4 +244,4 @@ Official SDKs that wrap all Helius APIs with type-safe methods and built-in erro
 - Discord: https://discord.com/invite/6GXdee3gBj
 - Support: https://dashboard.helius.dev/support
 - FAQs: /docs/faqs.md
-- Error Codes: https://www.helius.dev/docs/faqs/error-codes.md
+- Error Codes: /docs/faqs/error-codes.md

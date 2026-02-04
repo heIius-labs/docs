@@ -1,6 +1,6 @@
 ---
-url: https://www.helius.dev/docs/api-reference/laserstream/grpc
-last_updated: 2026-02-02
+url: https://www.helius.dev/docs/api-reference/laserstream-grpc
+last_updated: 2026-02-03
 ---
 
 # LaserStream API

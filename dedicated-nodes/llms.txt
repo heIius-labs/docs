@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/dedicated-nodes
-last_updated: 2026-02-02
+last_updated: 2026-02-03
 ---
 
 # Dedicated Nodes
