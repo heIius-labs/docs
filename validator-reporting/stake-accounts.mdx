@@ -73,6 +73,22 @@ The endpoint automatically distinguishes between:
   Must be used with `start_epoch`
 </ParamField>
 
+<ParamField body="start_timestamp" type="integer">
+  Start timestamp in Unix seconds (alternative to `start_epoch`)
+
+  **Cannot be mixed with epoch parameters.**
+
+  When timestamp parameters are used, rewards are automatically **prorated** based on slot coverage. The API returns data for epochs that overlap this timestamp range, with each epoch's rewards proportionally adjusted based on the percentage of that epoch's slots falling within the time window.
+
+  See the [Proration](#proration) section below for details.
+</ParamField>
+
+<ParamField body="end_timestamp" type="integer">
+  End timestamp in Unix seconds
+
+  Must be used with `start_timestamp`. When used, rewards are prorated based on slot coverage within the specified time window.
+</ParamField>
+
 <ParamField body="group_by_epoch" type="boolean">
   Enable per-epoch rewards breakdown
 
@@ -120,6 +136,20 @@ curl -X POST "https://mainnet.helius-rpc.com/validators/stake-accounts/metrics?a
     ],
     "period": "30d",
     "group_by_epoch": true
+  }' | python3 -m json.tool
+```
+
+```bash cURL - Timestamp-based (Prorated)
+# Query rewards for a specific 24-hour window (4pm ET to 4pm ET next day)
+# Rewards are automatically prorated based on slot coverage
+curl -X POST "https://mainnet.helius-rpc.com/validators/stake-accounts/metrics?api-key=YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "stake_accounts": [
+      "Bi5Nd9zWuixRAe3PgszKDfckS8H3RoTDtvk5AozDgLkz"
+    ],
+    "start_timestamp": 1738872000,
+    "end_timestamp": 1738958400
   }' | python3 -m json.tool
 ```
 
@@ -184,6 +214,25 @@ const detailedMetrics = await getStakeAccountMetrics(
 detailedMetrics.stake_accounts[0].epoch_rewards?.forEach(epochData => {
   console.log(`Epoch ${epochData.epoch}: ${epochData.total_rewards_sol} SOL`);
 });
+
+// Usage - Timestamp-based query with proration (e.g., 4pm ET to 4pm ET next day)
+const proratedMetrics = await getStakeAccountMetrics(
+  ['Bi5Nd9zWuixRAe3PgszKDfckS8H3RoTDtvk5AozDgLkz'],
+  'YOUR_API_KEY',
+  {
+    start_timestamp: 1738872000, // Feb 6, 2025 4:00 PM ET
+    end_timestamp: 1738958400    // Feb 7, 2025 4:00 PM ET
+  }
+);
+
+// Check proration details
+if (proratedMetrics.proration) {
+  console.log(`Time window: ${proratedMetrics.proration.start_slot} - ${proratedMetrics.proration.end_slot}`);
+  console.log(`Epochs covered: ${proratedMetrics.proration.start_epoch} - ${proratedMetrics.proration.end_epoch}`);
+  proratedMetrics.proration.epoch_proration?.forEach(ep => {
+    console.log(`Epoch ${ep.epoch}: ${ep.proration_pct}% of rewards included`);
+  });
+}
 ```
 
 ```python Python
@@ -247,6 +296,22 @@ detailed_metrics = get_stake_account_metrics(
 if detailed_metrics['stake_accounts'][0].get('epoch_rewards'):
     for epoch_data in detailed_metrics['stake_accounts'][0]['epoch_rewards']:
         print(f"Epoch {epoch_data['epoch']}: {epoch_data['total_rewards_sol']} SOL")
+
+# Usage - Timestamp-based query with proration (e.g., 4pm ET to 4pm ET next day)
+prorated_metrics = get_stake_account_metrics(
+    ["Bi5Nd9zWuixRAe3PgszKDfckS8H3RoTDtvk5AozDgLkz"],
+    "YOUR_API_KEY",
+    start_timestamp=1738872000,  # Feb 6, 2025 4:00 PM ET
+    end_timestamp=1738958400     # Feb 7, 2025 4:00 PM ET
+)
+
+# Check proration details
+if prorated_metrics.get('proration'):
+    proration = prorated_metrics['proration']
+    print(f"Time window: {proration['start_slot']} - {proration['end_slot']}")
+    print(f"Epochs covered: {proration['start_epoch']} - {proration['end_epoch']}")
+    for ep in proration.get('epoch_proration', []):
+        print(f"Epoch {ep['epoch']}: {ep['proration_pct']}% of rewards included")
 ```
 
 </CodeGroup>
@@ -379,6 +444,58 @@ if detailed_metrics['stake_accounts'][0].get('epoch_rewards'):
   Unix timestamp when query was executed
 </ResponseField>
 
+<ResponseField name="proration" type="object | null">
+  Proration details (only present when using `start_timestamp`/`end_timestamp` parameters)
+
+  <Expandable title="proration properties">
+    <ResponseField name="start_slot" type="integer">
+      Start slot of the query window (derived from `start_timestamp`)
+    </ResponseField>
+
+    <ResponseField name="end_slot" type="integer">
+      End slot of the query window (derived from `end_timestamp`)
+    </ResponseField>
+
+    <ResponseField name="start_epoch" type="integer">
+      First epoch that overlaps the time window
+    </ResponseField>
+
+    <ResponseField name="end_epoch" type="integer">
+      Last epoch that overlaps the time window
+    </ResponseField>
+
+    <ResponseField name="epoch_proration" type="array">
+      Per-epoch proration details
+
+      <Expandable title="epoch_proration array items">
+        <ResponseField name="epoch" type="integer">
+          The epoch number
+        </ResponseField>
+
+        <ResponseField name="epoch_start_slot" type="integer">
+          First slot of this epoch
+        </ResponseField>
+
+        <ResponseField name="epoch_end_slot" type="integer">
+          Last slot of this epoch
+        </ResponseField>
+
+        <ResponseField name="slots_in_window" type="integer">
+          Number of slots from this epoch that fall within the query time window
+        </ResponseField>
+
+        <ResponseField name="total_epoch_slots" type="integer">
+          Total slots in this epoch (typically 432,000)
+        </ResponseField>
+
+        <ResponseField name="proration_pct" type="number">
+          Percentage of this epoch's rewards included (0-100)
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
 ---
 
 ## Response Example
@@ -467,6 +584,58 @@ if detailed_metrics['stake_accounts'][0].get('epoch_rewards'):
 }
 ```
 
+```json With Timestamp Proration
+{
+  "stake_accounts": [
+    {
+      "stake_account": "Bi5Nd9zWuixRAe3PgszKDfckS8H3RoTDtvk5AozDgLkz",
+      "vote_account": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
+      "activation_epoch": 650,
+      "deactivation_epoch": null,
+      "rewards": {
+        "staking_rewards_lamports": 45000000,
+        "staking_rewards_sol": 0.045,
+        "mev_rewards_lamports": 2700000,
+        "mev_rewards_sol": 0.0027,
+        "total_rewards_lamports": 47700000,
+        "total_rewards_sol": 0.0477
+      },
+      "epochs_active": 2,
+      "epoch_rewards": null
+    }
+  ],
+  "vote_accounts": [],
+  "period": "timestamp",
+  "start_epoch": 800,
+  "end_epoch": 801,
+  "query_timestamp": 1738958500,
+  "proration": {
+    "start_slot": 345600000,
+    "end_slot": 345816000,
+    "start_epoch": 800,
+    "end_epoch": 801,
+    "epoch_proration": [
+      {
+        "epoch": 800,
+        "epoch_start_slot": 345384000,
+        "epoch_end_slot": 345815999,
+        "slots_in_window": 216000,
+        "total_epoch_slots": 432000,
+        "proration_pct": 50.0
+      },
+      {
+        "epoch": 801,
+        "epoch_start_slot": 345816000,
+        "epoch_end_slot": 346247999,
+        "slots_in_window": 0,
+        "total_epoch_slots": 432000,
+        "proration_pct": 0.0
+      }
+    ]
+  }
+}
+```
+
 </CodeGroup>
 
 ---
@@ -483,6 +652,60 @@ The API automatically categorizes accounts into stake accounts and vote accounts
     Accounts queried directly as vote accounts (i.e., having MEV rewards but no delegation info) are classified as vote accounts.
   </Card>
 </CardGroup>
+
+---
+
+## Proration
+
+When using timestamp-based queries (`start_timestamp` and `end_timestamp`), rewards are automatically **prorated** based on slot coverage within your specified time window.
+
+### How It Works
+
+<Steps>
+  <Step title="Time Window to Slots">
+    Your timestamps are converted to slot numbers based on Solana's slot timing (~400ms per slot)
+  </Step>
+  <Step title="Identify Overlapping Epochs">
+    The API identifies all epochs that overlap your time window
+  </Step>
+  <Step title="Calculate Proration Percentage">
+    For each epoch, the API calculates what percentage of that epoch's slots fall within your time window
+  </Step>
+  <Step title="Apply Proration">
+    Each epoch's rewards are multiplied by its proration percentage
+  </Step>
+</Steps>
+
+### Use Case: Daily Reporting (4pm ET to 4pm ET)
+
+This feature is designed for reporting scenarios where you need rewards for arbitrary time periods that don't align with epoch boundaries:
+
+```javascript
+// Query rewards for Feb 6, 2025 4:00 PM ET to Feb 7, 2025 4:00 PM ET
+const metrics = await getStakeAccountMetrics(
+  ['Bi5Nd9zWuixRAe3PgszKDfckS8H3RoTDtvk5AozDgLkz'],
+  'YOUR_API_KEY',
+  {
+    start_timestamp: 1738872000,  // Feb 6, 2025 4:00 PM ET (21:00 UTC)
+    end_timestamp: 1738958400     // Feb 7, 2025 4:00 PM ET (21:00 UTC)
+  }
+);
+
+// The response includes prorated rewards based on slot coverage
+console.log(`Prorated rewards: ${metrics.stake_accounts[0].rewards.total_rewards_sol} SOL`);
+```
+
+### Proration Methodology
+
+This methodology matches the approach used in Dune Analytics queries, ensuring consistent data reconciliation:
+
+1. **Epoch rewards are indivisible** - You cannot get partial epoch data at the raw level
+2. **Proration is applied mathematically** - Each epoch's rewards × (slots in window / total epoch slots)
+3. **Edge epochs are partially included** - If your time window starts mid-epoch, only that portion of rewards is counted
+
+<Note>
+**Important**: The proration percentage reflects slot coverage, not time coverage. Since Solana slots are ~400ms, the difference is typically negligible, but slot-based calculation ensures accuracy.
+</Note>
 
 ---
 
@@ -550,6 +773,14 @@ The API automatically categorizes accounts into stake accounts and vote accounts
 **Account Type**: If you're unsure whether an address is a stake account or vote account, you can query it; the API will automatically categorize it correctly in the response.
 </Warning>
 
+<Warning>
+**Don't Mix Parameters**: You cannot mix timestamp parameters (`start_timestamp`/`end_timestamp`) with epoch parameters (`start_epoch`/`end_epoch`) or `period`. Choose one approach per request.
+</Warning>
+
+<Tip>
+**Timestamp-based Proration**: Use `start_timestamp` and `end_timestamp` when you need rewards for arbitrary time windows (e.g., daily reporting from 4pm ET to 4pm ET). The API automatically prorates rewards based on slot coverage.
+</Tip>
+
 ---
 
 ## Use Cases
@@ -566,6 +797,12 @@ The API automatically categorizes accounts into stake accounts and vote accounts
   </Card>
   <Card title="Tax Reporting" icon="receipt">
     Collect historical reward data for tax documentation
+  </Card>
+  <Card title="Daily Reporting" icon="calendar-day">
+    Get prorated rewards for specific time windows (e.g., 4pm ET to 4pm ET)
+  </Card>
+  <Card title="Custom Billing Cycles" icon="clock">
+    Align reward data with arbitrary billing or reporting periods
   </Card>
 </CardGroup>
 
