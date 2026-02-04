@@ -5,7 +5,7 @@ description: 最全面的Solana API，支持NFT、压缩NFT和代币。为所有
 ---
 
 <Note>
-**快速参考**：DAS API为所有Solana资产提供统一接口。使用`getAsset`获取单个资产，使用`getAssetsByOwner`获取钱包持有，使用`searchAssets`进行过滤查询，并为压缩NFT提供专门方法。
+**快速参考**：DAS API 为所有 Solana 资产提供统一接口。使用 `getAsset` 获取单个资产，使用 `getAssetsByOwner` 获取钱包持有，使用 `searchAssets` 进行筛选查询，以及针对压缩 NFT 的专用方法。
 </Note>
 
 ## 什么是DAS？
@@ -18,10 +18,10 @@ description: 最全面的Solana API，支持NFT、压缩NFT和代币。为所有
 - 铭文和SPL-20代币（实验性）
 
 <CardGroup cols={2}>
-  <Card title="主网端点" icon="server">
+  <Card title="Mainnet Endpoint" icon="server">
     `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
   </Card>
-  <Card title="开发网端点" icon="server">
+  <Card title="Devnet Endpoint" icon="server">
     `https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
   </Card>
 </CardGroup>
@@ -541,7 +541,7 @@ description: 最全面的Solana API，支持NFT、压缩NFT和代币。为所有
 ### 可替代代币
 
 <Info>
-  Helius 已扩展 DAS API 以支持**所有代币**，包括普通的 SPL 代币（无元数据）和 Token-2022（及其扩展）。可替代代币支持通过 `getAssetsByOwner` 和 `searchAssets` 方法提供。
+  Helius 已扩展 DAS API 以支持**所有代币**，包括普通 SPL 代币（无元数据）和 Token-2022（及其扩展）。可通过 `getAssetsByOwner` 和 `searchAssets` 方法支持同质化代币。
 </Info>
 
 ```typescript
@@ -583,13 +583,13 @@ getTokensWithPrices("86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY");
 
 ### 压缩 NFT
 
-状态压缩 NFT（cNFT）需要特殊处理以进行诸如检索 Merkle 证明和交易历史等操作：
+状态压缩 NFT (cNFT) 需要特殊处理以执行诸如检索默克尔证明和交易历史的操作。
+
+#### 获取压缩 NFT 数据
 
 ```typescript
-// Common operations with compressed NFTs
 const url = `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`;
 
-// 1. Get a compressed NFT
 const getCompressedNft = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -601,12 +601,17 @@ const getCompressedNft = async (id) => {
       params: { id },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
+```
 
-// 2. Get Merkle proof for verification
+#### 检索默克尔证明
+
+默克尔证明是用于验证和执行压缩 NFT 链上操作（如转移和燃烧）的必需项。
+
+```typescript
 const getProof = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -618,12 +623,15 @@ const getProof = async (id) => {
       params: { id },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
+```
 
-// 3. Get transaction history
+#### 检查交易历史
+
+```typescript
 const getTransactionHistory = async (id) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -632,14 +640,14 @@ const getTransactionHistory = async (id) => {
       jsonrpc: '2.0',
       id: 'my-request-id',
       method: 'getSignaturesForAsset',
-      params: { 
+      params: {
         id,
         page: 1,
         limit: 100
       },
     }),
   });
-  
+
   const { result } = await response.json();
   return result;
 };
@@ -648,7 +656,7 @@ const getTransactionHistory = async (id) => {
 ### 铭文 & SPL-20
 
 <Tip>
-  您可以选择使用 `showInscription` 标志显示铭文和 SPL-20 代币数据。这是一个实验性功能。
+  你可以通过 `showInscription` 标志可选地显示铭文和 SPL-20 代币数据。此功能为实验性功能。
 </Tip>
 
 ```typescript
@@ -691,10 +699,11 @@ getInscriptionsForWallet("6GmTFg5SCs4zGfDEidUAJjS5pSrXEPwW8Rpfs3RHrbc5");
 ### 链下数据
 
 <Accordion title="链下数据检索">
-  大多数 NFT 集合在 Arweave 或 IPFS 等平台上链下存储额外的元数据（属性、图像等）。DAS API 自动索引这些链下数据，并在单个 API 调用中将其与链上数据一起提供。
+  大多数 NFT 收藏在 Arweave 或 IPFS 等平台上链下存储附加元数据（属性、图像等）。DAS API 自动索引这些链下数据，并在一个 API 调用中提供它们以及链上数据。
+
 
   <Note>
-    Helius 无法检测链下数据的变更。链下数据只有在系统再次看到 NFT 时（例如，当 NFT 在链上被修改时）才会更新。如果您需要重新索引某个集合的链下数据，请联系 Helius 支持。
+    Helius 无法检测链下数据的变更。链下数据只有在系统再次看到 NFT 时（例如，当 NFT 在链上修改时）才会更新。如果您需要重新索引一个收藏的链下数据，请联系 Helius 支持。
   </Note>
 </Accordion>
 
@@ -702,23 +711,23 @@ getInscriptionsForWallet("6GmTFg5SCs4zGfDEidUAJjS5pSrXEPwW8Rpfs3RHrbc5");
 
 <CardGroup cols={2}>
   <Card title="分页" icon="arrows-split-up-and-left">
-    - 从第 1 页开始（而不是 0）
+    - 从第 1 页开始（不是 0）
     - 使用合理的限制值（100-1000）
-    - 为大型数据集实现健壮的分页
+    - 为大型数据集实现强大的分页
   </Card>
   <Card title="错误处理" icon="shield-check">
     - 始终检查响应中的错误
-    - 实现指数退避的重试机制
-    - 处理无效参数等边缘情况
+    - 实现带有指数退避的重试
+    - 处理诸如无效参数之类的边缘情况
   </Card>
   <Card title="性能" icon="bolt">
-    - 尽可能使用批处理方法
-    - 在适当的时候缓存响应
-    - 避免在一个请求可以完成时链式多个请求
+    - 尽可能使用批量方法
+    - 适时缓存响应
+    - 避免在可以一次请求完成时链接多个请求
   </Card>
   <Card title="安全" icon="lock">
-    - 切勿在客户端代码中暴露您的 API 密钥
-    - 使用服务器端函数代理 API 请求
+    - 切勿在客户端代码中暴露 API 密钥
+    - 使用服务器端功能代理 API 请求
     - 设置适当的 CORS 策略
   </Card>
 </CardGroup>
@@ -730,9 +739,9 @@ getInscriptionsForWallet("6GmTFg5SCs4zGfDEidUAJjS5pSrXEPwW8Rpfs3RHrbc5");
     所有 DAS 方法的完整 API 文档
   </Card>
   <Card title="GitHub 仓库" icon="github" href="https://github.com/metaplex-foundation/digital-asset-standard-api">
-    DAS API 开源规范
+    DAS API 开放源代码规范
   </Card>
-  <Card title="示例和 SDK" icon="code" href="/zh/sdks">
-    从客户端库和代码示例开始
+  <Card title="示例和 SDKs" icon="code" href="/zh/sdks">
+    使用客户端库和代码示例快速入门
   </Card>
 </CardGroup>

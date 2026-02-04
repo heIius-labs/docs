@@ -9,5 +9,5 @@ openapi: /zh/openapi/rpc-http/getAccountInfo.yaml POST /
 ---
 
 <Info>
-**新功能**: `getAccountInfo` 现在支持 `changedSinceSlot` 参数用于增量更新。当指定此参数时，该方法只返回在给定槽号之后被修改的账户。对于存在但自指定槽以来没有变化的账户，响应将包含 `status: "unchanged"`。
+**新功能**：`getAccountInfo` 现在支持 `changedSinceSlot` 参数进行增量更新。指定该参数时，方法仅返回在给定槽位号或之后已修改的账户。对于存在但自指定槽位起未更改的账户，响应将包含 `status: "unchanged"`。
 </Info>

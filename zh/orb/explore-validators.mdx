@@ -1,0 +1,162 @@
+---
+title: 如何在 Orb 上找到顶级 Solana 验证者
+sidebarTitle: 探索验证者
+description: 学习如何使用 Orb 区块浏览器找到顶级 Solana 验证者。探索验证者奖励、总抵押、APY、拖欠、正常运行时间等。
+---
+[Orb](https://orb.helius.dev) 区块浏览器为每个 Solana 验证者提供专门页面，包含投票地址、总抵押、APY、交易历史等关键信息。
+
+本教程将解释如何在 Orb 上研究 Solana 验证者，选择[最佳的 SOL 抵押地点](https://www.helius.dev/staking/calculator)，并开始赚取[SOL 抵押奖励](https://www.helius.dev/staking/rewards)。
+
+## **查找顶级 Solana 验证者**
+
+在 Orb 浏览器上搜索验证者有两种主要方式：
+
+1. 使用搜索栏
+2. 从网络部分
+
+### **搜索验证者**
+
+要在 Orb 上找到验证者，只需在搜索栏中输入其名称或投票身份。如果您的查询有多个结果，请按“验证者”类别进行筛选。
+
+<Frame caption="在 Orb 浏览器上按名称或身份搜索 Solana 验证者">
+
+  ![Solana Validator Explorer Orb Jp](/images/solana-validator-explorer-orb.jpg)
+
+</Frame>
+
+结果出现后，点击它访问其验证者页面。
+
+### **网络部分**
+
+[Solana 网络统计](https://orb.helius.dev/stats)页面提供了前 10 名 Solana 验证者的总抵押排行摘要视图。在这里，您可以快速查看顶级验证者、排序结果并分页浏览列表。
+
+<Frame caption="在 Orb 浏览器网络统计页面上探索顶级 Solana 验证者">
+
+  ![Explore Top Solana Validators On Orb Jp](/images/explore-top-solana-validators-on-orb.jpg)
+
+</Frame>
+
+要访问验证者页面，只需点击结果。
+
+## **研究 Solana 验证者**
+
+让我们来分解一下您可以在 Orb 上找到的 Solana 验证者性能指标。
+
+### **验证者权益和年收益率**
+
+在页面顶部，你可以看到验证者的总活跃权益、年收益率、佣金率和其他高级信息。
+
+<Frame caption="Orb上Helius验证者的性能指标概述">
+
+  ![Solana验证者性能浏览器Orb Jp](/images/solana-validator-performance-explorer-orb.jpg)
+
+</Frame>
+
+当寻找一个地方来抵押你的Solana时，确保检查佣金率，因为它们直接影响你可以赚取的收益量。
+
+在概述部分的正下方，你可以找到一些验证者的元数据，包括：
+
+- **授权投票地址：** 允许代表验证者权益投票的公钥
+- **授权提取人：** 允许从权益账户中提取SOL的公钥
+- **身份账户：** 支付提交到投票账户的投票交易费用的系统账户
+
+### **验证者交易历史**
+
+在元数据部分下方，你会发现一个有五个不同部分的表格。
+
+可以使用键盘快捷键导航这些部分。只需输入数字1-5即可访问每个选项卡。
+
+在 **历史** 部分，你会找到验证者最近的交易。这些主要是对最近区块进行的投票。点击 **查看更多详情** 来[检查交易](https://www.helius.dev/docs/orb/explore-transactions)。
+
+<Frame caption="Helius验证者执行的最新交易">
+
+  ![Solana验证者交易历史浏览器Orb Jp](/images/solana-validator-transaction-history-explorer-orb.jpg)
+
+</Frame>
+
+### **验证者权益账户**
+
+使用快捷键“2”，导航到 **权益账户** 部分。在此表格中，可以查看账户、总委托权益、激活时代、账户创建日期和账户元数据，包括提取和权益授权。
+
+<Frame caption="前10个委托给Helius验证者的Solana权益账户">
+
+  ![Solana 验证器委托账户浏览器 Orb Jp](/images/solana-validator-stake-account-explorer-orb.jpg)
+
+</Frame>
+
+### **验证器投票历史**
+
+在键盘上输入“3”将带您到 **投票历史** 页面。此页面显示验证器最近投票的槽位以及确认次数。
+
+为了在 Solana 上使区块“根化”，它们需要获得32次确认。这将赋予其 [“最终”承诺](https://www.helius.dev/blog/solana-commitment-levels)。
+
+<Frame caption="Helius 的 Solana 验证器投票历史页面在 Orb 浏览器上">
+
+  ![Solana 验证器投票历史浏览器 Orb Jp](/images/solana-validator-vote-history-explorer-orb.jpg)
+
+</Frame>
+
+<Info>
+  随着 [Alpenglow](https://www.helius.dev/blog/alpenglow) 的引入，最终确认级别将发生变化，这是 Solana 即将推出的共识升级，将取代 TowerBFT。
+</Info>
+
+### **验证器拖欠指标**
+
+**拖欠** 选项卡显示过去12个月内拖欠的总天数和总分钟数。您可以以热图或表格查看。
+
+拖欠股份是指验证器在指定时间内未能在网络上投票的总股份，落后于集群。
+
+例如，[币安的 Solana 验证器](https://orb.helius.dev/address/3N7s9zXMZ4QqvHQR15t5GNHyqc89KduzMP7423eWiD5g/delinquency) 在过去12个月中经历了 **40 天拖欠** 和 **651 分钟拖欠**。
+
+<Frame caption="币安的 Solana 验证器拖欠热图在 Orb 浏览器上">
+
+  ![币安 Solana 验证器拖欠指标在 Orb 浏览器 Jp](/images/binance-solana-validator-delinquency-metrics-on-the-orb-explorer.jpg)
+
+</Frame>
+
+当验证器处于拖欠状态时，其股份将无法赚取质押奖励，这会对委托者的 SOL 质押年收益率产生负面影响。在选择质押 SOL 的地方时，选择一个不拖欠的验证器非常重要。
+
+### **验证器信息**
+
+**信息** 选项卡显示验证器的描述以及关键信息，例如：
+
+- **身份:** 标识验证者的唯一公钥
+- **质押权重:** 委托给此验证者的SOL总量
+- **客户端版本:** 验证者当前运行的软件版本
+- **佣金:** 验证者作为费用扣除的质押奖励百分比
+- **网站:** 验证者操作员网站或信息页面的链接
+- **位置:** 验证者服务器的地理位置
+- **网络:** 托管验证者服务器的提供商（例如，Teraswitch, Latitude等）
+- **ASN:** 标识网络提供商的自治系统编号
+- **跳过率:** 验证者错过生产的计划区块百分比
+- **投票成功率:** 验证者成功提交的有效投票百分比
+- **正常运行时间:** 验证者积极验证和投票的持续时间
+- **最近投票:** 验证者投票的最近区块的槽号
+- **首次纪元:** 验证者首次开始参与的纪元号
+- **根槽:** 验证者已完成的最新槽号
+- **纪元积分:** 验证者在当前纪元内获得的投票积分数
+- **总积分:** 验证者获得的累计投票积分数
+
+<Frame caption="Orb探索器中的Helius验证者信息标签">
+
+![Helius Solana验证者信息部分在Orb验证者探索器上Jp](/images/helius-solana-validator-info-section-on-orb-validator-explorer.jpg)
+
+</Frame>
+
+在选择质押SOL的位置时，寻找具有低跳过率、高正常运行时间和高投票成功率的验证者，因为这些指标都会影响您的SOL总收益。
+
+- **正常运行时间:** 低正常运行时间意味着更多的区块被跳过，奖励更少
+- **跳过率:** 更多被跳过的区块意味着获得的发行和MEV奖励更少
+- **投票成功率:** 成功率越低意味着投票积分和奖励越少
+
+## **结论**
+
+[Orb block explorer](https://orb.helius.dev) 是一个研究 Solana 前验证者的强大工具。
+
+一旦你比较完 Solana 质押服务提供者并准备好为你的 SOL 赚取收益，开始质押吧！如果你想在 Helius 进行质押，请访问 [Orb 质押门户](https://orb.helius.dev/stake)。
+
+欲了解更多信息，请查看以下附加的质押资源：
+
+- [Solana 奖励](https://www.helius.dev/staking/rewards)
+- [SOL 质押计算器](https://www.helius.dev/staking/calculator)
+- [Solana (SOL) 质押指南](https://www.helius.dev/blog/solana-staking-simplified-guide-to-sol-staking)

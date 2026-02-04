@@ -20,17 +20,25 @@ Helius Webhooks 使监控 Solana 链上事件（如销售、上架、交换等�
 
 我们目前提供几种针对不同需求定制的 webhooks 类型：
 
-* **增强型交易 Webhooks**：提供特定交易类型（例如，NFT 销售）的可读解析数据，适用于您监控的地址。如果您需要过滤的、可操作的见解，这是理想的选择。
-* **原始交易 Webhooks**：此选项提供涉及您监控地址的所有交易的原始交易数据。它不允许按交易类型进行过滤。
-* **Discord Webhooks**：将特定交易类型的更新直接流式传输到指定的 Discord 频道，作为格式化消息。要使用此选项，您必须提交您的 Discord Webhook URL。
+### 增强版交易 Webhooks
+
+提供特定交易类型（例如 NFT 销售）的可读解析数据，相关到您监控的地址。如果您需要过滤后的可操作洞察，这是理想选择。
+
+### 原始交易 Webhooks
+
+此选项为所有涉及您监控地址的交易提供原始交易数据。它不允许按交易类型过滤。
 
 <Info>
-原始交易 Webhooks 提供较低的延迟，因为它们不涉及事件类型的解析。
+原始交易 Webhooks 提供较低延迟，因为它们不涉及事件类型解析。
 </Info>
+
+### Discord Webhooks
+
+将特定交易类型的更新直接流式传输到指定的 Discord 频道，作为格式化消息。要使用此选项，您必须提交您的 Discord Webhook URL。
 
 ### 事件负载示例
 
-<Accordion title="增强型">
+<Accordion title="增强版">
 
 ```json
 [
@@ -578,57 +586,68 @@ Helius Webhooks 使监控 Solana 链上事件（如销售、上架、交换等�
 
 ## 快速开始
 
-我们提供三种便捷的方法来创建、编辑和管理 Helius 上的 webhooks。
+我们提供三种方便的方法来创建、编辑和管理 Helius 上的 webhooks。
 
-### 通过 Helius 仪表板
+### 通过 Helius 控制台
 
-如果您更喜欢无代码解决方案，并希望使用查看日志和发送测试 webhook 事件等附加功能，Helius UI 是完美的选择。您可以直接通过我们的 [仪表板](https://dashboard.helius.dev/webhooks) 访问它。您可以通过仪表板添加最多 25 个地址。要监控超过 25 个地址，您可以使用我们的 API 或 SDK。
+如果您喜欢无需代码的解决方案，并且具有查看日志和发送测试 webhook 事件等附加功能，Helius UI 是理想选择。您可以直接通过我们的[控制台](https://dashboard.helius.dev/webhooks)访问。您可以通过控制台添加最多 25 个地址。要监控超过 25 个地址，您可以使用我们的 API 或 SDK。
 
-<Accordion title="通过仪表板">
-  您可以直接从仪表板创建一个 webhook：
+<Accordion title="通过控制台">
+  您可以直接从控制台创建 webhook：
 
-  1. 导航到 [Helius 仪表板](https://dashboard.helius.dev/webhooks)
-  2. 点击 "添加 Webhook"
+  1. 导航到 [Helius 控制台](https://dashboard.helius.dev/webhooks)
+  2. 点击 "Add Webhook"
   3. 完成必填字段
-  4. 点击 "创建 Webhook"
+  4. 点击 "Create Webhook"
 </Accordion>
 
 ### 通过 Helius API
 
-如果您不使用 Typescript 或 Javascript，您需要通过 REST API 与我们的 webhooks 交互：
+如果您不使用 Typescript 或 Javascript，您需要通过 REST API 与我们的 webhooks 进行交互：
 
 <Card title="API 参考" icon="code" href="/zh/api-reference/webhooks">
-  了解 Webhooks API 端点及其使用方法。
+  了解 Webhooks API 端点及其用法。
 </Card>
 
 ### 通过 Helius SDK
 
-与 Helius webhooks 交互的最简单且最愉快的方式是通过我们的官方 SDK。我们目前提供 **TypeScript** 和 **Rust** 的 SDK。
+与 Helius webhooks 交互的最简单且最愉悦的方式是通过我们的官方 SDK。目前我们提供 **TypeScript** 和 **Rust** 的 SDK。
 
 <CardGroup cols={2}>
   <Card title="TypeScript SDK" icon="js" href="https://github.com/helius-labs/helius-sdk#webhooks">
-    TypeScript SDK 为 webhooks 提供强大的抽象。
+    TypeScript SDK 提供强大的 webhooks 抽象。
   </Card>
   <Card title="Rust SDK" icon="rust" href="https://github.com/helius-labs/helius-rust-sdk">
     我们的 Rust SDK 为 Helius webhooks 提供原生 Rust 支持。
   </Card>
 </CardGroup>
 
-SDK 提供强大的抽象，增强了 webhooks 的功能。
+这些 SDK 提供强大的抽象，增强了 webhooks 的功能。
 
-## 示例用途
+## 使用示例
 
-* **机器人**
-  * 当 NFT 在市场 X 上架时，触发 "NFT 购买" 动作。
-  * 当保证金头寸不健康时，触发 "清算" 动作。
-* **监控与警报**
-  * 当程序发出某个日志时，触发 PagerDuty 集成。
-  * 当代币账户余额变化超过 X% 时，使用 Dialect 传达警告动作。
-* **事件驱动的索引**
-  * 当给定程序发生任何交易时，直接将其发送到您的数据库或后端。
-* **通知与活动跟踪**
-  * 从钱包 X 转移到钱包 Y 时，发送 Slack 通知或电子邮件。
-* **分析与日志**
-  * 当事件 X 发生时，将其发送到 ETL 管道或直接在 Helius 上持久化以查看长期趋势。
-* **工作流自动化**
-  * 当事件 X 发生时，触发任何一组动作。
+### 机器人
+
+- 当 NFT 在市场 X 上市时，触发“购买 NFT”操作。
+- 当保证金头寸不健康时，触发“清算”操作。
+
+### 监控与警报
+
+- 当程序发出某个日志时，触发 PagerDuty 集成。
+- 当代币账户余额变化超过 X% 时，使用 Dialect 传达警告操作。
+
+### 事件驱动的索引
+
+- 当给定程序发生任何交易时，直接将其发送到您的数据库或后台。
+
+### 通知与活动追踪
+
+- 从钱包 X 向钱包 Y 转账时，发送 Slack 通知或电子邮件。
+
+### 分析与日志
+
+- 当事件 X 发生时，将其发送到 ETL 管道或直接保存在 Helius 上以查看时间趋势。
+
+### 工作流程自动化
+
+- 当事件 X 发生时，触发任何一组操作。

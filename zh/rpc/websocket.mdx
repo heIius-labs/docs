@@ -591,10 +591,10 @@ WebSocket 连接可能由于各种原因断开 - 网络问题、服务器维护�
     **症状**：WebSocket 初始连接失败
     
     **解决方案**：
-    - 验证您的 API 密钥是否正确且有足够的额度
+    - 验证您的 API 密钥是否正确并具有足够的信用
     - 检查端点 URL 格式：`wss://mainnet.helius-rpc.com?api-key=YOUR_KEY`
-    - 确保您的防火墙允许 WebSocket 在端口 443 上的连接
-    - 先用简单的 ping 测试以验证基本连接性
+    - 确保防火墙允许 443 端口的 WebSocket 连接
+    - 先进行简单的 ping 测试以验证基本连接
   </Accordion>
 
   <Accordion title="频繁断开连接">
@@ -718,14 +718,14 @@ class WebSocketAccountMonitor {
 对于需要更高级功能的应用程序，请考虑使用[LaserStream gRPC](/zh/laserstream)：
 
 <CardGroup cols={2}>
-  <Card title="历史重播" icon="clock-rotate-left">
-    当您的应用程序离线时，补上错过的数据
+  <Card title="24小时历史重播" icon="clock-rotate-left">
+    补充应用程序离线时错过的数据
   </Card>
   <Card title="多节点聚合" icon="network-wired">
-    通过来自多个验证节点的数据增强可靠性
+    通过多个验证节点的数据增强可靠性
   </Card>
-  <Card title="更高吞吐量" icon="gauge-high">
-    处理更多的订阅和更高的消息速率
+  <Card title="更高的吞吐量" icon="gauge-high">
+    处理更多订阅和更高的消息速率
   </Card>
   <Card title="企业功能" icon="building">
     高级监控、分析和自定义数据管道

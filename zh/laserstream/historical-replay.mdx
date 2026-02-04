@@ -5,28 +5,28 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 ---
 
 <Info>
-**永不遗漏**：LaserStream 的历史重播确保您可以从断线中恢复，并补充过去 20 分钟区块链活动中缺失的数据。
+**不漏掉任何一步**：LaserStream的历史重播确保您可以从断开连接中恢复，并补充过去24小时的区块链活动中遗漏的数据。
 </Info>
 
 ## 什么是历史重播？
 
-历史重播是 LaserStream 的一项功能，允许您重播过去最多 3000 个槽位的最近区块链数据（大约 20 分钟的区块链活动）。这对于处理断线和确保实时应用程序中的数据连续性特别有用。
+历史重播是LaserStream的一个功能，让您可以重播过去最多216,000个槽位的近期区块链数据（大约24小时的区块链活动）。这对于处理断开连接并确保实时应用程序中的数据连续性特别有用。
 
 <Warning>
-**时间窗口有限**：历史重播目前仅限于最近 3000 个槽位（大约 20 分钟的区块链活动）。您无法重播过去任意时间点的数据。
+**时间窗口有限**：历史重播目前限制在过去24小时的区块链活动中。您无法重播过去任意时间点的数据。
 </Warning>
 
 <CardGroup cols={2}>
-  <Card title="处理断线" icon="clock-rotate-left">
-    恢复在短暂断线期间丢失的数据（最多 20 分钟）
+  <Card title="处理断开连接" icon="clock-rotate-left">
+    恢复短暂断开连接时丢失的数据（最多24小时）
   </Card>
-  <Card title="引导应用程序" icon="rocket">
-    从最近 20 分钟的上下文启动应用程序
+  <Card title="启动应用程序" icon="rocket">
+    使用最近24小时的上下文启动应用程序
   </Card>
   <Card title="分析最近事件" icon="magnifying-glass">
-    查看最近的交易和账户变更
+    查看最近的交易和账户变化
   </Card>
-  <Card title="使用最近数据进行测试" icon="flask">
+  <Card title="使用最近数据测试" icon="flask">
     使用真实的最近数据进行测试和开发
   </Card>
 </CardGroup>
@@ -35,13 +35,13 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
 <Steps>
   <Step title="指定起始点">
-    使用 `fromSlot` 参数设置您的重播起始点（必须在最近 3000 个槽位内）
+    使用`fromSlot`参数设置您的重播起始点（必须在最近的~216,000个槽位内）
   </Step>
-  <Step title="流式传输历史数据">
-    LaserStream 从您指定的槽位开始传送所有事件
+  <Step title="流式历史数据">
+    LaserStream将从您指定的槽位开始传送所有事件
   </Step>
-  <Step title="赶上实时">
-    历史数据流传输直到您达到当前槽位
+  <Step title="赶上实时数据">
+    历史数据流一直持续到您达到当前槽位
   </Step>
   <Step title="继续实时流式传输">
     无缝过渡到实时数据流
@@ -75,7 +75,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
       blocksMeta: {},
       entry: {},
       accountsDataSlice: [],
-      fromSlot: '224339000' // Start replay from this slot (must be within last 3000 slots)
+      fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
     };
 
     const config: LaserstreamConfig = {
@@ -112,7 +112,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
           }
         },
         commitment: 'confirmed',
-        fromSlot: '224339000' // Start replay from this slot (must be within last 3000 slots)
+        fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
       }
     };
 
@@ -132,18 +132,18 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 ## 配置选项
 
 <ParamField path="fromSlot" type="string" required>
-  开始重播的槽号。必须在重播窗口内（当前槽的最后3000个槽）。
+  开始重播的槽号。必须在重播窗口内（从当前槽位起过去约216,000个槽位）。
   
   **示例**: `"224339000"`
   
-  **重要**: 槽号必须足够新，以便在20分钟的重播窗口内。
+  **重要**: 槽号必须足够近期以落在24小时的重播窗口内。
 </ParamField>
 
 ## 用例
 
 <AccordionGroup>
-  <Accordion title="短暂断开后的重新连接">
-    当您的应用程序在短暂断开连接（20分钟内）后重新连接时，可以使用历史重播以确保没有数据丢失：
+  <Accordion title="短暂断线后的重连">
+    当您的应用程序在短时间断开连接后重新连接（少于24小时）时，可以使用历史回放来确保数据不丢失：
 
     ```typescript
     // Store the last processed slot
@@ -151,7 +151,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
     // Check if the slot is still within the replay window
     const currentSlot = await getCurrentSlot();
-    const maxReplaySlot = currentSlot - 3000;
+    const maxReplaySlot = currentSlot - 216000;
 
     if (lastProcessedSlot < maxReplaySlot) {
       console.warn('Disconnection too long, some data may be lost');
@@ -179,7 +179,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
     使用最近几分钟的上下文启动您的应用程序：
 
     ```typescript
-    // Get a slot from 10 minutes ago (within the 20-minute window)
+    // Get a slot from 10 minutes ago (within the 24-hour window)
     const currentSlot = await getCurrentSlot();
     const startSlot = currentSlot - 1500; // ~10 minutes ago
 
@@ -192,7 +192,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
   </Accordion>
 
   <Accordion title="使用最近数据进行测试">
-    使用最近的历史数据进行测试（限于最近20分钟）：
+    使用最近的历史数据进行测试（仅限于过去24小时内的数据）：
 
     ```typescript
     // Test with data from the last 5 minutes
