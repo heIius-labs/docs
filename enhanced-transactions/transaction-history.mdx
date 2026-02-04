@@ -22,6 +22,22 @@ Under the hood, the API is powered by the [getTransactionsForAddress](/rpc/gettr
   View detailed API documentation for transaction history
 </Card>
 
+## Associated Token Accounts
+
+<Note>
+On Solana, your wallet doesn't actually hold tokens directly. Instead, your wallet owns token accounts, and those token accounts hold your tokens.
+When someone sends you USDC, it goes to your USDC token account instead of your main wallet address.
+</Note>
+
+This method is unique because it allows you to query **complete token history**. You can query for a wallet's full history, including associated token addresses (ATAs).
+Native RPC methods such as getSignaturesForAddress do not include ATAs.
+
+The `token-accounts` filter gives you control over this behavior: 
+- **`none`** (default): Only returns transactions that directly reference the wallet address. Use this when you only care about direct wallet interactions.
+- **`balanceChanged`** (recommended): Returns transactions that reference the wallet address OR modify the balance of a token account owned by the wallet. This filters out spam and unrelated operations like fee collections or delegations, giving you a clean view of meaningful wallet activity.
+- **`all`**: Returns all transactions that reference the wallet address or any token account owned by the wallet.
+
+
 ## Network Support
 
 | Network | Supported | Retention Period |
@@ -161,6 +177,7 @@ const fetchAllTransactions = async () => {
 | `after-signature` | Fetch transactions after this signature (use with `sort-order=asc`) | - | `&after-signature=sig456...` |
 | `type` | Filter by transaction type | - | `&type=NFT_SALE` |
 | `sort-order` | Sort order for results | `desc` | `&sort-order=asc` |
+| `token-accounts` | Filter transactions for related token accounts | `none` | `&token-accounts=balanceChanged` |
 | `commitment` | Commitment level | `finalized` | `&commitment=confirmed` |
 
 ### Time-Based Filtering
@@ -260,6 +277,22 @@ const fetchOldestTransactions = async () => {
   const response = await fetch(url);
   const transactions = await response.json();
   console.log("10 oldest transactions:", transactions);
+};
+```
+
+### Include Transfers for Related Token Accounts
+
+Query for a wallet’s full history, including associated token addresses (ATAs):
+
+```javascript
+const fetchTransactionsWithATA = async () => {
+  const walletAddress = "M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K";
+  
+  const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${walletAddress}/transactions?api-key=YOUR_API_KEY&token-accounts=balanceChanged&sort-order=desc&limit=50`;
+  
+  const response = await fetch(url);
+  const transactions = await response.json();
+  console.log("Most recent transactions (including ATA transfers)", transactions);
 };
 ```
 
