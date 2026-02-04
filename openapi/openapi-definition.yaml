@@ -98,6 +98,7 @@ paths:
         - $ref: '#/components/parameters/beforeSigParam'
         - $ref: '#/components/parameters/afterSigParam'
         - $ref: '#/components/parameters/commitmentParam'
+        - $ref: '#/components/parameters/tokenAccountsParam'
         - $ref: '#/components/parameters/sortOrderParam'
         - $ref: '#/components/parameters/gtSlotParam'
         - $ref: '#/components/parameters/gteSlotParam'
@@ -895,6 +896,18 @@ components:
           - asc
           - desc
         default: desc
+    tokenAccountsParam:
+      name: token-accounts
+      in: query
+      description: Filter transactions for related token accounts. Controls whether to include transactions involving token accounts owned by the address.
+      required: false
+      schema:
+        type: string
+        enum:
+          - none
+          - balanceChanged
+          - all
+        default: none
     gtSlotParam:
       name: gt-slot
       in: query
