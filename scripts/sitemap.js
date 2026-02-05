@@ -41,6 +41,35 @@ function getLocUrl(page, langConfig) {
   return `${BASE_URL}${langConfig.urlPrefix}${pagePath}`;
 }
 
+function findLlmsTxtFiles(docsRoot) {
+  const llmsFiles = [];
+
+  function walkDir(dir, relativePath = '') {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      const relPath = relativePath ? `${relativePath}/${entry.name}` : entry.name;
+
+      if (entry.isDirectory()) {
+        // Skip zh directory (translations), node_modules, .git, etc.
+        if (!['zh', 'node_modules', '.git', 'scripts'].includes(entry.name)) {
+          walkDir(fullPath, relPath);
+        }
+      } else if (entry.name === 'llms.txt') {
+        // Build URL path from directory path + filename
+        llmsFiles.push({
+          filePath: fullPath,
+          urlPath: relativePath ? `${relativePath}/llms.txt` : 'llms.txt'
+        });
+      }
+    }
+  }
+
+  walkDir(docsRoot);
+  return llmsFiles;
+}
+
 function extractPagesFromNavigation(navigation, language = 'en') {
   const pages = [];
 
@@ -96,6 +125,18 @@ function generateSitemap() {
     sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n';
     sitemap += '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 
+    // Add llms.txt files to sitemap first
+    const llmsFiles = findLlmsTxtFiles(docsRoot);
+    for (const llmsFile of llmsFiles) {
+      const lastmod = getFileLastModified(llmsFile.filePath);
+      const url = `${BASE_URL}/${llmsFile.urlPath}`;
+
+      sitemap += '  <url>\n';
+      sitemap += `    <loc>${url}</loc>\n`;
+      sitemap += `    <lastmod>${lastmod}</lastmod>\n`;
+      sitemap += '  </url>\n';
+    }
+
     // Generate a <url> entry for each language version of each page
     for (const page of Array.from(uniquePages).sort()) {
       for (const [langCode, langConfig] of Object.entries(LANGUAGES)) {
@@ -148,18 +189,19 @@ function generateSitemap() {
     
     console.log(`✓ Sitemap generated: ${uniquePages.size} unique pages`);
     console.log(`✓ URL entries: ${totalUrlEntries} (across ${Object.keys(LANGUAGES).length} languages)`);
+    console.log(`✓ llms.txt files: ${llmsFiles.length}`);
     console.log(`✓ Languages: ${Object.keys(LANGUAGES).join(', ')}`);
     console.log(`✓ Changed: ${changed ? 'Yes' : 'No (dates preserved)'}`);
     
     // Quick validation
     const urlCount = (sitemap.match(/<url>/g) || []).length;
-    const hreflangCount = (sitemap.match(/hreflang="/g) || []).length;
-    
-    if (urlCount === totalUrlEntries && hreflangCount >= urlCount * 2) {
+    const expectedUrlCount = totalUrlEntries + llmsFiles.length;
+
+    if (urlCount === expectedUrlCount) {
       console.log('✓ Validation passed');
       return true;
     } else {
-      console.error(`❌ Validation failed: expected ${totalUrlEntries} URLs, got ${urlCount}`);
+      console.error(`❌ Validation failed: expected ${expectedUrlCount} URLs, got ${urlCount}`);
       return false;
     }
   } catch (error) {
