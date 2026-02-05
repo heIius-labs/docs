@@ -83,7 +83,7 @@ const response = await fetch('https://sender.helius-rpc.com/fast', {
 ## Rate Limits
 - 15 requests per second (all plans)
 
-Higher limits and custom tip arrangements available. Contact sales: https://form.typeform.com/to/FuvpgSNt
+Higher limits and custom tip arrangements available. Contact sales: https://www.helius.dev/contact
 
 ## Credits
 - 0 credits (available on all plans including free)

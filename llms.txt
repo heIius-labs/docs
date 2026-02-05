@@ -115,7 +115,7 @@ Full details: /docs/billing/plans.md
 - Custom rate limits
 - Volume discounts
 - SLA guarantees. 
-- Contact sales: https://form.typeform.com/to/KiacmxpZ
+- Contact sales: https://www.helius.dev/contact
 
 ## Rate Limits
 
