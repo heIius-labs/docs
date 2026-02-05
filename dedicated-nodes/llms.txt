@@ -54,7 +54,7 @@ Always pair with a shared paid plan for sendTransaction, archival data, and plat
 
 ## Dedicated Fleets
 
-For multi-node clusters, contact sales: https://form.typeform.com/to/KiacmxpZ
+For multi-node clusters, contact sales: https://www.helius.dev/contact
 
 ## FAQs
 
