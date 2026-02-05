@@ -10,7 +10,16 @@ description: "Get complete transaction history for any Solana wallet with balanc
 
 ## Overview
 
-The Transaction History endpoint retrieves the complete transaction history for a Solana wallet, including balance changes for every transaction. See exactly which tokens moved in and out of the wallet, making it ideal for portfolio tracking, accounting, and analytics.
+The Transaction History endpoint retrieves the complete transaction history for a Solana wallet using the Enhanced Transactions API. Returns human-readable, parsed transactions with balance changes for each transaction. **Pagination is manual** - the API returns up to 100 transactions per request.
+
+Returns transactions in reverse chronological order (newest first).
+
+**Associated Token Accounts (ATAs):** The `tokenAccounts` parameter controls whether transactions involving token accounts owned by the wallet are included:
+- `balanceChanged` (recommended): Includes transactions that changed token account balances, filtering spam
+- `none`: Only direct wallet interactions
+- `all`: All token account transactions including spam
+
+**Pagination:** Use the `before` parameter with `pagination.nextCursor` to fetch the next page. The response includes `pagination.hasMore` to indicate if more results are available. Each request makes a single API call and costs 100 credits.
 
 <Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/history">
   View detailed API documentation for transaction history
@@ -115,29 +124,29 @@ Get the most recent transactions with balance changes:
 
 ### Pagination for Complete History
 
-Fetch all transactions using pagination:
+Fetch all transactions using pagination with the `before` parameter:
 
 <Tabs>
   <Tab title="JavaScript">
     ```javascript
     const getAllTransactionHistory = async (address) => {
       let allTransactions = [];
-      let cursor = null;
+      let before = null;
 
       do {
-        const url = cursor
-          ? `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&cursor=${cursor}`
+        const url = before
+          ? `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&before=${before}`
           : `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY`;
 
         const response = await fetch(url);
         const data = await response.json();
 
         allTransactions = allTransactions.concat(data.data);
-        cursor = data.pagination.hasMore ? data.pagination.nextCursor : null;
+        before = data.pagination.hasMore ? data.pagination.nextCursor : null;
 
         console.log(`Fetched ${allTransactions.length} transactions so far...`);
 
-      } while (cursor);
+      } while (before);
 
       console.log(`\nTotal transactions: ${allTransactions.length}`);
       return allTransactions;
@@ -150,14 +159,14 @@ Fetch all transactions using pagination:
     ```python
     def get_all_transaction_history(address: str):
         all_transactions = []
-        cursor = None
+        before = None
 
         while True:
             url = f"https://wallet-api.helius.dev/v1/{address}/history"
             params = {"api-key": "YOUR_API_KEY"}
 
-            if cursor:
-                params["cursor"] = cursor
+            if before:
+                params["before"] = before
 
             response = requests.get(url, params=params, headers={"X-Api-Key": "YOUR_API_KEY"})
             response.raise_for_status()
@@ -170,7 +179,7 @@ Fetch all transactions using pagination:
             if not data['pagination']['hasMore']:
                 break
 
-            cursor = data['pagination']['nextCursor']
+            before = data['pagination']['nextCursor']
 
         print(f"\nTotal transactions: {len(all_transactions)}")
         return all_transactions
@@ -184,8 +193,43 @@ Fetch all transactions using pagination:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `limit` | integer | 50 | Maximum number of transactions to return (1-100) |
-| `cursor` | string | - | Pagination cursor from previous response |
+| `limit` | integer | 100 | Maximum number of transactions per request (1-100) |
+| `before` | string | - | Fetch transactions before this signature (use `pagination.nextCursor` from previous response) |
+| `after` | string | - | Fetch transactions after this signature (for ascending order pagination) |
+| `type` | string | - | Filter by transaction type (e.g., SWAP, TRANSFER, NFT_SALE, TOKEN_MINT) |
+| `tokenAccounts` | string | balanceChanged | Filter transactions involving token accounts: `none`, `balanceChanged` (recommended), or `all` |
+
+### Available Transaction Types
+
+The `type` parameter supports filtering by these transaction types:
+
+`SWAP`, `TRANSFER`, `NFT_SALE`, `NFT_BID`, `NFT_LISTING`, `NFT_MINT`, `NFT_CANCEL_LISTING`, `TOKEN_MINT`, `BURN`, `COMPRESSED_NFT_MINT`, `COMPRESSED_NFT_TRANSFER`, `COMPRESSED_NFT_BURN`, `CREATE_STORE`, `WHITELIST_CREATOR`, `ADD_TO_WHITELIST`, `REMOVE_FROM_WHITELIST`, `AUCTION_MANAGER_CLAIM_BID`, `EMPTY_PAYMENT_ACCOUNT`, `UPDATE_PRIMARY_SALE_METADATA`, `ADD_TOKEN_TO_VAULT`, `ACTIVATE_VAULT`, `INIT_VAULT`, `INIT_BANK`, `INIT_STAKE`, `MERGE_STAKE`, `SPLIT_STAKE`, `CREATE_AUCTION_MANAGER`, `START_AUCTION`, `CREATE_AUCTION_MANAGER_V2`, `UPDATE_EXTERNAL_PRICE_ACCOUNT`, `EXECUTE_TRANSACTION`
+
+### Filter Examples
+
+<Tabs>
+  <Tab title="Filter by Type">
+    ```javascript
+    // Get only SWAP transactions
+    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&type=SWAP`;
+    ```
+  </Tab>
+  <Tab title="Token Accounts Filter">
+    ```javascript
+    // Exclude spam by only including transactions that changed token balances
+    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=balanceChanged`;
+
+    // Only show direct wallet interactions
+    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=none`;
+    ```
+  </Tab>
+  <Tab title="Combined Filters">
+    ```javascript
+    // Get only NFT sales that changed balances
+    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&type=NFT_SALE&tokenAccounts=balanceChanged`;
+    ```
+  </Tab>
+</Tabs>
 
 ## Response Format
 
@@ -201,7 +245,7 @@ Fetch all transactions using pagination:
       "error": null,
       "balanceChanges": [
         {
-          "mint": "SOL",
+          "mint": "So11111111111111111111111111111111111111112",
           "amount": -0.05,
           "decimals": 9
         },
@@ -219,6 +263,10 @@ Fetch all transactions using pagination:
   }
 }
 ```
+
+<Note>
+The `timestamp` field may be `null` for very recent transactions that haven't been fully processed yet.
+</Note>
 
 ## Use Cases
 

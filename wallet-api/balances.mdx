@@ -10,7 +10,11 @@ description: "Retrieve all token and NFT balances for any Solana wallet with rea
 
 ## Overview
 
-The Wallet Balances endpoint retrieves all token and NFT holdings for a Solana wallet in a single request. Get SOL, SPL tokens, Token-2022, and NFTs with real-time USD pricing, logos, and metadata—all sorted by value.
+The Wallet Balances endpoint retrieves all token and NFT holdings for a Solana wallet. Get SOL, SPL tokens, Token-2022, and NFTs with real-time USD pricing, logos, and metadata—all sorted by value. **Pagination is manual** - the API returns up to 100 tokens per request.
+
+Results are sorted by USD value in descending order. Tokens with pricing data appear first, followed by tokens without prices.
+
+**Pagination:** Use the `page` parameter to fetch additional pages. The response includes `pagination.hasMore` to indicate if more results are available. Each request makes a single API call and costs 100 credits.
 
 <Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/balances">
   View detailed API documentation for wallet balances
@@ -48,8 +52,8 @@ Get all token balances for a wallet with USD values:
 
       const solBalance = data.balances[0]; // SOL is always first when showNative=true
       console.log(`SOL Balance: ${solBalance.balance} SOL ($${solBalance.usdValue})`);
-      console.log(`Total Portfolio Value: $${data.totalUsdValue}`);
-      console.log(`Token Count: ${data.balances.length}`);
+      console.log(`Page ${data.pagination.page} Total Value: $${data.totalUsdValue}`);
+      console.log(`Token Count (this page): ${data.balances.length}`);
 
       // Display top holdings
       data.balances.slice(0, 5).forEach(token => {
@@ -77,8 +81,8 @@ Get all token balances for a wallet with USD values:
 
         sol_balance = data['balances'][0]  # SOL is always first when showNative=true
         print(f"SOL Balance: {sol_balance['balance']} SOL (${sol_balance['usdValue']})")
-        print(f"Total Portfolio Value: ${data['totalUsdValue']}")
-        print(f"Token Count: {len(data['balances'])}")
+        print(f"Page {data['pagination']['page']} Total Value: ${data['totalUsdValue']}")
+        print(f"Token Count (this page): {len(data['balances'])}")
 
         # Display top holdings
         for token in data['balances'][:5]:
@@ -173,8 +177,8 @@ Customize the results with query parameters:
   </Tab>
   <Tab title="Limit Results">
     ```javascript
-    // Get only top 10 tokens by value
-    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=10`;
+    // Get only top 50 tokens by value
+    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=50`;
     ```
   </Tab>
 </Tabs>
@@ -183,11 +187,11 @@ Customize the results with query parameters:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `limit` | integer | 1000 | Maximum number of tokens to return (1-1000) |
-| `cursor` | string | - | Pagination cursor from previous response |
+| `page` | integer | 1 | Page number for pagination (1-indexed) |
+| `limit` | integer | 100 | Maximum number of tokens per page (1-100) |
 | `showZeroBalance` | boolean | false | Include tokens with zero balance |
 | `showNative` | boolean | true | Include native SOL in results |
-| `showNfts` | boolean | false | Include NFTs in results |
+| `showNfts` | boolean | false | Include NFTs in results (max 100, first page only) |
 
 ## Response Format
 
@@ -227,7 +231,12 @@ Customize the results with query parameters:
       "compressed": false
     }
   ],
-  "totalUsdValue": 1218.48
+  "totalUsdValue": 1218.48,
+  "pagination": {
+    "page": 1,
+    "limit": 100,
+    "hasMore": true
+  }
 }
 ```
 
@@ -350,25 +359,26 @@ The `tokenProgram` field in the response indicates which standard each token use
 
 ## Pagination
 
-For wallets with many tokens (>1000), use pagination:
+For wallets with many tokens (>100), use manual pagination with the `page` parameter:
 
 ```javascript
 const getAllBalances = async (address) => {
   let allBalances = [];
-  let cursor = null;
+  let page = 1;
+  let hasMore = true;
 
-  do {
-    const url = cursor
-      ? `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&cursor=${cursor}`
-      : `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY`;
+  while (hasMore) {
+    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&page=${page}&limit=100`;
 
     const response = await fetch(url);
     const data = await response.json();
 
     allBalances = allBalances.concat(data.balances);
-    cursor = data.pagination?.nextCursor;
+    hasMore = data.pagination.hasMore;
+    page++;
 
-  } while (cursor);
+    console.log(`Fetched page ${data.pagination.page}, total tokens so far: ${allBalances.length}`);
+  }
 
   console.log(`Total tokens: ${allBalances.length}`);
   return allBalances;

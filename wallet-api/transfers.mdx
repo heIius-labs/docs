@@ -164,6 +164,17 @@ Get only incoming or outgoing transfers:
       "timestamp": 1704067200,
       "direction": "in",
       "counterparty": "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664",
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "amount": 1.5,
+      "amountRaw": "1500000000",
+      "decimals": 9
+    },
+    {
+      "signature": "4aHu2qwD8Jtj4xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE",
+      "timestamp": 1704067100,
+      "direction": "out",
+      "counterparty": "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S",
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "symbol": "USDC",
       "amount": 100.0,
@@ -177,6 +188,12 @@ Get only incoming or outgoing transfers:
   }
 }
 ```
+
+<Note>
+- **`amount`**: Human-readable transfer amount (divided by decimals)
+- **`amountRaw`**: Raw transfer amount in smallest unit (lamports for SOL, raw token amount for SPL tokens)
+- **`mint`**: Token mint address (`So11111111111111111111111111111111111111112` for SOL)
+</Note>
 
 ## Understanding Direction
 
