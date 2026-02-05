@@ -2,6 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.helius.dev/docs/api-reference/das/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/enhanced-transactions/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/laserstream/grpc/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/priority-fee/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/rpc/http/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/sender/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/webhooks/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/api-reference/zk-compression/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/dedicated-nodes/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/enhanced-websockets/llms.txt</loc>
+    <lastmod>2026-02-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/shred-delivery/llms.txt</loc>
+    <lastmod>2026-02-03</lastmod>
+  </url>
+  <url>
     <loc>https://www.helius.dev/docs/airship/getting-started</loc>
     <lastmod>2025-07-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/airship/getting-started"/>
@@ -4058,57 +4110,5 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/zk-compression/introduction"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/zk-compression/introduction"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/zk-compression/introduction"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/das/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/enhanced-transactions/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/laserstream/grpc/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/priority-fee/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/rpc/http/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/sender/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/webhooks/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/zk-compression/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/dedicated-nodes/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/enhanced-websockets/llms.txt</loc>
-    <lastmod>2026-02-02</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/shred-delivery/llms.txt</loc>
-    <lastmod>2026-02-03</lastmod>
   </url>
 </urlset>

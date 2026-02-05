@@ -125,6 +125,18 @@ function generateSitemap() {
     sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n';
     sitemap += '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 
+    // Add llms.txt files to sitemap first
+    const llmsFiles = findLlmsTxtFiles(docsRoot);
+    for (const llmsFile of llmsFiles) {
+      const lastmod = getFileLastModified(llmsFile.filePath);
+      const url = `${BASE_URL}/${llmsFile.urlPath}`;
+
+      sitemap += '  <url>\n';
+      sitemap += `    <loc>${url}</loc>\n`;
+      sitemap += `    <lastmod>${lastmod}</lastmod>\n`;
+      sitemap += '  </url>\n';
+    }
+
     // Generate a <url> entry for each language version of each page
     for (const page of Array.from(uniquePages).sort()) {
       for (const [langCode, langConfig] of Object.entries(LANGUAGES)) {
@@ -156,18 +168,6 @@ function generateSitemap() {
         sitemap += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}"/>\n`;
         sitemap += '  </url>\n';
       }
-    }
-
-    // Add llms.txt files to sitemap
-    const llmsFiles = findLlmsTxtFiles(docsRoot);
-    for (const llmsFile of llmsFiles) {
-      const lastmod = getFileLastModified(llmsFile.filePath);
-      const url = `${BASE_URL}/${llmsFile.urlPath}`;
-
-      sitemap += '  <url>\n';
-      sitemap += `    <loc>${url}</loc>\n`;
-      sitemap += `    <lastmod>${lastmod}</lastmod>\n`;
-      sitemap += '  </url>\n';
     }
 
     sitemap += '</urlset>\n';
