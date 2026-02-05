@@ -162,26 +162,26 @@ Get both tokens and NFTs in a single request:
 
 Customize the results with query parameters:
 
-<Tabs>
-  <Tab title="Hide Zero Balances">
-    ```javascript
-    // Only show tokens with non-zero balances
-    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showZeroBalance=false`;
-    ```
-  </Tab>
-  <Tab title="Hide Native SOL">
-    ```javascript
-    // Exclude native SOL from results
-    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNative=false`;
-    ```
-  </Tab>
-  <Tab title="Limit Results">
-    ```javascript
-    // Get only top 50 tokens by value
-    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=50`;
-    ```
-  </Tab>
-</Tabs>
+#### Hide Zero Balances
+
+```javascript
+// Only show tokens with non-zero balances
+const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showZeroBalance=false`;
+```
+
+#### Hide Native SOL
+
+```javascript
+// Exclude native SOL from results
+const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNative=false`;
+```
+
+#### Limit Results
+
+```javascript
+// Get only top 50 tokens by value
+const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=50`;
+```
 
 ## Query Parameters
 

@@ -1,5 +1,5 @@
 ---
-title: "Wallet API Overview"
+title: "Wallet API Overview (Beta)"
 sidebarTitle: "Overview"
 description: "Query Solana wallet data with the Wallet API. Get balances, transaction history, transfers, identity information, and funding sources in a single request."
 ---
@@ -8,6 +8,8 @@ description: "Query Solana wallet data with the Wallet API. Get balances, transa
 **Beta**: The Wallet API is currently in beta. APIs and response formats may change. This is an experimental API that we're actively improving coverage and adding new features to.
 </Note>
 
+## Guides and Tutorials
+
 <CardGroup cols={2}>
   <Card title="Wallet Identity" icon="fingerprint" href="/wallet-api/identity" iconType="duotone">
     Look up wallet identities and known addresses
@@ -15,7 +17,7 @@ description: "Query Solana wallet data with the Wallet API. Get balances, transa
   <Card title="Wallet Balances" icon="wallet" href="/wallet-api/balances" iconType="duotone">
     Get token and NFT balances with USD values
   </Card>
-  <Card title="Transaction History" icon="clock-rotate-left" href="/wallet-api/history" iconType="duotone">
+  <Card title="Wallet History" icon="clock-rotate-left" href="/wallet-api/history" iconType="duotone">
     Fetch complete transaction history with balance changes
   </Card>
   <Card title="Token Transfers" icon="right-left" href="/wallet-api/transfers" iconType="duotone">
@@ -115,11 +117,11 @@ All Wallet API requests require an API key. You can pass it in two ways:
 
 <Step title="Choose Your Endpoint">
   Select the endpoint that matches your use case:
-  - **Identity**: Identify known wallets (exchanges, protocols)
-  - **Balances**: Get portfolio holdings with USD values
-  - **History**: Fetch complete transaction history
-  - **Transfers**: Track all token movements
-  - **Funding**: Find original funding source
+  - [**Identity**](/api-reference/wallet-api/identity): Identify known wallets (exchanges, protocols)
+  - [**Balances**](/api-reference/wallet-api/balances): Get portfolio holdings with USD values
+  - [**History**](/api-reference/wallet-api/history): Fetch complete transaction history
+  - [**Transfers**](/api-reference/wallet-api/transfers): Track all token movements
+  - [**Funding**](/api-reference/wallet-api/funded-by): Find original funding source
 </Step>
 
 <Step title="Make Your First Request">

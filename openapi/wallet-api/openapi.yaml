@@ -51,6 +51,13 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/Identity'
+                            example:
+                                address: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                                type: exchange
+                                name: Binance 1
+                                category: Centralized Exchange
+                                tags:
+                                    - Centralized Exchange
                 '404':
                     description: No identity information available for this address
                     content:
@@ -97,6 +104,19 @@ paths:
                                 type: array
                                 items:
                                     $ref: '#/components/schemas/Identity'
+                            example:
+                                - address: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                                  type: exchange
+                                  name: Binance 1
+                                  category: Centralized Exchange
+                                  tags:
+                                      - Centralized Exchange
+                                - address: 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+                                  type: exchange
+                                  name: Coinbase 2
+                                  category: Centralized Exchange
+                                  tags:
+                                      - Centralized Exchange
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -151,6 +171,34 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/BalancesResponse'
+                            example:
+                                balances:
+                                    - mint: So11111111111111111111111111111111111111112
+                                      symbol: SOL
+                                      name: Solana
+                                      balance: 1.5
+                                      decimals: 9
+                                      pricePerToken: 145.32
+                                      usdValue: 217.98
+                                      logoUri: https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png
+                                      tokenProgram: spl-token
+                                    - mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+                                      symbol: USDC
+                                      name: USD Coin
+                                      balance: 1000.5
+                                      decimals: 6
+                                      pricePerToken: 1.0
+                                      usdValue: 1000.5
+                                      logoUri: https://example.com/usdc-logo.png
+                                      tokenProgram: spl-token
+                                nfts:
+                                    - mint: 7Xq8wXyXVqfBPPqVJjPDwG9zN5wCVxBYZ6z7vPYBzr6F
+                                      name: Degen Ape #1234
+                                      imageUri: https://example.com/nft.png
+                                      collectionName: Degen Ape Academy
+                                      collectionAddress: DegN1dXmU2uYa4n7U9qTh7YNYpK4u8L9qXx7XqYqJfGH
+                                      compressed: false
+                                totalUsdValue: 1218.48
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -187,6 +235,34 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/HistoryResponse'
+                            example:
+                                data:
+                                    - signature: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                                      timestamp: 1704067200
+                                      slot: 250000000
+                                      fee: 0.000005
+                                      feePayer: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+                                      error: null
+                                      balanceChanges:
+                                          - mint: So11111111111111111111111111111111111111112
+                                            amount: -0.05
+                                            decimals: 9
+                                          - mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+                                            amount: 100.0
+                                            decimals: 6
+                                    - signature: 4aHu2qwD8Jtj4xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                                      timestamp: 1704067100
+                                      slot: 249999999
+                                      fee: 0.000005
+                                      feePayer: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+                                      error: null
+                                      balanceChanges:
+                                          - mint: So11111111111111111111111111111111111111112
+                                            amount: 1.5
+                                            decimals: 9
+                                pagination:
+                                    hasMore: true
+                                    nextCursor: 4aHu2qwD8Jtj4xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -223,6 +299,29 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/TransfersResponse'
+                            example:
+                                data:
+                                    - signature: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                                      timestamp: 1704067200
+                                      direction: in
+                                      counterparty: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                                      mint: So11111111111111111111111111111111111111112
+                                      symbol: SOL
+                                      amount: 1.5
+                                      amountRaw: '1500000000'
+                                      decimals: 9
+                                    - signature: 4aHu2qwD8Jtj4xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                                      timestamp: 1704067100
+                                      direction: out
+                                      counterparty: 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+                                      mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+                                      symbol: USDC
+                                      amount: 100.0
+                                      amountRaw: '100000000'
+                                      decimals: 6
+                                pagination:
+                                    hasMore: true
+                                    nextCursor: 4aHu2qwD8Jtj4xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
                 '400':
                     $ref: '#/components/responses/BadRequest'
                 '401':
@@ -246,6 +345,20 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/FundingSource'
+                            example:
+                                funder: 26MAyPNpK4At8LgRECMMbgiKQuJyg3oACtw1Q9FRyuba
+                                funderName: null
+                                funderType: null
+                                mint: So11111111111111111111111111111111111111112
+                                symbol: SOL
+                                amount: 0.09811972
+                                amountRaw: '98119720'
+                                decimals: 9
+                                signature: 5WX9C5kCQNULGGrSHJBR1WDFyetVyekbUpe1KQ45p3zEBe6jVgSsJuMqLWijjTDcnaAK2518ZriktRMCNycnsNAG
+                                timestamp: 1642625194
+                                date: '2022-01-19T20:46:34.000Z'
+                                slot: 116984883
+                                explorerUrl: https://orbmarkets.io/tx/5WX9C5kCQNULGGrSHJBR1WDFyetVyekbUpe1KQ45p3zEBe6jVgSsJuMqLWijjTDcnaAK2518ZriktRMCNycnsNAG?tab=summary
                 '404':
                     description: No funding transaction found
                     content:
@@ -655,15 +768,12 @@ components:
                 error:
                     type: string
                     description: Error message
-                    example: Invalid wallet address
                 code:
                     type: integer
                     description: HTTP status code
-                    example: 400
                 details:
                     type: string
                     description: Additional error details
-                    example: "'invalid-address' is not a valid Solana address"
             required:
                 - error
                 - code

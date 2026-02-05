@@ -486,7 +486,7 @@
                     ]
                   },
                   {
-                    "group": "Wallet API",
+                    "group": "Wallet API (Beta)",
                     "icon": "wallet",
                     "pages": [
                       "api-reference/wallet-api",

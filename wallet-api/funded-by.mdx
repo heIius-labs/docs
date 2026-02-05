@@ -1,5 +1,5 @@
 ---
-title: "How to See Who Funded a Wallet"
+title: "How to See Who Funded a Solana Wallet"
 sidebarTitle: "Wallet Funding Source"
 description: "Discover the original funding source of any Solana wallet by tracing its first incoming SOL transfer. Identify exchange funding, attribution, and wallet relationships."
 ---
@@ -18,7 +18,7 @@ The Wallet Funding Source endpoint identifies who originally funded a Solana wal
 
 ## When to Use This
 
-Use the Wallet Funding Source API when you need to:
+Use the Wallet Funding Source API for:
 
 - **Wallet Attribution**: Track where new wallets are being funded from
 - **Exchange Detection**: Identify wallets funded directly from centralized exchanges
@@ -106,19 +106,19 @@ Find out who funded a wallet:
 
 ```json
 {
-  "funder": "2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S",
-  "funderName": "Coinbase 2",
-  "funderType": "exchange",
+  "funder": "26MAyPNpK4At8LgRECMMbgiKQuJyg3oACtw1Q9FRyuba",
+  "funderName": null,
+  "funderType": null,
   "mint": "So11111111111111111111111111111111111111112",
   "symbol": "SOL",
-  "amount": 0.05,
-  "amountRaw": "50000000",
+  "amount": 0.09811972,
+  "amountRaw": "98119720",
   "decimals": 9,
-  "date": "2024-01-01T00:00:00.000Z",
-  "signature": "5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE",
-  "timestamp": 1704067200,
-  "slot": 250000000,
-  "explorerUrl": "https://orbmarkets.io/tx/5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE"
+  "date": "2022-01-19T20:46:34.000Z",
+  "signature": "5WX9C5kCQNULGGrSHJBR1WDFyetVyekbUpe1KQ45p3zEBe6jVgSsJuMqLWijjTDcnaAK2518ZriktRMCNycnsNAG",
+  "timestamp": 1642625194,
+  "slot": 116984883,
+  "explorerUrl": "https://orbmarkets.io/tx/5WX9C5kCQNULGGrSHJBR1WDFyetVyekbUpe1KQ45p3zEBe6jVgSsJuMqLWijjTDcnaAK2518ZriktRMCNycnsNAG?tab=summary"
 }
 ```
 
