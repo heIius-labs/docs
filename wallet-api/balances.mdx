@@ -41,7 +41,7 @@ Get all token balances for a wallet with USD values:
   <Tab title="JavaScript">
     ```javascript
     const getWalletBalances = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY`;
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -71,7 +71,7 @@ Get all token balances for a wallet with USD values:
     import requests
 
     def get_wallet_balances(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/balances"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/balances"
         headers = {"X-Api-Key": "YOUR_API_KEY"}
 
         response = requests.get(url, headers=headers)
@@ -96,7 +96,7 @@ Get all token balances for a wallet with USD values:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
     ```
   </Tab>
 </Tabs>
@@ -109,7 +109,7 @@ Get both tokens and NFTs in a single request:
   <Tab title="JavaScript">
     ```javascript
     const getWalletWithNfts = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNfts=true`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY&showNfts=true`;
 
       const response = await fetch(url);
       const data = await response.json();
@@ -131,7 +131,7 @@ Get both tokens and NFTs in a single request:
   <Tab title="Python">
     ```python
     def get_wallet_with_nfts(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/balances"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/balances"
         params = {
             "api-key": "YOUR_API_KEY",
             "showNfts": "true"
@@ -166,21 +166,21 @@ Customize the results with query parameters:
 
 ```javascript
 // Only show tokens with non-zero balances
-const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showZeroBalance=false`;
+const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY&showZeroBalance=false`;
 ```
 
 #### Hide Native SOL
 
 ```javascript
 // Exclude native SOL from results
-const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&showNative=false`;
+const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY&showNative=false`;
 ```
 
 #### Limit Results
 
 ```javascript
 // Get only top 50 tokens by value
-const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&limit=50`;
+const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY&limit=50`;
 ```
 
 ## Query Parameters
@@ -368,7 +368,7 @@ const getAllBalances = async (address) => {
   let hasMore = true;
 
   while (hasMore) {
-    const url = `https://wallet-api.helius.dev/v1/${address}/balances?api-key=YOUR_API_KEY&page=${page}&limit=100`;
+    const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_API_KEY&page=${page}&limit=100`;
 
     const response = await fetch(url);
     const data = await response.json();

@@ -41,7 +41,7 @@ Look up identity information for a single wallet address:
   <Tab title="JavaScript">
     ```javascript
     const getWalletIdentity = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/identity?api-key=YOUR_API_KEY`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/identity?api-key=YOUR_API_KEY`;
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -66,7 +66,7 @@ Look up identity information for a single wallet address:
     import requests
 
     def get_wallet_identity(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/identity"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/identity"
         headers = {"X-Api-Key": "YOUR_API_KEY"}
 
         response = requests.get(url, headers=headers)
@@ -86,7 +86,7 @@ Look up identity information for a single wallet address:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664/identity?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664/identity?api-key=YOUR_API_KEY"
     ```
   </Tab>
 </Tabs>
@@ -99,7 +99,7 @@ Look up multiple addresses in a single request for better performance:
   <Tab title="JavaScript">
     ```javascript
     const batchIdentityLookup = async (addresses) => {
-      const url = "https://wallet-api.helius.dev/v1/identity?api-key=YOUR_API_KEY";
+      const url = "https://api.helius.xyz/v1/wallet/batch-identity?api-key=YOUR_API_KEY";
 
       const response = await fetch(url, {
         method: "POST",
@@ -135,7 +135,7 @@ Look up multiple addresses in a single request for better performance:
     import requests
 
     def batch_identity_lookup(addresses: list[str]):
-        url = "https://wallet-api.helius.dev/v1/identity"
+        url = "https://api.helius.xyz/v1/wallet/batch-identity"
         headers = {
             "X-Api-Key": "YOUR_API_KEY",
             "Content-Type": "application/json"
@@ -163,7 +163,7 @@ Look up multiple addresses in a single request for better performance:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl -X POST "https://wallet-api.helius.dev/v1/identity?api-key=YOUR_API_KEY" \
+    curl -X POST "https://api.helius.xyz/v1/wallet/batch-identity?api-key=YOUR_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
         "addresses": [
@@ -289,7 +289,7 @@ const identifyTransactionCounterparties = async (transactions) => {
 
 <AccordionGroup>
   <Accordion title="Use Batch Endpoint for Multiple Lookups">
-    When looking up more than one address, always use the batch endpoint (`POST /v1/identity`). It's significantly faster and more efficient than making individual requests.
+    When looking up more than one address, always use the batch endpoint (`POST /v1/wallet/batch-identity`). It's significantly faster and more efficient than making individual requests.
   </Accordion>
 
   <Accordion title="Handle 404 Responses Gracefully">

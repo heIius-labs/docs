@@ -30,13 +30,13 @@ description: "Query Solana wallet data with the Wallet API. Get balances, transa
 
 <Note>
 **Quick Reference**:
-- `GET /v1/{wallet}/identity` - Get wallet identity information
+- `GET /v1/wallet/{wallet}/identity` - Get wallet identity information
 - `POST /v1/wallet/batch-identity` - Batch identity lookup (up to 100 addresses)
-- `GET /v1/{wallet}/balances` - Get all token and NFT balances
-- `GET /v1/{wallet}/history` - Get transaction history with balance changes
-- `GET /v1/{wallet}/transfers` - Get all token transfer activity
-- `GET /v1/{wallet}/funded-by` - Find the original funding source
-- **Base URL**: `https://wallet-api.helius.dev`
+- `GET /v1/wallet/{wallet}/balances` - Get all token and NFT balances
+- `GET /v1/wallet/{wallet}/history` - Get transaction history with balance changes
+- `GET /v1/wallet/{wallet}/transfers` - Get all token transfer activity
+- `GET /v1/wallet/{wallet}/funded-by` - Find the original funding source
+- **Base URL**: `https://api.helius.xyz`
 </Note>
 
 ## Overview
@@ -97,12 +97,12 @@ All Wallet API requests require an API key. You can pass it in two ways:
 <Tabs>
   <Tab title="Query Parameter">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/{wallet}/balances?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/{wallet}/balances?api-key=YOUR_API_KEY"
     ```
   </Tab>
   <Tab title="Header">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/{wallet}/balances" \
+    curl "https://api.helius.xyz/v1/wallet/{wallet}/balances" \
       -H "X-Api-Key: YOUR_API_KEY"
     ```
   </Tab>
@@ -127,7 +127,7 @@ All Wallet API requests require an API key. You can pass it in two ways:
 <Step title="Make Your First Request">
   Start with a simple balance query:
   ```bash
-  curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
+  curl "https://api.helius.xyz/v1/wallet/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/balances?api-key=YOUR_API_KEY"
   ```
 </Step>
 

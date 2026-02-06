@@ -46,7 +46,7 @@ Get the most recent transactions with balance changes:
   <Tab title="JavaScript">
     ```javascript
     const getTransactionHistory = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY`;
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -85,7 +85,7 @@ Get the most recent transactions with balance changes:
     from datetime import datetime
 
     def get_transaction_history(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/history"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/history"
         headers = {"X-Api-Key": "YOUR_API_KEY"}
 
         response = requests.get(url, headers=headers)
@@ -117,7 +117,7 @@ Get the most recent transactions with balance changes:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/history?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/history?api-key=YOUR_API_KEY"
     ```
   </Tab>
 </Tabs>
@@ -135,8 +135,8 @@ Fetch all transactions using pagination with the `before` parameter:
 
       do {
         const url = before
-          ? `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&before=${before}`
-          : `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY`;
+          ? `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY&before=${before}`
+          : `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY`;
 
         const response = await fetch(url);
         const data = await response.json();
@@ -162,7 +162,7 @@ Fetch all transactions using pagination with the `before` parameter:
         before = None
 
         while True:
-            url = f"https://wallet-api.helius.dev/v1/{address}/history"
+            url = f"https://api.helius.xyz/v1/wallet/{address}/history"
             params = {"api-key": "YOUR_API_KEY"}
 
             if before:
@@ -211,22 +211,22 @@ The `type` parameter supports filtering by these transaction types:
   <Tab title="Filter by Type">
     ```javascript
     // Get only SWAP transactions
-    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&type=SWAP`;
+    const url = `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY&type=SWAP`;
     ```
   </Tab>
   <Tab title="Token Accounts Filter">
     ```javascript
     // Exclude spam by only including transactions that changed token balances
-    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=balanceChanged`;
+    const url = `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=balanceChanged`;
 
     // Only show direct wallet interactions
-    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=none`;
+    const url = `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY&tokenAccounts=none`;
     ```
   </Tab>
   <Tab title="Combined Filters">
     ```javascript
     // Get only NFT sales that changed balances
-    const url = `https://wallet-api.helius.dev/v1/${address}/history?api-key=YOUR_API_KEY&type=NFT_SALE&tokenAccounts=balanceChanged`;
+    const url = `https://api.helius.xyz/v1/wallet/${address}/history?api-key=YOUR_API_KEY&type=NFT_SALE&tokenAccounts=balanceChanged`;
     ```
   </Tab>
 </Tabs>

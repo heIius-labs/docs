@@ -37,7 +37,7 @@ Find out who funded a wallet:
   <Tab title="JavaScript">
     ```javascript
     const getWalletFundingSource = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/funded-by?api-key=YOUR_API_KEY`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/funded-by?api-key=YOUR_API_KEY`;
 
       const response = await fetch(url);
 
@@ -70,7 +70,7 @@ Find out who funded a wallet:
     from datetime import datetime
 
     def get_wallet_funding_source(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/funded-by"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/funded-by"
         headers = {"X-Api-Key": "YOUR_API_KEY"}
 
         response = requests.get(url, headers=headers)
@@ -95,7 +95,7 @@ Find out who funded a wallet:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/funded-by?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/funded-by?api-key=YOUR_API_KEY"
     ```
   </Tab>
 </Tabs>

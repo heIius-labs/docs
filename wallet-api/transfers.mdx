@@ -37,7 +37,7 @@ Get recent incoming and outgoing transfers:
   <Tab title="JavaScript">
     ```javascript
     const getWalletTransfers = async (address) => {
-      const url = `https://wallet-api.helius.dev/v1/${address}/transfers?api-key=YOUR_API_KEY`;
+      const url = `https://api.helius.xyz/v1/wallet/${address}/transfers?api-key=YOUR_API_KEY`;
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -72,7 +72,7 @@ Get recent incoming and outgoing transfers:
     from datetime import datetime
 
     def get_wallet_transfers(address: str):
-        url = f"https://wallet-api.helius.dev/v1/{address}/transfers"
+        url = f"https://api.helius.xyz/v1/wallet/{address}/transfers"
         headers = {"X-Api-Key": "YOUR_API_KEY"}
 
         response = requests.get(url, headers=headers)
@@ -101,7 +101,7 @@ Get recent incoming and outgoing transfers:
   </Tab>
   <Tab title="cURL">
     ```bash
-    curl "https://wallet-api.helius.dev/v1/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/transfers?api-key=YOUR_API_KEY"
+    curl "https://api.helius.xyz/v1/wallet/86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY/transfers?api-key=YOUR_API_KEY"
     ```
   </Tab>
 </Tabs>
@@ -414,8 +414,8 @@ const getAllTransfers = async (address) => {
 
   do {
     const url = cursor
-      ? `https://wallet-api.helius.dev/v1/${address}/transfers?api-key=YOUR_API_KEY&cursor=${cursor}`
-      : `https://wallet-api.helius.dev/v1/${address}/transfers?api-key=YOUR_API_KEY`;
+      ? `https://api.helius.xyz/v1/wallet/${address}/transfers?api-key=YOUR_API_KEY&cursor=${cursor}`
+      : `https://api.helius.xyz/v1/wallet/${address}/transfers?api-key=YOUR_API_KEY`;
 
     const response = await fetch(url);
     const data = await response.json();
