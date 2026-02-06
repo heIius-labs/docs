@@ -8,6 +8,7 @@ on:
       - 'docs.json'
       - 'i18n.json'
       - '.github/workflows/i18n.yml'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
