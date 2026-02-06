@@ -108,3 +108,4 @@ jobs:
             zh/
             i18n.lock
             sitemap.xml
+            docs.json
