@@ -69,7 +69,7 @@ paths:
                 '401':
                     $ref: '#/components/responses/Unauthorized'
 
-    /v1/identity:
+    /v1/wallet/batch-identity:
         post:
             tags:
                 - Identity
