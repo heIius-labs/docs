@@ -73,8 +73,12 @@ function generate() {
 }
 
 function apply() {
-  if (!fs.existsSync(NAV_LABELS_PATH) || !fs.existsSync(ZH_NAV_LABELS_PATH)) {
-    console.error('Missing _nav-labels.mdx or zh/_nav-labels.mdx');
+  if (!fs.existsSync(NAV_LABELS_PATH)) {
+    console.log('No _nav-labels.mdx found, skipping nav sync');
+    return;
+  }
+  if (!fs.existsSync(ZH_NAV_LABELS_PATH)) {
+    console.error('_nav-labels.mdx exists but zh/_nav-labels.mdx is missing — lingo.dev may not have translated it');
     process.exit(1);
   }
 
