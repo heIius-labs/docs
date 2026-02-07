@@ -230,6 +230,59 @@ description: 了解如何使用此 Helius 独有的 RPC 方法，通过高级过
 
 **组合过滤器示例：**
 
+```javascript
+// Time range with successful transactions only
+"filters": {
+  "blockTime": {
+    "gte": 1640995200,
+    "lte": 1641081600
+  },
+  "status": "succeeded"
+}
+
+// Slot range
+"filters": {
+  "slot": {
+    "gte": 1000,
+    "lte": 2000
+  }
+}
+
+// Only failed transactions
+"filters": {
+  "status": "failed"
+}
+```
+
+---
+
+## 响应格式
+
+<Tabs>
+  <Tab title="签名响应">
+    ```json
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "data": [
+          {
+            "signature": "5h6xBEauJ3PK6SWCZ1PGjBvj8vDdWG3KpwATGy1ARAXFSDwt8GFXM7W5Ncn16wmqokgpiKRLuS83KUxyZyv2sUYv",
+            "slot": 1054,
+            "transactionIndex": 42,
+            "err": null,
+            "memo": null,
+            "blockTime": 1641038400,
+            "confirmationStatus": "finalized"
+          }
+        ],
+        "paginationToken": "1055:5"
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="完整交易响应">
     ```json
     {
       "jsonrpc": "2.0",
@@ -244,15 +297,13 @@ description: 了解如何使用此 Helius 独有的 RPC 方法，通过高级过
               "signatures": ["5h6xBEauJ3PK6SWCZ1PGjBvj8vDdWG3KpwATGy1ARAXFSDwt8GFXM7W5Ncn16wmqokgpiKRLuS83KUxyZyv2sUYv"],
               "message": {
                 "accountKeys": ["...", "..."],
-                "instructions": [...],
-                // Complete transaction structure
+                "instructions": ["..."]
               }
             },
             "meta": {
               "fee": 5000,
               "preBalances": [1000000, 2000000],
-              "postBalances": [999995000, 2000000],
-              // Complete metadata
+              "postBalances": [999995000, 2000000]
             }
           }
         ],
@@ -260,26 +311,8 @@ description: 了解如何使用此 Helius 独有的 RPC 方法，通过高级过
       }
     }
     ```
-
   </Tab>
 </Tabs>
-
-## 响应格式
-
-<Tabs>
-  <Tab title="签名响应">
-
-<Note>
-`transactionIndex` 字段是 `getTransactionsForAddress` 独有的。其他类似的端点如 `getSignaturesForAddress`、`getTransaction` 和 `getTransactions` 不包含此字段。
-</Note>
-
----
-
-  <Tab title="完整交易响应">
-
-### 基于时间的分析
-
-生成每月交易报告：
 
 ### 响应字段
 
@@ -297,7 +330,7 @@ description: 了解如何使用此 Helius 独有的 RPC 方法，通过高级过
 | `paginationToken` | 字符串 \| 空 | 用于获取下一页的数据，或者为空如果没有更多结果。 |
 
 <Note>
-`transactionIndex` 字段是 `getTransactionsForAddress` 独有的。其他类似的端点如 `getSignaturesForAddress`，`getTransaction` 和 `getTransactions` 不包括此字段。
+`transactionIndex` 字段是 `getTransactionsForAddress` 独有的。其他类似的端点如 `getSignaturesForAddress`、`getTransaction` 和 `getTransactions` 不包含此字段。
 </Note>
 
 ---
@@ -541,41 +574,25 @@ const allTransactions = results
 
 通过指数退避策略优雅地处理速率限制。在发出请求之前始终验证地址，并在适当时缓存结果以减少API使用并提高应用程序性能。
 
-```javascript
-const response = await fetch(heliusRpcUrl, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    jsonrpc: '2.0',
-    id: 1,
-    method: 'getTransactionsForAddress',
-    params: [
-      address,
-      {
-        transactionDetails: 'full',
-        limit: 100
-      }
-    ]
-  })
-});
-```
+---
 
 ## 这与getSignaturesForAddress有何不同？
 
 如果您熟悉标准的 `getSignaturesForAddress` 方法，以下是主要区别：
 
----
+### 一次调用获取完整交易
 
-## 支持与社区
+使用 `getSignaturesForAddress`，您需要两个步骤：
 
-<CardGroup cols={2}>
-  <Card title="联系支持" icon="headset" href="/zh/support">
-    获取我们团队的技术问题和问题帮助
-  </Card>
-  <Card title="Discord 社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
-    加入数千名在 Solana 上使用 Helius 构建的开发者
-  </Card>
-</CardGroup>
+```javascript
+// Step 1: Get signatures
+const signatures = await connection.getSignaturesForAddress(address, { limit: 100 });
+
+// Step 2: Get transaction details (100 additional calls!)
+const transactions = await Promise.all(
+  signatures.map(sig => connection.getTransaction(sig.signature))
+);
+```
 
 使用 `getTransactionsForAddress`，只需一次调用：
 
