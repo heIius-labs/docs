@@ -6,3 +6,16 @@ description: "Returns the current block height of the node."
 "og:description": "Get a free RPC and explore the getBlockHeight RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBlockHeight.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `processed`
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot at which the request can be evaluated.
+</ParamField>

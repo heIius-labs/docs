@@ -6,3 +6,16 @@ description: "Returns the total supply of an SPL Token type."
 "og:description": "Get a free RPC and explore the getTokenSupply RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getTokenSupply.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="address" type="string" required>
+  Solana token mint address to retrieve supply metrics for (SPL token's unique identifier).
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

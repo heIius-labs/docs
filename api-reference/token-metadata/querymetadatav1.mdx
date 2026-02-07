@@ -8,3 +8,17 @@ openapi: "/openapi/openapi-definition.yaml POST /v0/token-metadata"
 <Warning>
 **Deprecated**: This endpoint is deprecated. Use the [DAS API](/das-api) instead, which provides richer metadata, better performance, and support for compressed NFTs.
 </Warning>
+
+## Request Parameters
+
+<ParamField body="mintAccounts" type="array">
+  
+</ParamField>
+
+<ParamField body="includeOffChain" type="boolean" default="false">
+  Include offchain data referenced in the uri of the metadata account. Omitting defaults to false.
+</ParamField>
+
+<ParamField body="disableCache" type="boolean" default="false">
+  Disable usage of cache, useful for monitoring metadata changes.
+</ParamField>

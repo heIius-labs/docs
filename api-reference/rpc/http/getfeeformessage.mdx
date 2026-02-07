@@ -6,3 +6,19 @@ description: "Get the fee the network will charge for a particular Message."
 "og:description": "Get a free RPC and explore the getFeeForMessage RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getFeeForMessage.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="transaction" type="string" required>
+  Base-64 encoded serialized Solana transaction message to calculate the exact fee for.
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>

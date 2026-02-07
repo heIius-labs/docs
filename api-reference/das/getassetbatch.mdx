@@ -2,4 +2,30 @@
 title: "getAssetBatch"
 description: "Retrieve detailed information for up to 1,000 Solana NFTs, compressed NFTs, or tokens in a single efficient batch request"
 openapi: "/openapi/das-api/getAssetBatch.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="ids" type="array" required>
+  
+</ParamField>
+
+<ParamField body="options" type="object">
+  The display options for the response.
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  Displays grouping information for unverified collections instead of skipping them.
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  Displays metadata for the collection.
+</ParamField>
+
+<ParamField body="options.showFungible" type="boolean" default="false">
+  Displays fungible tokens held by the owner.
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  Displays inscription details of assets inscribed on-chain.
+</ParamField>

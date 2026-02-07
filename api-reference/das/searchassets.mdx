@@ -2,4 +2,167 @@
 title: "searchAssets"
 description: "Search and filter Solana NFTs, compressed NFTs, and tokens using flexible criteria including ownership, creators, collections, and custom attributes"
 openapi: "/openapi/das-api/searchAssets.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="ownerAddress" type="string" required>
+  The Solana wallet address to retrieve owned digital assets for filtering search results.
+</ParamField>
+
+<ParamField body="tokenType" type="string" required>
+  Filter for specific Solana token types including compressed NFTs (cNFTs), regular NFTs,
+programmable NFTs (pNFTs), or fungible SPL tokens for targeted asset discovery.
+  - `fungible`
+  - `nonFungible`
+  - `regularNft`
+  - `compressedNft`
+  - `all`
+</ParamField>
+
+<ParamField body="page" type="number">
+  The page of results to return.
+</ParamField>
+
+<ParamField body="authorityAddress" type="string">
+  The authority address criteria for filtering Solana digital assets based on program authority,
+useful for finding assets controlled by specific protocols or update authorities.
+</ParamField>
+
+<ParamField body="limit" type="number">
+  The maximum number of assets to return.
+</ParamField>
+
+<ParamField body="sortBy" type="object">
+  The sorting options for the response.
+</ParamField>
+
+<ParamField body="sortBy.sortBy" type="string">
+  The criteria by which the assets will be sorted.
+  - `created`
+  - `recent_action`
+  - `updated`
+  - `none`
+</ParamField>
+
+<ParamField body="sortBy.sortDirection" type="string">
+  The sorting direction.
+  - `asc`
+  - `desc`
+</ParamField>
+
+<ParamField body="compressed" type="boolean">
+  Filter for compressed Solana NFTs (cNFTs) that use state compression technology
+for reduced storage costs and improved scalability.
+</ParamField>
+
+<ParamField body="compressible" type="boolean">
+  Filter for Solana assets that are eligible for compression but have not yet
+been compressed into the state compression format.
+</ParamField>
+
+<ParamField body="delegate" type="number">
+  Delegate criteria for the asset search.
+</ParamField>
+
+<ParamField body="creatorAddress" type="string">
+  Creator wallet address criteria for finding Solana NFTs created by specific artists,
+projects, or creators for attribution and royalty tracking.
+</ParamField>
+
+<ParamField body="creatorVerified" type="boolean">
+  Whether a creator is verified.
+</ParamField>
+
+<ParamField body="grouping" type="array">
+  Collection grouping array for filtering Solana NFTs by their collection membership
+(e.g. ["collection", "<collectionKey>"]) to find related assets.
+</ParamField>
+
+<ParamField body="tree" type="string">
+  Merkle tree address for filtering compressed NFTs (cNFTs) by their collection tree.
+This parameter is Helius-specific and not part of the official DAS specification.
+</ParamField>
+
+<ParamField body="supply" type="number">
+  Supply criteria for the asset search.
+</ParamField>
+
+<ParamField body="supplyMint" type="string">
+  Supply mint criteria for the asset search.
+</ParamField>
+
+<ParamField body="frozen" type="boolean">
+  Whether an asset is frozen.
+</ParamField>
+
+<ParamField body="burnt" type="boolean">
+  Whether an asset is burnt.
+</ParamField>
+
+<ParamField body="interface" type="string">
+  The Solana token standard interface type to filter for specific NFT implementations
+including programmable NFTs, legacy NFTs, and fungible tokens.
+  - `V1_NFT`
+  - `V1_PRINT`
+  - `LEGACY_NFT`
+  - `V2_NFT`
+  - `FungibleAsset`
+  - `FungibleToken`
+  - `Custom`
+  - `Identity`
+  - `Executable`
+  - `ProgrammableNFT`
+</ParamField>
+
+<ParamField body="royaltyTargetType" type="string">
+  Royalty target type criteria.
+</ParamField>
+
+<ParamField body="royaltyTarget" type="number">
+  Royalty target criteria.
+</ParamField>
+
+<ParamField body="royaltyAmount" type="number">
+  Royalty amount criteria.
+</ParamField>
+
+<ParamField body="ownerType" type="number">
+  Ownership model criteria.
+</ParamField>
+
+<ParamField body="before" type="string">
+  A cursor for paginating backward.
+</ParamField>
+
+<ParamField body="after" type="string">
+  A cursor for paginating forward.
+</ParamField>
+
+<ParamField body="options" type="object">
+  Advanced display options for customizing the Solana asset search response.
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  Show unverified collections instead of skipping them.
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  Show metadata for the collection.
+</ParamField>
+
+<ParamField body="options.showGrandTotal" type="boolean" default="false">
+  Show total number of matching assets (slower request).
+</ParamField>
+
+<ParamField body="options.showNativeBalance" type="boolean" default="false">
+  Show the native (SOL) balance of the owner.
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  Display inscription details.
+</ParamField>
+
+<ParamField body="options.showZeroBalance" type="boolean" default="false">
+  Display assets with zero balance.
+</ParamField>

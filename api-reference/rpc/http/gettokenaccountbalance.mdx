@@ -6,3 +6,16 @@ description: "Returns the token balance of an SPL Token account."
 "og:description": "Get a free RPC and explore the getTokenAccountBalance RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getTokenAccountBalance.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="address" type="string" required>
+  Solana SPL token account address to query for balance information, as a base-58 encoded string.
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

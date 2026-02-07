@@ -5,4 +5,64 @@ sidebarTitle: "simulateBundle"
 description: "Simulate a JITO bundle without executing it on the blockchain."
 "og:description": "Get a free RPC and explore the simulateBundle RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing."
 openapi: "/openapi/rpc-http/simulateBundle.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="params[0]" type="object" required>
+  First configuration object. Contains the encoded transactions for the simulation.
+</ParamField>
+
+<ParamField body="params[0].encodedTransactions" type="array">
+  Array of encoded, serialized transactions for simulation. The encoding is determined by the `transactionEncoding` field (base-64 by default).
+</ParamField>
+
+<ParamField body="params[1]" type="object">
+  Second configuration object. Optional.
+</ParamField>
+
+<ParamField body="params[1].preExecutionAccountsConfigs" type="array" required>
+  Specifies which accounts to capture during simulation.
+
+This captures the account states *before* the transaction is executed.
+
+An array element at an index configures the transaction that is at the same index in the bundle.
+
+For each transaction in the bundle:
+  - Pass `null` if you do not want any account state to be returned.
+  - Or, provide an object describing which accounts to return.
+
+The array length must be equal to the number of transactions in the bundle.
+</ParamField>
+
+<ParamField body="params[1].postExecutionAccountsConfigs" type="array" required>
+  Specifies which accounts to capture during simulation.
+
+This captures the account states *after* the transaction is executed.
+
+An array element at an index configures the transaction that is at the same index in the bundle.
+
+For each transaction in the bundle:
+  - Pass `null` if you do not want any account state to be returned.
+  - Or, provide an object describing which accounts to return.
+
+The array length must be equal to the number of transactions in the bundle.
+</ParamField>
+
+<ParamField body="params[1].transactionEncoding" type="string" default="base64">
+  The transaction encoding used in `encodedTransactions`.
+  - `base64`
+  - `base58`
+</ParamField>
+
+<ParamField body="params[1].simulationBank" type="any">
+  Specified which bank to run the simulation against. Can be the tip, a slot, or a commitment level.
+</ParamField>
+
+<ParamField body="params[1].skipSigVerify" type="boolean" default="false">
+  Whether to skip signature verification before simulation.
+</ParamField>
+
+<ParamField body="params[1].replaceRecentBlockhash" type="boolean" default="false">
+  Whether to replace the simulated transaction's recent blockhash with the latest blockhash.
+</ParamField>

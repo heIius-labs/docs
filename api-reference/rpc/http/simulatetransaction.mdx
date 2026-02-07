@@ -6,3 +6,58 @@ description: "Simulate sending a transaction."
 "og:description": "Get a free RPC and explore the simulateTransaction RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/simulateTransaction.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="transaction" type="string" required>
+  The signed transaction, as an encoded string (base58 or base64).
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  Encoding used for the transaction data.
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="skipPreflight" type="boolean">
+  Skip the preflight transaction checks.
+</ParamField>
+
+<ParamField body="preflightCommitment" type="string">
+  Commitment level to use for preflight.
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="sigVerify" type="boolean">
+  If true, verify the transaction signatures.
+</ParamField>
+
+<ParamField body="replaceRecentBlockhash" type="boolean">
+  If true, replace the transaction recent blockhash with the most recent one.
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  Minimum slot at which to perform preflight transaction checks.
+</ParamField>
+
+<ParamField body="innerInstructions" type="boolean">
+  If true, include inner instructions in the response.
+</ParamField>
+
+<ParamField body="accounts" type="object">
+  
+</ParamField>
+
+<ParamField body="accounts.addresses" type="array">
+  Array of accounts to return, as base-58 encoded strings.
+</ParamField>
+
+<ParamField body="accounts.encoding" type="string">
+  Encoding format for returned account data.
+  - `base64`
+  - `base58`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>
