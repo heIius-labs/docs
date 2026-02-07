@@ -33,30 +33,118 @@ JSON-RPC 响应中的字段是包含以下内容的对象：
 
 **示例响应（有效的区块哈希）：**
 
-代码
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 180000500 },
+    "value": true
+  },
+  "id": 1
+}
+```
 
 **示例响应（无效/过期的区块哈希）：**
 
-代码
+```json
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": { "slot": 180000800 },
+    "value": false
+  },
+  "id": 1
+}
+```
 
 ## 代码示例
 
 <CodeGroup>
+```bash cURL
+# Check validity of a blockhash (replace <YOUR_BLOCKHASH>):
+curl -X POST -H "Content-Type: application/json" -d \
+  '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "isBlockhashValid",
+    "params": [
+      "<YOUR_BLOCKHASH>"
+    ]
+  }' \
+  <YOUR_RPC_URL>
 
-代码
+# Check with commitment and minContextSlot (replace <YOUR_BLOCKHASH>):
+curl -X POST -H "Content-Type: application/json" -d \
+  '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "isBlockhashValid",
+    "params": [
+      "<YOUR_BLOCKHASH>",
+      {
+        "commitment": "confirmed",
+        "minContextSlot": 170000000
+      }
+    ]
+  }' \
+  <YOUR_RPC_URL>
+```
 
-代码
+```javascript JavaScript (using @solana/web3.js)
+const { Connection } = require('@solana/web3.js');
 
+async function checkBlockhash(blockhashToCheck) {
+  // Replace with your RPC endpoint
+  const connection = new Connection('https://mainnet.helius-rpc.com/?api-key=<api-key>');
+
+  try {
+    console.log(`Checking validity of blockhash: ${blockhashToCheck}`);
+    const result = await connection.isBlockhashValid(blockhashToCheck);
+
+    console.log(`  Blockhash is valid: ${result.value}`);
+    console.log(`  Checked at slot: ${result.context.slot}`);
+
+    // Example with options
+    // const resultWithOptions = await connection.isBlockhashValid(
+    //   blockhashToCheck,
+    //   { commitment: 'confirmed', minContextSlot: result.context.slot - 100 }
+    // );
+    // console.log(`\nWith options - Valid: ${resultWithOptions.value}, Slot: ${resultWithOptions.context.slot}`);
+
+  } catch (error) {
+    console.error(`Error checking blockhash ${blockhashToCheck}:`, error);
+  }
+}
+
+// Example usage: First, get a recent blockhash
+async function getRecentBlockhashAndCheck() {
+  const connection = new Connection('https://mainnet.helius-rpc.com/?api-key=<api-key>');
+  try {
+    const { blockhash } = await connection.getLatestBlockhash();
+    await checkBlockhash(blockhash);
+
+    // Example with a known old/invalid blockhash (will likely be false)
+    // This blockhash is just an example and will be invalid.
+    const oldBlockhash = 'J7rBdM6AecPDEZp8aPq5iPSNKVkU5Q76F3oAV4eW5wsW';
+    // await checkBlockhash(oldBlockhash);
+
+  } catch (error) {
+    console.error('Error in example execution:', error);
+  }
+}
+
+getRecentBlockhashAndCheck();
+```
 </CodeGroup>
 
 ## 开发者提示
 
 *   **Blockhash过期：** Blockhash仅在有限时间内有效（大约150个槽位，或约1-2分钟）。如果不确定或已经过去了相当长的时间，请始终获取新的blockhash。
-*   **{"/* INLINE_CODE_PLACEHOLDER_a0a0cacdc057833389efc8eab49f9983 */}用法：** 使用{"/* INLINE_CODE_PLACEHOLDER_a0a0cacdc057833389efc8eab49f9983 */}来防止查询过期的RPC节点，该节点可能会对实际上对集群其余部分来说太旧的blockhash给出过时的"有效"响应。
-*   **旧节点的替代方案：** 对于运行低于Solana 1.9版本的节点，使用{"/* INLINE_CODE_PLACEHOLDER_b13525094f3e466382ab34fbf9aec62b */}。如果此方法成功返回，blockhash有效。如果出现错误（通常是因为blockhash未找到或太旧），则blockhash无效。
-*   **网络确认：** 即使{"/* INLINE_CODE_PLACEHOLDER_ccba2a8f116fededbae9f411d134a0d6 */}返回{"/* INLINE_CODE_PLACEHOLDER_16aed7aa791be3690e39ed908e6e54f2 */}，只有在提交后达到网络所需的承诺级别后，事务才最终确定。
+*   **`minContextSlot`用法：** 使用`minContextSlot`来防止查询过期的RPC节点，该节点可能会对实际上对集群其余部分来说太旧的blockhash给出过时的"有效"响应。
+*   **旧节点的替代方案：** 对于运行低于Solana 1.9版本的节点，使用`getFeeCalculatorForBlockhash("<YOUR_BLOCKHASH>")`。如果此方法成功返回，blockhash有效。如果出现错误（通常是因为blockhash未找到或太旧），则blockhash无效。
+*   **网络确认：** 即使`isBlockhashValid`返回`true`，只有在提交后达到网络所需的承诺级别后，事务才最终确定。
 
-本指南提供了在构建Solana应用程序时有效使用{"/* INLINE_CODE_PLACEHOLDER_ccba2a8f116fededbae9f411d134a0d6 */} RPC方法所需的详细信息。
+本指南提供了在构建Solana应用程序时有效使用`isBlockhashValid` RPC方法所需的详细信息。
 
 ## 相关方法
 
