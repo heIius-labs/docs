@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Helius developer documentation",
   "scripts": {
-    "i18n:prep": "rm -rf en && mkdir -p en && rsync -a --exclude 'en' --exclude 'zh' --exclude 'cn' --exclude 'docs' . en/",
+    "i18n:prep": "bash scripts/i18n-skip-unchanged.sh",
     "i18n:run": "npx lingo.dev@latest i18n",
     "i18n:fix-links": "node scripts/fix-zh-links.js",
     "i18n": "npm run i18n:prep && npm run i18n:run && npm run i18n:fix-links",
