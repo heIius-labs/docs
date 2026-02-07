@@ -22,9 +22,10 @@ if [ -n "$LAST_I18N" ]; then
     echo "No files changed since last translation"
   fi
 
-  # Always copy i18n.json and docs.json (config files lingo.dev needs)
+  # Always copy config files and generated files lingo.dev needs
   cp i18n.json en/ 2>/dev/null || true
   cp docs.json en/ 2>/dev/null || true
+  cp _nav-labels.mdx en/ 2>/dev/null || true
 else
   echo "No i18n.lock found — copying all files to en/"
   rsync -a --exclude en --exclude zh --exclude cn --exclude docs . en/
