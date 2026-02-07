@@ -6,3 +6,19 @@ description: "Returns a list of confirmed blocks starting at the given slot."
 "og:description": "Get a free RPC and explore the getBlocksWithLimit RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBlocksWithLimit.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="start_slot" type="number">
+  Starting Solana slot number from which to begin retrieving the sequential block list.
+</ParamField>
+
+<ParamField body="limit" type="number">
+  Maximum number of sequential blocks to return (up to 500,000 blocks per request).
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  Finality level to query blocks at - either confirmed (optimistic confirmation) or finalized (full confirmation).
+  - `confirmed`
+  - `finalized`
+</ParamField>

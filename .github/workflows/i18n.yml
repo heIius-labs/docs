@@ -7,6 +7,7 @@ on:
       - '**.mdx'
       - 'docs.json'
       - 'i18n.json'
+      - 'openapi/**/*.yaml'
       - '.github/workflows/i18n.yml'
   workflow_dispatch:
 
@@ -32,7 +33,10 @@ jobs:
           
       - name: Install dependencies
         run: npm install
-        
+
+      - name: Generate ParamField sections from OpenAPI specs
+        run: npm run generate:params
+
       - name: Load environment variables
         run: |
           echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> $GITHUB_ENV
@@ -106,6 +110,7 @@ jobs:
           delete-branch: true
           reviewers: guneysol
           add-paths: |
+            api-reference/
             zh/
             i18n.lock
             sitemap.xml

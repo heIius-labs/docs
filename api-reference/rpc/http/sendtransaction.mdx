@@ -21,3 +21,34 @@ Before submitting, the following preflight checks are performed:
 1. The transaction is simulated against the bank slot specified by the preflight commitment. On failure an error will be returned. Preflight checks may be disabled if desired. It is recommended to specify the same commitment and preflight commitment to avoid confusing behavior.
 
 The returned signature is the first signature in the transaction, which is used to identify the transaction (transaction id). This identifier can be easily extracted from the transaction data before submission.
+
+## Request Parameters
+
+<ParamField body="transaction" type="string" required>
+  The fully-signed Solana transaction encoded as a base-58 string for blockchain submission.
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  Data encoding format used for the Solana transaction payload.
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="skipPreflight" type="boolean">
+  When true, bypasses Solana's preflight transaction validation for faster submission.
+</ParamField>
+
+<ParamField body="preflightCommitment" type="string">
+  Solana network commitment level for transaction validation checks.
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="maxRetries" type="number">
+  Maximum number of automatic retry attempts for failed Solana transaction submissions.
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  Minimum Solana blockchain slot required for transaction processing.
+</ParamField>

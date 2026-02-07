@@ -6,3 +6,28 @@ description: "Returns recent block production information from the current or pr
 "og:description": "Get a free RPC and explore the getBlockProduction RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBlockProduction.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `processed`
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="identity" type="string">
+  Optional validator identity public key (base-58 encoded) to filter results for a specific validator.
+</ParamField>
+
+<ParamField body="range" type="object">
+  Optional slot range boundaries to limit the block production statistics time period.
+</ParamField>
+
+<ParamField body="range.firstSlot" type="number">
+  Starting slot number to begin analyzing block production statistics from (inclusive).
+</ParamField>
+
+<ParamField body="range.lastSlot" type="number">
+  Ending slot number to analyze block production statistics until (inclusive). If omitted, uses the current slot.
+</ParamField>

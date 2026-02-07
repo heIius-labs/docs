@@ -4,3 +4,55 @@ sidebarTitle: "getPriorityFeeEstimate"
 description: "Get recommended priority fee estimates for Solana transactions to optimize for inclusion and cost based on recent network activity and account locks"
 openapi: "/openapi/priority-fee-api/getPriorityFeeEstimate.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="transaction" type="string">
+  Base58 or Base64 encoded Solana transaction for which to estimate optimal priority fees.
+The API will analyze the specific instructions and accounts in this transaction to provide
+accurate fee estimates based on current network conditions and computational complexity.
+</ParamField>
+
+<ParamField body="accountKeys" type="array">
+  Array of Solana account public keys to estimate priority fees for (alternative to providing a transaction)
+</ParamField>
+
+<ParamField body="options" type="object">
+  Advanced options for customizing Solana priority fee estimation based on network conditions
+</ParamField>
+
+<ParamField body="options.transactionEncoding" type="string">
+  Encoding format of the provided Solana transaction
+  - `Base58`
+  - `Base64`
+</ParamField>
+
+<ParamField body="options.priorityLevel" type="string">
+  Specific priority level to estimate fees for based on current Solana network congestion
+  - `Min`
+  - `Low`
+  - `Medium`
+  - `High`
+  - `VeryHigh`
+  - `UnsafeMax`
+</ParamField>
+
+<ParamField body="options.includeAllPriorityFeeLevels" type="boolean">
+  When true, returns comprehensive estimates for all priority levels from minimum to maximum
+</ParamField>
+
+<ParamField body="options.lookbackSlots" type="number">
+  Number of recent Solana blockchain slots to analyze for accurate fee estimation (1-150)
+</ParamField>
+
+<ParamField body="options.includeVote" type="boolean">
+  When true, includes vote transactions in the fee calculation for more comprehensive analysis
+</ParamField>
+
+<ParamField body="options.recommended" type="boolean">
+  When true, returns the recommended optimal fee based on current Solana network conditions
+</ParamField>
+
+<ParamField body="options.evaluateEmptySlotAsZero" type="boolean">
+  When true, slots with no transactions are counted as zero-fee slots in the calculation
+</ParamField>

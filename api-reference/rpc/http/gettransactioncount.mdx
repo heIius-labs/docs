@@ -6,3 +6,16 @@ description: "Returns the current Transaction count from the ledger."
 "og:description": "Get a free RPC and explore the getTransactionCount RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getTransactionCount.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="commitment" type="string">
+  The finality level at which to measure the transaction count (processed = recent, finalized = confirmed).
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>
