@@ -23894,3 +23894,5 @@ checksums:
     paths/%2Fping/get/responses/200/content/text%2Fplain/schema/example: 6592985c2346cae05c6be9e7fb9a18b9
     paths/%2Fping/get/responses/503/description: 643318e1b8ea9f4875fe5195d5d72c41
     paths/%2Fping/get/responses/503/content/text%2Fplain/schema/type: 5ced04b015d1cba7174fd50fb8d53038
+  2e55e5f9afa0033ee54ecd9b6ca2875e:
+    content/0: d774cc00b46f9f8bc1d4cdaabf97be7a
