@@ -5,6 +5,56 @@ description: "Deprecated endpoint for minting compressed NFTs on Solana. Use the
 openapi: "/openapi/mint-api/mintCompressedNft.yaml POST /"
 ---
 
-<Warning>
-**Deprecated**: This endpoint is deprecated. For new projects, use the [ZK Compression API](/zk-compression/introduction) which provides improved compression technology and lower costs.
-</Warning>
+## Request Parameters
+
+<ParamField body="name" type="string" required>
+  The name of the compressed Solana NFT to be minted, displayed on marketplaces and wallets.
+</ParamField>
+
+<ParamField body="symbol" type="string" required>
+  The symbol of the compressed Solana NFT collection, typically a short identifier for the project.
+</ParamField>
+
+<ParamField body="description" type="string" required>
+  Detailed description of the compressed NFT for marketplaces and indexers.
+</ParamField>
+
+<ParamField body="owner" type="string" required>
+  The Solana wallet address that will receive and own the compressed NFT after minting is complete.
+</ParamField>
+
+<ParamField body="delegate" type="string">
+  Optional delegate address for the compressed NFT with usage permissions.
+</ParamField>
+
+<ParamField body="collection" type="string">
+  Collection address to add this compressed NFT to for grouping, discovery and verification on Solana marketplaces.
+</ParamField>
+
+<ParamField body="uri" type="string">
+  The URI pointing to the off-chain JSON metadata for the compressed NFT, typically hosted on Arweave or IPFS.
+</ParamField>
+
+<ParamField body="attributes" type="array">
+  Array of traits and attributes that define the compressed NFT's characteristics.
+</ParamField>
+
+<ParamField body="imageUrl" type="string">
+  Direct URL to the image that represents the compressed NFT on marketplaces.
+</ParamField>
+
+<ParamField body="externalUrl" type="string">
+  Optional website URL related to the compressed NFT or collection.
+</ParamField>
+
+<ParamField body="sellerFeeBasisPoints" type="number">
+  Royalty percentage for creator earnings on secondary sales in basis points (100 = 1%, 1000 = 10%) on Solana marketplaces.
+</ParamField>
+
+<ParamField body="creators" type="array">
+  Array of creator addresses that contributed to the compressed NFT with royalty shares.
+</ParamField>
+
+<ParamField body="confirmTransaction" type="boolean">
+  If true, the API will wait for on-chain confirmation before responding.
+</ParamField>

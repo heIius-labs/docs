@@ -7,6 +7,43 @@ description: "Returns all information associated with the account of provided Pu
 openapi: "/openapi/rpc-http/getAccountInfo.yaml POST /"
 ---
 
-<Info>
-**New Feature**: `getAccountInfo` now supports the `changedSinceSlot` parameter for incremental updates. When specified, the method returns only accounts that have been modified at or after the given slot number. For accounts that exist but haven't changed since the specified slot, the response will contain `status: "unchanged"`.
-</Info>
+## Request Parameters
+
+<ParamField body="pubkey" type="string" required>
+  Pubkey of account to query, as a base-58 encoded string.
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  Commitment level for the query.
+  - `finalized`
+  - `confirmed`
+  - `processed`
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  Encoding format for account data.
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  Request a slice of the account's data.
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  Byte offset from which to start reading.
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  Number of bytes to return.
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  Only return the account if it has been modified at or after this slot number. If the account exists but hasn't changed since the specified slot, the response will contain status as "unchanged".
+</ParamField>

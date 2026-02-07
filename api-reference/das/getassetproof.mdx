@@ -2,4 +2,10 @@
 title: "getAssetProof"
 description: "Retrieve the Merkle proof for a compressed Solana NFT required for verification and on-chain operations like transfers and burns"
 openapi: "/openapi/das-api/getAssetProof.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="id" type="string" required>
+  The unique identifier (mint address) of the compressed Solana NFT to retrieve the merkle proof for.
+</ParamField>

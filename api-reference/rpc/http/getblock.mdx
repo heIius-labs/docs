@@ -6,3 +6,38 @@ description: "Returns identity and transaction information about a confirmed blo
 "og:description": "Get a free RPC and explore the getBlock RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBlock.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="slot" type="number" required>
+  Slot number as a `u64` integer.
+</ParamField>
+
+<ParamField body="commitment" type="string" default="finalized">
+  The commitment level for the request.
+  - `finalized`
+</ParamField>
+
+<ParamField body="encoding" type="string" default="json">
+  The encoding format for each returned transaction.
+  - `json`
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="transactionDetails" type="string" default="full">
+  Level of transaction detail to return. If accounts are requested,  transaction details only include signatures and an annotated list  of accounts in each transaction. Transaction metadata includes only:  fee, err, pre_balances, post_balances, pre_token_balances, and post_token_balances.
+  - `full`
+  - `accounts`
+  - `signatures`
+  - `none`
+</ParamField>
+
+<ParamField body="maxSupportedTransactionVersion" type="number">
+  Maximum transaction version to return in responses. If the requested block  contains a transaction with a higher version, an error will be returned.  If omitted, only legacy transactions will be returned.
+</ParamField>
+
+<ParamField body="rewards" type="boolean" default="true">
+  Whether to populate the rewards array.
+</ParamField>

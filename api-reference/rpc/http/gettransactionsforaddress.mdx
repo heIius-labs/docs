@@ -10,83 +10,129 @@ openapi: "/openapi/rpc-http/getTransactionsForAddress.yaml POST /"
 ## Request Parameters
 
 <ParamField body="address" type="string" required>
-  Base-58 encoded public key of the account to query transaction history for
+  Solana account address to retrieve transaction history for (wallet, token, program, NFT, etc.).
 </ParamField>
 
 <ParamField body="transactionDetails" type="string" default="signatures">
-  Level of transaction detail to return:
-  - `signatures`: Basic signature info (faster)
-  - `full`: Complete transaction data (eliminates need for getTransaction calls, requires limit ≤ 100)
+  Level of transaction detail to return.
+  - `signatures`
+  - `full`
 </ParamField>
 
 <ParamField body="sortOrder" type="string" default="desc">
-  Sort order for results:
-  - `desc`: Newest first (default)
-  - `asc`: Oldest first (chronological, great for historical analysis)
-</ParamField>
-
-<ParamField body="limit" type="number" default="1000">
-  Maximum transactions to return:
-  - Up to 1000 when `transactionDetails: "signatures"`
-  - Up to 100 when `transactionDetails: "full"`
-</ParamField>
-
-<ParamField body="paginationToken" type="string">
-  Pagination token from previous response (format: `"slot:position"`)
+  Sort order for returned transactions.
+  - `asc`
+  - `desc`
 </ParamField>
 
 <ParamField body="commitment" type="string" default="finalized">
-  Commitment level: `finalized` or `confirmed`. The `processed` commitment is not supported.
-</ParamField>
-
-<ParamField body="filters" type="object">
-  Advanced filtering options for narrowing down results.
-</ParamField>
-
-<ParamField body="filters.slot" type="object">
-  Filter by slot number using comparison operators: `gte`, `gt`, `lte`, `lt`
-  
-  Example: `{ "slot": { "gte": 1000, "lte": 2000 } }`
-</ParamField>
-
-<ParamField body="filters.blockTime" type="object">
-  Filter by Unix timestamp using comparison operators: `gte`, `gt`, `lte`, `lt`, `eq`
-  
-  Example: `{ "blockTime": { "gte": 1640995200, "lte": 1641081600 } }`
-</ParamField>
-
-<ParamField body="filters.signature" type="object">
-  Filter by transaction signature using comparison operators: `gte`, `gt`, `lte`, `lt`
-  
-  Example: `{ "signature": { "lt": "SIGNATURE_STRING" } }`
-</ParamField>
-
-<ParamField body="filters.status" type="string">
-  Filter by transaction success/failure status:
-  - `succeeded`: Only successful transactions
-  - `failed`: Only failed transactions
-  - `any`: Both successful and failed (default)
-  
-  Example: `{ "status": "succeeded" }`
-</ParamField>
-
-<ParamField body="filters.tokenAccounts" type="string" default="none">
-  Filter transactions for related token accounts:
-  - `none`: Only return transactions that reference the provided address (default)
-  - `balanceChanged`: Return transactions that reference either the provided address or modify the balance of a token account owned by the provided address (recommended)
-  - `all`: Return transactions that reference either the provided address or any token account owned by the provided address
-
-  Example: `{ "tokenAccounts": "balanceChanged" }`
-</ParamField>
-
-<ParamField body="encoding" type="string">
-  Encoding format for transaction data (only applies when `transactionDetails: "full"`). Same as `getTransaction` API. Options: `json`, `jsonParsed`, `base64`, `base58`
-</ParamField>
-
-<ParamField body="maxSupportedTransactionVersion" type="number">
-  Set the max transaction version to return. If omitted, only legacy transactions will be returned. Set to `0` to include all versioned transactions.
+  The commitment level for the request. The `processed` commitment is not supported.
+  - `confirmed`
+  - `finalized`
 </ParamField>
 
 <ParamField body="minContextSlot" type="number">
-  The minimum slot that the request can be evaluated at
+  Minimum context slot to use for request (optional).
+</ParamField>
+
+<ParamField body="limit" type="number" default="1000">
+  Maximum number of transactions per request. Use 1–1000 for transactionDetails:"signatures" and 1–100 for transactionDetails:"full".
+</ParamField>
+
+<ParamField body="paginationToken" type="string">
+  Pagination token from previous response to get next page of results (format "slot:position").
+</ParamField>
+
+<ParamField body="encoding" type="string" default="json">
+  Encoding format for transaction data (applies only when transactionDetails=full).
+  - `json`
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="maxSupportedTransactionVersion" type="number">
+  Maximum transaction version to return (applies only when transactionDetails=full).
+</ParamField>
+
+<ParamField body="filters" type="object">
+  Advanced filters to narrow down transaction results.
+</ParamField>
+
+<ParamField body="filters.slot" type="object">
+  Filter by slot number.
+</ParamField>
+
+<ParamField body="filters.slot.gte" type="number">
+  Greater than or equal to slot number.
+</ParamField>
+
+<ParamField body="filters.slot.gt" type="number">
+  Greater than slot number.
+</ParamField>
+
+<ParamField body="filters.slot.lte" type="number">
+  Less than or equal to slot number.
+</ParamField>
+
+<ParamField body="filters.slot.lt" type="number">
+  Less than slot number.
+</ParamField>
+
+<ParamField body="filters.blockTime" type="object">
+  Filter by block timestamp (Unix timestamp).
+</ParamField>
+
+<ParamField body="filters.blockTime.gte" type="number">
+  Greater than or equal to timestamp.
+</ParamField>
+
+<ParamField body="filters.blockTime.gt" type="number">
+  Greater than timestamp.
+</ParamField>
+
+<ParamField body="filters.blockTime.lte" type="number">
+  Less than or equal to timestamp.
+</ParamField>
+
+<ParamField body="filters.blockTime.lt" type="number">
+  Less than timestamp.
+</ParamField>
+
+<ParamField body="filters.blockTime.eq" type="number">
+  Equal to timestamp.
+</ParamField>
+
+<ParamField body="filters.signature" type="object">
+  Filter by transaction signature.
+</ParamField>
+
+<ParamField body="filters.signature.gte" type="string">
+  Get transactions with signatures greater than or equal to this value.
+</ParamField>
+
+<ParamField body="filters.signature.gt" type="string">
+  Get transactions after this signature.
+</ParamField>
+
+<ParamField body="filters.signature.lte" type="string">
+  Get transactions with signatures less than or equal to this value.
+</ParamField>
+
+<ParamField body="filters.signature.lt" type="string">
+  Get transactions before this signature.
+</ParamField>
+
+<ParamField body="filters.status" type="string" default="any">
+  Filter by transaction status.
+  - `succeeded`
+  - `failed`
+  - `any`
+</ParamField>
+
+<ParamField body="filters.tokenAccounts" type="string" default="none">
+  Filter transactions for related token accounts. Controls whether to include transactions involving token accounts owned by the address.
+  - `none`
+  - `balanceChanged`
+  - `all`
 </ParamField>

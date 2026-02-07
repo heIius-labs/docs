@@ -7,32 +7,30 @@ description: "Returns signatures for confirmed transactions that include the giv
 openapi: "/openapi/rpc-http/getSignaturesForAddress.yaml POST /"
 ---
 
-<Tip>
-For advanced filtering, sorting, and token account history, use [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) instead. Note that `getSignaturesForAddress` does not include transactions involving associated token accounts.
-</Tip>
-
 ## Request Parameters
 
 <ParamField body="address" type="string" required>
-  Account address as base-58 encoded string
+  Solana account address to retrieve transaction history for (wallet, token, program, NFT, etc.).
 </ParamField>
 
 <ParamField body="commitment" type="string">
-  Commitment level for the query
+  The commitment level for the request. The `processed` commitment is not supported.
+  - `confirmed`
+  - `finalized`
 </ParamField>
 
 <ParamField body="minContextSlot" type="number">
-  The minimum slot that the request can be evaluated at
+  The minimum slot that the request can be evaluated at.
 </ParamField>
 
 <ParamField body="limit" type="number">
-  Maximum number of transaction signatures to return (1-1,000)
+  Maximum number of transaction signatures to return in a single request (1-1,000).
 </ParamField>
 
 <ParamField body="before" type="string">
-  Start searching backwards from this transaction signature
+  Pagination parameter to get transactions before this signature (earlier in time).
 </ParamField>
 
 <ParamField body="until" type="string">
-  Search until this signature is reached
+  Get transactions until this signature is reached, useful for specific time ranges.
 </ParamField>

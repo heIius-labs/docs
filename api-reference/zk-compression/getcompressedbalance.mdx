@@ -5,4 +5,14 @@ sidebarTitle: "getCompressedBalance"
 description: "Returns the balance for the compressed account with the given address or hash."
 "og:description": "Get a free RPC and explore the getCompressedBalance RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/zk-compression/getCompressedBalance.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="address" type="string" default="11111112cMQwSC9qirWGjZM6gLGwW69X22mqwLLGP">
+  A Solana public key represented as a base58 string.
+</ParamField>
+
+<ParamField body="hash" type="string">
+  A 32-byte hash represented as a base58 string.
+</ParamField>

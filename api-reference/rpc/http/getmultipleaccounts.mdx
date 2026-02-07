@@ -7,6 +7,43 @@ description: "Returns the account information for a list of Pubkeys."
 openapi: "/openapi/rpc-http/getMultipleAccounts.yaml POST /"
 ---
 
-<Info>
-**New Feature**: `getMultipleAccounts` now supports the `changedSinceSlot` parameter for incremental updates. When specified, the method returns only accounts that have been modified at or after the given slot number. For accounts that exist but haven't changed since the specified slot, the response will contain `status: "unchanged"`.
-</Info>
+## Request Parameters
+
+<ParamField body="address" type="array" required>
+  Array of Solana account addresses (up to 100) to fetch in a single optimized batch request.
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  Request a slice of the account's data.
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  Number of bytes to return.
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  Byte offset from which to start reading.
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  Encoding format for the returned account data.
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  Only return accounts that have been modified at or after this slot number. For accounts that exist but haven't changed since the specified slot, the response will contain status as "unchanged".
+</ParamField>

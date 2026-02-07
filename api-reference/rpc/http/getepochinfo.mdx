@@ -6,3 +6,15 @@ description: "Returns information about the current epoch."
 "og:description": "Get a free RPC and explore the getEpochInfo RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getEpochInfo.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>

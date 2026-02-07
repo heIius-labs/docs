@@ -5,4 +5,34 @@ sidebarTitle: "getCompressedAccountsByOwner"
 description: "Returns the owner's compressed accounts."
 "og:description": "Get a free RPC and explore the getCompressedAccountsByOwner RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/zk-compression/getCompressedAccountsByOwner.yaml POST /"
---- 
+---
+
+## Request Parameters
+
+<ParamField body="cursor" type="string">
+  A 32-byte hash represented as a base58 string.
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number" required>
+  
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number" required>
+  
+</ParamField>
+
+<ParamField body="filters" type="array">
+  
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="owner" type="string" required default="11111114d3RrygbPdAtMuFnDmzsN8T5fYKVQ7FVr7">
+  A Solana public key represented as a base58 string.
+</ParamField>

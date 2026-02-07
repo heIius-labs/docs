@@ -6,3 +6,23 @@ description: "Returns the inflation / staking reward for a list of addresses for
 "og:description": "Get a free RPC and explore the getInflationReward RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getInflationReward.yaml POST /"
 ---
+
+## Request Parameters
+
+<ParamField body="address" type="array" required>
+  List of Solana addresses (validators or delegators) to retrieve staking rewards for, as base-58 encoded strings.
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  The commitment level for the request.
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="epoch" type="number">
+  Specific Solana epoch number to retrieve rewards for. If omitted, returns the most recently distributed rewards.
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  The minimum slot that the request can be evaluated at.
+</ParamField>
