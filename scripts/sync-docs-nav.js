@@ -67,7 +67,7 @@ function generate() {
   }
 
   const names = collectNames(enNav.anchors);
-  const content = names.map(n => `- ${n}`).join('\n') + '\n';
+  const content = '---\ntitle: Navigation Labels\n---\n\n' + names.map(n => `- ${n}`).join('\n') + '\n';
   fs.writeFileSync(NAV_LABELS_PATH, content);
   console.log(`Generated _nav-labels.mdx with ${names.length} labels`);
 }
