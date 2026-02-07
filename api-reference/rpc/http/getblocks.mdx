@@ -6,19 +6,3 @@ description: "Returns a list of confirmed blocks between two slots."
 "og:description": "Get a free RPC and explore the getBlocks RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBlocks.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="slot" type="number" required>
-  Start slot (required).
-</ParamField>
-
-<ParamField body="slot" type="number" required>
-  End slot (optional, must be ≤ 500,000 blocks from start slot).
-</ParamField>
-
-<ParamField body="commitment" type="string" default="finalized">
-  The commitment level for the request.
-  - `confirmed`
-  - `finalized`
-</ParamField>

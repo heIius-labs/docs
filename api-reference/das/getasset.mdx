@@ -4,28 +4,10 @@ description: "Retrieve detailed information for a single Solana NFT, compressed 
 openapi: "/openapi/das-api/getAsset.yaml POST /"
 ---
 
-## Request Parameters
+## Price Data Caching
 
-<ParamField body="id" type="string">
-  The unique identifier of the Solana NFT or digital asset to retrieve. This is typically the mint address of the NFT or token.
-</ParamField>
+<Warning>
+Price data returned by getAsset is cached and may not be fresh. The price information has a 600-second cache, meaning the data can be up to 600 seconds old.
+</Warning>
 
-<ParamField body="options" type="object">
-  Display and formatting options for the asset data response.
-</ParamField>
-
-<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
-  Displays grouping information for unverified collections instead of skipping them.
-</ParamField>
-
-<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
-  Displays metadata for the collection.
-</ParamField>
-
-<ParamField body="options.showFungible" type="boolean" default="false">
-  Displays fungible tokens held by the owner.
-</ParamField>
-
-<ParamField body="options.showInscription" type="boolean" default="false">
-  Displays inscription details of assets inscribed on-chain.
-</ParamField>
+Price data is available for the top 10k tokens by 24h volume and can be found in the `token_info.price_info` section of the response. For applications requiring real-time pricing, consider implementing additional validation.

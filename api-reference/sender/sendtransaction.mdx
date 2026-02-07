@@ -4,27 +4,3 @@ sidebarTitle: "sendTransaction"
 description: "Ultra-low latency transaction submission with dual routing to validators and Jito infrastructure."
 openapi: "/openapi/sender-api/sendTransaction.yaml POST /fast"
 ---
-
-## Request Parameters
-
-<ParamField body="swqos_only" type="boolean" default="false">
-  When true, routes exclusively through SWQOS infrastructure, but has a lower minimal tip requirement.
-</ParamField>
-
-<ParamField body="transaction" type="string" required>
-  The transaction encoded in base64.
-</ParamField>
-
-<ParamField body="encoding" type="string">
-  Data encoding format used for the Solana transaction payload.
-  - `base58`
-  - `base64`
-</ParamField>
-
-<ParamField body="skipPreflight" type="boolean" required>
-  When true, bypasses Solana's preflight transaction validation for faster submission. Must be set to true for Sender.
-</ParamField>
-
-<ParamField body="maxRetries" type="number">
-  Maximum number of automatic retry attempts. Should be set to 0.
-</ParamField>

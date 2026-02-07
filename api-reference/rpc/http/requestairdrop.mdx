@@ -6,20 +6,3 @@ description: "Requests an airdrop of lamports to a Pubkey."
 "og:description": "Get a free RPC and explore the requestAirdrop RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/requestAirdrop.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="address" type="string" required>
-  Solana wallet address (public key) to receive the airdrop of test SOL tokens.
-</ParamField>
-
-<ParamField body="value" type="number" required>
-  Amount of SOL to airdrop in lamports (1 SOL = 1,000,000,000 lamports) for testing.
-</ParamField>
-
-<ParamField body="commitment" type="string">
-  The commitment level for the request.
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>

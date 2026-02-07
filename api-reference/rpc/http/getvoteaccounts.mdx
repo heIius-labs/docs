@@ -6,24 +6,3 @@ description: "Returns the account info and associated stake for all the voting a
 "og:description": "Get a free RPC and explore the getVoteAccounts RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getVoteAccounts.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="commitment" type="string">
-  The commitment level for the request.
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>
-
-<ParamField body="votePubkey" type="string">
-  Specific validator vote account address to filter results (base-58 encoded).
-</ParamField>
-
-<ParamField body="keepUnstakedDelinquents" type="boolean">
-  Include validators that have fallen behind but have no stake delegated to them.
-</ParamField>
-
-<ParamField body="delinquentSlotDistance" type="number">
-  Custom threshold of slots behind to mark validators as delinquent or underperforming.
-</ParamField>

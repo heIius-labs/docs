@@ -6,20 +6,3 @@ description: "Returns the leader schedule for an epoch."
 "og:description": "Get a free RPC and explore the getLeaderSchedule RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getLeaderSchedule.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="slot" type="number" required>
-  Epoch or slot number to retrieve the leader schedule for. If omitted, returns the schedule for the current epoch.
-</ParamField>
-
-<ParamField body="commitment" type="string">
-  The commitment level for the request.
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>
-
-<ParamField body="identity" type="string">
-  Optional validator identity public key to filter results for a specific validator's schedule only.
-</ParamField>

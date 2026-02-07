@@ -4,15 +4,3 @@ sidebarTitle: "Get Transactions"
 description: "Parse one or more Solana transaction signatures into human-readable format including NFT sales, token swaps, transfers, and DeFi operations"
 openapi: "/openapi/openapi-definition.yaml POST /v0/transactions"
 ---
-
-## Request Parameters
-
-<ParamField body="commitment" type="string">
-  How finalized a block must be to be included in the search. If not provided, will default to "finalized" commitment. Note that "processed" level commitment is not supported.
-  - `finalized`
-  - `confirmed`
-</ParamField>
-
-<ParamField body="transactions" type="array" default="["4jzQxVTaJ4Fe4Fct9y1aaT9hmVyEjpCqE2bL8JMnuLZbzHZwaL4kZZvNEZ6bEj6fGmiAdCPjmNQHCf8v994PAgDf"]">
-  
-</ParamField>

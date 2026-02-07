@@ -2,42 +2,4 @@
 title: "getTokenAccounts"
 description: "Retrieve all SPL token accounts owned by a wallet address including token balances, mint addresses, and account metadata with pagination"
 openapi: "/openapi/das-api/getTokenAccounts.yaml POST /"
----
-
-## Request Parameters
-
-<ParamField body="mint" type="string">
-  The mint address key.
-</ParamField>
-
-<ParamField body="owner" type="string">
-  The owner address key.
-</ParamField>
-
-<ParamField body="page" type="number">
-  The page of results to return.
-</ParamField>
-
-<ParamField body="limit" type="number">
-  The maximum number of assets to return.
-</ParamField>
-
-<ParamField body="cursor" type="string">
-  The cursor used for pagination.
-</ParamField>
-
-<ParamField body="before" type="string">
-  Returns results before the specified cursor.
-</ParamField>
-
-<ParamField body="after" type="string">
-  Returns results after the specified cursor.
-</ParamField>
-
-<ParamField body="options" type="object">
-  
-</ParamField>
-
-<ParamField body="options.showZeroBalance" type="boolean">
-  If true, show accounts with empty token balances.
-</ParamField>
+--- 

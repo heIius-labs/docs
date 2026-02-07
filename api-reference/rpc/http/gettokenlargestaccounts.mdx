@@ -6,16 +6,3 @@ description: "Returns the 20 largest accounts of a particular SPL Token type."
 "og:description": "Get a free RPC and explore the getTokenLargestAccounts RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getTokenLargestAccounts.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="address" type="string" required>
-  Solana token mint address to analyze for largest holder accounts and distribution patterns.
-</ParamField>
-
-<ParamField body="commitment" type="string">
-  The commitment level for the request.
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>

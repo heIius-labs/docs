@@ -6,27 +6,3 @@ description: "Returns transaction details for a confirmed transaction."
 "og:description": "Get a free RPC and explore the getTransaction RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getTransaction.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="transaction" type="string" required>
-  Solana transaction signature as a base-58 encoded string for lookup.
-</ParamField>
-
-<ParamField body="transaction" type="string" required>
-  Encoding format for the returned Solana transaction data.
-  - `json`
-  - `jsonParsed`
-  - `base64`
-  - `base58`
-</ParamField>
-
-<ParamField body="commitment" type="string">
-  Blockchain commitment level for transaction finality verification.
-  - `confirmed`
-  - `finalized`
-</ParamField>
-
-<ParamField body="maxSupportedTransactionVersion" type="number">
-  Maximum Solana transaction version to return in responses (for versioned transaction support).
-</ParamField>

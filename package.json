@@ -10,15 +10,11 @@
     "i18n:check": "npm run i18n:prep && npx lingo.dev@latest i18n --frozen",
     "i18n:force": "npm run i18n:prep && npx lingo.dev@latest i18n --force && npm run i18n:fix-links",
     "sitemap": "node scripts/sitemap.js",
-    "generate:params": "npx tsx scripts/generate-param-fields.ts",
     "dev": "mint dev",
     "prepare": "husky install"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "js-yaml": "^4.1.0",
     "mint": "latest",
-    "husky": "^8.0.3",
-    "tsx": "^4.19.0"
+    "husky": "^8.0.3"
   }
 }

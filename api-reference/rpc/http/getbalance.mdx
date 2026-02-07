@@ -6,20 +6,3 @@ description: "Returns the lamport balance of the account of provided Pubkey."
 "og:description": "Get a free RPC and explore the getBalance Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getBalance.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="address" type="string" required>
-  The Pubkey of the account to query (base-58 encoded string).
-</ParamField>
-
-<ParamField body="commitment" type="string">
-  The commitment level for the request.
-  - `processed`
-  - `confirmed`
-  - `finalized`
-</ParamField>
-
-<ParamField body="minContextSlot" type="number">
-  The minimum slot at which the request can be evaluated.
-</ParamField>

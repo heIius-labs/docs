@@ -6,16 +6,3 @@ description: "Returns the slot that has reached the given or default commitment 
 "og:description": "Get a free RPC and explore the getSlot RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/rpc-http/getSlot.yaml POST /"
 ---
-
-## Request Parameters
-
-<ParamField body="commitment" type="string">
-  The finality level to retrieve the slot for (processed = fastest, finalized = fully confirmed).
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>
-
-<ParamField body="minContextSlot" type="number">
-  Minimum Solana blockchain slot that must be reached before processing this request.
-</ParamField>

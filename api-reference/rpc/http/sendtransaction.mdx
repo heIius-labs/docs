@@ -7,33 +7,17 @@ description: "Submits a signed transaction to the cluster for processing."
 openapi: "/openapi/rpc-http/sendTransaction.yaml POST /"
 ---
 
-## Request Parameters
+This method does not alter the transaction in any way; it relays the transaction created by clients to the node as-is.
 
-<ParamField body="transaction" type="string" required>
-  The fully-signed Solana transaction encoded as a base-58 string for blockchain submission.
-</ParamField>
+If the node's rpc service receives the transaction, this method immediately succeeds, without waiting for any confirmations. A successful response from this method does not guarantee the transaction is processed or confirmed by the cluster.
 
-<ParamField body="encoding" type="string">
-  Data encoding format used for the Solana transaction payload.
-  - `base58`
-  - `base64`
-</ParamField>
+While the rpc service will reasonably retry to submit it, the transaction could be rejected if transaction's recent_blockhash expires before it lands.
 
-<ParamField body="skipPreflight" type="boolean">
-  When true, bypasses Solana's preflight transaction validation for faster submission.
-</ParamField>
+Use [getSignatureStatuses](/api-reference/rpc/http/getsignaturestatuses) to ensure a transaction is processed and confirmed.
 
-<ParamField body="preflightCommitment" type="string">
-  Solana network commitment level for transaction validation checks.
-  - `confirmed`
-  - `finalized`
-  - `processed`
-</ParamField>
+Before submitting, the following preflight checks are performed:
 
-<ParamField body="maxRetries" type="number">
-  Maximum number of automatic retry attempts for failed Solana transaction submissions.
-</ParamField>
+1. The transaction signatures are verified
+1. The transaction is simulated against the bank slot specified by the preflight commitment. On failure an error will be returned. Preflight checks may be disabled if desired. It is recommended to specify the same commitment and preflight commitment to avoid confusing behavior.
 
-<ParamField body="minContextSlot" type="number">
-  Minimum Solana blockchain slot required for transaction processing.
-</ParamField>
+The returned signature is the first signature in the transaction, which is used to identify the transaction (transaction id). This identifier can be easily extracted from the transaction data before submission.

@@ -5,22 +5,4 @@ sidebarTitle: "getCompressedTokenAccountsByOwner"
 description: "Returns the compressed token accounts owned by a certain account."
 "og:description": "Get a free RPC and explore the getCompressedTokenAccountsByOwner RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
 openapi: "/openapi/zk-compression/getCompressedTokenAccountsByOwner.yaml POST /"
----
-
-## Request Parameters
-
-<ParamField body="cursor" type="string" default="3J98t1WpEZ73CNm">
-  Pagination cursor for retrieving subsequent sets of compressed token accounts in Solana wallets with large holdings
-</ParamField>
-
-<ParamField body="limit" type="number">
-  Maximum number of compressed token accounts to return per request (for pagination)
-</ParamField>
-
-<ParamField body="mint" type="string" default="11111115q4EpJaTXAZWpCg3J2zppWGSZ46KXozzo9">
-  Filter compressed token accounts by specific Solana token mint address
-</ParamField>
-
-<ParamField body="owner" type="string" required default="11111115q4EpJaTXAZWpCg3J2zppWGSZ46KXozzo9">
-  A Solana public key represented as a base58 string for account and wallet addresses.
-</ParamField>
+--- 
