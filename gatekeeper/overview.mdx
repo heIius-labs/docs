@@ -1,23 +1,18 @@
 ---
-title: "Gatekeeper Beta"
-sidebarTitle: "Gatekeeper (Beta)"
+title: "Gatekeeper (Beta)"
+sidebarTitle: "Overview"
 description: "Helius's high-performance edge gateway purpose-built for Solana"
-icon: "gauge-high"
 ---
 
-# Gatekeeper Beta
+# Gatekeeper (Beta)
 
-Gatekeeper is Helius's new edge gateway, delivering significantly lower latency and improved reliability for every Solana developer. **It's available now in public beta.**
+Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path—eliminating up to 50ms of latency overhead for every request.
 
-<Info>
-  **Performance Boost**: Gatekeeper delivers significantly lower latency compared to our standard endpoints. Simply change your endpoint URL; your API key works without any changes.
-</Info>
+Gatekeeper serves as a single, unified entry point for all JSON-RPC endpoints, WebSockets, and APIs including DAS, Photon, and the Priority Fee API.
 
-## What is Gatekeeper?
+Built in Rust and deployed across North America, Europe, and Asia, Gatekeeper features geographically-aware routing that directs requests based on proximity, and is designed to for zero-downtime deployments so you never drop a request during upgrades.
 
-Gatekeeper is our in-house edge gateway built in Rust using the Hyper HTTP framework. It acts as a single, unified entry point for all requests, terminating connections at geographically distributed edge locations and intelligently routing requests to our backend infrastructure.
-
-Gatekeeper removes Cloudflare from the critical path, enabling us to optimize every aspect of service delivery for high-frequency, low-latency workloads. This represents a step-function improvement in both latency and reliability for Solana developers.
+To experience the speed and reliability of Gatekeeper, follow this guide:
 
 ## Why Gatekeeper?
 
@@ -182,23 +177,23 @@ ws.on('message', (data) => {
 
 During the beta period:
 
-<Check>**Lower Latency** - Significantly faster response times across the board</Check>
-<Check>**Better Performance Under Load** - Improved reliability during high-traffic periods</Check>
-<Check>**More Consistent Response Times** - Reduced variance in latency</Check>
-<Check>**Improved WebSocket Stability** - More reliable real-time connections</Check>
-<Check>**Full API Compatibility** - All existing RPC methods work identically</Check>
-<Check>**Same Pricing** - No additional cost for beta access</Check>
-<Check>**Global Distribution** - Edge nodes across multiple continents</Check>
+- **Lower Latency** - Significantly faster response times across the board
+- **Better Performance Under Load** - Improved reliability during high-traffic periods
+- **More Consistent Response Times** - Reduced variance in latency
+- **Improved WebSocket Stability** - More reliable real-time connections
+- **Full API Compatibility** - All existing RPC methods work identically
+- **Same Pricing** - No additional cost for beta access
+- **Global Distribution** - Edge nodes across multiple continents
 
-## Who Should Use Gatekeeper?
+## Who should use Gatekeeper?
 
 Gatekeeper is ideal for applications where performance matters:
 
-- **DeFi Protocols** - Real-time price feeds and fast transaction submission
-- **NFT Marketplaces** - Instant minting and low-latency queries
-- **Trading Bots** - Maximum speed for arbitrage opportunities
-- **Gaming Applications** - Low response times for smooth UX
 - **High-Frequency Applications** - Any app where latency matters
+- **Trading Bots** - Maximum speed for arbitrage opportunities
+- **DeFi Protocols** - Real-time price feeds and fast transaction submission
+- **Gaming Applications** - Low response times for smooth UX
+- **NFT Marketplaces** - Instant minting and low-latency queries
 
 ## Migration Checklist
 
@@ -233,7 +228,7 @@ const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
 
 **Not yet supported:**
 - **LaserStream**: Use standard endpoints for LaserStream gRPC connections
-- **Enhanced Transaction API**: Use standard endpoints for as Gatekeeper is not yet available
+- **Enhanced Transaction API**: Use standard endpoints as Gatekeeper is not yet available
 
 **Current status:**
 - Some advanced features are still being rolled out
@@ -242,7 +237,9 @@ const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
 
 ## Rollout Plan
 
-Gatekeeper is currently **opt-in** while we optimize performance and gather feedback. Timeline:
+Gatekeeper is currently **opt-in** while we optimize performance and gather feedback.
+
+Timeline:
 
 - **Now**: Public beta available to all users
 - **Coming Weeks**: Additional optimizations and performance improvements
@@ -253,7 +250,7 @@ Gatekeeper is currently **opt-in** while we optimize performance and gather feed
 We're actively monitoring Gatekeeper's performance and would love your feedback:
 
 - **Issues or questions?** Contact [support@helius.dev](mailto:support@helius.dev)
-- **Join our Discord** for real-time discussion: [discord.gg/helius](https://discord.gg/helius)
+- **Join our Discord** for real-time discussion: [https://discord.com/invite/6GXdee3gBj](https://discord.com/invite/6GXdee3gBj)
 - **Report bugs** through your developer dashboard
 
 ## FAQs

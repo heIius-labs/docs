@@ -26,7 +26,7 @@
     "default": "dark"
   },
   "banner": {
-    "content": "New: Try Gatekeeper Beta for significantly lower latency. [Learn More](/gatekeeper/overview)",
+    "content": "New: Try Gatekeeper (Beta) for significantly lower latency. [Learn More](/gatekeeper/overview)",
     "dismissible": true
   },
   "seo": {
@@ -81,8 +81,7 @@
                 "pages": [
                   "rpc/overview",
                   {
-                    "group": "🚀 Gatekeeper Beta",
-                    "icon": "gauge-high",
+                    "group": "Gatekeeper (Beta)",
                     "pages": [
                       "gatekeeper/overview",
                       "gatekeeper/migration-guide"
@@ -660,8 +659,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "🚀 Gatekeeper Beta",
-                    "icon": "gauge-high",
+                    "group": "Gatekeeper (Beta)",
                     "pages": [
                       "gatekeeper/overview",
                       "gatekeeper/migration-guide"

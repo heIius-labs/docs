@@ -1,11 +1,8 @@
 ---
-title: "Migrating to Gatekeeper"
+title: "How to Migrate to Gatekeeper"
 sidebarTitle: "Migration Guide"
 description: "Step-by-step guide to migrate your application to Gatekeeper"
-icon: "arrow-right-arrow-left"
 ---
-
-# Migrating to Gatekeeper
 
 Migrating to Gatekeeper takes **less than 5 minutes**. It's a simple URL change—your API key works without any modifications.
 
@@ -16,11 +13,11 @@ Simply replace your existing endpoint:
 <CodeGroup>
 
 ```javascript Before
-const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
+const url = "https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY";
 ```
 
 ```javascript After
-const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
+const url = "https://beta.helius-rpc.com/?api-key=YOUR_API_KEY";
 ```
 
 </CodeGroup>
@@ -35,7 +32,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
     import { Connection } from '@solana/web3.js';
 
     const connection = new Connection(
-      `https://beta.helius-rpc.com?api-key=${YOUR_API_KEY}`,
+      `https://beta.helius-rpc.com/?api-key=${YOUR_API_KEY}`,
       'confirmed'
     );
     ```
@@ -47,7 +44,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
     import { Connection } from '@solana/web3.js';
 
     const connection = new Connection(
-      `https://beta.helius-rpc.com?api-key=${YOUR_API_KEY}`,
+      `https://beta.helius-rpc.com/?api-key=${YOUR_API_KEY}`,
       'confirmed'
     );
 
@@ -61,7 +58,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
     ```python
     from solana.rpc.api import Client
 
-    rpc_url = f"https://beta.helius-rpc.com?api-key={YOUR_API_KEY}"
+    rpc_url = f"https://beta.helius-rpc.com/?api-key={YOUR_API_KEY}"
     client = Client(rpc_url)
     ```
   </Tab>
@@ -70,7 +67,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
     ```rust
     use solana_client::rpc_client::RpcClient;
 
-    let rpc_url = format!("https://beta.helius-rpc.com?api-key={}", YOUR_API_KEY);
+    let rpc_url = format!("https://beta.helius-rpc.com/?api-key={}", YOUR_API_KEY);
     let client = RpcClient::new(rpc_url);
     ```
   </Tab>
@@ -78,7 +75,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
   <Tab title="Environment Variable">
     ```bash
     # .env file
-    HELIUS_RPC_URL=https://beta.helius-rpc.com?api-key=YOUR_API_KEY
+    HELIUS_RPC_URL=https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
     ```
   </Tab>
 </Tabs>
@@ -89,10 +86,10 @@ If you're using WebSockets, update those endpoints too:
 
 ```javascript
 // Before
-const ws = new WebSocket("wss://mainnet.helius-rpc.com?api-key=YOUR_API_KEY");
+const ws = new WebSocket("wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY");
 
 // After
-const ws = new WebSocket("wss://beta.helius-rpc.com?api-key=YOUR_API_KEY");
+const ws = new WebSocket("wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY");
 ```
 
 ## Migration Checklist
@@ -141,7 +138,7 @@ const endpoint = useGatekeeper
 If needed, simply switch back to the standard endpoint:
 
 ```javascript
-const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
+const url = "https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY";
 ```
 
 ## Troubleshooting
@@ -175,9 +172,9 @@ const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
 ## Need Help?
 
 - **Email**: support@helius.dev
-- **Discord**: [discord.gg/helius](https://discord.gg/helius)
+- **Discord**: [https://discord.com/invite/6GXdee3gBj](https://discord.com/invite/6GXdee3gBj)
 - **Documentation**: [Gatekeeper Overview](/gatekeeper/overview)
 
-<Card title="Questions about migration?" icon="comments" href="https://discord.gg/helius">
+<Card title="Questions about migration?" icon="comments" href="https://discord.com/invite/6GXdee3gBj">
   Join our Discord to chat with the team and other developers
 </Card>

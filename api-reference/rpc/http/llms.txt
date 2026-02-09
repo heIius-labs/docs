@@ -31,6 +31,27 @@ const { result } = await response.json();
 console.log('Balance:', result.value, 'lamports');
 ```
 
+### Fastest Setup (Gatekeeper)
+
+For significantly lower latency, use the Gatekeeper beta endpoint:
+
+```javascript
+const response = await fetch('https://beta.helius-rpc.com/?api-key=YOUR_API_KEY', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getBalance',
+    params: ['83astBRguLMdt2h5U1Tpdq5tjFoJ6noeGwaY3mDLVcri']
+  })
+});
+const { result } = await response.json();
+console.log('Balance:', result.value, 'lamports');
+```
+
+Gatekeeper is Helius's new edge gateway that removes Cloudflare from the critical path, eliminating up to 50ms of latency overhead. Your existing API key works without any changes.
+
 ## Use Cases
 - Query account balances and data
 - Submit and track transactions
@@ -48,6 +69,7 @@ console.log('Balance:', result.value, 'lamports');
 
 ## Quick Reference
 - Base URL: `https://mainnet.helius-rpc.com/?api-key=YOUR_KEY` (mainnet)
+- Gatekeeper URL: `https://beta.helius-rpc.com/?api-key=YOUR_KEY` (beta, significantly lower latency)
 - Devnet URL: `https://devnet.helius-rpc.com/?api-key=YOUR_KEY`
 - Auth: API key as query param
 - Method: POST with JSON-RPC 2.0
@@ -1133,6 +1155,7 @@ SDK repos:
 
 ## Guides
 
+- Gatekeeper (Beta): https://www.helius.dev/docs/gatekeeper/overview.md
 - How to Protect Your Keys: https://www.helius.dev/docs/rpc/protect-your-keys.md
 - Optimization Techniques: https://www.helius.dev/docs/rpc/optimization-techniques.md
 - How to Get Devnet SOL: https://www.helius.dev/docs/rpc/devnet-sol.md
