@@ -26,7 +26,7 @@
     "default": "dark"
   },
   "banner": {
-    "content": "New: getTransactionsForAddress now includes associated token account transactions. [Learn More](/docs/rpc/gettransactionsforaddress)",
+    "content": "New: Try Gatekeeper Beta for significantly lower latency. [Learn More](/gatekeeper/overview)",
     "dismissible": true
   },
   "seo": {
@@ -80,6 +80,14 @@
                 "group": "Solana RPC Nodes",
                 "pages": [
                   "rpc/overview",
+                  {
+                    "group": "🚀 Gatekeeper Beta",
+                    "icon": "gauge-high",
+                    "pages": [
+                      "gatekeeper/overview",
+                      "gatekeeper/migration-guide"
+                    ]
+                  },
                   "rpc/protect-your-keys",
                   "rpc/devnet-sol",
                   "rpc/optimization-techniques",
@@ -651,6 +659,14 @@
                 "group": "Solana RPC节点",
                 "pages": [
                   "zh/rpc/overview",
+                  {
+                    "group": "🚀 Gatekeeper Beta",
+                    "icon": "gauge-high",
+                    "pages": [
+                      "gatekeeper/overview",
+                      "gatekeeper/migration-guide"
+                    ]
+                  },
                   "zh/rpc/protect-your-keys",
                   "zh/rpc/devnet-sol",
                   "zh/rpc/optimization-techniques",

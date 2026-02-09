@@ -1,0 +1,297 @@
+---
+title: "Gatekeeper Beta"
+sidebarTitle: "Gatekeeper (Beta)"
+description: "Helius's high-performance edge gateway purpose-built for Solana"
+icon: "gauge-high"
+---
+
+# Gatekeeper Beta
+
+Gatekeeper is Helius's new edge gateway, delivering significantly lower latency and improved reliability for every Solana developer. **It's available now in public beta.**
+
+<Info>
+  **Performance Boost**: Gatekeeper delivers significantly lower latency compared to our standard endpoints. Simply change your endpoint URL; your API key works without any changes.
+</Info>
+
+## What is Gatekeeper?
+
+Gatekeeper is our in-house edge gateway built in Rust using the Hyper HTTP framework. It acts as a single, unified entry point for all requests, terminating connections at geographically distributed edge locations and intelligently routing requests to our backend infrastructure.
+
+Gatekeeper removes Cloudflare from the critical path, enabling us to optimize every aspect of service delivery for high-frequency, low-latency workloads. This represents a step-function improvement in both latency and reliability for Solana developers.
+
+## Why Gatekeeper?
+
+### Global Presence
+
+Deployed across **Europe, America, and Asia** with intelligent routing that automatically directs user requests based on proximity, node health, and load. Continuous health monitoring ensures optimal routing at all times.
+
+### Built for Performance
+
+- **Written in Rust** using Hyper with async I/O for maximum throughput and minimal latency
+- **Fine-grained control** over connection pooling, TLS, and socket options
+- **Binary serialization** for fast configuration loading
+- **Requests processed geographically closer** to users
+
+### Zero-Downtime Deployments
+
+- Graceful connection draining during upgrades
+- No dropped requests during infrastructure upgrades
+- Continuous operation, even as we improve the system
+
+### Unified Design
+
+- Single entry point for all JSON-RPC endpoints (Solana RPC methods, DAS, Photon (ZK Compression), Priority Fee API) and WebSockets
+- Native JSON-RPC 2.0 support with REST API support implemented
+- Integrated rate limiting and metering at the edge
+
+<Note>
+**Currently not supported**: LaserStream and Enriched APIs (e.g., Enhanced Transactions API) are not yet available on Gatekeeper. Use standard endpoints for these services.
+</Note>
+
+## Quick Start
+
+### Switch to the Beta Endpoint
+
+Replace your existing endpoint with the Gatekeeper beta:
+
+<CodeGroup>
+
+```javascript Before
+const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
+```
+
+```javascript After
+const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
+```
+
+</CodeGroup>
+
+**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, and Priority Fee API.
+
+## Usage Examples
+
+<CodeGroup>
+
+```javascript JavaScript/TypeScript
+const url = `https://beta.helius-rpc.com?api-key=${YOUR_API_KEY}`;
+
+const response = await fetch(url, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'getLatestBlockhash',
+    params: []
+  })
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+url = f"https://beta.helius-rpc.com?api-key={YOUR_API_KEY}"
+
+response = requests.post(url, json={
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getLatestBlockhash",
+    "params": []
+})
+
+print(response.json())
+```
+
+```rust Rust
+use reqwest;
+use serde_json::json;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let url = format!("https://beta.helius-rpc.com?api-key={}", YOUR_API_KEY);
+
+    let client = reqwest::Client::new();
+    let response = client
+        .post(&url)
+        .json(&json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "getLatestBlockhash",
+            "params": []
+        }))
+        .send()
+        .await?;
+
+    let data = response.json::<serde_json::Value>().await?;
+    println!("{:?}", data);
+
+    Ok(())
+}
+```
+
+```bash cURL
+curl https://beta.helius-rpc.com?api-key=YOUR_API_KEY \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "getLatestBlockhash",
+    "params": []
+  }'
+```
+
+</CodeGroup>
+
+## WebSocket Support
+
+Gatekeeper also supports WebSocket connections with the same performance improvements:
+
+```javascript
+const ws = new WebSocket(`wss://beta.helius-rpc.com?api-key=${YOUR_API_KEY}`);
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'transactionSubscribe',
+    params: [
+      {
+        accountInclude: ['YOUR_ACCOUNT_ADDRESS']
+      },
+      {
+        commitment: 'confirmed',
+        encoding: 'jsonParsed',
+        transactionDetails: 'full',
+        showRewards: true,
+        maxSupportedTransactionVersion: 0
+      }
+    ]
+  }));
+});
+
+ws.on('message', (data) => {
+  console.log('Transaction:', JSON.parse(data));
+});
+```
+
+## What to Expect
+
+During the beta period:
+
+<Check>**Lower Latency** - Significantly faster response times across the board</Check>
+<Check>**Better Performance Under Load** - Improved reliability during high-traffic periods</Check>
+<Check>**More Consistent Response Times** - Reduced variance in latency</Check>
+<Check>**Improved WebSocket Stability** - More reliable real-time connections</Check>
+<Check>**Full API Compatibility** - All existing RPC methods work identically</Check>
+<Check>**Same Pricing** - No additional cost for beta access</Check>
+<Check>**Global Distribution** - Edge nodes across multiple continents</Check>
+
+## Who Should Use Gatekeeper?
+
+Gatekeeper is ideal for applications where performance matters:
+
+- **DeFi Protocols** - Real-time price feeds and fast transaction submission
+- **NFT Marketplaces** - Instant minting and low-latency queries
+- **Trading Bots** - Maximum speed for arbitrage opportunities
+- **Gaming Applications** - Low response times for smooth UX
+- **High-Frequency Applications** - Any app where latency matters
+
+## Migration Checklist
+
+<Steps>
+  <Step title="Update Your Endpoint">
+    Change `mainnet.helius-rpc.com` to `beta.helius-rpc.com` in your code
+  </Step>
+  <Step title="Test in Development">
+    Run your test suite to verify everything works as expected
+  </Step>
+  <Step title="Monitor Performance">
+    Check your metrics—you should see improved latency and more consistent response times
+  </Step>
+  <Step title="Deploy to Production">
+    Once verified, deploy your changes to production
+  </Step>
+</Steps>
+
+## Rollback
+
+If you need to rollback for any reason, simply switch back to the standard endpoint:
+
+```javascript
+const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
+```
+
+## Limitations & Known Issues
+
+<Warning>
+  **Beta Status**: Gatekeeper is production-ready but still being optimized. We recommend testing in development before switching production traffic.
+</Warning>
+
+**Not yet supported:**
+- **LaserStream**: Use standard endpoints for LaserStream gRPC connections
+- **Enriched APIs**: Enhanced Transactions API and similar enriched endpoints are not yet available
+
+**Current status:**
+- Some advanced features are still being rolled out
+- We're continuously optimizing routing algorithms
+- Performance improvements are ongoing
+
+## Rollout Plan
+
+Gatekeeper is currently **opt-in** while we optimize performance and gather feedback. Timeline:
+
+- **Now**: Public beta available to all users
+- **Coming Weeks**: Additional optimizations and performance improvements
+- **Coming Months**: Gradual migration of all traffic to Gatekeeper as the default
+
+## Feedback & Support
+
+We're actively monitoring Gatekeeper's performance and would love your feedback:
+
+- **Issues or questions?** Contact [support@helius.dev](mailto:support@helius.dev)
+- **Join our Discord** for real-time discussion: [discord.gg/helius](https://discord.gg/helius)
+- **Report bugs** through your developer dashboard
+
+## FAQs
+
+<AccordionGroup>
+
+<Accordion title="Do I need a new API key?">
+  No! Your existing API key works with Gatekeeper without any changes.
+</Accordion>
+
+<Accordion title="Will this cost extra?">
+  No. Gatekeeper is available at no additional cost. Your existing pricing plan applies.
+</Accordion>
+
+<Accordion title="What endpoints are supported?">
+  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, and Priority Fee API. WebSocket connections are also supported. REST API support is implemented. Note: LaserStream and Enriched APIs are not yet available on Gatekeeper.
+</Accordion>
+
+<Accordion title="What if I encounter issues?">
+  You can easily rollback by switching back to `mainnet.helius-rpc.com`. Contact support if you need help.
+</Accordion>
+
+<Accordion title="When will Gatekeeper become the default?">
+  We're planning a gradual rollout over the coming months. We'll notify all users before making any changes to default endpoints.
+</Accordion>
+
+<Accordion title="Can I use Gatekeeper on testnet/devnet?">
+  Currently, Gatekeeper is available for mainnet only. Testnet/devnet support is coming soon.
+</Accordion>
+
+<Accordion title="What services are not yet supported on Gatekeeper?">
+  LaserStream and Enriched APIs (e.g., Enhanced Transactions API) are not yet available on Gatekeeper. For these services, continue using the standard endpoints (`mainnet.helius-rpc.com`).
+</Accordion>
+
+</AccordionGroup>
+
+---
+
+<Card title="Ready to try Gatekeeper?" icon="rocket" href="#quick-start">
+  Get started in less than 5 minutes by updating your endpoint URL
+</Card>
