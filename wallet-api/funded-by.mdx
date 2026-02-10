@@ -436,15 +436,28 @@ const trackNewWalletSources = async (recentWallets) => {
 
 ## Funder Types
 
-Common funder type values:
+The `funderType` field indicates the category of the wallet that funded the address. All values from the [Identity Categories](/wallet-api/identity#identity-categories) are supported:
+
+### Common Funder Types
 
 | Type | Description | Examples |
 |------|-------------|----------|
-| `exchange` | Centralized exchange | Binance, Coinbase, Kraken |
-| `defi-protocol` | DeFi protocol address | DEX routers, lending protocols |
-| `institution` | Known institutional wallet | Market makers, funds |
-| `bridge` | Cross-chain bridge | Wormhole, Allbridge |
-| `null` | Unknown funder | Regular wallet, not in database |
+| Centralized Exchange | CEX hot wallets | Binance, Coinbase, Kraken, OKX |
+| DeFi | DeFi protocol addresses | Jupiter, Raydium, Marinade |
+| Market Maker | Market making firms | Jump Trading, Wintermute |
+| Trading Firm | Proprietary trading firms | Institutional traders |
+| Cross-chain Bridge | Bridge protocol addresses | Wormhole, AllBridge, Portal |
+| Validator | Validator addresses | Coinbase Validator, Jito |
+| Key Opinion Leader | Notable individuals | Influencers, founders |
+| Treasury | Project treasuries | Protocol treasuries |
+| Stake Pool | Liquid staking pools | Marinade, Jito |
+| null | Unknown funder | Regular wallet, not in identity database |
+
+### All Supported Types
+
+The complete list includes: Airdrop, Authority, Cross-chain Bridge, Casino & Gambling, DAO, DeFi, DePIN, Centralized Exchange, Exploiter/Hackers/Scams, Fees, Fundraise, Game, Genesis Block Distribution, Governance, Hacker, Jito, Key Opinion Leader, Market Maker, Memecoin, Multisig, NFT, Non-Circulating Supply, Oracle, Other, Payments, Proprietary AMM, Restaking, Rugger, Scammer, Spam, Stake Pool, System, Tools, Trading App/Bot, Trading Firm, Transaction Sending, Treasury, Validator, Vault, and X402.
+
+See the [Identity Categories](/wallet-api/identity#identity-categories) section for the complete list with descriptions.
 
 ## Common Errors
 

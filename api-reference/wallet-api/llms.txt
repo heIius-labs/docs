@@ -1,0 +1,352 @@
+---
+url: https://www.helius.dev/docs/api-reference/wallet-api
+last_updated: 2026-02-10
+---
+
+# Wallet API (Beta)
+
+Query comprehensive Solana wallet data: balances, transaction history, transfers, identity information, and funding sources in structured REST endpoints.
+
+## Getting Started
+
+1. Get your API key at https://dashboard.helius.dev
+2. Choose your endpoint: identity, funded-by, balances, history, or transfers
+3. Make your first request with a wallet address
+4. Receive structured, human-readable wallet data
+
+### Fastest Setup
+
+```javascript
+// Identify any wallet (exchange, protocol, institution)
+const identity = await fetch(
+  'https://api.helius.xyz/v1/wallet/HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664/identity?api-key=YOUR_API_KEY'
+).then(r => r.json());
+console.log(`${identity.name} - ${identity.category}`); // "Binance 1 - Centralized Exchange"
+
+// Discover who funded a wallet
+const funding = await fetch(
+  'https://api.helius.xyz/v1/wallet/WALLET_ADDRESS/funded-by?api-key=YOUR_API_KEY'
+).then(r => r.json());
+console.log(`Funded by: ${funding.funderName || funding.funder}`);
+```
+
+## Use Cases
+
+- **Identity & Attribution**: Identify exchanges, DeFi protocols, institutions, KOLs, programs, and known entities
+- **Compliance & AML**: Flag exchange-funded wallets, detect sybil attacks, track wallet relationships
+- **Fraud Detection**: Discover funding sources to identify bot farms and airdrop farmers
+- **Wallet Apps**: Display "Sent to Binance 1" instead of raw addresses
+- **Analytics**: Track whale wallets and institutional activity with identity resolution
+- **Payments**: Track payment history with counterparty identification
+- **Tax Tools**: Generate reports with human-readable names
+
+## Why Helius Wallet API
+
+- **Industry-Leading Identity Database**: Powered by Orb, tags 5100+ accounts and 1900+ programs including exchanges, protocols, and institutions across Solana
+- **Unique Funding Source Tracking**: Only API that reveals who originally funded any wallet - critical for attribution and compliance
+- **Batch Identity Lookup**: Process up to 100 addresses per request - 100x faster than competitors
+- **Complete Wallet Intelligence**: Identity, funding, balances, history, and transfers in one place
+- **USD Pricing via DAS**: Token balances include USD values for top 10k tokens (hourly updates)
+- **Human-Readable Data**: "Binance 1" instead of "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664"
+
+## Quick Reference
+
+- Base URL: `https://api.helius.xyz`
+- Auth: `?api-key=YOUR_KEY` or header `X-Api-Key: YOUR_KEY`
+- Credits: 100 credits per request
+- Beta: APIs and response formats may change
+
+## Endpoints
+
+### Get Wallet Identity
+
+GET /v1/wallet/{wallet}/identity
+
+Identify known wallets: exchanges, protocols, institutions. Returns 404 if unknown.
+
+```javascript
+const identity = await fetch(
+  'https://api.helius.xyz/v1/wallet/HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664/identity?api-key=YOUR_API_KEY'
+).then(r => r.json());
+// { name: "Binance 1", category: "Centralized Exchange", type: "exchange" }
+```
+
+**Account Tag Types**: Airdrop, Authority, Bridge, Casino & Gambling, DAO, DeFi, DePIN, Centralized Exchange, Exploiter/Hackers/Scams, Fees, Fundraise, Game, Genesis Block Distribution, Governance, Hacker, Jito, Key Opinion Leader, Market Maker, Memecoin, Multisig, NFT, Non-Circulating Supply, Oracle, Other, Payments, Proprietary AMM, Restaking, Rugger, Scammer, Spam, Stake Pool, System, Tools, Trading App/Bot, Trading Firm, Transaction Sending, Treasury, Validator, Vault, X402
+
+**Program Categories**: Aggregator, Airdrop, Arbitrage/Sandwich Bot, Bridge, Compression, DeFi, DePIN, DeSci, Game/Casino, Governance, Infrastructure, Launchpad, Borrow Lend, Native, NFT, Oracle, Other, Payments, Perpetuals, Prediction Market, Privacy, Proprietary AMM, RWA, Spam, Staking, Swap, Tools, Trading Sniper, Web3
+
+Guide: /docs/wallet-api/identity.mdx
+
+### Batch Identity Lookup
+
+POST /v1/wallet/batch-identity
+
+Look up up to 100 addresses in a single request.
+
+```javascript
+const identities = await fetch(
+  'https://api.helius.xyz/v1/wallet/batch-identity?api-key=YOUR_API_KEY',
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      addresses: ['ADDRESS_1', 'ADDRESS_2', '...']
+    })
+  }
+).then(r => r.json());
+// Returns array of identity objects
+```
+
+### Get Wallet Balances
+
+GET /v1/wallet/{wallet}/balances
+
+Get token and NFT balances with USD values, sorted by value.
+
+**Parameters**: `page` (default: 1), `limit` (1-100, default: 100), `showZeroBalance` (default: false), `showNative` (default: true), `showNfts` (default: false)
+
+**Pricing**: USD values are sourced from DAS (Digital Asset Standard). Prices update hourly and cover the top 10k tokens. Not all tokens will have pricing data - `pricePerToken` and `usdValue` may be `null`. Prices are estimates, not real-time market rates.
+
+```javascript
+const { balances, totalUsdValue } = await fetch(
+  'https://api.helius.xyz/v1/wallet/WALLET_ADDRESS/balances?api-key=YOUR_API_KEY'
+).then(r => r.json());
+// balances: [{ mint, symbol, balance, usdValue, pricePerToken, ... }]
+```
+
+Guide: /docs/wallet-api/balances.mdx
+
+### Get Transaction History
+
+GET /v1/wallet/{wallet}/history
+
+Complete transaction history with balance changes, reverse chronological order.
+
+**Parameters**: `limit` (1-100, default: 100), `before` (pagination cursor), `type` (filter: SWAP, TRANSFER, NFT_SALE, etc.), `tokenAccounts` (default: `balanceChanged`)
+
+```javascript
+const { data, pagination } = await fetch(
+  'https://api.helius.xyz/v1/wallet/WALLET_ADDRESS/history?api-key=YOUR_API_KEY'
+).then(r => r.json());
+// data: [{ signature, timestamp, fee, balanceChanges: [{ mint, amount, decimals }] }]
+```
+
+Guide: /docs/wallet-api/history.mdx
+
+### Get Token Transfers
+
+GET /v1/wallet/{wallet}/transfers
+
+Track incoming/outgoing transfers with sender/recipient info.
+
+**Parameters**: `limit` (1-100, default: 50), `cursor` (pagination)
+
+```javascript
+const { data } = await fetch(
+  'https://api.helius.xyz/v1/wallet/WALLET_ADDRESS/transfers?api-key=YOUR_API_KEY'
+).then(r => r.json());
+// data: [{ signature, timestamp, direction: "in"|"out", counterparty, mint, amount }]
+```
+
+Guide: /docs/wallet-api/transfers.mdx
+
+### Get Wallet Funding Source
+
+GET /v1/wallet/{wallet}/funded-by
+
+Discover who originally funded a wallet (first incoming SOL transfer). Returns 404 if no funding found.
+
+```javascript
+const funding = await fetch(
+  'https://api.helius.xyz/v1/wallet/WALLET_ADDRESS/funded-by?api-key=YOUR_API_KEY'
+).then(r => r.json());
+// { funder, funderName, funderType: "exchange"|null, amount, timestamp, signature }
+```
+
+**Use for**: Sybil detection (cluster wallets by same funder), compliance (check if exchange-funded), attribution (track user acquisition), risk scoring
+
+Guide: /docs/wallet-api/funded-by.mdx
+
+## Key Features: Identity & Funding
+
+### Why Identity Matters
+
+The Wallet Identity API identifies known wallets at scale using the same database as [Orb](https://orbmarkets.io/). Tags 5100+ accounts and 1900+ programs across 40+ categories including:
+- **Exchanges**: Binance, Coinbase, Kraken, OKX, Bybit
+- **DeFi Protocols**: Jupiter, Raydium, Marinade, Jito, Kamino
+- **Market Makers & Trading Firms**: Jump Trading, Wintermute
+- **KOLs**: Anatoly Yakovenko, notable founders
+- **Infrastructure**: Bridges, validators, treasuries, stake pools
+- **Malicious**: Exploiters, hackers, scammers, ruggers
+
+**Use to**: Display human-readable names in UIs, flag sanctioned/malicious addresses, identify exchange withdrawals, build trust scores, detect spam tokens
+
+### Why Funding Source Matters
+
+**Unique to Helius** - reveals who funded any wallet by analyzing first SOL transfer.
+
+**Critical for**:
+- **Sybil Detection**: Find clusters of wallets funded by same source
+- **Airdrop Abuse**: Flag farming accounts created days ago
+- **Compliance**: Determine if wallets originated from exchanges (retail) or unknown sources
+- **Attribution**: Track user acquisition (Binance → your dApp)
+- **Risk Scoring**: Assign trust levels based on funder reputation
+
+## Common Patterns
+
+### Identify Exchange-Funded Wallets
+
+```javascript
+const funding = await fetch(
+  `https://api.helius.xyz/v1/wallet/${address}/funded-by?api-key=YOUR_API_KEY`
+).then(r => r.ok ? r.json() : null);
+
+if (funding?.funderType === 'exchange') {
+  console.log(`Funded by ${funding.funderName} - likely retail user`);
+}
+```
+
+### Batch Enrich Transactions with Identity
+
+```javascript
+async function enrichTransactions(transactions) {
+  const addresses = [...new Set(transactions.map(tx => tx.counterparty))];
+
+  // Batch lookup (100 at a time)
+  const identityMap = new Map();
+  for (let i = 0; i < addresses.length; i += 100) {
+    const chunk = addresses.slice(i, i + 100);
+    const identities = await fetch(
+      'https://api.helius.xyz/v1/wallet/batch-identity?api-key=YOUR_API_KEY',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ addresses: chunk })
+      }
+    ).then(r => r.json());
+    identities.forEach(id => identityMap.set(id.address, id));
+  }
+
+  return transactions.map(tx => ({
+    ...tx,
+    counterpartyName: identityMap.get(tx.counterparty)?.name || 'Unknown'
+  }));
+}
+```
+
+### Wallet Risk Assessment
+
+```javascript
+async function assessRisk(address) {
+  const [identity, funding] = await Promise.all([
+    fetch(`https://api.helius.xyz/v1/wallet/${address}/identity?api-key=YOUR_API_KEY`)
+      .then(r => r.ok ? r.json() : null),
+    fetch(`https://api.helius.xyz/v1/wallet/${address}/funded-by?api-key=YOUR_API_KEY`)
+      .then(r => r.ok ? r.json() : null)
+  ]);
+
+  let riskScore = 50; // baseline
+
+  if (identity) riskScore -= 20; // Known entity
+  if (funding?.funderType === 'exchange') riskScore -= 25; // Exchange-funded
+  else if (funding) {
+    const ageInDays = (Date.now() / 1000 - funding.timestamp) / 86400;
+    if (ageInDays < 7) riskScore += 30; // New wallet, unknown source
+  }
+
+  return {
+    riskLevel: riskScore < 30 ? 'LOW' : riskScore < 60 ? 'MEDIUM' : 'HIGH',
+    riskScore,
+    identity: identity?.name || 'Unknown',
+    fundingSource: funding?.funderName || 'Unknown'
+  };
+}
+```
+
+## Error Responses
+
+| Code | Status | Message |
+|------|--------|---------|
+| 400 | Bad Request | Invalid wallet address or parameters |
+| 401 | Unauthorized | Missing or invalid API key |
+| 404 | Not Found | No data found (normal for identity/funding) |
+| 429 | Too Many Requests | Rate limit exceeded |
+
+## Best Practices
+
+1. **Use batch identity lookup**: `/batch-identity` for multiple addresses - 100x faster
+2. **Combine identity + funding**: Build complete risk profiles (see risk assessment example)
+3. **Cache identity/funding**: Rarely changes - cache for hours or permanently
+4. **Handle 404s gracefully**: Normal for unknown wallets on identity/funding endpoints
+5. **Enrich UIs**: Display "Binance 1" instead of raw addresses for better UX
+6. **Track attribution**: Use funding source to understand user acquisition channels
+
+## Troubleshooting
+
+Q: Getting 404 on identity endpoint?
+A: Normal - wallet not in identity database. Not all wallets are known entities.
+
+Q: How to detect exchange-funded wallets?
+A: Use `/funded-by` and check `funderType === 'exchange'`
+
+Q: Can I identify wallets in bulk?
+A: Yes! `/batch-identity` supports up to 100 addresses per request
+
+Q: How to find wallet clusters (sybil detection)?
+A: Fetch funding for multiple wallets, group by `funder` address. Same funder = likely related.
+
+Q: How to get NFT balances?
+A: Add `showNfts=true` to `/balances` endpoint
+
+Q: Why is `usdValue` null for some tokens?
+A: USD pricing is sourced from DAS and only covers the top 10k tokens with hourly updates. Tokens outside this list won't have pricing data. These are estimates, not real-time market rates.
+
+Q: Transaction history missing transactions?
+A: Check `tokenAccounts` parameter. Default `balanceChanged` filters spam. Use `all` for everything.
+
+## SDKs
+
+### Node.js (helius-sdk)
+
+```javascript
+import Helius from 'helius-sdk';
+const helius = new Helius('YOUR_API_KEY');
+
+// Get identity
+const identity = await helius.wallet.getIdentity('WALLET_ADDRESS');
+if (identity) console.log(`Known as: ${identity.name}`);
+
+// Get balances
+const { balances, totalUsdValue } = await helius.wallet.getBalances('WALLET_ADDRESS');
+
+// Get history
+const { data } = await helius.wallet.getHistory('WALLET_ADDRESS');
+```
+
+### Rust (helius-rust-sdk)
+
+```rust
+use helius::Helius;
+
+let helius = Helius::new("YOUR_API_KEY")?;
+
+// Get identity
+if let Some(identity) = helius.wallet().get_identity("WALLET_ADDRESS").await? {
+    println!("Known as: {}", identity.name);
+}
+
+// Get balances
+let balances = helius.wallet().get_balances("WALLET_ADDRESS").await?;
+```
+
+SDK repos:
+- Node.js: https://github.com/helius-labs/helius-sdk
+- Rust: https://github.com/helius-labs/helius-rust-sdk
+
+## Related
+
+- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
+- Webhooks: /docs/api-reference/webhooks/llms.txt
+
+---
+Full documentation index: /docs/llms.txt

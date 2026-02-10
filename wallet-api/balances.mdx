@@ -1,7 +1,7 @@
 ---
 title: "How to Get Wallet Balances"
 sidebarTitle: "Wallet Balances"
-description: "Retrieve all token and NFT balances for any Solana wallet with real-time USD values, logos, and metadata. Sorted by value for easy portfolio tracking."
+description: "Retrieve all token and NFT balances for any Solana wallet with USD values, logos, and metadata. Sorted by value for easy portfolio tracking."
 ---
 
 <Note>
@@ -10,11 +10,15 @@ description: "Retrieve all token and NFT balances for any Solana wallet with rea
 
 ## Overview
 
-The Wallet Balances endpoint retrieves all token and NFT holdings for a Solana wallet. Get SOL, SPL tokens, Token-2022, and NFTs with real-time USD pricing, logos, and metadata—all sorted by value. **Pagination is manual** - the API returns up to 100 tokens per request.
+The Wallet Balances endpoint retrieves all token and NFT holdings for a Solana wallet. Get SOL, SPL tokens, Token-2022, and NFTs with USD pricing, logos, and metadata—all sorted by value. **Pagination is manual** - the API returns up to 100 tokens per request.
 
 Results are sorted by USD value in descending order. Tokens with pricing data appear first, followed by tokens without prices.
 
 **Pagination:** Use the `page` parameter to fetch additional pages. The response includes `pagination.hasMore` to indicate if more results are available. Each request makes a single API call and costs 100 credits.
+
+<Note>
+**USD Pricing**: Token prices are sourced from DAS (Digital Asset Standard) and update hourly. Pricing covers the top 10,000 tokens by market cap. Not all tokens will have pricing data—`pricePerToken` and `usdValue` will be `null` for unsupported tokens. Prices are estimates and should not be relied upon as real-time market rates; support for real-time prices will be added in the future.
+</Note>
 
 <Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/balances">
   View detailed API documentation for wallet balances
@@ -25,7 +29,7 @@ Results are sorted by USD value in descending order. Tokens with pricing data ap
 Use the Wallet Balances API when you need to:
 
 - **Display Portfolio Holdings**: Show users their complete token and NFT holdings
-- **Calculate USD Values**: Get real-time portfolio valuations
+- **Calculate USD Values**: Get portfolio valuations with hourly-updated pricing
 - **Build Wallet UIs**: Power wallet dashboards and asset lists
 - **Track Token Holdings**: Monitor specific token balances across wallets
 - **Portfolio Analytics**: Analyze holdings distribution and concentration
@@ -397,7 +401,7 @@ const getAllBalances = async (address) => {
   </Accordion>
 
   <Accordion title="Handle Missing Price Data">
-    Not all tokens have USD pricing. Check if `pricePerToken` and `usdValue` are `null` before displaying.
+    USD prices are sourced from DAS and only cover the top 10,000 tokens with hourly updates. Always check if `pricePerToken` and `usdValue` are `null` before displaying. These are estimates, not real-time market rates.
   </Accordion>
 
   <Accordion title="Cache Aggressively">
