@@ -40,3 +40,22 @@ h1, h2, h3, h4, h5, h6 {
 #banner {
   background-color: #0F0F0F;
 }
+
+/* Widen sidebar to fit getTransactionsForAddress 🔥 */
+aside,
+nav,
+[class*="sidebar"],
+#navigation-items {
+  min-width: 280px !important;
+  width: 280px !important;
+}
+
+/* Target the parent flex container */
+.flex aside:first-child,
+.lg\:flex aside,
+div[class*="w-64"],
+div[class*="w-72"] {
+  min-width: 280px !important;
+  width: 280px !important;
+  max-width: 280px !important;
+}
