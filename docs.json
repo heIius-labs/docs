@@ -238,11 +238,24 @@
                 "pages": [
                   "getting-data",
                   "rpc/gettransactionsforaddress",
-                  "rpc/historical-data",
-                  "rpc/how-to-index-solana-data",
-                  "das/get-tokens",
-                  "das/get-nfts",
-                  "das/search",
+                  {
+                    "group": "Digital Asset Standard (DAS)",
+                    "pages": [
+                      "das-api",
+                      "das/get-tokens",
+                      "das/get-nfts",
+                      "das/search",
+                      "das/fungible-token-extension",
+                      "das/pagination"
+                    ]
+                  },
+                  {
+                    "group": "Indexing & Historical Data",
+                    "pages": [
+                      "rpc/historical-data",
+                      "rpc/how-to-index-solana-data"
+                    ]
+                  },
                   {
                     "group": "Enhanced Transactions API",
                     "pages": [
@@ -260,14 +273,6 @@
                       "wallet-api/history",
                       "wallet-api/transfers",
                       "wallet-api/funded-by"
-                    ]
-                  },
-                  {
-                    "group": "Digital Asset Standard (DAS)",
-                    "pages": [
-                      "das-api",
-                      "das/fungible-token-extension",
-                      "das/pagination"
                     ]
                   }
                 ]
