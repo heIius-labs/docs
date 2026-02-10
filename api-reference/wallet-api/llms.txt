@@ -46,7 +46,7 @@ console.log(`Funded by: ${funding.funderName || funding.funder}`);
 - **Unique Funding Source Tracking**: Only API that reveals who originally funded any wallet - critical for attribution and compliance
 - **Batch Identity Lookup**: Process up to 100 addresses per request - 100x faster than competitors
 - **Complete Wallet Intelligence**: Identity, funding, balances, history, and transfers in one place
-- **USD Pricing**: All token balances include current USD values
+- **USD Pricing via DAS**: Token balances include USD values for top 10k tokens (hourly updates)
 - **Human-Readable Data**: "Binance 1" instead of "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664"
 
 ## Quick Reference
@@ -102,6 +102,8 @@ GET /v1/wallet/{wallet}/balances
 Get token and NFT balances with USD values, sorted by value.
 
 **Parameters**: `page` (default: 1), `limit` (1-100, default: 100), `showZeroBalance` (default: false), `showNative` (default: true), `showNfts` (default: false)
+
+**Pricing**: USD values are sourced from DAS (Digital Asset Standard). Prices update hourly and cover the top 10k tokens. Not all tokens will have pricing data - `pricePerToken` and `usdValue` may be `null`. Prices are estimates, not real-time market rates.
 
 ```javascript
 const { balances, totalUsdValue } = await fetch(
@@ -291,6 +293,9 @@ A: Fetch funding for multiple wallets, group by `funder` address. Same funder = 
 
 Q: How to get NFT balances?
 A: Add `showNfts=true` to `/balances` endpoint
+
+Q: Why is `usdValue` null for some tokens?
+A: USD pricing is sourced from DAS and only covers the top 10k tokens with hourly updates. Tokens outside this list won't have pricing data. These are estimates, not real-time market rates.
 
 Q: Transaction history missing transactions?
 A: Check `tokenAccounts` parameter. Default `balanceChanged` filters spam. Use `all` for everything.
