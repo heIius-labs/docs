@@ -168,7 +168,7 @@ Guide: /docs/wallet-api/funded-by.mdx
 ### Why Identity Matters
 
 The Wallet Identity API identifies known wallets at scale using the same database as [Orb](https://orbmarkets.io/):
-- Exchanges: Binance, Coinbase, Kraken, OKX, Bybit (100+ exchanges)
+- Exchanges: Binance, Coinbase, Kraken, OKX, Bybit
 - DeFi Protocols: Jupiter, Raydium, Marinade, Jito, Kamino
 - Institutions: Jump Trading, Wintermute, market makers
 - Infrastructure: Bridges, validators, protocol treasuries
