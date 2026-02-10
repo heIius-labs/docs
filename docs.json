@@ -239,17 +239,6 @@
                   "getting-data",
                   "rpc/gettransactionsforaddress",
                   {
-                    "group": "Digital Asset Standard (DAS)",
-                    "pages": [
-                      "das-api",
-                      "das/get-tokens",
-                      "das/get-nfts",
-                      "das/search",
-                      "das/fungible-token-extension",
-                      "das/pagination"
-                    ]
-                  },
-                  {
                     "group": "Indexing & Historical Data",
                     "pages": [
                       "rpc/historical-data",
@@ -273,6 +262,17 @@
                       "wallet-api/history",
                       "wallet-api/transfers",
                       "wallet-api/funded-by"
+                    ]
+                  },
+                  {
+                    "group": "Digital Asset Standard (DAS)",
+                    "pages": [
+                      "das-api",
+                      "das/get-tokens",
+                      "das/get-nfts",
+                      "das/search",
+                      "das/fungible-token-extension",
+                      "das/pagination"
                     ]
                   }
                 ]
