@@ -3,3 +3,29 @@ title: "Get Wallet Balances"
 sidebarTitle: "balances"
 openapi: "/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/balances"
 ---
+
+## Request Parameters
+
+<ParamField body="wallet" type="string" required>
+  Solana wallet address (base58 encoded)
+</ParamField>
+
+<ParamField body="page" type="number" default="1">
+  Page number for pagination (1-indexed)
+</ParamField>
+
+<ParamField body="limit" type="number" default="100">
+  Maximum number of tokens per page
+</ParamField>
+
+<ParamField body="showZeroBalance" type="boolean" default="false">
+  Include tokens with zero balance
+</ParamField>
+
+<ParamField body="showNative" type="boolean" default="true">
+  Include native SOL in results
+</ParamField>
+
+<ParamField body="showNfts" type="boolean" default="false">
+  Include NFTs in results (max 100, first page only)
+</ParamField>
