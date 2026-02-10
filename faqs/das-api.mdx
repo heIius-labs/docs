@@ -25,6 +25,8 @@ Use the standard RPC method `getTokenLargestAccounts` with your token's mint add
 
 <Accordion title="How do I find all token holders of a specific mint?">
 Use [`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) filtered by the token program and mint address, or [`getTokenAccountsByOwner`](/api-reference/rpc/http/gettokenaccountsbyowner) for specific owners. For comprehensive token holder analysis, combine with [`getTokenLargestAccounts`](/api-reference/rpc/http/gettokenlargestaccounts).
+
+Alternatively, you can use the `getProgramAccountsV2` and `getTokenAccountsByOwnerV2` methods for improved pagination support and support for incremental updates with the `changedSinceSlot` parameter.
 </Accordion>
 
 <Accordion title="How do I get the market capitalization of a token?">

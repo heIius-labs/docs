@@ -171,7 +171,9 @@ ws.on('close', function close() {
 </Accordion>
 </AccordionGroup>
 
-### Monitoring new Jupiter DCAs using Transaction Subscribe + [getAsset](/api-reference/das/getasset)
+### Monitoring new Jupiter DCAs using Transaction Subscribe + getAsset
+
+Jupiter DCA, or Dollar Cost Averaging, is a way to schedule recurring trades for tokens on Solana. Because these scheduled buy/sell orders are recorded on-chain, traders can use the `transactionSubscribe` method and the [`getAsset`](/api-reference/das/getasset) DAS API method to listen for new orders.
 
 <AccordionGroup>
 <Accordion title="Code Example">
