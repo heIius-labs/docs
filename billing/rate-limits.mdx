@@ -185,6 +185,32 @@ Exceeding batch limits will result in an error response. For `getTransactionsFor
     </tbody>
   </table>
 
+### Wallet API
+The [Wallet API](/api-reference/wallet-api) follows the same rate limits as DAS & Enhanced APIs. All endpoints share these limits:
+
+  <table>
+    <thead align="left">
+      <tr>
+        <th width="200">Endpoint</th>
+        <th width="100">Free</th>
+        <th width="100">Developer</th>
+        <th width="100">Business</th>
+        <th width="100">Professional</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>All Wallet API Endpoints</td>
+        <td>2/sec</td>
+        <td>10/sec</td>
+        <td>50/sec</td>
+        <td>100/sec</td>
+      </tr>
+    </tbody>
+  </table>
+
+This includes identity lookups, balances, history, transfers, and funding source endpoints. Learn more in our [Wallet API documentation](/wallet-api/overview).
+
 ### WebSockets
   <table>
     <thead align="left">
