@@ -252,6 +252,17 @@
                     ]
                   },
                   {
+                    "group": "Wallet API (Beta)",
+                    "pages": [
+                      "wallet-api/overview",
+                      "wallet-api/identity",
+                      "wallet-api/balances",
+                      "wallet-api/history",
+                      "wallet-api/transfers",
+                      "wallet-api/funded-by"
+                    ]
+                  },
+                  {
                     "group": "Digital Asset Standard (DAS)",
                     "pages": [
                       "das-api",
@@ -471,6 +482,18 @@
                       "api-reference/enhanced-transactions/overview",
                       "api-reference/enhanced-transactions/gettransactions",
                       "api-reference/enhanced-transactions/gettransactionsbyaddress"
+                    ]
+                  },
+                  {
+                    "group": "Wallet API (Beta)",
+                    "icon": "wallet",
+                    "pages": [
+                      "api-reference/wallet-api",
+                      "api-reference/wallet-api/identity",
+                      "api-reference/wallet-api/balances",
+                      "api-reference/wallet-api/history",
+                      "api-reference/wallet-api/transfers",
+                      "api-reference/wallet-api/funded-by"
                     ]
                   },
                   {

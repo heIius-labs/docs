@@ -1,0 +1,799 @@
+openapi: 3.0.3
+info:
+    title: Wallet API
+    description: |
+        A high-performance REST API for querying Solana wallet data including balances, transaction history, transfers, and identity information.
+
+        ## Authentication
+
+        All requests require an API key passed either as:
+        - Query parameter: `?api-key=YOUR_API_KEY`
+        - Header: `X-Api-Key: YOUR_API_KEY`
+    version: 1.0.0
+    contact:
+        name: API Support
+        url: https://helius.dev
+
+servers:
+    - url: https://api.helius.xyz
+      description: Production server
+
+security:
+    - ApiKeyQuery: []
+    - ApiKeyHeader: []
+
+tags:
+    - name: Identity
+      description: Lookup wallet identities and known addresses
+    - name: Balances
+      description: Query token and NFT balances
+    - name: History
+      description: Transaction history and balance changes
+    - name: Transfers
+      description: Token transfer activity
+    - name: Funding
+      description: Wallet funding information
+
+paths:
+    /v1/wallet/{wallet}/identity:
+        get:
+            tags:
+                - Identity
+            summary: Get wallet identity
+            description: Retrieve identity information for a known wallet address (i.e., exchanges, protocols, etc.)
+            operationId: getWalletIdentity
+            parameters:
+                - $ref: '#/components/parameters/WalletAddress'
+            responses:
+                '200':
+                    description: Identity information found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Identity'
+                '404':
+                    description: No identity information available for this address
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+    /v1/wallet/batch-identity:
+        post:
+            tags:
+                - Identity
+            summary: Batch identity lookup
+            description: Retrieve identity information for multiple wallet addresses in a single request
+            operationId: batchIdentityLookup
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - addresses
+                            properties:
+                                addresses:
+                                    type: array
+                                    items:
+                                        type: string
+                                    minItems: 1
+                                    maxItems: 100
+                                    description: Array of Solana wallet addresses to lookup
+                                    example:
+                                        - HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                                        - 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+            responses:
+                '200':
+                    description: Identity information for requested addresses
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/Identity'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+    /v1/wallet/{wallet}/balances:
+        get:
+            tags:
+                - Balances
+            summary: Get wallet balances
+            description: |
+                Retrieve token and NFT balances for a wallet. **Pagination is manual** - the API returns up to 100 tokens per request.
+
+                Results are sorted by USD value in descending order. Tokens with pricing data appear first, followed by tokens without prices.
+
+                **Pagination:** Use the `page` parameter to fetch additional pages. The response includes `pagination.hasMore`
+                to indicate if more results are available. Each request makes a single API call and costs 100 credits.
+            operationId: getWalletBalances
+            parameters:
+                - $ref: '#/components/parameters/WalletAddress'
+                - name: page
+                  in: query
+                  description: Page number for pagination (1-indexed)
+                  schema:
+                      type: integer
+                      minimum: 1
+                      default: 1
+                  example: 1
+                - name: limit
+                  in: query
+                  description: Maximum number of tokens per page
+                  schema:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 100
+                  example: 100
+                - name: showZeroBalance
+                  in: query
+                  description: Include tokens with zero balance
+                  schema:
+                      type: boolean
+                      default: false
+                - name: showNative
+                  in: query
+                  description: Include native SOL in results
+                  schema:
+                      type: boolean
+                      default: true
+                - name: showNfts
+                  in: query
+                  description: Include NFTs in results (max 100, first page only)
+                  schema:
+                      type: boolean
+                      default: false
+            responses:
+                '200':
+                    description: Wallet balances retrieved successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BalancesResponse'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+    /v1/wallet/{wallet}/history:
+        get:
+            tags:
+                - History
+            summary: Get transaction history
+            description: |
+                Retrieve transaction history for a wallet using the Enhanced Transactions API.
+                Returns human-readable, parsed transactions with balance changes for each transaction.
+                **Pagination is manual** - the API returns up to 100 transactions per request.
+
+                Returns transactions in reverse chronological order (newest first).
+
+                **Associated Token Accounts (ATAs):** The `tokenAccounts` parameter controls whether transactions
+                involving token accounts owned by the wallet are included:
+                - `balanceChanged` (recommended): Includes transactions that changed token account balances, filtering spam
+                - `none`: Only direct wallet interactions
+                - `all`: All token account transactions including spam
+
+                **Pagination:** Use the `before` parameter with `pagination.nextCursor` to fetch the next page.
+                The response includes `pagination.hasMore` to indicate if more results are available.
+                Each request makes a single API call and costs 100 credits.
+            operationId: getWalletHistory
+            parameters:
+                - $ref: '#/components/parameters/WalletAddress'
+                - name: limit
+                  in: query
+                  description: Maximum number of transactions per request
+                  schema:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 100
+                  example: 100
+                - name: before
+                  in: query
+                  description: Fetch transactions before this signature (use `pagination.nextCursor` from previous response)
+                  schema:
+                      type: string
+                  example: '5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE'
+                - name: after
+                  in: query
+                  description: Fetch transactions after this signature (for ascending order pagination)
+                  schema:
+                      type: string
+                  example: '5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE'
+                - name: type
+                  in: query
+                  description: |
+                      Filter by transaction type. Available types: SWAP, TRANSFER, NFT_SALE, NFT_BID, NFT_LISTING,
+                      NFT_MINT, NFT_CANCEL_LISTING, TOKEN_MINT, BURN, COMPRESSED_NFT_MINT, COMPRESSED_NFT_TRANSFER,
+                      COMPRESSED_NFT_BURN, CREATE_STORE, WHITELIST_CREATOR, ADD_TO_WHITELIST, REMOVE_FROM_WHITELIST,
+                      AUCTION_MANAGER_CLAIM_BID, EMPTY_PAYMENT_ACCOUNT, UPDATE_PRIMARY_SALE_METADATA, ADD_TOKEN_TO_VAULT,
+                      ACTIVATE_VAULT, INIT_VAULT, INIT_BANK, INIT_STAKE, MERGE_STAKE, SPLIT_STAKE, CREATE_AUCTION_MANAGER,
+                      START_AUCTION, CREATE_AUCTION_MANAGER_V2, UPDATE_EXTERNAL_PRICE_ACCOUNT, EXECUTE_TRANSACTION
+                  schema:
+                      type: string
+                      enum:
+                          [
+                              SWAP,
+                              TRANSFER,
+                              NFT_SALE,
+                              NFT_BID,
+                              NFT_LISTING,
+                              NFT_MINT,
+                              NFT_CANCEL_LISTING,
+                              TOKEN_MINT,
+                              BURN,
+                              COMPRESSED_NFT_MINT,
+                              COMPRESSED_NFT_TRANSFER,
+                              COMPRESSED_NFT_BURN,
+                              CREATE_STORE,
+                              WHITELIST_CREATOR,
+                              ADD_TO_WHITELIST,
+                              REMOVE_FROM_WHITELIST,
+                              AUCTION_MANAGER_CLAIM_BID,
+                              EMPTY_PAYMENT_ACCOUNT,
+                              UPDATE_PRIMARY_SALE_METADATA,
+                              ADD_TOKEN_TO_VAULT,
+                              ACTIVATE_VAULT,
+                              INIT_VAULT,
+                              INIT_BANK,
+                              INIT_STAKE,
+                              MERGE_STAKE,
+                              SPLIT_STAKE,
+                              CREATE_AUCTION_MANAGER,
+                              START_AUCTION,
+                              CREATE_AUCTION_MANAGER_V2,
+                              UPDATE_EXTERNAL_PRICE_ACCOUNT,
+                              EXECUTE_TRANSACTION,
+                          ]
+                  example: SWAP
+                - name: tokenAccounts
+                  in: query
+                  description: |
+                      Filter transactions involving token accounts owned by the wallet.
+                      - `balanceChanged` (recommended): Includes transactions that changed token balances, filters spam
+                      - `none`: Only transactions directly referencing the wallet
+                      - `all`: All transactions including token accounts (may include spam)
+                  schema:
+                      type: string
+                      enum: [none, balanceChanged, all]
+                      default: balanceChanged
+                  example: balanceChanged
+            responses:
+                '200':
+                    description: Transaction history retrieved successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/HistoryResponse'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+    /v1/wallet/{wallet}/transfers:
+        get:
+            tags:
+                - Transfers
+            summary: Get token transfers
+            description: |
+                Retrieve all token transfer activity for a wallet including sender/recipient information.
+                Returns transfers in reverse chronological order (newest first).
+            operationId: getWalletTransfers
+            parameters:
+                - $ref: '#/components/parameters/WalletAddress'
+                - name: limit
+                  in: query
+                  description: Maximum number of transfers to return
+                  schema:
+                      type: integer
+                      minimum: 1
+                      maximum: 100
+                      default: 50
+                - name: cursor
+                  in: query
+                  description: Pagination cursor from previous response
+                  schema:
+                      type: string
+            responses:
+                '200':
+                    description: Transfer history retrieved successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TransfersResponse'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+    /v1/wallet/{wallet}/funded-by:
+        get:
+            tags:
+                - Funding
+            summary: Get wallet funding source
+            description: |
+                Discover the original funding source of a wallet by analyzing its first incoming SOL transfer.
+                Useful for identifying if a wallet was funded by an exchange, another wallet, etc.
+            operationId: getWalletFundingSource
+            parameters:
+                - $ref: '#/components/parameters/WalletAddress'
+            responses:
+                '200':
+                    description: Funding source identified
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FundingSource'
+                '404':
+                    description: No funding transaction found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+
+components:
+    securitySchemes:
+        ApiKeyQuery:
+            type: apiKey
+            in: query
+            name: api-key
+            description: API key passed as query parameter
+        ApiKeyHeader:
+            type: apiKey
+            in: header
+            name: X-Api-Key
+            description: API key passed in request header
+
+    parameters:
+        WalletAddress:
+            name: wallet
+            in: path
+            required: true
+            description: Solana wallet address (base58 encoded)
+            schema:
+                type: string
+                pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$'
+            example: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+
+    schemas:
+        Identity:
+            type: object
+            properties:
+                address:
+                    type: string
+                    description: Solana wallet address
+                    example: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                type:
+                    type: string
+                    description: Type of entity
+                    example: exchange
+                name:
+                    type: string
+                    description: Display name
+                    example: Binance 1
+                category:
+                    type: string
+                    description: Category classification
+                    example: Centralized Exchange
+                tags:
+                    type: array
+                    items:
+                        type: string
+                    description: Additional classification tags
+                    example:
+                        - Centralized Exchange
+            required:
+                - address
+                - type
+                - name
+                - category
+                - tags
+
+        TokenBalance:
+            type: object
+            properties:
+                mint:
+                    type: string
+                    description: Token mint address
+                    example: So11111111111111111111111111111111111111112
+                symbol:
+                    type: string
+                    nullable: true
+                    description: Token symbol
+                    example: SOL
+                name:
+                    type: string
+                    nullable: true
+                    description: Token name
+                    example: Solana
+                balance:
+                    type: number
+                    description: Token balance (adjusted for decimals)
+                    example: 1.5
+                decimals:
+                    type: integer
+                    description: Number of decimal places
+                    example: 9
+                pricePerToken:
+                    type: number
+                    nullable: true
+                    description: Price per token in USD
+                    example: 145.32
+                usdValue:
+                    type: number
+                    nullable: true
+                    description: Total USD value of holdings
+                    example: 217.98
+                logoUri:
+                    type: string
+                    nullable: true
+                    description: URL to token logo image
+                    example: https://example.com/sol-logo.png
+                tokenProgram:
+                    type: string
+                    enum: [spl-token, token-2022]
+                    description: Token program type (spl-token for legacy, token-2022 for new standard)
+                    example: spl-token
+            required:
+                - mint
+                - balance
+                - decimals
+                - tokenProgram
+
+        Nft:
+            type: object
+            properties:
+                mint:
+                    type: string
+                    description: NFT mint address
+                    example: 7Xq8wXyXVqfBPPqVJjPDwG9zN5wCVxBYZ6z7vPYBzr6F
+                name:
+                    type: string
+                    nullable: true
+                    description: NFT name
+                    example: Degen Ape #1234
+                imageUri:
+                    type: string
+                    nullable: true
+                    description: NFT image URI
+                    example: https://example.com/nft.png
+                collectionName:
+                    type: string
+                    nullable: true
+                    description: Collection name
+                    example: Degen Ape Academy
+                collectionAddress:
+                    type: string
+                    nullable: true
+                    description: Collection address
+                    example: DegN1dXmU2uYa4n7U9qTh7YNYpK4u8L9qXx7XqYqJfGH
+                compressed:
+                    type: boolean
+                    description: Whether this is a compressed NFT
+                    example: false
+            required:
+                - mint
+                - compressed
+
+        BalancesResponse:
+            type: object
+            properties:
+                balances:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/TokenBalance'
+                    description: |
+                        Array of token balances for the current page, including native SOL.
+                        When showNative=true, SOL appears as the first element with mint address So11111111111111111111111111111111111111112.
+                        Other tokens are sorted by USD value (descending).
+                nfts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nft'
+                    description: Array of NFT holdings (only included if showNfts=true, max 100, first page only)
+                totalUsdValue:
+                    type: number
+                    description: Total USD value of balances on this page (not total portfolio value)
+                    example: 217.98
+                pagination:
+                    type: object
+                    description: Pagination metadata. Users must manually request additional pages using the page parameter.
+                    properties:
+                        page:
+                            type: integer
+                            description: Current page number
+                            example: 1
+                        limit:
+                            type: integer
+                            description: Number of items per page
+                            example: 100
+                        hasMore:
+                            type: boolean
+                            description: True if more results are available. Increment the page parameter to fetch the next page.
+                            example: true
+                    required:
+                        - page
+                        - limit
+                        - hasMore
+            required:
+                - balances
+                - totalUsdValue
+                - pagination
+
+        BalanceChange:
+            type: object
+            properties:
+                mint:
+                    type: string
+                    description: Token mint address (or 'SOL' for native)
+                    example: So11111111111111111111111111111111111111112
+                amount:
+                    type: number
+                    description: Change amount (positive for increase, negative for decrease)
+                    example: -0.05
+                decimals:
+                    type: integer
+                    description: Token decimals
+                    example: 9
+            required:
+                - mint
+                - amount
+                - decimals
+
+        HistoryTransaction:
+            type: object
+            properties:
+                signature:
+                    type: string
+                    description: Transaction signature
+                    example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                timestamp:
+                    type: integer
+                    nullable: true
+                    description: Unix timestamp in seconds
+                    example: 1704067200
+                slot:
+                    type: integer
+                    description: Slot number
+                    example: 250000000
+                fee:
+                    type: number
+                    description: Transaction fee in SOL
+                    example: 0.000005
+                feePayer:
+                    type: string
+                    description: Address that paid the transaction fee
+                    example: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+                error:
+                    type: string
+                    nullable: true
+                    description: Error message if transaction failed
+                    example: null
+                balanceChanges:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/BalanceChange'
+                    description: All balance changes in this transaction
+            required:
+                - signature
+                - slot
+                - fee
+                - feePayer
+                - balanceChanges
+
+        HistoryResponse:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/HistoryTransaction'
+                pagination:
+                    $ref: '#/components/schemas/Pagination'
+            required:
+                - data
+                - pagination
+
+        Transfer:
+            type: object
+            properties:
+                signature:
+                    type: string
+                    description: Transaction signature
+                    example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                timestamp:
+                    type: integer
+                    description: Unix timestamp in seconds
+                    example: 1704067200
+                direction:
+                    type: string
+                    enum: [in, out]
+                    description: Transfer direction relative to the wallet
+                    example: in
+                counterparty:
+                    type: string
+                    description: The other party in the transfer (sender if 'in', recipient if 'out')
+                    example: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                mint:
+                    type: string
+                    description: Token mint address (So11111111111111111111111111111111111111112 for SOL)
+                    example: So11111111111111111111111111111111111111112
+                symbol:
+                    type: string
+                    nullable: true
+                    description: Token symbol if known
+                    example: SOL
+                amount:
+                    type: number
+                    description: Transfer amount (human-readable, divided by decimals)
+                    example: 1.5
+                amountRaw:
+                    type: string
+                    description: Raw transfer amount in smallest unit (lamports for SOL, raw token amount for SPL tokens)
+                    example: '1500000000'
+                decimals:
+                    type: integer
+                    description: Token decimals
+                    example: 9
+            required:
+                - signature
+                - timestamp
+                - direction
+                - counterparty
+                - mint
+                - amount
+                - amountRaw
+                - decimals
+
+        TransfersResponse:
+            type: object
+            properties:
+                data:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Transfer'
+                pagination:
+                    $ref: '#/components/schemas/Pagination'
+            required:
+                - data
+                - pagination
+
+        FundingSource:
+            type: object
+            properties:
+                funder:
+                    type: string
+                    description: Address that originally funded this wallet
+                    example: 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+                funderName:
+                    type: string
+                    nullable: true
+                    description: Name of the funder if it's a known entity
+                    example: Coinbase 2
+                funderType:
+                    type: string
+                    nullable: true
+                    description: Type of the funder entity
+                    example: exchange
+                mint:
+                    type: string
+                    description: Token mint address (So11111111111111111111111111111111111111112 for SOL)
+                    example: So11111111111111111111111111111111111111112
+                symbol:
+                    type: string
+                    description: Token symbol
+                    example: SOL
+                amount:
+                    type: number
+                    description: Initial funding amount (human-readable, in SOL)
+                    example: 0.05
+                amountRaw:
+                    type: string
+                    description: Raw funding amount in smallest unit (lamports for SOL)
+                    example: '50000000'
+                decimals:
+                    type: integer
+                    description: Token decimals
+                    example: 9
+                signature:
+                    type: string
+                    description: Transaction signature of the funding transfer
+                    example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+                timestamp:
+                    type: integer
+                    description: Unix timestamp in seconds
+                    example: 1704067200
+                date:
+                    type: string
+                    format: date-time
+                    description: Human-readable UTC date in ISO 8601 format
+                    example: '2024-01-01T00:00:00.000Z'
+                slot:
+                    type: integer
+                    description: Slot number
+                    example: 250000000
+                explorerUrl:
+                    type: string
+                    description: Solana Explorer URL for the transaction
+                    example: https://orbmarkets.io/tx/5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+            required:
+                - funder
+                - mint
+                - symbol
+                - amount
+                - amountRaw
+                - decimals
+                - signature
+                - timestamp
+                - date
+                - slot
+                - explorerUrl
+
+        Pagination:
+            type: object
+            properties:
+                hasMore:
+                    type: boolean
+                    description: Whether more results are available
+                    example: true
+                nextCursor:
+                    type: string
+                    nullable: true
+                    description: Cursor to fetch the next page of results
+                    example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+            required:
+                - hasMore
+
+        Error:
+            type: object
+            properties:
+                error:
+                    type: string
+                    description: Error message
+                    example: Invalid wallet address
+                code:
+                    type: integer
+                    description: HTTP status code
+                    example: 400
+                details:
+                    type: string
+                    description: Additional error details
+                    example: "'invalid-address' is not a valid Solana address"
+            required:
+                - error
+                - code
+
+    responses:
+        BadRequest:
+            description: Invalid request parameters
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/Error'
+                    example:
+                        error: Invalid wallet address
+                        code: 400
+                        details: "'invalid-address' is not a valid Solana address"
+
+        Unauthorized:
+            description: Missing or invalid API key
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/Error'
+                    example:
+                        error: API key required. Pass via ?api-key=xxx or X-Api-Key header
+                        code: 401
