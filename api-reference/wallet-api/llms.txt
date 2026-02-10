@@ -42,7 +42,7 @@ console.log(`Funded by: ${funding.funderName || funding.funder}`);
 
 ## Why Helius Wallet API
 
-- **Industry-Leading Identity Database**: Powered by Orb, identifies exchanges, protocols, institutions across Solana
+- **Industry-Leading Identity Database**: Powered by Orb, tags 5100+ accounts and 1900+ programs including exchanges, protocols, and institutions across Solana
 - **Unique Funding Source Tracking**: Only API that reveals who originally funded any wallet - critical for attribution and compliance
 - **Batch Identity Lookup**: Process up to 100 addresses per request - 100x faster than competitors
 - **Complete Wallet Intelligence**: Identity, funding, balances, history, and transfers in one place
@@ -71,7 +71,9 @@ const identity = await fetch(
 // { name: "Binance 1", category: "Centralized Exchange", type: "exchange" }
 ```
 
-**Categories**: Centralized Exchange (Binance, Coinbase, Kraken), Decentralized Exchange (Jupiter, Raydium), DeFi Protocol (Marinade, Jito), Institution (Jump, Wintermute), Bridge (Wormhole), Validator
+**Account Tag Types**: Airdrop, Authority, Bridge, Casino & Gambling, DAO, DeFi, DePIN, Centralized Exchange, Exploiter/Hackers/Scams, Fees, Fundraise, Game, Genesis Block Distribution, Governance, Hacker, Jito, Key Opinion Leader, Market Maker, Memecoin, Multisig, NFT, Non-Circulating Supply, Oracle, Other, Payments, Proprietary AMM, Restaking, Rugger, Scammer, Spam, Stake Pool, System, Tools, Trading App/Bot, Trading Firm, Transaction Sending, Treasury, Validator, Vault, X402
+
+**Program Categories**: Aggregator, Airdrop, Arbitrage/Sandwich Bot, Bridge, Compression, DeFi, DePIN, DeSci, Game/Casino, Governance, Infrastructure, Launchpad, Borrow Lend, Native, NFT, Oracle, Other, Payments, Perpetuals, Prediction Market, Privacy, Proprietary AMM, RWA, Spam, Staking, Swap, Tools, Trading Sniper, Web3
 
 Guide: /docs/wallet-api/identity.mdx
 
@@ -169,13 +171,15 @@ Guide: /docs/wallet-api/funded-by.mdx
 
 ### Why Identity Matters
 
-The Wallet Identity API identifies known wallets at scale using the same database as [Orb](https://orbmarkets.io/):
-- Exchanges: Binance, Coinbase, Kraken, OKX, Bybit
-- DeFi Protocols: Jupiter, Raydium, Marinade, Jito, Kamino
-- Institutions: Jump Trading, Wintermute, market makers
-- Infrastructure: Bridges, validators, protocol treasuries
+The Wallet Identity API identifies known wallets at scale using the same database as [Orb](https://orbmarkets.io/). Tags 5100+ accounts and 1900+ programs across 40+ categories including:
+- **Exchanges**: Binance, Coinbase, Kraken, OKX, Bybit
+- **DeFi Protocols**: Jupiter, Raydium, Marinade, Jito, Kamino
+- **Market Makers & Trading Firms**: Jump Trading, Wintermute
+- **KOLs**: Anatoly Yakovenko, notable founders
+- **Infrastructure**: Bridges, validators, treasuries, stake pools
+- **Malicious**: Exploiters, hackers, scammers, ruggers
 
-**Use to**: Display human-readable names in UIs, flag sanctioned addresses, identify exchange withdrawals, build trust scores
+**Use to**: Display human-readable names in UIs, flag sanctioned/malicious addresses, identify exchange withdrawals, build trust scores, detect spam tokens
 
 ### Why Funding Source Matters
 
