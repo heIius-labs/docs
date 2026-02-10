@@ -549,6 +549,40 @@ async function robustRPCCall<T>(operation: () => Promise<T>): Promise<T> {
   - Not closing subscriptions, leading to memory leaks
 </Warning>
 
+## Related Methods
+
+The optimization techniques in this guide reference the following WebSocket and RPC methods:
+
+<CardGroup cols={2}>
+  <Card title="getSignaturesForAddress" href="/api-reference/rpc/http/getsignaturesforaddress">
+    Get transaction signatures for an address
+  </Card>
+  <Card title="getTransaction" href="/api-reference/rpc/http/gettransaction">
+    Retrieve full transaction details by signature
+  </Card>
+  <Card title="getProgramAccounts" href="/api-reference/rpc/http/getprogramaccounts">
+    Fetch all accounts owned by a program
+  </Card>
+  <Card title="getTokenAccountsByOwner" href="/api-reference/rpc/http/gettokenaccountsbyowner">
+    Get token accounts for a wallet
+  </Card>
+  <Card title="getMultipleAccountsInfo" href="/api-reference/rpc/http/getmultipleaccounts">
+    Batch fetch multiple account details
+  </Card>
+  <Card title="getAccountInfo" href="/api-reference/rpc/http/getaccountinfo">
+    Get information about a single account
+  </Card>
+  <Card title="accountSubscribe" href="/api-reference/rpc/websocket/accountsubscribe">
+    Subscribe to account changes via WebSocket
+  </Card>
+  <Card title="programSubscribe" href="/api-reference/rpc/websocket/programsubscribe">
+    Subscribe to program account changes via WebSocket
+  </Card>
+  <Card title="logsSubscribe" href="/api-reference/rpc/websocket/logssubscribe">
+    Subscribe to transaction logs via WebSocket
+  </Card>
+</CardGroup>
+
 ## Summary
 
 By implementing these optimization techniques, you can achieve:

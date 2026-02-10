@@ -18,22 +18,20 @@ description: "Optimize your Solana dedicated node performance with best practice
 
 While nodes don't have strict usage limits, they are bound by hardware constraints. A balanced workload helps maintain optimal performance and node liveliness.
 
-* **Use `getProgramAccounts` carefully**: While supported, dedicated nodes are not optimized for these calls - heavy usage can impact performance or cause node failure
-  * Use your shared plan for `getProgramAccounts` queries as we have a [**custom indexer**](https://x.com/heliuslabs/status/1864750969755422797) that makes those calls much faster and more reliable
-* **Poor transaction landing rates**: While `sendTransaction` is supported, it's not optimized - most transactions will not land; use your shared plan for reliable transaction submission
-* **No archival queries**: Historical data access should be done through your shared plan
+* **Use [`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) carefully**: While supported, dedicated nodes are not optimized for these calls - heavy usage can impact performance or cause node failure
+  * Use your shared plan for `getProgramAccounts` queries as we have a [**custom indexer**](https://x.com/heliuslabs/status/1864750969755422797) that makes gPA calls much faster and more reliable. Shared plans also support `getProgramAccountsV2`, which adds support for pagination and incremental updates.
+* **Poor transaction landing rates**: While [`sendTransaction`](/api-reference/rpc/http/sendtransaction) is supported, it's not optimized - most transactions will not land; use your shared plan or [Sender](/sending-transactions/sender) for landing Solana transactions more reliably
 * Monitor your node's metrics to understand its performance based on response times, successful request %, and error counts
 * Consider distributing intensive workloads across multiple nodes in a dedicated fleet
 
-<Warning>
-**Remember**: Dedicated nodes limitations:
-- `sendTransaction` supported but not optimized - most transactions will not land
-- No archival data access  
-- `getProgramAccounts` supported but not optimized - heavy usage can impact performance or cause node failure
-- No platform APIs, webhooks, or staked connections
+### What's Not Supported
 
-Use your shared paid plan for these features.
-</Warning>
+Dedicated nodes do not support the following features. Use your shared paid plan for these capabilities:
+
+* **[Historical data](/rpc/historical-data)**: No archival data access
+* **Platform APIs**: No access to platform-specific APIs
+* **Webhooks**: Webhook functionality not available
+* **Staked connections**: No staked connection support
 
 <Note>
 If your team needs a cluster of multiple dedicated nodes, [contact our sales team](https://www.helius.dev/contact). We will take in your requirements and configure a dedicated fleet for your team.

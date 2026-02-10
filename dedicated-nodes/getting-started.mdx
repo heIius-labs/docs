@@ -22,7 +22,7 @@ The type of node you choose depends on your requirements. Since we don't impose 
 **For gRPC streaming applications** (primary use case), any node type will perform well.
 
 <Warning>
-**Important**: While `getProgramAccounts` is supported, dedicated nodes are not optimized for these calls. Heavy usage can impact node performance or even cause node failure. Use your shared plan for `getProgramAccounts` queries as it has a custom indexer that makes these calls much faster and more reliable.
+**Important**: While [`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) is supported, dedicated nodes are not optimized for these calls. Heavy usage can impact node performance or even cause node failure. Use your shared plan for `getProgramAccounts` queries as it has a custom indexer that makes these calls much faster and more reliable.
 </Warning>
 
 <Frame caption="Choose your dedicated node's type and location">
@@ -134,9 +134,9 @@ ws.onmessage = (event) => {
 
 <Warning>
 **Remember**: The above RPC examples are for basic functionality only. Dedicated nodes limitations:
-- `sendTransaction` supported but not optimized - most transactions will not land (use your shared plan for reliable transaction submission)
-- No archival data queries (use your shared plan)  
-- `getProgramAccounts` supported but not optimized - heavy usage can impact performance or cause node failure (use your shared plan for reliability)
+- [`sendTransaction`](/api-reference/rpc/http/sendtransaction) supported but not optimized - most transactions will not land (use your shared plan for reliable transaction submission)
+- No archival data queries (use your shared plan)
+- [`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) supported but not optimized - heavy usage can impact performance or cause node failure (use your shared plan for reliability)
 
 **Primary use case**: Use the gRPC streaming setup below for optimal performance.
 </Warning>
