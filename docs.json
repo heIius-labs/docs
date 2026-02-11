@@ -674,7 +674,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "入门指南",
+                "group": "开始使用",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -687,10 +687,10 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper (Beta)",
+                    "group": "Gatekeeper (测试版)",
                     "pages": [
-                      "gatekeeper/overview",
-                      "gatekeeper/migration-guide"
+                      "zh/gatekeeper/overview",
+                      "zh/gatekeeper/migration-guide"
                     ]
                   },
                   "zh/rpc/protect-your-keys",
@@ -755,12 +755,12 @@
                 ]
               },
               {
-                "group": "数据流 & 事件监听",
+                "group": "数据流与事件监听",
                 "pages": [
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "分片传递",
+                    "group": "Shred 投递",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -797,7 +797,7 @@
                     ]
                   },
                   {
-                    "group": "增强的 Websockets",
+                    "group": "增强 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -828,7 +828,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius Sender（适用于交易者）",
+                    "group": "Helius 发送器（适用于交易员）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -837,7 +837,7 @@
                   "zh/sending-transactions/backrun-rebates",
                   "zh/sending-transactions/optimizing-transactions",
                   {
-                    "group": "优先费用 API",
+                    "group": "优先费 API",
                     "pages": [
                       "zh/priority-fee-api",
                       "zh/priority-fee/estimating-fees-using-serialized-transaction",
@@ -870,7 +870,7 @@
                     ]
                   },
                   {
-                    "group": "增强的交易 API",
+                    "group": "增强交易 API",
                     "pages": [
                       "zh/enhanced-transactions/overview",
                       "zh/enhanced-transactions/parse-transactions",
@@ -878,7 +878,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API (测试版)",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -1061,7 +1061,7 @@
                 "group": "Solana APIs",
                 "pages": [
                   {
-                    "group": "Helius Sender",
+                    "group": "Helius 发送器",
                     "icon": "satellite-dish",
                     "pages": [
                       "zh/api-reference/sender/sendtransaction",
@@ -1087,14 +1087,14 @@
                     ]
                   },
                   {
-                    "group": "优先费用",
+                    "group": "优先费",
                     "icon": "star",
                     "pages": [
                       "zh/api-reference/priority-fee/getpriorityfeeestimate"
                     ]
                   },
                   {
-                    "group": "增强的交易",
+                    "group": "增强交易",
                     "icon": "receipt",
                     "pages": [
                       "zh/api-reference/enhanced-transactions/overview",
@@ -1103,7 +1103,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API (测试版)",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1186,7 +1186,7 @@
                 ]
               },
               {
-                "group": "已弃用的 APIs",
+                "group": "已弃用 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1207,17 +1207,17 @@
             ]
           },
           {
-            "anchor": "FAQs",
+            "anchor": "常见问题",
             "icon": "question",
             "groups": [
               {
-                "group": "FAQs 概览",
+                "group": "常见问题概述",
                 "pages": [
                   "zh/faqs"
                 ]
               },
               {
-                "group": "帐户与计费",
+                "group": "账户与计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
