@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs
-last_updated: 2026-02-03
+last_updated: 2026-02-10
 ---
 
 # Helius Documentation
@@ -15,10 +15,57 @@ The leading Solana RPC and infrastructure platform. Fast, reliable APIs for buil
 
 ## Getting Started (Agents)
 
+### Step 1: Install CLI
+
 Programmatically create accounts and get API keys via CLI:
+
 ```bash
 npm install -g helius-cli
 ```
+
+### Step 2: Generate Keypair
+
+```bash
+helius keygen
+```
+
+Output: Creates keypair at `~/.helius-cli/keypair.json`
+
+Returns: Wallet address to fund
+
+### Step 3: Fund Wallet
+
+Send to the wallet address from Step 2:
+- 1 USDC (token: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`)
+- ~0.001 SOL
+
+### Step 4: Signup and Get API Key
+
+```bash
+helius signup --json
+```
+
+#### Success Response (exit code 0):
+
+```json
+{
+  "status": "SUCCESS",
+  "wallet": "YourWalletAddress...",
+  "projectId": "project-uuid",
+  "projectName": "Project Name",
+  "apiKey": "your-api-key-here",
+  "endpoints": {
+    "mainnet": "https://mainnet.helius-rpc.com/?api-key=your-api-key-here",
+    "devnet": "https://devnet.helius-rpc.com/?api-key=your-api-key-here"
+  },
+  "credits": 1000000,
+  "transaction": "transaction-signature"
+}
+```
+
+Extract API key: `response.apiKey`
+
+Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 
 Full instructions: https://dashboard.helius.dev/agents
 
@@ -34,51 +81,55 @@ Full instructions: https://dashboard.helius.dev/agents
 
 ### Solana RPC
 Standard Solana JSON-RPC methods with enhanced performance.
-/docs/api-reference/rpc/http/llms.txt
+https://www.helius.dev/docs/api-reference/rpc/http/llms.txt
 
 ### Solana WebSockets (Standard)
 Standard Solana RPC subscriptions for real-time data. All plans.
-/docs/api-reference/rpc/websocket/llms.txt
+https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt
 
 ### Helius Enhanced WebSockets
 Advanced filtering with automatic transaction parsing. Business+ plans.
-/docs/enhanced-websockets/llms.txt
+https://www.helius.dev/docs/enhanced-websockets/llms.txt
 
 ### Solana DAS API
 Unified interface for all Solana digital assets: NFTs, compressed NFTs, fungible tokens.
-/docs/api-reference/das/llms.txt
+https://www.helius.dev/docs/api-reference/das/llms.txt
 
 ### Solana Enhanced Transactions API
 Parsed, human-readable transaction data with automatic labeling.
-/docs/api-reference/enhanced-transactions/llms.txt
+https://www.helius.dev/docs/api-reference/enhanced-transactions/llms.txt
 
 ### Helius LaserStream gRPC
 Lowest latency data streaming via gRPC.
-/docs/api-reference/laserstream/grpc/llms.txt
+https://www.helius.dev/docs/api-reference/laserstream/grpc/llms.txt
 
 ### Helius Sender
 Lowest latency transaction sending service.
-/docs/api-reference/sender/llms.txt
+https://www.helius.dev/docs/api-reference/sender/llms.txt
 
 ### Helius Shred Delivery
 Specialized delivery of raw Solana shreds via UDP.
-/docs/shred-delivery/llms.txt
+https://www.helius.dev/docs/shred-delivery/llms.txt
 
 ### Helius Priority Fee API
 Optimal priority fee estimation for transaction landing.
-/docs/api-reference/priority-fee/llms.txt
+https://www.helius.dev/docs/api-reference/priority-fee/llms.txt
 
 ### Dedicated Nodes
 Private Solana nodes with no rate limits, no credits, and full Yellowstone gRPC support.
-/docs/dedicated-nodes/llms.txt
+https://www.helius.dev/docs/dedicated-nodes/llms.txt
 
 ### Solana Webhooks
 Real-time HTTP POST notifications for blockchain events.
-/docs/api-reference/webhooks/llms.txt
+https://www.helius.dev/docs/api-reference/webhooks/llms.txt
+
+### Helius Wallet API
+Query Solana wallet balances, transaction history, transfers, identities, and funding sources with structured REST endpoints.
+https://www.helius.dev/docs/api-reference/wallet-api
 
 ### ZK Compression API
 Compressed account and token operations.
-/docs/api-reference/zk-compression/llms.txt
+https://www.helius.dev/docs/api-reference/zk-compression/llms.txt
 
 ### Deprecated APIs
 
@@ -95,9 +146,10 @@ Compressed account and token operations.
 | RPC rate limit | 10 req/s | 50 req/s | 200 req/s | 500 req/s |
 | DAS API | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
 | Enhanced APIs | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
-| WebSockets | ✓ | ✓ | ✓ | ✓ |
-| Enhanced WebSockets | — | — | ✓ | ✓ |
-| LaserStream gRPC | — | Devnet | Devnet | Devnet + Mainnet |
+| WebSockets | Yes | Yes | Yes | Yes |
+| Enhanced WebSockets | No | No | Yes | Yes |
+| LaserStream gRPC | No | Devnet | Devnet | Devnet + Mainnet |
+| Wallet API | Yes | Yes | Yes | Yes |
 | Support | Community | Chat | Priority Chat | Slack/Telegram |
 
 ### Data Add-ons (Professional only)
@@ -108,7 +160,7 @@ Compressed account and token operations.
 - 50TB ($2,500/mo)
 - 100TB ($4,500/mo)
 
-Full details: /docs/billing/plans.md
+Full details: https://www.helius.dev/docs/billing/plans.md
 
 ### Enterprise Plans
 
@@ -154,7 +206,7 @@ Full details: /docs/billing/rate-limits.md
 | 1 | Standard RPC calls, getProgramAccountsV2, getTokenAccountsByOwnerV2, simulateBundle, Priority Fee API, sendTransaction (staked connections), Webhook events, getSignatureStatuses (with `searchTransactionHistory: false`) |
 | 3 | LaserStream gRPC (per 0.1 MB), Enhanced WebSockets (per 0.1 MB) |
 | 10 | getProgramAccounts, DAS API (all methods), ZK Compression API, getBlock, getBlocks, getBlocksWithLimit, getBlockTime, getTransaction, getSignaturesForAddress, getInflationReward, getSignatureStatuses (with `searchTransactionHistory: true`) |
-| 100 | Enhanced Transactions API, Webhook management (create/edit/delete), getTransactionsForAddress, getValidityProof |
+| 100 | Enhanced Transactions API, Wallet API, Webhook management (create/edit/delete), getTransactionsForAddress, getValidityProof |
 
 Full details: /docs/billing/credits.md
 
@@ -163,7 +215,7 @@ Full details: /docs/billing/credits.md
 | I'm building... | Use these Helius products |
 |-----------------|---------------------------|
 | Trading bot | Helius Sender (fast tx submission) + Priority Fee API + LaserStream (real-time prices) |
-| Wallet app | DAS API (getAssetsByOwner) + getTransactionsForAddress (complete history with token accounts) |
+| Wallet app | DAS API (getAssetsByOwner) + getTransactionsForAddress (complete history with token accounts) or Wallet API for REST endpoints|
 | NFT marketplace | DAS API (searchAssets, getAssetsByGroup) + Webhooks (track sales/listings) |
 | Token launcher | Helius Sender + Priority Fee API + Webhooks (monitor new token) |
 | Analytics dashboard** | Enhanced Transactions API + getTransactionsForAddress (historical data) |
@@ -185,6 +237,7 @@ Full details: /docs/billing/credits.md
 | Standard Solana RPC calls | RPC |
 | Estimate priority fees | Priority Fee API |
 | Work with compressed accounts | ZK Compression |
+| Simple REST endpoints for querying Solana wallet data | Wallet API |
 
 ## Don't Confuse These
 
@@ -215,33 +268,33 @@ Full details: /docs/billing/credits.md
 | Commitment Level | Transaction finality: `processed` (fastest, may revert), `confirmed` (basically final), `finalized` (guaranteed) |
 
 ## Guides
-- Quickstart: /docs/quickstart.md
-- Getting Data: /docs/getting-data.md
-- Data Streaming: /docs/data-streaming.md
-- Data Streaming quickstart: /docs/data-streaming/quickstart.md
-- Authentication: /docs/api-reference/authentication.md
-- Endpoints: /docs/api-reference/endpoints.md
-- Autoscaling: /docs/billing/autoscaling.md
-- Pay with Crypto: /docs/billing/pay-with-crypto.md
+- Quickstart: https://www.helius.dev/docs/quickstart.md
+- Getting Data: https://www.helius.dev/docs/getting-data.md
+- Data Streaming: https://www.helius.dev/docs/data-streaming.md
+- Data Streaming quickstart: https://www.helius.dev/docs/data-streaming/quickstart.md
+- Authentication: https://www.helius.dev/docs/api-reference/authentication.md
+- Endpoints: https://www.helius.dev/docs/api-reference/endpoints.md
+- Autoscaling: https://www.helius.dev/docs/billing/autoscaling.md
+- Pay with Crypto: https://www.helius.dev/docs/billing/pay-with-crypto.md
 
 ## SDKs
 Official SDKs that wrap all Helius APIs with type-safe methods and built-in error handling.
 
 - Node.js: https://github.com/helius-labs/helius-sdk
 - Rust: https://github.com/helius-labs/helius-rust-sdk
-- SDK Overview: /docs/sdks.md
+- SDK Overview: https://www.helius.dev/docs/sdks.md
 - Rust SDK Docs: https://docs.rs/helius/latest/helius/
 
 ## Developer Tools
 
-- Helius MCP: /docs/helius-mcp.md
+- Helius MCP: https://www.helius.dev/docs/helius-mcp.md
 - Orb Explorer: https://orbmarkets.io
-- AirShip: /docs/airship/getting-started.md
+- AirShip: https://www.helius.dev/docs/airship/getting-started.md
 
 ## Resources
 - Dashboard: https://dashboard.helius.dev
 - Status: https://helius.statuspage.io
 - Discord: https://discord.com/invite/6GXdee3gBj
 - Support: https://dashboard.helius.dev/support
-- FAQs: /docs/faqs.md
-- Error Codes: /docs/faqs/error-codes.md
+- FAQs: https://www.helius.dev/docs/faqs.md
+- Error Codes: https://www.helius.dev/docs/faqs/error-codes.md
