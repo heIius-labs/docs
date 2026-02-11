@@ -125,7 +125,7 @@ https://www.helius.dev/docs/api-reference/webhooks/llms.txt
 
 ### Helius Wallet API
 Query Solana wallet balances, transaction history, transfers, identities, and funding sources with structured REST endpoints.
-https://www.helius.dev/docs/api-reference/wallet-api
+https://www.helius.dev/docs/api-reference/wallet-api/llms.txt
 
 ### ZK Compression API
 Compressed account and token operations.
