@@ -3,3 +3,71 @@ title: "Get Wallet History"
 sidebarTitle: "history"
 openapi: "/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/history"
 ---
+
+## Request Parameters
+
+<ParamField body="wallet" type="string" required>
+  Solana wallet address (base58 encoded)
+</ParamField>
+
+<ParamField body="limit" type="number" default="100">
+  Maximum number of transactions per request
+</ParamField>
+
+<ParamField body="before" type="string">
+  Fetch transactions before this signature (use `pagination.nextCursor` from previous response)
+</ParamField>
+
+<ParamField body="after" type="string">
+  Fetch transactions after this signature (for ascending order pagination)
+</ParamField>
+
+<ParamField body="type" type="string">
+  Filter by transaction type. Available types: SWAP, TRANSFER, NFT_SALE, NFT_BID, NFT_LISTING,
+NFT_MINT, NFT_CANCEL_LISTING, TOKEN_MINT, BURN, COMPRESSED_NFT_MINT, COMPRESSED_NFT_TRANSFER,
+COMPRESSED_NFT_BURN, CREATE_STORE, WHITELIST_CREATOR, ADD_TO_WHITELIST, REMOVE_FROM_WHITELIST,
+AUCTION_MANAGER_CLAIM_BID, EMPTY_PAYMENT_ACCOUNT, UPDATE_PRIMARY_SALE_METADATA, ADD_TOKEN_TO_VAULT,
+ACTIVATE_VAULT, INIT_VAULT, INIT_BANK, INIT_STAKE, MERGE_STAKE, SPLIT_STAKE, CREATE_AUCTION_MANAGER,
+START_AUCTION, CREATE_AUCTION_MANAGER_V2, UPDATE_EXTERNAL_PRICE_ACCOUNT, EXECUTE_TRANSACTION
+  - `SWAP`
+  - `TRANSFER`
+  - `NFT_SALE`
+  - `NFT_BID`
+  - `NFT_LISTING`
+  - `NFT_MINT`
+  - `NFT_CANCEL_LISTING`
+  - `TOKEN_MINT`
+  - `BURN`
+  - `COMPRESSED_NFT_MINT`
+  - `COMPRESSED_NFT_TRANSFER`
+  - `COMPRESSED_NFT_BURN`
+  - `CREATE_STORE`
+  - `WHITELIST_CREATOR`
+  - `ADD_TO_WHITELIST`
+  - `REMOVE_FROM_WHITELIST`
+  - `AUCTION_MANAGER_CLAIM_BID`
+  - `EMPTY_PAYMENT_ACCOUNT`
+  - `UPDATE_PRIMARY_SALE_METADATA`
+  - `ADD_TOKEN_TO_VAULT`
+  - `ACTIVATE_VAULT`
+  - `INIT_VAULT`
+  - `INIT_BANK`
+  - `INIT_STAKE`
+  - `MERGE_STAKE`
+  - `SPLIT_STAKE`
+  - `CREATE_AUCTION_MANAGER`
+  - `START_AUCTION`
+  - `CREATE_AUCTION_MANAGER_V2`
+  - `UPDATE_EXTERNAL_PRICE_ACCOUNT`
+  - `EXECUTE_TRANSACTION`
+</ParamField>
+
+<ParamField body="tokenAccounts" type="string" default="balanceChanged">
+  Filter transactions involving token accounts owned by the wallet.
+- `balanceChanged` (recommended): Includes transactions that changed token balances, filters spam
+- `none`: Only transactions directly referencing the wallet
+- `all`: All transactions including token accounts (may include spam)
+  - `none`
+  - `balanceChanged`
+  - `all`
+</ParamField>

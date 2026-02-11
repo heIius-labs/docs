@@ -667,7 +667,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "入门",
+                "group": "入门指南",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -676,14 +676,14 @@
                 ]
               },
               {
-                "group": "Solana RPC节点",
+                "group": "Solana RPC 节点",
                 "pages": [
                   "zh/rpc/overview",
                   "zh/rpc/protect-your-keys",
                   "zh/rpc/devnet-sol",
                   "zh/rpc/optimization-techniques",
                   {
-                    "group": "RPC方法指南",
+                    "group": "RPC 方法指南",
                     "pages": [
                       "zh/rpc/guides/overview",
                       "zh/rpc/guides/getaccountinfo",
@@ -741,12 +741,12 @@
                 ]
               },
               {
-                "group": "数据流与事件监听",
+                "group": "数据流 & 事件监听",
                 "pages": [
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "Shred传递",
+                    "group": "分片传递",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -761,7 +761,7 @@
                       "zh/laserstream/clients",
                       "zh/laserstream/laserstream-vs-dedicated-nodes",
                       {
-                        "group": "LaserStream指南",
+                        "group": "LaserStream 指南",
                         "pages": [
                           "zh/laserstream/guides/decoding-transaction-data",
                           "zh/laserstream/guides/account-subscription",
@@ -783,7 +783,7 @@
                     ]
                   },
                   {
-                    "group": "增强的Websockets",
+                    "group": "增强的 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -792,7 +792,7 @@
                     ]
                   },
                   {
-                    "group": "标准Websockets",
+                    "group": "标准 Websockets",
                     "pages": [
                       "zh/rpc/websocket",
                       "zh/rpc/websocket/quickstart",
@@ -823,7 +823,7 @@
                   "zh/sending-transactions/backrun-rebates",
                   "zh/sending-transactions/optimizing-transactions",
                   {
-                    "group": "优先费API",
+                    "group": "优先费用 API",
                     "pages": [
                       "zh/priority-fee-api",
                       "zh/priority-fee/estimating-fees-using-serialized-transaction",
@@ -837,13 +837,26 @@
                 "pages": [
                   "zh/getting-data",
                   "zh/rpc/gettransactionsforaddress",
-                  "zh/rpc/historical-data",
-                  "zh/rpc/how-to-index-solana-data",
-                  "zh/das/get-tokens",
-                  "zh/das/get-nfts",
-                  "zh/das/search",
                   {
-                    "group": "增强交易API",
+                    "group": "数字资产标准 (DAS)",
+                    "pages": [
+                      "zh/das-api",
+                      "zh/das/get-tokens",
+                      "zh/das/get-nfts",
+                      "zh/das/search",
+                      "zh/das/fungible-token-extension",
+                      "zh/das/pagination"
+                    ]
+                  },
+                  {
+                    "group": "索引与历史数据",
+                    "pages": [
+                      "zh/rpc/historical-data",
+                      "zh/rpc/how-to-index-solana-data"
+                    ]
+                  },
+                  {
+                    "group": "增强的交易 API",
                     "pages": [
                       "zh/enhanced-transactions/overview",
                       "zh/enhanced-transactions/parse-transactions",
@@ -851,11 +864,14 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准（DAS）",
+                    "group": "钱包 API (Beta)",
                     "pages": [
-                      "zh/das-api",
-                      "zh/das/fungible-token-extension",
-                      "zh/das/pagination"
+                      "zh/wallet-api/overview",
+                      "zh/wallet-api/identity",
+                      "zh/wallet-api/balances",
+                      "zh/wallet-api/history",
+                      "zh/wallet-api/transfers",
+                      "zh/wallet-api/funded-by"
                     ]
                   }
                 ]
@@ -897,7 +913,7 @@
                 ]
               },
               {
-                "group": "使用Orb",
+                "group": "使用 Orb",
                 "pages": [
                   "zh/orb",
                   "zh/orb/swap-tokens",
@@ -923,11 +939,11 @@
             ]
           },
           {
-            "anchor": "API参考",
+            "anchor": "API 参考",
             "icon": "code",
             "groups": [
               {
-                "group": "API参考",
+                "group": "API 参考",
                 "pages": [
                   "zh/api-reference",
                   "zh/api-reference/authentication",
@@ -938,7 +954,7 @@
                 "group": "Solana RPC APIs",
                 "pages": [
                   {
-                    "group": "HTTP方法",
+                    "group": "HTTP 方法",
                     "icon": "server",
                     "pages": [
                       "zh/api-reference/rpc/http-methods",
@@ -1001,7 +1017,7 @@
                     ]
                   },
                   {
-                    "group": "WebSocket方法",
+                    "group": "WebSocket 方法",
                     "icon": "signal-stream",
                     "pages": [
                       "zh/api-reference/rpc/websocket-methods",
@@ -1039,7 +1055,7 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准（DAS）",
+                    "group": "数字资产标准 (DAS)",
                     "icon": "hexagon-image",
                     "pages": [
                       "zh/api-reference/das",
@@ -1057,14 +1073,14 @@
                     ]
                   },
                   {
-                    "group": "优先费",
+                    "group": "优先费用",
                     "icon": "star",
                     "pages": [
                       "zh/api-reference/priority-fee/getpriorityfeeestimate"
                     ]
                   },
                   {
-                    "group": "增强交易",
+                    "group": "增强的交易",
                     "icon": "receipt",
                     "pages": [
                       "zh/api-reference/enhanced-transactions/overview",
@@ -1073,7 +1089,19 @@
                     ]
                   },
                   {
-                    "group": "ZK压缩",
+                    "group": "钱包 API (Beta)",
+                    "icon": "wallet",
+                    "pages": [
+                      "zh/api-reference/wallet-api",
+                      "zh/api-reference/wallet-api/identity",
+                      "zh/api-reference/wallet-api/balances",
+                      "zh/api-reference/wallet-api/history",
+                      "zh/api-reference/wallet-api/transfers",
+                      "zh/api-reference/wallet-api/funded-by"
+                    ]
+                  },
+                  {
+                    "group": "ZK 压缩",
                     "icon": "arrows-to-circle",
                     "pages": [
                       "zh/api-reference/zk-compression",
@@ -1108,7 +1136,7 @@
                 ]
               },
               {
-                "group": "数据流API",
+                "group": "数据流 APIs",
                 "pages": [
                   {
                     "group": "LaserStream gRPC",
@@ -1127,7 +1155,7 @@
                 ]
               },
               {
-                "group": "事件监听API",
+                "group": "事件监听 APIs",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -1144,7 +1172,7 @@
                 ]
               },
               {
-                "group": "废弃的API",
+                "group": "已弃用的 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1154,7 +1182,7 @@
                     ]
                   },
                   {
-                    "group": "Mint",
+                    "group": "铸造",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"
@@ -1165,17 +1193,17 @@
             ]
           },
           {
-            "anchor": "常见问题",
+            "anchor": "FAQs",
             "icon": "question",
             "groups": [
               {
-                "group": "常见问题概览",
+                "group": "FAQs 概览",
                 "pages": [
                   "zh/faqs"
                 ]
               },
               {
-                "group": "账户与计费",
+                "group": "帐户与计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
@@ -1198,7 +1226,7 @@
                 ]
               },
               {
-                "group": "交易与费用API",
+                "group": "交易与费用 APIs",
                 "pages": [
                   "zh/faqs/priority-fee",
                   "zh/faqs/sender",
@@ -1206,7 +1234,7 @@
                 ]
               },
               {
-                "group": "数据API",
+                "group": "数据 APIs",
                 "pages": [
                   "zh/faqs/das-api",
                   "zh/faqs/zk-compression"

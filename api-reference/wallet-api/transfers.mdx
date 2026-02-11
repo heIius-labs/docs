@@ -3,3 +3,17 @@ title: "Get Wallet Transfers"
 sidebarTitle: "transfers"
 openapi: "/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/transfers"
 ---
+
+## Request Parameters
+
+<ParamField body="wallet" type="string" required>
+  Solana wallet address (base58 encoded)
+</ParamField>
+
+<ParamField body="limit" type="number" default="50">
+  Maximum number of transfers to return
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  Pagination cursor from previous response
+</ParamField>
