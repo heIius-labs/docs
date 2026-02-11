@@ -26,7 +26,7 @@
     "default": "dark"
   },
   "banner": {
-    "content": "New: Try Gatekeeper (Beta) for significantly lower latency. [Learn More](/gatekeeper/overview)",
+    "content": "New: Try Gatekeeper (Beta) for significantly lower latency. [Learn More](/docs/gatekeeper/overview)",
     "dismissible": true
   },
   "seo": {
