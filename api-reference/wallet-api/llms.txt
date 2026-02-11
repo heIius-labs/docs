@@ -75,7 +75,7 @@ const identity = await fetch(
 
 **Program Categories**: Aggregator, Airdrop, Arbitrage/Sandwich Bot, Bridge, Compression, DeFi, DePIN, DeSci, Game/Casino, Governance, Infrastructure, Launchpad, Borrow Lend, Native, NFT, Oracle, Other, Payments, Perpetuals, Prediction Market, Privacy, Proprietary AMM, RWA, Spam, Staking, Swap, Tools, Trading Sniper, Web3
 
-Guide: /docs/wallet-api/identity.mdx
+Guide: https://www.helius.dev/docs/wallet-api/identity.md
 
 ### Batch Identity Lookup
 
@@ -114,7 +114,7 @@ const { balances, totalUsdValue } = await fetch(
 // balances: [{ mint, symbol, balance, usdValue, pricePerToken, ... }]
 ```
 
-Guide: /docs/wallet-api/balances.mdx
+Guide: https://www.helius.dev/docs/wallet-api/balances.md
 
 ### Get Transaction History
 
@@ -131,7 +131,7 @@ const { data, pagination } = await fetch(
 // data: [{ signature, timestamp, fee, balanceChanges: [{ mint, amount, decimals }] }]
 ```
 
-Guide: /docs/wallet-api/history.mdx
+Guide: https://www.helius.dev/docs/wallet-api/history.md
 
 ### Get Token Transfers
 
@@ -148,7 +148,7 @@ const { data } = await fetch(
 // data: [{ signature, timestamp, direction: "in"|"out", counterparty, mint, amount }]
 ```
 
-Guide: /docs/wallet-api/transfers.mdx
+Guide: https://www.helius.dev/docs/wallet-api/transfers.md
 
 ### Get Wallet Funding Source
 
@@ -165,7 +165,7 @@ const funding = await fetch(
 
 **Use for**: Sybil detection (cluster wallets by same funder), compliance (check if exchange-funded), attribution (track user acquisition), risk scoring
 
-Guide: /docs/wallet-api/funded-by.mdx
+Guide: https://www.helius.dev/docs/wallet-api/funded-by.md
 
 ## Key Features: Identity & Funding
 
@@ -345,8 +345,8 @@ SDK repos:
 
 ## Related
 
-- Enhanced Transactions: /docs/api-reference/enhanced-transactions/llms.txt
-- Webhooks: /docs/api-reference/webhooks/llms.txt
+- Enhanced Transactions: https://www.helius.dev/docs/api-reference/enhanced-transactions/llms.txt
+- Webhooks: https://www.helius.dev/docs/api-reference/webhooks/llms.txt
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt
