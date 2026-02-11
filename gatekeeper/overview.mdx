@@ -4,40 +4,9 @@ sidebarTitle: "Overview"
 description: "Helius's high-performance edge gateway purpose-built for Solana"
 ---
 
-# Gatekeeper (Beta)
-
 Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path—eliminating up to 50ms of latency overhead for every request.
 
-Gatekeeper serves as a single, unified entry point for all JSON-RPC endpoints, WebSockets, and APIs including DAS, Photon, the Priority Fee API, and the Enhanced Transactions API.
-
-Built in Rust and deployed across North America, Europe, and Asia, Gatekeeper features geographically-aware routing that directs requests based on proximity, and is designed to for zero-downtime deployments so you never drop a request during upgrades.
-
-To experience the speed and reliability of Gatekeeper, follow this guide:
-
-## Why Gatekeeper?
-
-### Global Presence
-
-Deployed across **Europe, America, and Asia** with intelligent routing that automatically directs user requests based on proximity, node health, and load. Continuous health monitoring ensures optimal routing at all times.
-
-### Built for Performance
-
-- **Written in Rust** using Hyper with async I/O for maximum throughput and minimal latency
-- **Fine-grained control** over connection pooling, TLS, and socket options
-- **Binary serialization** for fast configuration loading
-- **Requests processed geographically closer** to users
-
-### Zero-Downtime Deployments
-
-- Graceful connection draining during upgrades
-- No dropped requests during infrastructure upgrades
-- Continuous operation, even as we improve the system
-
-### Unified Design
-
-- Single entry point for all JSON-RPC endpoints (Solana RPC methods, DAS, Photon (ZK Compression), Priority Fee API, Enhanced Transactions API) and WebSockets
-- Native JSON-RPC 2.0 support with REST API support implemented
-- Integrated rate limiting and metering at the edge
+Gatekeeper acts as a single, unified entry-point for all requests (e.g., JSON-RPC, WebSockets, and Helius APIs): it terminates connections at geographically distributed edge locations, and intelligently routes requests to our backend infrastructure. For latency-critical workloads, Gatekeeper provides the shortest network path, reducing hops and shaving off milliseconds.
 
 <Note>
 **Currently not supported**: [LaserStream](/laserstream#mainnet-endpoints) is not yet available on Gatekeeper. Use the dedicated LaserStream endpoints for gRPC connections.
