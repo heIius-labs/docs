@@ -61,6 +61,18 @@ Some methods like getProgramAccounts have special rate limits due to their compu
 RPC rate limits and DAS rate limits are independent of each other. For example, if your plan has a RPC rate limit of 50 and a DAS rate limit of 10, this allows you to make 50 getBlock **and** 10 getAsset calls per second.
 </Accordion>
 
+<Accordion title="What is Gatekeeper?">
+Gatekeeper is Helius's high-performance edge gateway that delivers significantly lower latency compared to standard endpoints. It's built from the ground up in Rust and optimized specifically for Solana's high-throughput requirements. [Learn more about Gatekeeper](/gatekeeper/overview)
+</Accordion>
+
+<Accordion title="How do I switch to Gatekeeper?">
+Simply replace `mainnet.helius-rpc.com` with `beta.helius-rpc.com` in your code. Your existing API key works without any changes. All JSON-RPC endpoints are supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API. [See the migration guide](/gatekeeper/migration-guide)
+</Accordion>
+
+<Accordion title="Will Gatekeeper cost extra?">
+No. Gatekeeper is available at no additional cost. Your existing pricing plan applies.
+</Accordion>
+
 ---
 
 ## Need More Help?
