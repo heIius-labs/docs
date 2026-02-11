@@ -8,7 +8,7 @@ description: "Helius's high-performance edge gateway purpose-built for Solana"
 
 Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path—eliminating up to 50ms of latency overhead for every request.
 
-Gatekeeper serves as a single, unified entry point for all JSON-RPC endpoints, WebSockets, and APIs including DAS, Photon, and the Priority Fee API.
+Gatekeeper serves as a single, unified entry point for all JSON-RPC endpoints, WebSockets, and APIs including DAS, Photon, the Priority Fee API, and the Enhanced Transactions API.
 
 Built in Rust and deployed across North America, Europe, and Asia, Gatekeeper features geographically-aware routing that directs requests based on proximity, and is designed to for zero-downtime deployments so you never drop a request during upgrades.
 
@@ -35,12 +35,12 @@ Deployed across **Europe, America, and Asia** with intelligent routing that auto
 
 ### Unified Design
 
-- Single entry point for all JSON-RPC endpoints (Solana RPC methods, DAS, Photon (ZK Compression), Priority Fee API) and WebSockets
+- Single entry point for all JSON-RPC endpoints (Solana RPC methods, DAS, Photon (ZK Compression), Priority Fee API, Enhanced Transactions API) and WebSockets
 - Native JSON-RPC 2.0 support with REST API support implemented
 - Integrated rate limiting and metering at the edge
 
 <Note>
-**Currently not supported**: LaserStream and the Enhanced Transactions API are not yet available on Gatekeeper. Use standard endpoints for these services.
+**Currently not supported**: [LaserStream](/laserstream#mainnet-endpoints) is not yet available on Gatekeeper. Use the dedicated LaserStream endpoints for gRPC connections.
 </Note>
 
 ## Quick Start
@@ -61,7 +61,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
 
 </CodeGroup>
 
-**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, and Priority Fee API.
+**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, Priority Fee API, and the Enhanced Transactions API.
 
 ## Usage Examples
 
@@ -227,8 +227,7 @@ const url = "https://mainnet.helius-rpc.com?api-key=YOUR_API_KEY";
 </Warning>
 
 **Not yet supported:**
-- **LaserStream**: Use standard endpoints for LaserStream gRPC connections
-- **Enhanced Transaction API**: Use standard endpoints as Gatekeeper is not yet available
+- **LaserStream**: Use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) for gRPC connections
 
 **Current status:**
 - Some advanced features are still being rolled out
@@ -266,7 +265,7 @@ We're actively monitoring Gatekeeper's performance and would love your feedback:
 </Accordion>
 
 <Accordion title="What endpoints are supported?">
-  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, and Priority Fee API. WebSocket connections are also supported. REST API support is implemented. Note: LaserStream and Enhanced Transactions API are not yet available on Gatekeeper.
+  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, Priority Fee API, and the Enhanced Transactions API. WebSocket connections are also supported. REST API support is implemented. Note: LaserStream is not yet available on Gatekeeper—use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) instead.
 </Accordion>
 
 <Accordion title="What if I encounter issues?">
@@ -282,7 +281,7 @@ We're actively monitoring Gatekeeper's performance and would love your feedback:
 </Accordion>
 
 <Accordion title="What services are not yet supported on Gatekeeper?">
-  LaserStream and the Enhanced Transactions API are not yet available on Gatekeeper. For these services, continue using the standard endpoints (`mainnet.helius-rpc.com`).
+  LaserStream is not yet available on Gatekeeper. For gRPC connections, use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints).
 </Accordion>
 
 </AccordionGroup>
