@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Helius's high-performance edge gateway purpose-built for Solana"
 ---
 
-Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path—eliminating up to 50ms of latency overhead for every request.
+Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path. Eliminating our edge latency unlocks the true speed of our core APIs and services—response time improvements range anywhere from tens to hundreds of milliseconds.
 
 Gatekeeper acts as a single, unified entry-point for all requests (e.g., JSON-RPC, WebSockets, and Helius APIs): it terminates connections at geographically distributed edge locations, and intelligently routes requests to our backend infrastructure. For latency-critical workloads, Gatekeeper provides the shortest network path, reducing hops and shaving off milliseconds.
 
@@ -30,7 +30,7 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
 
 </CodeGroup>
 
-**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, Priority Fee API, and the Enhanced Transactions API.
+**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API.
 
 ## Usage Examples
 
@@ -234,7 +234,7 @@ We're actively monitoring Gatekeeper's performance and would love your feedback:
 </Accordion>
 
 <Accordion title="What endpoints are supported?">
-  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, DAS, Photon, Priority Fee API, and the Enhanced Transactions API. WebSocket connections are also supported. REST API support is implemented. Note: LaserStream is not yet available on Gatekeeper—use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) instead.
+  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API. WebSocket connections are also supported. Note: LaserStream is not yet available on Gatekeeper—use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) instead.
 </Accordion>
 
 <Accordion title="What if I encounter issues?">
