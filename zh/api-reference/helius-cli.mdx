@@ -1,0 +1,150 @@
+---
+title: Helius CLI
+description: 了解代理如何以编程方式注册Helius账户、创建项目和生成API密钥。
+---
+
+Helius使用API密钥来验证请求。每个API请求都必须包含您的API密钥以验证您的身份和权限。
+
+代理可以使用[Helius CLI](https://github.com/helius-labs/helius-cli)以编程方式注册Helius账户、创建项目和生成API密钥。
+
+本文解释了安装Helius CLI、设置您的第一个账户以及登录现有账户的基础知识。
+
+## 代理入门
+
+以下是代理以编程方式创建Helius账户的基本说明。
+
+有关完整的工作流程、命令、退出代码等，请参阅[Helius CLI agent file](https://dashboard.helius.dev/agents.md)。
+
+### 安装Helius CLI
+
+<CodeGroup>
+
+```bash
+npm install -g helius-cli
+```
+
+</CodeGroup>
+
+有关更多信息，请参阅[GitHub上的Helius CLI库](https://github.com/helius-labs/helius-cli)。
+
+### 生成密钥对
+
+<CodeGroup>
+
+```bash
+helius keygen
+```
+
+</CodeGroup>
+
+这将在`~/.helius-cli/keypair.json`创建密钥对并返回要资助的钱包地址。
+
+### 为生成的钱包提供资金（手动）
+
+发送1 [USDC on Solana](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)和0.001 SOL到步骤2中提供的钱包地址。
+
+### 注册并获取API密钥
+
+一旦您的代理钱包获得资助，它即可注册账户并创建API密钥：
+
+<CodeGroup>
+
+```bash
+helius signup --json
+```
+
+</CodeGroup>
+
+<Warning>
+您的API密钥是授予访问您Helius账户的敏感信息。切勿在客户端代码、公共仓库或浏览器可访问区域中曝光。
+</Warning>
+
+### 使用您的API密钥
+
+项目创建后，您会收到如下响应：
+
+<CodeGroup>
+
+```json
+{
+  "status": "SUCCESS",
+  "wallet": "YourWalletAddress...",
+  "projectId": "project-uuid",
+  "projectName": "Project Name",
+  "apiKey": "your-api-key-here",
+  "endpoints": {
+    "mainnet": "https://mainnet.helius-rpc.com/?api-key=your-api-key-here",
+    "devnet": "https://devnet.helius-rpc.com/?api-key=your-api-key-here"
+  },
+  "credits": 1000000,
+  "transaction": "transaction-signature"
+}
+```
+
+</CodeGroup>
+
+要提取您的API密钥，请使用`response.apiKey`。
+
+要提取RPC URL [端点](https://www.helius.dev/docs/api-reference/endpoints)，请使用`response.endpoints.mainnet`或`response.endpoints.devnet`。
+
+就是这样！
+
+您的代理现在拥有一个Helius API密钥，可以在所有请求中用作查询参数。
+
+## 使用现有钱包登录
+
+如果您已经有一个带有Helius账户的资助钱包，请使用：
+
+<CodeGroup>
+
+```bash
+helius login --keypair /path/to/keypair.json --json
+```
+
+</CodeGroup>
+
+然后用以下方法检索API密钥：
+
+<CodeGroup>
+
+```bash
+helius apikeys --json
+```
+
+</CodeGroup>
+
+## 速率限制和积分
+
+- 注册时1,000,000积分
+- 使用`helius usage --json`监控剩余积分
+- [速率限制](https://www.helius.dev/docs/billing/rate-limits)因计划而异
+
+## 下一步
+
+<CardGroup cols={2}>
+  <Card title="快速启动指南" icon="rocket" href="/zh/quickstart">
+    开始使用Helius进行第一个API调用
+  </Card>
+  <Card title="API参考" icon="book" href="/zh/api-reference">
+    探索所有可用的端点和方法
+  </Card>
+  <Card title="查看计划" icon="credit-card" href="/zh/billing/plans">
+    了解Helius计划和升级选项
+  </Card>
+  <Card title="仪表盘" icon="chart-line" href="https://dashboard.helius.dev">
+    监控您的API使用情况并管理密钥
+  </Card>
+</CardGroup>
+
+## 支持
+
+需要关于Helius CLI的帮助或对API密钥有疑问吗？
+
+<CardGroup cols={2}>
+  <Card title="Discord 社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
+    加入我们的 Discord 获取实时帮助和社区支持
+  </Card>
+  <Card title="电子邮件支持" icon="envelope" href="mailto:support@helius.xyz">
+    直接联系我们的支持团队
+  </Card>
+</CardGroup>
