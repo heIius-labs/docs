@@ -1,6 +1,18 @@
 ---
 title: 获取增强交易
 sidebarTitle: 获取交易
-description: 将一个或多个Solana交易签名解析成人类可读格式，包括NFT销售、代币交换、转账和DeFi操作
+description: 解析一个或多个Solana交易签名为人类可读的格式，包括NFT销售、代币交换、转账和DeFi操作
 openapi: /zh/openapi/openapi-definition.yaml POST /v0/transactions
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  区块必须达到的最终状态才能包含在搜索中。如果未提供，默认使用"finalized" commitment。注意，不支持"processed"级别的commitment。
+  - `finalized`
+  - `confirmed`
+</ParamField>
+
+<ParamField body="transactions" type="array" default="["4jzQxVTaJ4Fe4Fct9y1aaT9hmVyEjpCqE2bL8JMnuLZbzHZwaL4kZZvNEZ6bEj6fGmiAdCPjmNQHCf8v994PAgDf"]">
+  
+</ParamField>

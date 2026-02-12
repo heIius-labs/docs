@@ -176,6 +176,8 @@ ws.on('close', function close() {
 
 ### 使用 Transaction Subscribe + getAsset 监控新的 Jupiter DCA
 
+Jupiter DCA，也就是定期定额投资，是在Solana上为代币安排定期交易的一种方式。因为这些定期的买/卖订单是在链上记录的，交易者可以使用 `transactionSubscribe` 方法和 [`getAsset`](/zh/api-reference/das/getasset) DAS API 方法来监听新订单。
+
 <AccordionGroup>
 <Accordion title="代码示例">
 
@@ -203,7 +205,7 @@ function decodeOpenDcaV2(base58Data) {
 const TOKEN_META = new Map();   // mint → { symbol, decimals }
 /**
  * Fetch symbol & decimals for a mint once then cache.
- * Uses Helius getAsset DAS method.
+ * Uses Helius getAsset DAS method: https://www.helius.dev/docs/api-reference/das/getasset
  */
 async function getMeta(mint) {
   if (TOKEN_META.has(mint)) return TOKEN_META.get(mint);
@@ -317,7 +319,7 @@ ws.on('close', () => process.exit(1));
 </Accordion>
 </AccordionGroup>
 
-### 使用 Transaction Subscribe 监控新的 pump.fun 代币
+### 使用Transaction Subscribe监控新的pump.fun代币
 
 <AccordionGroup>
 <Accordion title="代码示例">

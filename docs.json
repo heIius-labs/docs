@@ -675,7 +675,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "开始使用",
+                "group": "入门指南",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -761,7 +761,7 @@
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "Shred 传输",
+                    "group": "碎片传输",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -829,7 +829,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius 发送器（适用于交易者）",
+                    "group": "Helius 发件人（适合交易者）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -838,7 +838,7 @@
                   "zh/sending-transactions/backrun-rebates",
                   "zh/sending-transactions/optimizing-transactions",
                   {
-                    "group": "优先费用 API",
+                    "group": "优先费 API",
                     "pages": [
                       "zh/priority-fee-api",
                       "zh/priority-fee/estimating-fees-using-serialized-transaction",
@@ -853,7 +853,7 @@
                   "zh/getting-data",
                   "zh/rpc/gettransactionsforaddress",
                   {
-                    "group": "数字资产标准（DAS）",
+                    "group": "数字资产标准 (DAS)",
                     "pages": [
                       "zh/das-api",
                       "zh/das/get-tokens",
@@ -1063,7 +1063,7 @@
                 "group": "Solana APIs",
                 "pages": [
                   {
-                    "group": "Helius 发送器",
+                    "group": "Helius 发件人",
                     "icon": "satellite-dish",
                     "pages": [
                       "zh/api-reference/sender/sendtransaction",
@@ -1071,7 +1071,7 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准（DAS）",
+                    "group": "数字资产标准 (DAS)",
                     "icon": "hexagon-image",
                     "pages": [
                       "zh/api-reference/das",
@@ -1089,7 +1089,7 @@
                     ]
                   },
                   {
-                    "group": "优先费用",
+                    "group": "优先费",
                     "icon": "star",
                     "pages": [
                       "zh/api-reference/priority-fee/getpriorityfeeestimate"
@@ -1188,7 +1188,7 @@
                 ]
               },
               {
-                "group": "废弃的 APIs",
+                "group": "废弃 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1198,7 +1198,7 @@
                     ]
                   },
                   {
-                    "group": "铸币",
+                    "group": "铸造",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"

@@ -3,36 +3,34 @@ title: 认证
 description: 了解如何安全高效地认证您的 Helius API 请求
 ---
 
-# 认证
-
-Helius API 使用 API 密钥来认证请求。每个 API 请求都必须包含您的 API 密钥以验证您的身份和权限。
+Helius API 使用 API 密钥进行请求认证。每个 API 请求必须包含您的 API 密钥以验证您的身份和权限。
 
 <Warning>
-您的 API 密钥是授予访问您 Helius 帐户的敏感信息。切勿在客户端代码、公共存储库或浏览器可访问的区域中暴露它。
+您的 API 密钥是敏感信息，可以访问您的 Helius 账户。切勿在客户端代码、公共代码库或浏览器可访问的区域中暴露它。
 </Warning>
 
-## 入门
+## 入门指南
 
 ### 1. 创建您的 API 密钥
 
 <Steps>
   <Step title="注册或登录">
-    在 [Helius Dashboard](https://dashboard.helius.dev) 上创建一个帐户或登录到您现有的帐户。
+    在 [Helius 控制台](https://dashboard.helius.dev)上创建一个账户或登录到已有账户。
   </Step>
   <Step title="导航到 API 密钥">
-    转到仪表板侧边栏中的 **API 密钥** 部分。
+    转到控制台侧边栏中的 **API 密钥** 部分。
   </Step>
   <Step title="生成新密钥">
     点击 **创建新 API 密钥** 并为您的项目提供一个描述性名称（例如，“生产应用程序”，“开发环境”）。
   </Step>
-  <Step title="复制并保护您的密钥">
-    立即复制您的 API 密钥并安全存储。一旦您离开此页面，将无法再次查看。
+  <Step title="复制并安全存储您的密钥">
+    立即复制您的 API 密钥并安全存储。一旦导航离开，您将无法再次查看它。
   </Step>
 </Steps>
 
 ### 2. 使用您的 API 密钥
 
-在所有请求中将您的 API 密钥作为查询参数包含：
+在所有请求中包含您的 API 密钥作为查询参数：
 
 <CodeGroup>
 
@@ -74,25 +72,65 @@ response = requests.post(url, json=payload)
 
 </CodeGroup>
 
+## 入门指南（针对代理）
+
+代理可以使用 Helius CLI 工具以编程方式注册 Helius 账户、创建项目并生成 API 密钥。
+
+完整说明请参阅：https://dashboard.helius.dev/agents.md
+
+### 安装 Helius CLI
+
+<CodeGroup>
+
+```bash
+npm install -g helius-cli
+```
+
+</CodeGroup>
+
+### 生成密钥对
+
+<CodeGroup>
+
+```bash
+helius keygen
+```
+
+</CodeGroup>
+
+### 为生成的钱包提供资金（手动）
+
+向步骤 2 中提供的钱包地址发送 1 USDC 和 0.001 SOL。
+
+### 注册并获取API密钥
+
+<CodeGroup>
+
+```bash
+helius signup --json
+```
+
+</CodeGroup>
+
 ## 安全最佳实践
 
 <CardGroup cols={2}>
   <Card title="环境变量" icon="shield-check">
-    将您的 API 密钥存储在环境变量中，而不是源代码中。
+    将您的API密钥存储在环境变量中，而不是源代码中。
 
     ```bash
     export HELIUS_API_KEY="YOUR_API_KEY"
     ```
 
   </Card>
-  <Card title="IP 限制" icon="globe">
-    在仪表板中为您的 API 密钥设置 IP 限制，以限制对特定 IP 地址或范围的访问。
+  <Card title="IP限制" icon="globe">
+    在仪表板中为您的API密钥设置IP限制，以限制特定IP地址或范围的访问。
   </Card>
-  <Card title="分离密钥" icon="key">
-    为开发、暂存和生产环境使用不同的 API 密钥，以隔离使用并提高安全性。
+  <Card title="分开密钥" icon="key">
+    为开发、登台和生产环境使用不同的API密钥，以隔离使用并提高安全性。
   </Card>
   <Card title="监控使用情况" icon="chart-line">
-    定期检查仪表板中的 API 使用情况，以检测异常模式或潜在的安全问题。
+    定期检查仪表板中的API使用情况，以检测异常模式或潜在的安全问题。
   </Card>
 </CardGroup>
 
@@ -155,14 +193,14 @@ response = requests.post(url, json=payload)
 ## 速率限制与使用
 
 <Note>
-速率限制因订阅计划而异。在 [Helius Dashboard](https://dashboard.helius.dev) 中监控您的使用情况，以确保您在分配的限制内。
+速率限制因订阅计划而异。在[Helius Dashboard](https://dashboard.helius.dev)监控您的使用情况，以确保您不超出分配的限制。
 </Note>
 
 ### 理解速率限制
 
-- **每秒请求数**：基于您的订阅等级
+- **每秒请求数**：根据您的订阅层级
 - **每月请求配额**：每个计费周期允许的总请求数
-- **突发允许**：短期内超过基本速率限制的峰值
+- **突发允许**：短期内高于基本速率限制的峰值
 
 ### 处理速率限制
 
@@ -217,63 +255,14 @@ def make_request(url, data):
 
 ## 故障排除
 
-<AccordionGroup>
-  <Accordion title="无效的API密钥错误">
-    **症状**：401 未授权或“无效的API密钥”错误
-    
-    **解决方案**：
-    - 验证您的API密钥是否正确且未被重新生成
-    - 检查您是否将API密钥作为查询参数包含：`?api-key=YOUR_KEY`
-    - 确保您的API密钥中没有多余的空格或字符
-    - 确认您的API密钥未过期或被撤销
-  </Accordion>
-  
-  <Accordion title="超出速率限制">
-    **症状**：429 请求过多错误
-    
-    **解决方案**：
-    - 在仪表板中检查当前使用情况
-    - 在重试逻辑中实现指数退避
-    - 考虑升级您的计划以获得更高的限制
-    - 优化您的请求以减少不必要的调用
-  </Accordion>
-  
-  <Accordion title="禁止访问">
-    **症状**：403 禁止错误
-    
-    **解决方案**：
-    - 验证IP限制是否阻止了您的请求
-    - 检查您的订阅是否包括对该端点的访问
-    - 确保您的API密钥具有必要的权限
-  </Accordion>
-</AccordionGroup>
+<AccordionGroup> <Accordion title="无效的API密钥错误"> **症状**：401未经授权或“无效的API密钥”错误 **解决方案**： - 验证您的API密钥是否正确且未再生成 - 检查您是否将API密钥作为查询参数包含：`?api-key=YOUR_KEY` - 确保您的API密钥中没有多余的空格或字符 - 确认您的API密钥没有过期或被撤销 </Accordion> <Accordion title="超出速率限制"> **症状**：429请求过多错误 **解决方案**： - 在仪表板中检查您当前的使用情况 - 在重试逻辑中实现指数退避 - 考虑升级您的计划以获得更高的限制 - 优化您的请求以减少不必要的调用 </Accordion> <Accordion title="拒绝访问"> **症状**：403禁止错误 **解决方案**： - 验证IP限制没有阻止您的请求 - 检查您的订阅是否包括对端点的访问 - 确保您的API密钥具有必要的权限 </Accordion> </AccordionGroup>
 
 ## 下一步
 
-<CardGroup cols={2}>
-  <Card title="快速入门指南" icon="rocket" href="/zh/quickstart">
-    开始使用 Helius 进行您的首次 API 调用
-  </Card>
-  <Card title="API 参考" icon="book" href="/zh/api-reference">
-    探索所有可用的端点和方法
-  </Card>
-  <Card title="速率限制" icon="credit-card" href="/zh/billing/rate-limits">
-    了解速率限制和升级选项
-  </Card>
-  <Card title="仪表板" icon="chart-line" href="https://dashboard.helius.dev">
-    监控您的 API 使用情况并管理密钥
-  </Card>
-</CardGroup>
+<CardGroup cols={2}> <Card title="快速入门指南" icon="rocket" href="/zh/quickstart"> 开始使用Helius进行您的第一个API调用 </Card> <Card title="API参考" icon="book" href="/zh/api-reference"> 探索所有可用的端点和方法 </Card> <Card title="速率限制" icon="credit-card" href="/zh/billing/rate-limits"> 了解速率限制和升级选项 </Card> <Card title="仪表板" icon="chart-line" href="https://dashboard.helius.dev"> 监控您的API使用并管理密钥 </Card> </CardGroup>
 
 ## 支持
 
-需要帮助进行身份验证或对 API 密钥有疑问？
+需要帮助进行身份验证或有关于API密钥的问题？
 
-<CardGroup cols={2}>
-  <Card title="Discord 社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
-    加入我们的 Discord 以获得实时帮助和社区支持
-  </Card>
-  <Card title="电子邮件支持" icon="envelope" href="mailto:support@helius.xyz">
-    直接联系我们的支持团队
-  </Card>
-</CardGroup>
+<CardGroup cols={2}> <Card title="Discord社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj"> 加入我们的Discord以获得实时帮助和社区支持 </Card> <Card title="电子邮件支持" icon="envelope" href="mailto:support@helius.xyz"> 直接联系我们的支持团队 </Card> </CardGroup>

@@ -6,37 +6,45 @@ description: 通过使用 Helius API 创建您的第一个应用，学习在 Sol
 
 import { Quickstart } from "/snippets/quickstart.mdx";
 
-准备好在 Solana 上构建了吗？本指南将引导您使用 Helius API 创建您的第一个应用。您将学习如何获取 NFT 数据、理解响应结构，并了解如何利用我们的基础设施轻松构建强大的应用程序。
+准备好在 Solana 上构建应用了吗？本指南将引导您使用 Helius API 创建第一个应用程序。
+
+您将学习如何获取 NFT 数据、理解响应结构，并了解在我们的基础设施上构建强大应用程序是多么容易。
 
 <Steps titleSize="h2"> 
-  <Step title="创建您的免费 Helius 账户">
-    首先在 [Helius Dashboard](https://dashboard.helius.dev/dashboard) 上创建您的免费账户。您的免费套餐每月包含 100,000 次 DAS API 调用，适合入门和构建原型。
+  <Step title="创建您的免费 Helius 帐户">
+    首先在 [Helius Dashboard](https://dashboard.helius.dev/dashboard) 上创建您的免费帐户。您的免费套餐每月包括 100,000 次 DAS API 调用，非常适合开始和构建原型。
+    
+    希望以编程方式创建 Helius 帐户的代理应使用 [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli) 并参考 [代理注册说明](https://dashboard.helius.dev/agents.md)。
   </Step>
   <Step title="获取您的 API 密钥">
-    进入 [API Keys](https://dashboard.helius.dev/api-keys) 部分并复制您的密钥。此密钥可让您访问所有 Helius API，包括 RPC 节点、DAS API 和增强的交易数据。
+    前往 [API Keys](https://dashboard.helius.dev/api-keys) 部分并复制您的密钥。此密钥使您可以访问所有 Helius API，包括 RPC 节点、DAS API 和增强的交易数据。
+
+    <Tip>
+      **性能提示**：使用我们的 Gatekeeper（Beta）端点：`https://beta.helius-rpc.com` 以获得更低延迟。您的 API 密钥可以在两者上使用。[了解更多 →](/zh/gatekeeper/overview)
+    </Tip>
   </Step>
   <Step title="进行您的第一次 API 调用">
-    让我们从一个实际例子开始：从一个钱包中获取 NFT。我们将使用 [getAssetsByOwner](/zh/api-reference/das/getassetsbyowner) 方法来查询 `86xCn…o2MMY`（Solana 联合创始人 Anatoly Yakovenko 的钱包）拥有的资产。
+    让我们从一个实际示例开始：从钱包中获取 NFT。我们将使用 [getAssetsByOwner](/zh/api-reference/das/getassetsbyowner) 方法来查询 `86xCn…o2MMY`（Solana 联合创始人 Anatoly Yakovenko 的钱包）所拥有的资产。
     
     <Quickstart />
     
-    **这里发生了什么？** DAS API 允许您通过单次调用查询压缩和标准的 NFT。注意响应包含元数据、图像 URL 和所有权信息——构建丰富用户体验所需的所有数据。
+    **这里发生了什么？** DAS API 允许您通过一次调用查询压缩和标准 NFT。请注意响应包括元数据、图像 URL 和所有权信息——构建丰富用户体验所需的所有数据。
   </Step>
   <Step title="理解响应">
-    棒极了！您已成功获取 NFT 数据。响应包括：
+    太好了！您已经成功获取了 NFT 数据。响应包括：
     - **资产 ID**：每个 NFT 的唯一标识符
     - **元数据**：名称、符号、描述和属性
     - **内容**：图像 URL 和文件信息
-    - **所有权**：当前所有者和权限信息
+    - **所有权**：当前所有者和授权信息
   </Step>
 </Steps>
 
-## 用代码构建
+## 使用代码构建
 
-现在让我们在实际应用中实现这一点。我们将创建一个简单的 NFT 投资组合查看器，您可以在此基础上进行扩展。
+现在让我们在一个真实的应用程序中实现这一点。我们将创建一个简单的NFT投资组合查看器，您可以在此基础上进行扩展。
 
 <Note>
-我们将在此示例中使用 Node.js。请确保您已从 [nodejs.org](https://nodejs.org/en/download) 安装它。
+我们将在这个示例中使用Node.js。确保您已从[nodejs.org](https://nodejs.org/en/download)安装它。
 </Note>
 
 <Steps titleSize="h3">
@@ -50,7 +58,7 @@ npm install node-fetch
 ```
 
 </Step>
-<Step title="创建 NFT 投资组合查看器">
+<Step title="创建NFT投资组合查看器">
 
 ```javascript nft-portfolio.js
 const fetch = require('node-fetch');
@@ -159,34 +167,34 @@ main();
 ```
 
 </Step>
-<Step title="添加您的 API 密钥">
-  将 `YOUR_API_KEY` 替换为您从 Helius 仪表板获取的实际 API 密钥。
+<Step title="添加您的API密钥">
+  将`YOUR_API_KEY`替换为您在Helius仪表板上的实际API密钥。
 </Step>
-<Step title="运行您的 NFT 投资组合查看器">
+<Step title="运行您的NFT投资组合查看器">
 
 ```bash
 node nft-portfolio.js
 ```
 
 </Step>
-<Step title="成功！🎉">
-  您已经构建了您的第一个 Solana 应用程序！输出显示：
-  - 钱包中的 NFT 总数
-  - 包括压缩状态在内的单个 NFT 详细信息
+<Step title="成功! 🎉">
+  您已经构建了您的第一个Solana应用程序！输出显示：
+  - 钱包中的NFT总数
+  - 个别NFT详细信息，包括压缩状态
   - 集合信息
-  - 一个随机精选的 NFT
+  - 一个精选的随机NFT
   
   **您学到了什么：**
-  - 如何构建对 Helius 的 API 调用
-  - 处理 DAS API 响应格式
-  - 处理压缩和标准 NFT
-  - 为 NFT 操作构建可重用代码
+  - 如何构建对Helius的API调用
+  - 使用DAS API响应格式
+  - 处理压缩与标准NFT
+  - 为NFT操作构建可重用代码
 </Step>
 </Steps>
 
-## 更进一步
+## 进一步扩展
 
-现在您已经了解了基础知识，可以探索以下高级功能：
+现在您已经了解了基础知识，探索这些高级功能：
 
 <CardGroup cols={2}>
   <Card
@@ -194,25 +202,25 @@ node nft-portfolio.js
     icon="paper-plane"
     href="sending-transactions/overview"
   >
-    学习交易优化、优先费用和智能路由以实现可靠执行。
+    学习交易优化、优先费用和智能路由，以实现可靠的执行。
   </Card>
-  <Card title="高级 NFT 操作" icon="images" href="/zh/das/get-nfts">
-    按特征搜索 NFT，获取集合统计信息，并大规模处理代币元数据。
+  <Card title="高级NFT操作" icon="images" href="/zh/das/get-nfts">
+    按属性搜索NFT，获取集合统计数据，并大规模处理代币元数据。
   </Card>
   <Card title="实时数据流" icon="bolt" href="/zh/data-streaming/quickstart">
-    使用 gRPC 或增强的 WebSockets 以亚秒级延迟流式传输实时区块链数据。
+    使用gRPC或增强的WebSockets以亚秒级延迟流式传输实时区块链数据。
   </Card>
-  <Card title="使用 Webhooks 自动化" icon="bell" href="/zh/webhooks">
-    为钱包活动、NFT 销售和自定义链上事件设置智能通知。
+  <Card title="使用Webhook自动化" icon="bell" href="/zh/webhooks">
+    为钱包活动、NFT销售和自定义链上事件设置智能通知。
   </Card>
 </CardGroup>
 
-## 接下来做什么？
+## 接下来是什么？
 
 您已经成功使用 Helius 构建了您的第一个 Solana 应用程序！以下是一些扩展项目的想法：
 
 - **添加钱包连接**：与钱包集成
 - **构建用户界面**：创建一个 React/Vue 前端来显示投资组合
-- **添加筛选功能**：按收藏、特征或铸造日期搜索
-- **实时更新**：使用 WebSockets 显示投资组合的实时变化
-- **分析功能**：跟踪投资组合价值和 NFT 价格历史
+- **添加筛选**：按集合、特征或铸造日期搜索
+- **实时更新**：使用 WebSockets 显示实时投资组合变化
+- **分析**：跟踪投资组合价值和 NFT 价格历史
