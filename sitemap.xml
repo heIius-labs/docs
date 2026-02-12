@@ -108,7 +108,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/authentication</loc>
-    <lastmod>2026-02-04</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/authentication"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/authentication"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/authentication"/>
@@ -318,7 +318,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/enhanced-transactions/gettransactions</loc>
-    <lastmod>2026-02-04</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/enhanced-transactions/gettransactions"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/enhanced-transactions/gettransactions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/enhanced-transactions/gettransactions"/>
@@ -2460,7 +2460,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/enhanced-websockets/transaction-subscribe</loc>
-    <lastmod>2026-02-04</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/enhanced-websockets/transaction-subscribe"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/enhanced-websockets/transaction-subscribe"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/enhanced-websockets/transaction-subscribe"/>
