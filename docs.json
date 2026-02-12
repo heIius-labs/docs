@@ -355,7 +355,8 @@
                 "pages": [
                   "api-reference",
                   "api-reference/authentication",
-                  "api-reference/endpoints"
+                  "api-reference/endpoints",
+                  "api-reference/helius-cli"
                 ]
               },
               {
@@ -961,7 +962,8 @@
                 "pages": [
                   "zh/api-reference",
                   "zh/api-reference/authentication",
-                  "zh/api-reference/endpoints"
+                  "zh/api-reference/endpoints",
+                  "zh/api-reference/helius-cli"
                 ]
               },
               {
@@ -1389,6 +1391,14 @@
           {
             "label": "Pricing",
             "href": "https://www.helius.dev/pricing"
+          },
+          {
+            "label": "Sign Up",
+            "href": "https://dashboard.helius.dev/signup"
+          },
+          {
+            "label": "Agent Sign Up",
+            "href": "https://dashboard.helius.dev/agents.md"
           },
           {
             "label": "Stake with Us",

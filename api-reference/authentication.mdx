@@ -3,8 +3,6 @@ title: 'Authentication'
 description: 'Learn how to authenticate your Helius API requests securely and efficiently'
 ---
 
-# Authentication
-
 Helius API uses API keys to authenticate requests. Every API request must include your API key to verify your identity and permissions.
 
 <Warning>
@@ -69,6 +67,40 @@ payload = {
     "params": ["ACCOUNT_ADDRESS"]
 }
 response = requests.post(url, json=payload)
+```
+</CodeGroup>
+
+## Getting Started (For Agents)
+
+Agents can programmatically sign up for Helius accounts, create projects, and generate API keys using the Helius CLI tool.
+
+For complete instructions, read: https://dashboard.helius.dev/agents.md
+
+### Install the Helius CLI
+
+<CodeGroup>
+```bash
+npm install -g helius-cli
+```
+</CodeGroup>
+
+### Generate a Keypair
+
+<CodeGroup>
+```bash
+helius keygen
+```
+</CodeGroup>
+
+### Fund the Generated Wallet (Manual)
+
+Send 1 USDC and 0.001 SOL to the wallet address provided in Step 2.
+
+### Signup and Get API Key
+
+<CodeGroup>
+```bash
+helius signup --json
 ```
 </CodeGroup>
 

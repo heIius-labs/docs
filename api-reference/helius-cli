@@ -1,0 +1,138 @@
+---
+title: 'Helius CLI'
+description: 'Learn how agents can programmatically sign up for Helius accounts, create projects, and generate API keys.'
+---
+
+Helius uses API keys to authenticate requests. Every API request must include your API key to verify your identity and permissions.
+
+Agents can programmatically sign up for Helius accounts, create projects, and generate API keys using the [Helius CLI](https://github.com/helius-labs/helius-cli). 
+
+This article explains the basics of installing the Helius CLI, setting up your first account, and logging into an existing account.
+
+## Getting Started For Agents
+
+Here are the basic instructions for agents to programmatically create Helius accounts. 
+
+For complete workflows, commands, exit codes, and more, reference the [Helius CLI agent file](https://dashboard.helius.dev/agents.md).
+
+### Install the Helius CLI
+
+<CodeGroup>
+```bash
+npm install -g helius-cli
+```
+</CodeGroup>
+
+For more info, see the [Helius CLI repo on GitHub](https://github.com/helius-labs/helius-cli).
+
+### Generate a Keypair
+
+<CodeGroup>
+```bash
+helius keygen
+```
+</CodeGroup>
+
+This will create keypair at `~/.helius-cli/keypair.json` and return the wallet address to fund.
+
+### Fund the Generated Wallet (Manual)
+
+Send 1 [USDC on Solana](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) and 0.001 SOL to the wallet address provided in Step 2.
+
+### Signup and Get an API Key
+
+Once your agent's wallet is funded, it can sign up for an account and create an API key: 
+
+<CodeGroup>
+```bash
+helius signup --json
+```
+</CodeGroup>
+
+<Warning>
+Your API key is sensitive information that grants access to your Helius account. Never expose it in client-side code, public repos, or browser-accessible areas.
+</Warning>
+
+### Using Your API Key
+
+Once your project is created, you'll receive a response like this:
+
+<CodeGroup>
+```json
+{
+  "status": "SUCCESS",
+  "wallet": "YourWalletAddress...",
+  "projectId": "project-uuid",
+  "projectName": "Project Name",
+  "apiKey": "your-api-key-here",
+  "endpoints": {
+    "mainnet": "https://mainnet.helius-rpc.com/?api-key=your-api-key-here",
+    "devnet": "https://devnet.helius-rpc.com/?api-key=your-api-key-here"
+  },
+  "credits": 1000000,
+  "transaction": "transaction-signature"
+}
+```
+</CodeGroup>
+
+To extract your API key, use `response.apiKey`.
+
+To extract the RPC URL [endpoints](https://www.helius.dev/docs/api-reference/endpoints), use `response.endpoints.mainnet` or `response.endpoints.devnet`
+
+That's it!
+
+Your agent now has a Helius API key that it can use as a query parameter in all requests.
+
+## Log in with an Existing Wallet
+
+If you already have a funded wallet with a Helius account use:
+
+<CodeGroup>
+```bash
+helius login --keypair /path/to/keypair.json --json
+```
+</CodeGroup>
+
+Then retrieve API key with:
+
+<CodeGroup>
+```bash
+helius apikeys --json
+```
+</CodeGroup>
+
+## Rate Limits and Credits
+
+- 1,000,000 credits on signup
+- Use `helius usage --json` to monitor remaining credits
+- [Rate limits](https://www.helius.dev/docs/billing/rate-limits) vary by plan
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Start making your first API calls with Helius
+  </Card>
+  <Card title="API Reference" icon="book" href="/api-reference">
+    Explore all available endpoints and methods
+  </Card>
+  <Card title="View Plans" icon="credit-card" href="/billing/plans">
+    Understand Helius plans and upgrade options
+  </Card>
+  <Card title="Dashboard" icon="chart-line" href="https://dashboard.helius.dev">
+    Monitor your API usage and manage keys
+  </Card>
+</CardGroup>
+
+## Support
+
+Need help with the Helius CLI or have questions about API keys?
+
+<CardGroup cols={2}>
+  <Card title="Discord Community" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
+    Join our Discord for real-time help and community support
+  </Card>
+  <Card title="Email Support" icon="envelope" href="mailto:support@helius.xyz">
+    Contact our support team directly
+  </Card>
+</CardGroup> 
