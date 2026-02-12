@@ -78,6 +78,7 @@ Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 - Mainnet RPC (Beta): https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
 - Devnet RPC: https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
 - Auth: API key via query parameter (?api-key=YOUR_API_KEY)
+- Billing: https://www.helius.dev/docs/billing/llms.txt
 - Dashboard: https://dashboard.helius.dev
 - Status: https://helius.statuspage.io
 
@@ -141,11 +142,6 @@ https://www.helius.dev/docs/api-reference/zk-compression/llms.txt
 |------------------|-------------|--------|
 | `mintCompressedNft` | Use Metaplex Bubblegum SDK directly | Helius mint API is deprecated |
 | `queryMetadataV1` | `getAsset` or `searchAssets` (DAS API) | Token Metadata API is deprecated |
-
-## Billing, Plans & Pricing
-
-Complete guide to Helius plans, pricing, credits, rate limits, autoscaling, and payment options.
-https://www.helius.dev/docs/billing/llms.txt
 
 ## Common Use Cases
 

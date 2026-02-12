@@ -312,4 +312,4 @@ A: Contact support for refund requests: https://dashboard.helius.dev/support
 - Discord: https://discord.com/invite/6GXdee3gBj
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt
