@@ -142,77 +142,10 @@ https://www.helius.dev/docs/api-reference/zk-compression/llms.txt
 | `mintCompressedNft` | Use Metaplex Bubblegum SDK directly | Helius mint API is deprecated |
 | `queryMetadataV1` | `getAsset` or `searchAssets` (DAS API) | Token Metadata API is deprecated |
 
-## Plans
+## Billing, Plans & Pricing
 
-| Feature | Free | Developer $49/mo | Business $499/mo | Professional $999/mo |
-|---------|------|------------------|------------------|----------------------|
-| Monthly credits | 1M | 10M | 100M | 200M |
-| RPC rate limit | 10 req/s | 50 req/s | 200 req/s | 500 req/s |
-| DAS API | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
-| Enhanced APIs | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
-| WebSockets | Yes | Yes | Yes | Yes |
-| Enhanced WebSockets | No | No | Yes | Yes |
-| LaserStream gRPC | No | Devnet | Devnet | Devnet + Mainnet |
-| Wallet API | Yes | Yes | Yes | Yes |
-| Support | Community | Chat | Priority Chat | Slack/Telegram |
-
-### Data Add-ons (Professional only)
-
-- 5TB ($500/mo)
-- 10TB ($900/mo)
-- 25TB ($2,000/mo)
-- 50TB ($2,500/mo)
-- 100TB ($4,500/mo)
-
-Full details: https://www.helius.dev/docs/billing/plans.md
-
-### Enterprise Plans
-
-- Custom rate limits
-- Volume discounts
-- SLA guarantees. 
-- Contact sales: https://www.helius.dev/contact
-
-## Rate Limits
-
-### Standard Rate Limits
-
-| Plan | Price | RPC | DAS & Enhanced APIs |
-|------|-------|-----|---------------------|
-| Free | $0/mo | 10 req/s | 2 req/s |
-| Developer | $49/mo | 50 req/s | 10 req/s |
-| Business | $499/mo | 200 req/s | 50 req/s |
-| Professional | $999/mo | 500 req/s | 100 req/s |
-
-### Special Rate Limits
-
-| Endpoint | Free | Developer | Business | Professional |
-|----------|------|-----------|----------|--------------|
-| Helius Sender | 15/s | 15/s | 15/s | 15/s |
-| `sendTransaction` | 1/s | 5/s | 50/s | 100/s |
-| `getProgramAccounts` | 5/s | 25/s | 50/s | 75/s |
-| `getValidityProof` (ZK) | 1/s | 5/s | 10/s | 20/s |
-
-| Resource | Free | Developer | Business | Professional |
-|----------|------|-----------|----------|--------------|
-| WebSocket Connections | 5 | 150 | 250 | 250 |
-| Enhanced WebSockets | — | — | ✓ | ✓ |
-| LaserStream (Mainnet) | — | — | — | ✓ |
-| LaserStream (Devnet) | — | ✓ | ✓ | ✓ |
-
-Full details: /docs/billing/rate-limits.md
-
-## Credits
-
-| Credits | Service |
-|---------|---------|
-| 0 | Sender |
-| 1 | Standard RPC calls, getProgramAccountsV2, getTokenAccountsByOwnerV2, simulateBundle, Priority Fee API, sendTransaction (staked connections), Webhook events, getSignatureStatuses (with `searchTransactionHistory: false`) |
-| 3 | LaserStream gRPC (per 0.1 MB), Enhanced WebSockets (per 0.1 MB) |
-| 10 | getProgramAccounts, DAS API (all methods), ZK Compression API, getBlock, getBlocks, getBlocksWithLimit, getBlockTime, getTransaction, getSignaturesForAddress, getInflationReward, getSignatureStatuses (with `searchTransactionHistory: true`) |
-| 100 | Enhanced Transactions API, Wallet API, Webhook management (create/edit/delete), getTransactionsForAddress, getValidityProof |
-
-Full details: /docs/billing/credits.md
+Complete guide to Helius plans, pricing, credits, rate limits, autoscaling, and payment options.
+https://www.helius.dev/docs/billing/llms.txt
 
 ## Common Use Cases
 
