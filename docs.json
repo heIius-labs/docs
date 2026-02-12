@@ -688,7 +688,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper (测试版)",
+                    "group": "Gatekeeper（测试版）",
                     "pages": [
                       "zh/gatekeeper/overview",
                       "zh/gatekeeper/migration-guide"
@@ -756,12 +756,12 @@
                 ]
               },
               {
-                "group": "数据流与事件监听",
+                "group": "数据流和事件监听",
                 "pages": [
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "Shred 投递",
+                    "group": "Shred 传输",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -798,7 +798,7 @@
                     ]
                   },
                   {
-                    "group": "增强 Websockets",
+                    "group": "增强型 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -829,7 +829,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius 发送器（适用于交易员）",
+                    "group": "Helius 发送器（适用于交易者）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -838,7 +838,7 @@
                   "zh/sending-transactions/backrun-rebates",
                   "zh/sending-transactions/optimizing-transactions",
                   {
-                    "group": "优先费 API",
+                    "group": "优先费用 API",
                     "pages": [
                       "zh/priority-fee-api",
                       "zh/priority-fee/estimating-fees-using-serialized-transaction",
@@ -853,7 +853,7 @@
                   "zh/getting-data",
                   "zh/rpc/gettransactionsforaddress",
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "pages": [
                       "zh/das-api",
                       "zh/das/get-tokens",
@@ -864,14 +864,14 @@
                     ]
                   },
                   {
-                    "group": "索引与历史数据",
+                    "group": "索引和历史数据",
                     "pages": [
                       "zh/rpc/historical-data",
                       "zh/rpc/how-to-index-solana-data"
                     ]
                   },
                   {
-                    "group": "增强交易 API",
+                    "group": "增强型交易 API",
                     "pages": [
                       "zh/enhanced-transactions/overview",
                       "zh/enhanced-transactions/parse-transactions",
@@ -879,7 +879,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (测试版)",
+                    "group": "钱包 API（测试版）",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -1071,7 +1071,7 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "icon": "hexagon-image",
                     "pages": [
                       "zh/api-reference/das",
@@ -1089,14 +1089,14 @@
                     ]
                   },
                   {
-                    "group": "优先费",
+                    "group": "优先费用",
                     "icon": "star",
                     "pages": [
                       "zh/api-reference/priority-fee/getpriorityfeeestimate"
                     ]
                   },
                   {
-                    "group": "增强交易",
+                    "group": "增强型交易",
                     "icon": "receipt",
                     "pages": [
                       "zh/api-reference/enhanced-transactions/overview",
@@ -1105,7 +1105,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (测试版)",
+                    "group": "钱包 API（测试版）",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1188,7 +1188,7 @@
                 ]
               },
               {
-                "group": "已弃用 APIs",
+                "group": "废弃的 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1198,7 +1198,7 @@
                     ]
                   },
                   {
-                    "group": "铸造",
+                    "group": "铸币",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"
@@ -1213,20 +1213,20 @@
             "icon": "question",
             "groups": [
               {
-                "group": "常见问题概述",
+                "group": "常见问题概览",
                 "pages": [
                   "zh/faqs"
                 ]
               },
               {
-                "group": "账户与计费",
+                "group": "账户和计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
                 ]
               },
               {
-                "group": "基础设施与节点",
+                "group": "基础设施和节点",
                 "pages": [
                   "zh/faqs/rpc",
                   "zh/faqs/dedicated-nodes",
@@ -1242,7 +1242,7 @@
                 ]
               },
               {
-                "group": "交易与费用 APIs",
+                "group": "交易和费用 APIs",
                 "pages": [
                   "zh/faqs/priority-fee",
                   "zh/faqs/sender",
