@@ -42,6 +42,10 @@
     <lastmod>2026-02-03</lastmod>
   </url>
   <url>
+    <loc>https://www.helius.dev/docs/billing/llms.txt</loc>
+    <lastmod>2026-02-12</lastmod>
+  </url>
+  <url>
     <loc>https://www.helius.dev/docs/dedicated-nodes/llms.txt</loc>
     <lastmod>2026-02-04</lastmod>
   </url>
@@ -51,7 +55,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/llms.txt</loc>
-    <lastmod>2026-02-11</lastmod>
+    <lastmod>2026-02-12</lastmod>
   </url>
   <url>
     <loc>https://www.helius.dev/docs/shred-delivery/llms.txt</loc>
@@ -1620,7 +1624,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api"/>
@@ -1634,7 +1638,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api/balances</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api/balances"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api/balances"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api/balances"/>
@@ -1648,7 +1652,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api/funded-by</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api/funded-by"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api/funded-by"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api/funded-by"/>
@@ -1662,7 +1666,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api/history</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api/history"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api/history"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api/history"/>
@@ -1676,7 +1680,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api/identity</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api/identity"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api/identity"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api/identity"/>
@@ -1690,7 +1694,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/api-reference/wallet-api/transfers</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/wallet-api/transfers"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/wallet-api/transfers"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/wallet-api/transfers"/>
@@ -2670,7 +2674,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/gatekeeper/migration-guide</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/gatekeeper/migration-guide"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/gatekeeper/migration-guide"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/gatekeeper/migration-guide"/>
@@ -2684,7 +2688,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/gatekeeper/overview</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/gatekeeper/overview"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/gatekeeper/overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/gatekeeper/overview"/>
@@ -2817,7 +2821,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs</loc>
-    <lastmod>2026-02-11</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs"/>
@@ -2985,7 +2989,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb"/>
@@ -2999,7 +3003,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-authorities</loc>
-    <lastmod>2025-11-20</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-authorities"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-authorities"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-authorities"/>
@@ -3013,7 +3017,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-blocks</loc>
-    <lastmod>2025-11-10</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-blocks"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-blocks"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-blocks"/>
@@ -3027,7 +3031,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-devnet</loc>
-    <lastmod>2025-11-20</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-devnet"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-devnet"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-devnet"/>
@@ -3041,7 +3045,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-markets</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-markets"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-markets"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-markets"/>
@@ -3055,7 +3059,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-mint-addresses</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-mint-addresses"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-mint-addresses"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-mint-addresses"/>
@@ -3069,7 +3073,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-programs</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-programs"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-programs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-programs"/>
@@ -3083,7 +3087,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-tokens</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-tokens"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-tokens"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-tokens"/>
@@ -3097,7 +3101,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-transactions</loc>
-    <lastmod>2025-11-12</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-transactions"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-transactions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-transactions"/>
@@ -3111,7 +3115,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-validators</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-validators"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-validators"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-validators"/>
@@ -3125,7 +3129,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-wallets</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-wallets"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-wallets"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-wallets"/>
@@ -3139,7 +3143,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/swap-tokens</loc>
-    <lastmod>2025-12-05</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/swap-tokens"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/swap-tokens"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/swap-tokens"/>
@@ -3195,7 +3199,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/rpc/devnet-sol</loc>
-    <lastmod>2025-11-07</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/rpc/devnet-sol"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/rpc/devnet-sol"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/rpc/devnet-sol"/>
@@ -3951,7 +3955,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/rpc/how-to-index-solana-data</loc>
-    <lastmod>2026-02-10</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/rpc/how-to-index-solana-data"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/rpc/how-to-index-solana-data"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/rpc/how-to-index-solana-data"/>
@@ -4077,7 +4081,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/sending-transactions/jupiter-swap-api-via-sender</loc>
-    <lastmod>2025-11-17</lastmod>
+    <lastmod>2026-02-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/sending-transactions/jupiter-swap-api-via-sender"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/sending-transactions/jupiter-swap-api-via-sender"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/sending-transactions/jupiter-swap-api-via-sender"/>
@@ -4154,7 +4158,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/shred-delivery/index</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/shred-delivery/index"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/shred-delivery/index"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/shred-delivery/index"/>
@@ -4224,7 +4228,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/balances</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/balances"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/balances"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/balances"/>
@@ -4238,7 +4242,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/funded-by</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/funded-by"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/funded-by"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/funded-by"/>
@@ -4252,7 +4256,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/history</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/history"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/history"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/history"/>
@@ -4266,7 +4270,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/identity</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/identity"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/identity"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/identity"/>
@@ -4280,7 +4284,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/overview</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/overview"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/overview"/>
@@ -4294,7 +4298,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/wallet-api/transfers</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/wallet-api/transfers"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/wallet-api/transfers"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/wallet-api/transfers"/>

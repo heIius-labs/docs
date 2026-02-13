@@ -31,11 +31,11 @@ Solana区块链以顺序、仅追加的账本存储数据。这对数据完整�
 
 #### 钱包示例
 
-例如，如果一个Solana钱包需要快速返回用户的代币账户和余额，直接用[`getTokenAccountsByOwner`](/zh/api-reference/rpc/http/gettokenaccountsbyowner)和[`getTokenAccountBalance`](/zh/api-reference/rpc/http/gettokenaccountbalance)查询Solana太慢，可能会导致产品无法使用。相反，钱包通常会维护自己的客户地址、代币和账户余额索引。
+例如，如果一个Solana钱包需要快速返回用户的代币账户和余额，直接通过[`getTokenAccountsByOwner`](/zh/api-reference/rpc/http/gettokenaccountsbyowner)和[`getTokenAccountBalance`](/zh/api-reference/rpc/http/gettokenaccountbalance)查询Solana太慢，并可能导致产品无法使用。因此，钱包通常会维护自己的客户地址、代币和账户余额索引。
 
 #### 交易示例
 
-同样，某个加密货币交易公司可能希望记录特定交易对（例如，[SOL-USDC](https://orb.helius.dev/address/So11111111111111111111111111111111111111112/markets?sort_by=volume24h&sort_type=desc)）或特定[市场](https://orb.helius.dev/markets)上的所有交易活动，用于对其交易算法进行历史回测。
+类似地，加密交易公司可能希望记录在特定交易对（例如，[SOL-USDC](https://orbmarkets.io/address/So11111111111111111111111111111111111111112/markets?sort_by=volume24h&sort_type=desc)）或特定[市场](https://orbmarkets.io/)上发生的所有交易活动，以便对其交易算法进行回测。
 
 直接查询区块链来获取这些数据对于任何实际的交易分析来说都太慢了。相反，量化交易员可能会选择为SOL-USDC市场构建索引，并使用诸如[LaserStream](/zh/laserstream)之类的实时流产品持续更新最新交易。
 
@@ -69,40 +69,40 @@ Solana区块链以顺序、仅追加的账本存储数据。这对数据完整�
 
 主要有三种方法：
 
-1. **getTransactionsForAddress**（推荐）
+1. **getTransactionsForAddress** （推荐）
 2. **getSignaturesForAddress** 和 **getTransaction**
 3. **getBlock**
 
 ### 方法 1：getTransactionsForAddress（推荐）
 
-[`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) RPC 方法允许您获取任意区块链数据段的完整交易详情。由于其强大的过滤功能，您不会浪费时间检索索引不需要的数据，并且由于其反向搜索功能，您可以按时间顺序获取交易。
+[`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) RPC方法允许您获取区块链数据任意段落的完整交易详情。由于其强大的过滤功能，您不会浪费时间检索不需要的数据，而且由于其反向搜索功能，您可以按时间顺序获取交易。
 
 #### 使用此方法的步骤
 
-* 确定您需要数据的时间范围并相应地设置过滤器
-* 将 `transactionDetails` 设置为 `full` 以获取所有交易详情
-* 配置 `tokenAccounts` 过滤器以包含关联的代币账户交易（如果需要）
-* 使用 `paginationToken` 分页浏览结果
-* 在每次迭代中，提取您需要的数据并将其存储在数据库中
+* 确定所需数据的时间范围并相应设置过滤器
+* 设置`transactionDetails`为`full`以获取所有交易详情
+* 如果需要，配置`tokenAccounts`过滤器以包含相关的代币账户交易
+* 使用`paginationToken`分页浏览结果
+* 在每次迭代中，提取所需数据并存储在数据库中
 
 #### 使用 getTransactionsForAddress 的好处
 
-使用 [gTFA 端点](/zh/api-reference/rpc/http/gettransactionsforaddress) 的主要优点是速度和简单。通过槽位和基于时间的过滤器、代币账户支持、反向搜索和分页，您可以获取 Solana 历史上任何时间的任何数据，所有这些只需一个调用，无需复杂的循环或重试逻辑。与 `getSignaturesForAddress` 不同，它还可以包括涉及地址所拥有的关联代币账户的交易。
+使用[gTFA endpoint](/zh/api-reference/rpc/http/gettransactionsforaddress)的主要优势是快速和简便。通过slot和基于时间的过滤器、代币账户支持、反向搜索和分页，您可以在Solana的历史记录中通过单次调用获取所需的任何数据，无需复杂的循环或重试逻辑。与`getSignaturesForAddress`不同，它还可以包括与地址关联的代币账户相关的交易。
 
 ### 方法 2：getSignaturesForAddress 和 getTransaction
 
-在 gTFA 发布之前，查询历史数据的标准方法是递归循环执行 [`getSignaturesForAddress`](/zh/rpc/guides/getsignaturesforaddress) （从最新到最旧），然后调用 [`getTransaction`](/zh/rpc/guides/gettransaction) 来提取完整的交易详细信息。
+在发布 gTFA 之前，查询历史数据的标准方法是递归地循环使用 [`getSignaturesForAddress`](/zh/rpc/guides/getsignaturesforaddress) 从最新到最老的签名，然后调用 [`getTransaction`](/zh/rpc/guides/gettransaction) 来提取完整的交易详情。
 
 #### 使用此方法的步骤
 
 以下是使用此方法的基本步骤：
 
 * 调用 `getSignaturesForAddress` 
-* 存储此次调用中接收到的最后一个交易的签名 
-* 对于下一次调用 `getSignaturesForAddress`，将参数 `before` 设置为此签名 
-* 根据需要在循环中重复这一过程 
-* 对每个通过这种方式检索到的交易签名，调用 `getTransaction` 获取其完整的交易详情 
-* 将相关数据插入您的数据库
+* 存储此调用中最后接收到的交易的签名 
+* 对于下一次调用 `getSignaturesForAddress`，将 `before` 参数设置为此签名 
+* 按需重复此循环 
+* 对于以这种方式检索到的每个交易签名，调用 `getTransaction` 以获取其完整的交易详情 
+* 将相关数据插入你的数据库中
 
 #### 此方法的缺点
 
@@ -114,11 +114,11 @@ Solana区块链以顺序、仅追加的账本存储数据。这对数据完整�
 * 构建重试和退避逻辑以防止数据丢失和速率限制
 * 不包括涉及由地址拥有的关联代币账户的交易
 
-虽然此方法有效，但它更加复杂、灵活性较差，并且消耗大量[积分](/zh/billing/credits)。对于包括代币账户在内的完整钱包历史，请使用 `getTransactionsForAddress`。
+虽然这种方法有效，但更复杂，灵活性较差，并且消耗更多的 [credits](/zh/billing/credits)。要获取包括代币账户在内的完整钱包历史，请改用 `getTransactionsForAddress`。
 
 ### 方法 3：使用 getBlock
 
-当目标区块中很大比例的交易与您的分析相关时，例如索引 [常用 Solana 程序](/zh/orb/explore-programs)（如 DFlow 的聚合器、Pump.fun 程序或 Solana 的代币程序）交易，[`getBlock`](/zh/rpc/guides/getblock) 方法最为有效。
+[`getBlock`](/zh/rpc/guides/getblock) 方法在目标区块中高比例交易与分析相关时最为有效，例如索引 [经常使用的 Solana 程序](/zh/orb/explore-programs) 的交易，如 DFlow 的 Aggregator、Pump.fun 程序或 Solana 的 Token 程序。
 
 #### 使用此方法的步骤
 
@@ -224,7 +224,7 @@ ORDER BY (token_mint, date)
 SETTINGS index_granularity = 8192;
 ```
 
-在此设置中，`(token_mint, date)` 被设置为主键和排序键。ClickHouse 将根据您的排序键在磁盘上排序数据。这对于查询单个 [token mint](/zh/orb/explore-mint-addresses) 并按日期范围缩小响应是最佳的。
+在这个设置中，`(token_mint, date)` 被设置为主键和排序键。ClickHouse 将根据你的排序键在磁盘上排序数据。这对于查询单个 [token mint](/zh/orb/explore-mint-addresses) 并按日期范围缩小响应范围是最佳的。
 
 这是一个查询示例：
 
@@ -235,7 +235,7 @@ WHERE token_mint = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
 AND block_time BETWEEN '2025-01-01' AND '2025-01-31'
 ```
 
-交易签名和地址使用 `FixedString(N)` 数据格式存储，该格式精确存储 N 字节。ClickHouse 自动压缩数据，可以减少 10-20 倍的存储成本并提升查询性能。
+交易签名和地址使用 `FixedString(N)` 数据格式存储，精确存储 N 字节。ClickHouse 自动压缩数据，从而将存储成本降低 10-20 倍并提高查询性能。
 
 为了优化查询性能，使用物化视图来预计算常见的聚合。
 
@@ -259,7 +259,7 @@ AND block_time BETWEEN '2025-01-01' AND '2025-01-31'
 
 我们想要创建一个代币转移的存档并查询它们。
 
-首先，我们需要存储到 S3：创建一个名为 `solana_index` 的存储桶，并使用此键结构按时间对您的代币转移数据进行分区：
+首先，我们需要将它们存储在S3中：创建一个命名为`solana_index`的bucket，并使用此键结构按时间对您的令牌转移数据进行分区：
 
 ```
 s3://solana_index/token_transfers/YYYY/MM/DD/part-00000.parquet
@@ -307,14 +307,14 @@ WHERE token_mint = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' AND block_time
 
 #### 如何使用 LaserStream 进行索引
 
-使用 [`subscribe`](/zh/api-reference/laserstream/grpc/subscribe) 方法订阅区块链事件。
+使用[`subscribe`](/zh/api-reference/laserstream/grpc/subscribe)方法订阅区块链事件。
 
 以下是一些最佳实践：
 
-* **尽可能缩小过滤范围**：仅订阅您实际需要索引的数据，以最小化带宽消耗和处理需求。
-* **使用 `confirmed` 承诺级别**：这在延迟和最终性之间取得平衡。`processed` 级别可能过于不可靠，而 `finalized` 增加 \~13 秒的延迟
-* **设置 `failed: false`** 除非您特别需要跟踪失败的交易
-* **排除投票交易** (`vote: false`) 因为它们与索引无关
+* **尽量缩小您的过滤器范围**：仅订阅您实际需要索引的数据，以最小化带宽消耗和处理需求。
+* **使用`confirmed`承诺级别**：这在延迟和最终性之间取得平衡。`processed`级别可能不够可靠，而`finalized`增加了\~13秒的延迟。
+* **设置`failed: false`**，除非您特别需要跟踪失败的交易。
+* **排除投票交易**(`vote: false`)，因为它们与索引无关。
 
 让我们看看一个例子。
 
@@ -363,7 +363,7 @@ WHERE token_mint = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' AND block_time
 
 #### 如何使用增强的 WebSockets 进行索引
 
-要更新存储所有代币转移的索引，您可以像这样订阅 [`transactionSubscribe`](/zh/enhanced-websockets/transaction-subscribe)：
+要更新存储所有令牌转移的索引，您可以像这样订阅[`transactionSubscribe`](/zh/enhanced-websockets/transaction-subscribe)：
 
 ```ts
 {
