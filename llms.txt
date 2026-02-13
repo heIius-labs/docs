@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs
-last_updated: 2026-02-12
+last_updated: 2026-02-13
 ---
 
 # Helius Documentation
@@ -77,6 +77,8 @@ Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 - Mainnet RPC: https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
 - Mainnet RPC (Beta): https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
 - Devnet RPC: https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Mainnet WSS: wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY (Standard and Enhanced WebSockets)
+- Devnet WSS: wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY (Standard and Enhanced WebSockets)
 - Auth: API key via query parameter (?api-key=YOUR_API_KEY)
 - Billing: https://www.helius.dev/docs/billing/llms.txt
 - Dashboard: https://dashboard.helius.dev
@@ -84,16 +86,18 @@ Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 
 ## API Documentation
 
+### 
+
 ### Solana RPC
 Standard Solana JSON-RPC methods with enhanced performance.
 https://www.helius.dev/docs/api-reference/rpc/http/llms.txt
 
 ### Solana WebSockets (Standard)
-Standard Solana RPC subscriptions for real-time data. All plans.
+Solana WebSocket subscriptions for streaming real-time data. Powered by LaserStream and available on all plans.
 https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt
 
 ### Helius Enhanced WebSockets
-Advanced filtering with automatic transaction parsing. Business+ plans.
+Powered by LaserStream with advanced filtering and automatic transaction parsing. Available on Business+ plans.
 https://www.helius.dev/docs/enhanced-websockets/llms.txt
 
 ### Solana DAS API

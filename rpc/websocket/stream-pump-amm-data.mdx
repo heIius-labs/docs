@@ -1,24 +1,24 @@
 ---
-title: "Stream Solana Pump AMM Data: Standard WebSocket Guide"
+title: "How to Stream Solana Pump AMM Data"
 sidebarTitle: "Stream Pump AMM Data"
-description: "Learn how to stream live Solana Pump AMM data using Standard WebSocket with Helius. Log-based monitoring available on all plans with automatic reconnection."
+description: "Learn how to stream live Solana Pump AMM data using Standard WebSocket. Log-based monitoring available on all plans with automatic reconnection."
 ---
 
-## Standard WebSocket
+## Using Standard WebSockets
 
 <p>
-  <strong>Why choose Standard WebSocket</strong> – simple integration, available
-  on all plans. Uses Solana PubSub <code>logsSubscribe</code>, so you receive
-  log messages only.
+  Standard Solana WebSockets provide a simple integration and are available on all Helius plans, making it a convinient choice for developers. Standard WSS also uses Solana PubSub `logsSubscribe`, so you receive log messages only.
 </p>
 
-<Info>
-  Available on <strong>all Helius plans</strong>.
-</Info>
+<Tip>
+  Standard WebSockets are now powered by LaserStream, and provide up to 200 ms faster responses compared to traditional RPC-based WebSockets.
+</Tip>
 
-<p>
-  How it works – connect to the standard WebSocket endpoint, subscribe to logs mentioning the Pump AMM program, and process the incoming log data. The sample includes automatic reconnection with exponential backoff.
-</p>
+### How it works
+
+Connect to the [Standard WebSocket endpoint](https://www.helius.dev/docs/api-reference/endpoints), subscribe to logs mentioning the [Pump AMM program](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history), and process the incoming log data. 
+
+The example below includes automatic reconnection logic with exponential backoffs.
 
 ## Requirements
 
@@ -179,7 +179,9 @@ description: "Learn how to stream live Solana Pump AMM data using Standard WebSo
     export HELIUS_API_KEY=your-helius-api-key
     ```
     
-    Replace `your-helius-api-key` with your actual Helius API key from the dashboard.
+    Replace `your-helius-api-key` with your actual Helius API key from the dashboard. 
+    
+    If you don't have an API key, [sign up](https://dashboard.helius.dev/signup) or have your agent create one programmatically with [the Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli).
   </Step>
 
   <Step title="Run the Application">

@@ -1,38 +1,38 @@
 ---
-title: "Account Subscribe"
+title: "How to Use accountSubscribe"
 sidebarTitle: "Account Subscribe"
-description: "Stream real-time Solana account updates with account subscribe. Monitor balance changes, data modifications, and lamport updates via WebSocket."
+description: "Stream real-time Solana account updates with `accountSubscribe`. Monitor balance changes, data modifications, and lamport updates via WebSocket."
 ---
 
-## Account Subscribe
+## What is `accountSubscribe`?
 
-Solana's Websockets support a method that allows you to subscribe to an account and receive notifications via the WebSocket connection whenever there are changes to the lamports or data associated with a matching account public key. This method aligns directly with the Solana [Websocket API specification](https://solana.com/docs/rpc/websocket#accountsubscribe).
+Solana's WebSockets support a method that allows you to subscribe to an account and receive notifications via the WebSocket connection whenever there are changes to the lamports or data associated with a matching account public key. 
 
-### **Parameters**
+This method aligns directly with the Solana [WebSocket API specification](https://solana.com/docs/rpc/websocket#accountsubscribe).
 
-`string`: The account public key, sent in base58 format (required).
+## Parameters
 
-`object`: An optional object used to pass additional parameters.
+* `string`: the account public key, sent in `base58` format (required)
+* `object`: an optional object used to pass additional parameters
+* `encoding`: specifies the format for data returned in the `AccountNotification`. Supported values: `base58` (default), `base64`, `base64+zstd`, `jsonParsed`
+* `commitment`: defines the commitment level for the transaction. Supported values: `finalized` (default), `confirmed`, `processed`
 
-* `encoding`: Specifies the format for data returned in the AccountNotification. Supported values: **base58**, **base64**, **base64+zstd**, **jsonParsed** (default is **base58**).
-* `commitment`: Defines the commitment level for the transaction. Supported values: **finalized**, **confirmed**, **processed** (default is **finalized**).
+## Account Subscribe Example
 
-## Examples
+In this example, we are subscribing to account changes for the  account `SysvarC1ock11111111111111111111111111111111`. We will see an update whenever a change occurs to the account data or the lamports for this account.\
 
-### Basic Account Subscribe Example
-
-<AccordionGroup>
-<Accordion title="Code Example">
-In this example, we are subscribing to account changes for the  account `SysvarC1ock11111111111111111111111111111111` . \
-\
-We will see an update whenever a change occurs to the account data or the lamports for this account.\
 This happens at a frequent interval for this specific account as the `slot` and `unixTimestamp` are both a part of the returned account data.
 
+<Tip>
+Enhanced WebSockets are now supported on the primary `wss://mainnet.helius-rpc.com` and `wss://devnet.helius-rpc.com` [endpoints](https://www.helius.dev/docs/api-reference/endpoints). Switch from the old `wss://atlas-mainnet.helius-rpc.com` and `wss://atlas-devnet.helius-rpc.com` endpoints for a unified developer expereince.
+</Tip>
+
+<CodeGroup>
 ```javascript
 const WebSocket = require('ws');
 
 // Create a WebSocket connection
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com?api-key=<API_KEY>');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com?api-key=<API_KEY>');
 
 // Function to send a request to the WebSocket server
 function sendRequest(ws) {
@@ -87,8 +87,11 @@ ws.on('close', function close() {
     console.log('WebSocket is closed');
 });
 ```
-</Accordion>
-<Accordion title="Example Notification">
+</CodeGroup>
+
+### Example Notification
+
+<CodeGroup>
 ```bash
 {
     'jsonrpc': '2.0', 
@@ -112,5 +115,4 @@ ws.on('close', function close() {
         }
 }
 ```
-</Accordion>
-</AccordionGroup> 
+</CodeGroup>

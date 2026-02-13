@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/api-reference/rpc/websocket-methods
-last_updated: 2026-02-03
+last_updated: 2026-02-13
 ---
 
 # Standard WebSockets API
@@ -9,7 +9,7 @@ Standard Solana RPC WebSocket subscriptions for real-time blockchain data.
 
 ## Getting Started
 
-1. Get your API key at https://dashboard.helius.dev
+1. Get your API key at https://dashboard.helius.dev (For Agents: use the [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli.md) to programmatically create accounts and generate an API key)
 2. Connect to the WebSocket endpoint
 3. Send a subscription request
 4. Receive real-time updates
@@ -52,8 +52,9 @@ ws.on('message', (data) => {
 ## Why Helius Standard WebSockets
 - Available on all plans (including free)
 - 0 credits (free to use)
-- ~400ms latency
-- Standard Solana RPC compatibility
+- Powered by the same infrastructure that powers LaserStream
+- up to ~200 ms faster than RPC-based WebSockets
+- Full Solana WebSocket API compatibility
 - Up to 250 concurrent connections (plan dependent)
 
 ## Quick Reference
@@ -399,7 +400,7 @@ ws.send(JSON.stringify({
 
 #### Use Instead
 - `slotSubscribe` to get notified of new slots
-- LaserStream for production block streaming. See /docs/laserstream/grpc/llms.txt
+- LaserStream for production block streaming. See https://www.helius.dev/docs/laserstream/grpc/llms.txt
 
 ### voteSubscribe
 
@@ -553,12 +554,12 @@ A: Yes, send multiple subscription requests. Track subscription IDs to identify 
 Q: How do I filter programSubscribe results?
 A: Use the `filters` parameter with `dataSize` or `memcmp` conditions.
 
-All WebSockets FAQs: /docs/faqs/websockets.md
+All WebSockets FAQs: https://www.helius.dev/docs/faqs/websockets.md
 
 ## Related
-- RPC: /docs/api-reference/rpc/http/llms.txt
-- Helius Enhanced WebSockets: /docs/enhanced-websockets/llms.txt
-- Helius LaserStream gRPC: /docs/laserstream/grpc/llms.txt
+- RPC: https://www.helius.dev/docs/api-reference/rpc/http/llms.txt
+- Helius Enhanced WebSockets: https://www.helius.dev/docs/enhanced-websockets/llms.txt
+- Helius LaserStream gRPC: https://www.helius.dev/docs/laserstream/grpc/llms.txt
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt

@@ -4,7 +4,9 @@ sidebarTitle: "Overview"
 description: "Stream real-time Solana transaction and account updates with Enhanced WebSockets. Get faster response times and advanced filtering capabilities."
 ---
 
-Enhanced WebSockets enable real-time monitoring of Solana activity with significantly lower latency and advanced filtering compared to standard WebSocket APIs. Built on the same high-performance infrastructure as LaserStream, Enhanced WebSockets are ideal for applications requiring immediate notification of transaction confirmations, account state changes, or program interactions without the complexity of managing dedicated nodes and gRPC connections.
+Enhanced WebSockets enable real-time monitoring of Solana activity with significantly lower latency and advanced filtering compared to standard WebSocket APIs. 
+
+Built on the same high-performance infrastructure as [LaserStream](https://www.helius.dev/docs/laserstream), Enhanced WSS are ideal for applications requiring immediate notification of transaction confirmations, account state changes, or program interactions without the complexity of managing dedicated nodes and gRPC connections.
 
 ## What are Enhanced Websockets?
 
@@ -23,20 +25,34 @@ Enhanced WSS are available on Business and Professional [plans](/billing/plans).
 
 ### Enhanced WSS Metering
 
-Users who upgrade to Business and Professional plans after **October 16, 2025** are metered at **3 credits per 0.1 MB** of streamed data. Users on these plans before this date remain unmetered.
+Users who upgrade to Business and Professional plans after **October 16, 2025** are metered at **3 credits per 0.1 MB** of streamed data. 
+
+Users on these plans before this date remain unmetered.
 
 ### Enhanced WSS Data Add-ons
 
-For high-volume data streaming on Professional plans, [**Data Add-Ons**](/billing/plans#data-add-ons) provide monthly data allowances (5TB-100TB) at predictable costs, and can be applied to both LaserStream and Enhanced WSS usage.
+For high-volume data streaming on Professional plans, [**Data Add-Ons**](/billing/plans#data-add-ons) provide monthly data allowances (5TB-100TB) at predictable costs.
+
+Data add-ons can be applied to both LaserStream and Enhanced WSS usage.
 
 ## Enhanced WSS Endpoints
 
-Enhanced WSS are available on `mainnet` and `devnet` with the following URLs:
+Enhanced WebSockets are now supported on the same [endpoints](https://www.helius.dev/docs/api-reference/endpoints) as Standard WebSockets to provide a unified entrypoint for all WSS requests:
+
+**Mainnet:** `wss://mainnet.helius-rpc.com/?api-key=<API_KEY>`
+**Devnet:** `wss://devnet.helius-rpc.com/?api-key=<API_KEY>`
+
+To test our fastest WSS offering, try the new Gatekeeper (Beta) endpoint:
+
+`wss://beta.helius-rpc.com/?api-key=<API_KEY>`
+
+### Will the old Enhanced WSS endpoints continue to be supported?
+
+Yes, the old Enhanced WSS endpoints (listed below) will remained supported on `mainnet` and `devnet`. However, we encourage all developers to migrate to the new, unifed endpoint for a simpler development experience.
 
 **Mainnet:** `wss://atlas-mainnet.helius-rpc.com/?api-key=<API_KEY>`
-
 **Devnet:** `wss://atlas-devnet.helius-rpc.com/?api-key=<API_KEY>`
 
-<Warning>
-WebSockets have a 10-minute inactivity timer; to keep the WebSocket connection alive, we recommended that you implement [health checks](/faqs/websockets#why-are-my-enhanced-websockets-connections-disconnecting) and that pings be sent every minute.
-</Warning> 
+## Troubleshooting
+
+WebSockets have a 10-minute inactivity timer. To keep the WebSocket connection alive, we recommended that you implement [health checks](/faqs/websockets#why-are-my-enhanced-websockets-connections-disconnecting) and that pings be sent every minute.

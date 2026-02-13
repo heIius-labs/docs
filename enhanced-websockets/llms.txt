@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/enhanced-websockets
-last_updated: 2026-02-02
+last_updated: 2026-02-13
 ---
 
 # Enhanced WebSockets API
@@ -9,7 +9,7 @@ Advanced WebSocket subscriptions with transaction filtering and automatic parsin
 
 ## Getting Started
 
-1. Get your API key at https://dashboard.helius.dev
+1. Get your API key at https://dashboard.helius.dev (For Agents: use the [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli.md) to programmatically create an account and generate an API key)
 2. Upgrade to Business or Professional plan
 3. Connect to the Enhanced WebSocket endpoint
 4. Subscribe with advanced filters
@@ -19,7 +19,7 @@ Advanced WebSocket subscriptions with transaction filtering and automatic parsin
 ```javascript
 const WebSocket = require('ws');
 
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
 
 ws.on('open', () => {
   ws.send(JSON.stringify({
@@ -49,7 +49,7 @@ ws.on('message', (data) => {
 - Build trading bots with parsed transaction data
 - Watch wallet activity with automatic parsing
 - Filter by transaction type (SWAP, NFT_SALE, TRANSFER)
-- Stream Pump.fun AMM data (Guide: /docs/enhanced-websockets/stream-pump-amm-data.md)
+- Stream Pump.fun AMM data (Guide: https://www.helius.dev/docs/enhanced-websockets/stream-pump-amm-data.md)
 
 ## Why Helius Enhanced WebSockets
 - Automatic transaction parsing (same as Enhanced Transactions API)
@@ -59,8 +59,8 @@ ws.on('message', (data) => {
 - Human-readable transaction descriptions
 
 ## Quick Reference
-- Mainnet: wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
-- Devnet: wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Mainnet: wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Devnet: wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
 - Plans: Business, Professional
 - Credits: 3 per 0.1 MB streamed data
 - Latency: ~400ms
@@ -93,7 +93,7 @@ Subscribe to transactions with advanced filtering and automatic parsing.
 
 #### Request
 ```javascript
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
 
 ws.on('open', () => {
   ws.send(JSON.stringify({
@@ -152,7 +152,7 @@ Subscribe to account updates with enhanced performance.
 
 #### Request
 ```javascript
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
 
 ws.on('open', () => {
   ws.send(JSON.stringify({
@@ -292,7 +292,7 @@ ws.send(JSON.stringify({
 ```javascript
 class EnhancedWebSocket {
   constructor(apiKey) {
-    this.url = `wss://atlas-mainnet.helius-rpc.com/?api-key=${apiKey}`;
+    this.url = `wss://mainnet.helius-rpc.com/?api-key=${apiKey}`;
     this.reconnectInterval = 5000;
     this.pingInterval = 30000;
     this.connect();
@@ -358,7 +358,7 @@ const monitor = new SwapMonitor('YOUR_API_KEY');
 
 ## Best Practices
 
-1. Use the correct endpoint: Enhanced WebSockets use `atlas-mainnet.helius-rpc.com`, not the standard endpoint
+1. Use the correct endpoint. Enhanced WebSockets now use `wss://mainnet.helius-rpc.com` and `wss://devnet.helius-rpc.com`. The old `wss://atlas-mainnet.helius-rpc.com` and `wss://atlas-devnet.helius-rpc.com` endpoints are still supported, but it's recommended that developers use the new, unified WebSockets endpoint.
 2. Implement reconnection: WebSockets can disconnect; always auto-reconnect
 3. Send pings every 30-60 seconds: Prevents 10-minute inactivity timeout
 4. Use specific filters: `accountRequired` is stricter than `accountInclude`
@@ -379,7 +379,7 @@ Q: Can I filter by transaction type?
 A: Transaction type filtering is applied after receiving. Filter in your message handler based on `tx.type`.
 
 Q: Why am I not receiving any messages?
-A: Verify you're using the Enhanced endpoint (`atlas-mainnet.helius-rpc.com`) and that your plan supports Enhanced WebSockets.
+A: Verify you're using the Enhanced endpoint (the new `wss://mainnet.helius-rpc.com` or the old endpoint `wss://atlas-mainnet.helius-rpc.com`) and that your plan supports Enhanced WebSockets (Business plan and higher).
 
 ## SDKs
 
@@ -403,9 +403,9 @@ SDK repos:
 - Rust: https://github.com/helius-labs/helius-rust-sdk
 
 ## Related
-- Standard WebSockets: /docs/api-reference/rpc/websocket/llms.txt
-- Webhooks: /docs/api-reference/webhooks/llms.txt
-- LaserStream gRPC: /docs/api-reference/laserstream/grpc/llms.txt
+- Standard WebSockets: https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt
+- Webhooks: https://www.helius.dev/docs/api-reference/webhooks/llms.txt
+- LaserStream gRPC: https://www.helius.dev/docs/api-reference/laserstream/grpc/llms.txt
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt
