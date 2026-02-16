@@ -43,7 +43,7 @@ The staked endpoint (`staked.helius-rpc.com`) is deprecated. Use the regular end
 Standard WebSocket endpoints provide real-time data streaming according to the Solana WebSocket protocol. These endpoints support [all standard Solana WebSocket subscription methods](https://www.helius.dev/docs/api-reference/rpc/websocket-methods) including account, program, signature, slot, and log subscriptions:
 
 - **Mainnet**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
-- **Mainnet (Gatekeeper Beta): `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 
 <Tip>
@@ -52,7 +52,7 @@ Solana WebSockets are now powered by LaserStream, reducing latency by ~200 ms co
 
 ### Key Features
 
-- **Powered by LaserStream**: uses the same infrstructure as LaserStream to deliver data up to 200 ms faster than standard RPC-based WSS.
+- **Powered by LaserStream**: uses the same infrastructure as LaserStream to deliver data up to 200 ms faster than standard RPC-based WSS.
 - **Supported subscriptions**: `accountSubscribe`, `programSubscribe`, `signatureSubscribe`, `slotSubscribe`, `logsSubscribe`, and more
 - **Protocol compatibility**: Fully compatible with Solana's standard WebSocket API
 - **Best for**: Applications that need to monitor account changes, track transaction confirmations, or receive real-time updates on blockchain activity
@@ -64,7 +64,7 @@ Enhanced WebSockets, now [powered by LaserStream](https://www.helius.dev/blog/in
 To simplify the Solana developer experience, Enhanced WebSockets can now be called using the same endpoint as Standard WebSockets:
 
 - **Mainnet**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
-- **Mainnet (Gatekeeper Beta): `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 
 We encourage developers to migrate to the unified WebSocket endpoint, however the original Enhanced WSS endpoints will continue to be supported:

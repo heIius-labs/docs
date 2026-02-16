@@ -86,8 +86,6 @@ Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 
 ## API Documentation
 
-### 
-
 ### Solana RPC
 Standard Solana JSON-RPC methods with enhanced performance.
 https://www.helius.dev/docs/api-reference/rpc/http/llms.txt

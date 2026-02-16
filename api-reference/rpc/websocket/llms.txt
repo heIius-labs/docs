@@ -53,7 +53,7 @@ ws.on('message', (data) => {
 - Available on all plans (including free)
 - 0 credits (free to use)
 - Powered by the same infrastructure that powers LaserStream
-- up to ~200 ms faster than RPC-based WebSockets
+- Up to ~200 ms faster than RPC-based WebSockets
 - Full Solana WebSocket API compatibility
 - Up to 250 concurrent connections (plan dependent)
 
