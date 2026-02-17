@@ -41,7 +41,9 @@ You can include up to 50,000 addresses in the `accountsInclude`, `accountExclude
 
 ## Transaction Subscribe Example
 
-In this example, we are subscribing to transactions that contain the Raydium account `675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8`. Whenever a transaction occurs that contains `675k...1Mp8` account in the `accountKeys` of the transaction, we will receive a websocket notification.
+In this example, we are subscribing to transactions that contain the Raydium account `675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8`. 
+
+When a transaction occurs that contains `675k...1Mp8` account in the `accountKeys` of the transaction, we will receive a WSS notification.
 
 Based on the subscription options, the transaction notification will be sent at the `processed` commitment level,`jsonParsed` encoding, `full` transaction details, and will show rewards.
 
@@ -169,9 +171,7 @@ ws.on('close', function close() {
 
 ## Monitoring new Jupiter DCAs
 
-Jupiter DCA, or Dollar Cost Averaging, is a way to schedule recurring trades on Solana. 
-
-Because these scheduled buy/sell orders are recorded on-chain, traders can use the `transactionSubscribe` method and [`getAsset`](/api-reference/das/getasset) to listen for new orders.
+Jupiter DCA, or Dollar Cost Averaging, is a way to schedule recurring trades on Solana. Because these scheduled buy/sell orders are recorded on-chain, traders can use the `transactionSubscribe` method and [`getAsset`](/api-reference/das/getasset) to listen for new orders.
 
 <CodeGroup>
 ```javascript

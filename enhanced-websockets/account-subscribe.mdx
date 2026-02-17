@@ -8,7 +8,7 @@ description: "Stream real-time Solana account updates with `accountSubscribe`. M
 
 Solana's WebSockets support a method that allows you to subscribe to an account and receive notifications via the WebSocket connection whenever there are changes to the lamports or data associated with a matching account public key. 
 
-This method aligns directly with the Solana [WebSocket API specification](https://solana.com/docs/rpc/websocket#accountsubscribe).
+This method aligns directly with the [Solana WSS API specification](https://solana.com/docs/rpc/websocket#accountsubscribe).
 
 ## Parameters
 
@@ -19,7 +19,9 @@ This method aligns directly with the Solana [WebSocket API specification](https:
 
 ## Account Subscribe Example
 
-In this example, we are subscribing to account changes for the  account `SysvarC1ock11111111111111111111111111111111`. We will see an update whenever a change occurs to the account data or the lamports for this account.\
+In this example, we are subscribing to account changes for the  account `SysvarC1ock11111111111111111111111111111111`. 
+
+We will see an update whenever a change occurs to the account data or the lamports for this account.
 
 This happens at a frequent interval for this specific account as the `slot` and `unixTimestamp` are both a part of the returned account data.
 

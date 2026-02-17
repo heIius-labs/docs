@@ -27,17 +27,6 @@ Secure RPC URLs are specifically masked and IP rate-limited at 5 TPS, making the
 - **Mainnet**: `https://abc-456-fast-mainnet.helius-rpc.com`
 - **Devnet**: `https://123-xyz-fast-devnet.helius-rpc.com`
 
-## Staked Connection Endpoints (Deprecated)
-
-<Warning>
-The staked endpoint (`staked.helius-rpc.com`) is deprecated. Use the regular endpoint (`mainnet.helius-rpc.com`), which uses staked connections by default for all paid plans.
-</Warning>
-
-- **Cost**: 1 credit per `sendTransaction` request (reduced from 10 credits)
-- **Automatic optimization**: All transactions are sent over optimized network infrastructure (Asia, Europe, and North America)
-- **Higher landing rates**: Guaranteed access to staked connections during congestion
-- **No code changes**: Existing apps automatically benefit from staked connections
-
 ## Solana WebSockets Endpoints
 
 Standard WebSocket endpoints provide real-time data streaming according to the Solana WebSocket protocol. These endpoints support [all standard Solana WebSocket subscription methods](https://www.helius.dev/docs/api-reference/rpc/websocket-methods) including account, program, signature, slot, and log subscriptions:
@@ -52,10 +41,10 @@ Solana WebSockets are now powered by LaserStream, reducing latency by ~200 ms co
 
 ### Key Features
 
-- **Powered by LaserStream**: uses the same infrastructure as LaserStream to deliver data up to 200 ms faster than standard RPC-based WSS.
+- **Powered by LaserStream**: uses the same infra as LaserStream to deliver data up to 200 ms faster than RPC-based WSS.
 - **Supported subscriptions**: `accountSubscribe`, `programSubscribe`, `signatureSubscribe`, `slotSubscribe`, `logsSubscribe`, and more
-- **Protocol compatibility**: Fully compatible with Solana's standard WebSocket API
-- **Best for**: Applications that need to monitor account changes, track transaction confirmations, or receive real-time updates on blockchain activity
+- **Protocol compatibility**: Fully compatible with Solana's WSS API
+- **Best for**: Apps that need to monitor account changes, track transactions, or get real-time updates on Solana activity
 
 ## Enhanced WebSockets Endpoints
 
@@ -67,7 +56,7 @@ To simplify the Solana developer experience, Enhanced WebSockets can now be call
 - **Mainnet (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 
-We encourage developers to migrate to the unified WebSocket endpoint, however the original Enhanced WSS endpoints will continue to be supported:
+We encourage developers to migrate to the unified WSS endpoint, however the original Enhanced WSS endpoints will remain supported:
 
 - **Mainnet**: `wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet**: `wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
@@ -78,17 +67,28 @@ We encourage developers to migrate to the unified WebSocket endpoint, however th
 - **Subscription methods**: Supports `transactionSubscribe` and `accountSubscribe`
 - **Connection management**: WebSockets have a 10-minute inactivity timer; implement health checks and send pings every minute to keep connections alive
 
+## Staked Connection Endpoints (Deprecated)
+
+<Warning>
+The staked endpoint (`staked.helius-rpc.com`) is deprecated. Use the regular endpoint (`mainnet.helius-rpc.com`), which uses staked connections by default for all paid plans.
+</Warning>
+
+- **Cost**: 1 credit per `sendTransaction` request (reduced from 10 credits)
+- **Automatic optimization**: All transactions are sent over optimized network infrastructure (Asia, Europe, and North America)
+- **Higher landing rates**: Guaranteed access to staked connections during congestion
+- **No code changes**: Existing apps automatically benefit from staked connections
+
 ## Next Steps
 
 <CardGroup cols={3}>
-  <Card title="Get Your API Key" icon="rocket" href="https://www.helius.dev/docs/api-reference/authentication">
+  <Card title="Signup" icon="rocket" href="https://www.helius.dev/docs/api-reference/authentication">
     Sign up for free to generate a new API key
   </Card>
   <Card title="Agent Signup" icon="arrow-trend-up" href="https://www.helius.dev/docs/api-reference/helius-cli">
-    Install the Helius CLI so your agent can programmatically create an API Key.
+    Use the Helius CLI to sign up agentically
   </Card>
   <Card
-    title="Ask About Enterprise" icon="building" href="https://www.helius.dev/contact">
-    Need custom plans, rate limits, or volume discounts? Contact sales for enterprise pricing.
+    title="Enterprise" icon="building" href="https://www.helius.dev/contact">
+    Contact sales for enterprise pricing.
   </Card>
 </CardGroup>
