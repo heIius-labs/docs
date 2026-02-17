@@ -1,25 +1,26 @@
 ---
 title: Solana WebSocket：实时区块链数据流
 sidebarTitle: 概述
-description: 使用WebSockets流式传输Solana区块链的实时数据。学习账户监控、交易跟踪和DeFi应用的概念、模式和生产就绪的实现。
+description: 通过 WebSockets 流式传输 Solana 区块链的实时数据，现在由 LaserStream 提供支持，比标准的基于
+  Agave RPC 的 WebSockets 快达 200 毫秒。
 ---
 
-## 什么是WebSockets及其用途？
+## 什么是 Solana WebSockets 以及为何使用它们？
 
 WebSockets在您的应用程序和Solana区块链之间提供了一个持久的实时连接。与传统的HTTP请求中反复询问“是否有变化？”不同，WebSockets让区块链在发生变化时立即通知您。
 
 <CardGroup cols={2}>
   <Card title="实时更新" icon="bolt">
-    当账户变化、交易发生或区块生成时立即收到通知
+    当 Solana 账户变更、交易发生或新区块产生时立即获得通知
   </Card>
-  <Card title="高效的资源使用" icon="leaf">
-    一个持久连接代替数百个HTTP请求的轮询
+  <Card title="高效资源利用" icon="leaf">
+    一个持久连接替代数百个 HTTP 请求的轮询
   </Card>
   <Card title="低延迟" icon="clock">
-    亚秒级响应时间，适用于时间关键的交易和监控应用
+    对于时间敏感的交易和监控应用，响应时间低于一秒
   </Card>
-  <Card title="标准协议" icon="globe">
-    使用Solana的官方WebSocket API - 兼容所有Solana工具
+  <Card title="由 LaserStream 提供支持" icon="globe">
+    比标准的 RPC 基于 WSS 快达 200 毫秒
   </Card>
 </CardGroup>
 
@@ -108,7 +109,7 @@ WebSockets在您的应用程序和Solana区块链之间提供了一个持久的�
   **探索所有18+ WebSocket 方法**。每个方法都包括详细的参数、响应格式和示例。
 </Card>
 
-## 实现强大的重连逻辑
+## 如何实现重新连接逻辑
 
 WebSocket 连接可能由于各种原因断开 - 网络问题、服务器维护或临时中断。生产应用程序**必须**实现重连逻辑以确保可靠性。
 
@@ -588,13 +589,13 @@ WebSocket 连接可能由于各种原因断开 - 网络问题、服务器维护�
 
 <AccordionGroup>
   <Accordion title="连接失败">
-    **症状**：WebSocket 初始连接失败
+    **症状**: WebSocket 初次连接失败
     
-    **解决方案**：
-    - 验证您的 API 密钥是否正确并具有足够的信用
-    - 检查端点 URL 格式：`wss://mainnet.helius-rpc.com?api-key=YOUR_KEY`
-    - 确保防火墙允许 443 端口的 WebSocket 连接
-    - 先进行简单的 ping 测试以验证基本连接
+    **解决方案**:
+    - 验证您的 API 密钥是否正确并有足够的额度
+    - 检查端点 URL 格式: `wss://mainnet.helius-rpc.com?api-key=YOUR_KEY`
+    - 确保防火墙允许端口 443 上的 WebSocket 连接
+    - 先通过简单的 ping 测试以验证基本连接
   </Accordion>
 
   <Accordion title="频繁断开连接">
@@ -715,23 +716,25 @@ class WebSocketAccountMonitor {
 
 ## 增强功能
 
-对于需要更高级功能的应用程序，请考虑使用[LaserStream gRPC](/zh/laserstream)：
+对于需要更多高级功能的应用，请考虑使用 [LaserStream gRPC](/zh/laserstream):
 
 <CardGroup cols={2}>
-  <Card title="24小时历史重播" icon="clock-rotate-left">
-    补充应用程序离线时错过的数据
+  <Card title="24 小时历史重放" icon="clock-rotate-left">
+    当您的应用离线时，补上错过的数据
   </Card>
   <Card title="多节点聚合" icon="network-wired">
-    通过多个验证节点的数据增强可靠性
+    通过多个验证节点的数据提供更好的可靠性
   </Card>
   <Card title="更高的吞吐量" icon="gauge-high">
-    处理更多订阅和更高的消息速率
+    支持更多的订阅和更高的消息速率
   </Card>
   <Card title="企业功能" icon="building">
-    高级监控、分析和自定义数据管道
+    高级监控、分析和数据管道
   </Card>
 </CardGroup>
 
-<Note>
-**准备好开始了吗？** 查看我们的[WebSocket快速入门指南](/zh/rpc/websocket/quickstart)，获取实用示例和分步实施指南。
-</Note>
+## 入门
+
+准备好开始了吗？
+
+查看我们的 [WebSocket 快速入门指南](/zh/rpc/websocket/quickstart)，获取实用示例和逐步实施步骤。

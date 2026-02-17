@@ -27,22 +27,34 @@ description: 获取关于 WebSockets 的最常见问题的答案，包括增强�
 
 ## 使用 WebSockets
 
-<Accordion title="最大活跃 WebSocket 连接数是多少？">
-在免费计划中，您可以同时建立 5 个 WebSocket 连接。在开发者计划中，可以建立 150 个连接。对于商业和专业计划，您可以建立 250 个 WebSocket 连接。
+<Accordion title="我应该使用哪些端点用于 WebSockets？">
+标准和增强的 WebSockets 现在使用相同的端点分别用于 Solana 主网和 Devnet: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` 和 `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`。对于最快的 Solana WebSockets，请尝试新的 [Gatekeeper (Beta)](https://www.helius.dev/docs/gatekeeper/overview) WebSockets 端点: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`。
+</Accordion>
+
+<Accordion title="原始的增强 WebSockets 端点会继续被支持吗？">
+是的，我们将继续支持原始的 `wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` 和 `wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY` 增强 WebSockets 端点。然而，我们鼓励开发者迁移到新的，[统一的 WebSockets 端点](https://www.helius.dev/docs/api-reference/endpoints#solana-websocket-endpoints)以简化使用。
+</Accordion>
+
+<Accordion title="标准和增强型 WebSockets 有什么区别？">
+历史上，标准 WebSockets 通过 RPC 提供服务，并支持所有标准的 Solana 订阅方法（例如，账户、程序、日志等），而增强型 WebSockets 通过 Geyser 提供服务，仅支持 `accountSubscribe` 和 `transactionSubscribe`。如今，标准 WSS 和增强型 WSS 都由 LaserStream 驱动，并可以从相同的 API 端点使用。我们建议所有开发者使用[统一 WSS 端点](https://www.helius.dev/docs/api-reference/endpoints)以简化使用。
+</Accordion>
+
+<Accordion title="最大活动 WebSocket 连接数是多少？">
+在免费计划中，您可以建立 5 个同时进行的 WebSocket 连接。在开发者计划中，可以建立 150 个连接。对于商业和专业计划，您可以建立 250 个 WebSocket 连接。
 </Accordion>
 
 <Accordion title="为什么我的客户端没有收到某些 WebSocket 更新？">
-客户端需要跟上来自 WebSocket 服务器的消息接收速率。
+客户端需要跟上来自 WebSocket 服务器的传入消息的速度。
 
-客户端错过 WebSocket 更新的常见原因包括：网络带宽不足、客户端处理速度过慢（例如，编程语言过慢）或阻塞主线程的处理逻辑。
+客户端丢失 WebSocket 更新的常见原因包括：网络带宽不足、客户端处理速度过慢（例如，编程语言太慢）或阻塞主线程的处理逻辑。
 </Accordion>
 
-<Accordion title="我能否使用同一个 WebSocket 连接订阅多个账户？">
-是的，你可以使用同一个 WebSocket 连接创建多个对 `accountSubscribe` 的订阅。
+<Accordion title="我可以使用相同的 WebSocket 连接订阅多个账户吗？">
+是的，您可以使用相同的 WebSocket 连接创建多个对 `accountSubscribe` 的订阅。
 </Accordion>
 
 <Accordion title="如何使用 WebSockets 订阅完整交易？">
-**对于增强型 WebSockets**，在订阅选项中设置 `transactionDetails: "full"`：
+**对于增强型 WebSockets**，请在订阅选项中设置 `transactionDetails: "full"`：
 
 ```javascript
 const subscriptionRequest = {
@@ -65,7 +77,7 @@ const subscriptionRequest = {
 };
 ```
 
-**对于标准 WebSockets**，根据你的监控需求使用 `logsSubscribe` 或 `signatureSubscribe` 方法。查看我们的 [WebSocket 指南](/zh/rpc/websocket) 以获取每种订阅类型的详细示例。
+**对于标准 WebSockets**，根据您的监控需求使用 `logsSubscribe` 或 `signatureSubscribe` 方法。请参阅我们的 [WebSocket 指南](/zh/rpc/websocket)，以获取每种订阅类型的详细示例。
 </Accordion>
 
 ---
@@ -78,7 +90,7 @@ const subscriptionRequest = {
     icon="headset"
     href="/zh/support/contact-support"
   >
-    通过 Discord、聊天或电子邮件支持从我们的团队获取帮助。
+    通过 Discord、聊天或电子邮件支持从我们的团队获得帮助。
   </Card>
   <Card
     title="状态页面"

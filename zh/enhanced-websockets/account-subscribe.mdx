@@ -1,38 +1,42 @@
 ---
-title: 账户订阅
+title: 如何使用 accountSubscribe
 sidebarTitle: 账户订阅
-description: 通过账户订阅流式传输Solana账户的实时更新。通过WebSocket监控余额变化、数据修改和lamport更新。
+description: 使用 `accountSubscribe` 流式传输 Solana
+  实时账户更新。通过 WebSocket 监控余额变化、数据修改和 lamport 更新。
 ---
 
-## 账户订阅
+## 什么是 `accountSubscribe`？
 
-Solana的Websockets支持一种方法，允许您订阅一个账户，并在与匹配的账户公钥相关的lamports或数据发生变化时，通过WebSocket连接接收通知。此方法直接符合Solana [Websocket API规范](https://solana.com/docs/rpc/websocket#accountsubscribe)。
+Solana 的 WebSockets 支持一种方法，可以让您订阅一个账户，并在与匹配的账户公钥相关的 lamports 或数据发生变化时，通过 WebSocket 连接接收通知。
 
-### **参数**
+此方法直接符合 [Solana WSS API 规范](https://solana.com/docs/rpc/websocket#accountsubscribe)。
 
-`string`：以 base58 格式发送的帐户公钥（必需）。
+## 参数
 
-`object`：用于传递其他参数的可选对象。
+* `string`：账户公钥，以 `base58` 格式发送（必需）
+* `object`：一个可选对象，用于传递其他参数
+* `encoding`：指定在 `AccountNotification` 中返回数据的格式。支持的值：`base58`（默认），`base64`，`base64+zstd`，`jsonParsed`
+* `commitment`：定义交易的承诺级别。支持的值：`finalized`（默认），`confirmed`，`processed`
 
-* `encoding`：指定 AccountNotification 中返回数据的格式。支持的值：**base58**、**base64**、**base64+zstd**、**jsonParsed**（默认是 **base58**）。
-* `commitment`：定义交易的确认级别。支持的值：**finalized**、**confirmed**、**processed**（默认是 **finalized**）。
+## 账户订阅示例
 
-## 示例
+在此示例中，我们正在订阅账户 `SysvarC1ock11111111111111111111111111111111` 的更改。
 
-### 基本账户订阅示例
+每当该账户的数据或 lamports 发生变化时，我们将看到更新。
 
-<AccordionGroup>
-<Accordion title="代码示例">
-在此示例中，我们正在订阅帐户 `SysvarC1ock11111111111111111111111111111111` 的更改。 \
-\
-每当此帐户的数据或 lamport 发生变化时，我们将看到更新。\
-由于 `slot` 和 `unixTimestamp` 都是返回的帐户数据的一部分，因此这种情况会频繁发生。
+对于这个特定账户，更新频繁发生，因为 `slot` 和 `unixTimestamp` 都是返回账户数据的一部分。
+
+<Tip>
+增强型 WebSockets 现在在主 `wss://mainnet.helius-rpc.com` 和 `wss://devnet.helius-rpc.com` [端点](https://www.helius.dev/docs/api-reference/endpoints) 上得到支持。切换旧的 `wss://atlas-mainnet.helius-rpc.com` 和 `wss://atlas-devnet.helius-rpc.com` 端点以获得统一的开发者体验。
+</Tip>
+
+<CodeGroup>
 
 ```javascript
 const WebSocket = require('ws');
 
 // Create a WebSocket connection
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com?api-key=<API_KEY>');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com?api-key=<API_KEY>');
 
 // Function to send a request to the WebSocket server
 function sendRequest(ws) {
@@ -88,8 +92,11 @@ ws.on('close', function close() {
 });
 ```
 
-</Accordion>
-<Accordion title="示例通知">
+</CodeGroup>
+
+### 示例通知
+
+<CodeGroup>
 
 ```bash
 {
@@ -115,5 +122,4 @@ ws.on('close', function close() {
 }
 ```
 
-</Accordion>
-</AccordionGroup>
+</CodeGroup>

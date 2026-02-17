@@ -1,30 +1,32 @@
 ---
-title: 流式传输 Solana Pump AMM 数据：标准 WebSocket 指南
+title: 如何流式传输 Solana Pump AMM 数据
 sidebarTitle: 流式传输 Pump AMM 数据
-description: 了解如何使用标准 WebSocket 和 Helius 流式传输实时 Solana Pump AMM 数据。所有计划均提供基于日志的监控，并支持自动重连。
+description: 了解如何使用标准 WebSocket 流式传输实时 Solana Pump AMM 数据。所有计划均提供基于日志的监控，并具有自动重连功能。
 ---
 
-## 标准 WebSocket
+## 使用标准 WebSockets
 
 <p>
-  <strong>为什么选择标准 WebSocket</strong> – 简单集成，适用于所有计划。使用 Solana PubSub <code>logsSubscribe</code>，因此您只会收到日志消息。
+  标准 Solana WebSockets 提供简单的集成，适用于所有 Helius 计划，使其成为开发者的便捷选择。标准 WSS 也使用 Solana PubSub `logsSubscribe`，因此您只能接收日志消息。
 </p>
 
-<Info>
-  适用于<strong>所有 Helius 计划</strong>。
-</Info>
+<Tip>
+  标准 WebSockets 现在由 LaserStream 支持，响应速度比传统基于 RPC 的 WebSockets 快最多 200 毫秒。
+</Tip>
 
-<p>
-  工作原理 – 连接到标准 WebSocket 端点，订阅提到 Pump AMM 程序的日志，并处理传入的日志数据。示例包括带有指数退避的自动重连。
-</p>
+### 工作原理
+
+连接到[标准 WebSocket 终端](https://www.helius.dev/docs/api-reference/endpoints)，订阅提到[Pump AMM 程序](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history)的日志，并处理传入的日志数据。
+
+下面的示例包括带有指数退避的自动重连逻辑。
 
 ## 要求
 
 <Card>
   <ul>
-    <li><strong>Node.js ≥ 18</strong>（已在 v20 上测试）</li>
-    <li>如果计划使用 <code>ts‑node</code> 运行 <code>.ts</code> 示例，则需要 <strong>TypeScript ≥ 5</strong></li>
-    <li>任何 <strong>Helius 计划</strong> – 适用于所有计划级别</li>
+    <li><strong>Node.js ≥ 18</strong>（使用 v20 测试）</li>
+    <li>如果您计划使用 <code>ts‑node</code> 运行 <code>.ts</code> 示例，<strong>TypeScript ≥ 5</strong></li>
+    <li>任何<strong>Helius 计划</strong>—适用于所有计划层级</li>
     <li>一个名为 <code>HELIUS_API_KEY</code> 的<strong>环境变量</strong>，用于存储您的 API 密钥</li>
   </ul>
 
@@ -45,7 +47,7 @@ description: 了解如何使用标准 WebSocket 和 Helius 流式传输实时 So
   </Step>
 
   <Step title="创建 WebSocket 客户端">
-    创建一个名为 `standard-ws-pump.ts` 的文件，并使用以下代码：
+    创建一个名为 `standard-ws-pump.ts` 的文件，并包含以下代码：
     
 
     ```ts
@@ -183,7 +185,9 @@ description: 了解如何使用标准 WebSocket 和 Helius 流式传输实时 So
     ```
 
     
-    将 `your-helius-api-key` 替换为您在仪表板上获取的实际 Helius API 密钥。
+    用从控制台获取的实际 Helius API 密钥替换 `your-helius-api-key`。
+    
+    如果您没有 API 密钥，请[注册](https://dashboard.helius.dev/signup)或让您的代理通过 [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli) 程序化地创建一个。
   </Step>
 
   <Step title="运行应用程序">
@@ -201,14 +205,14 @@ description: 了解如何使用标准 WebSocket 和 Helius 流式传输实时 So
 
 ## 主要优势
 
-- **通用访问** - 适用于所有 Helius 计划，包括免费层
-- **轻量级** - 数据传输量小，因为只流式传输日志而非完整交易
+- **普遍访问** - 可用于所有 Helius 计划，包括免费套餐
+- **轻量级** - 仅流式传输日志，没有完整交易，因此数据传输量最小
 - **易于实现** - 使用标准 Solana RPC WebSocket 协议
-- **低入门门槛** - 非常适合原型设计和初始监控
+- **低门槛** - 适合原型制作和初步监控
 
-## 获取完整的交易详情
+## 获取完整交易详情
 
-由于标准 WebSocket 仅提供日志消息，您需要额外的步骤来获取完整的交易数据：
+由于标准 WebSocket 仅提供日志消息，您需要一个额外步骤来获取完整交易数据：
 
 ```ts
 // Example of how to fetch a full transaction from a log entry
@@ -237,7 +241,7 @@ async function fetchFullTransaction(signature: string) {
 }
 ```
 
-## 常见问题及解决方案
+## 常见问题和解决方案
 
 <AccordionGroup>
   <Accordion title="401 未授权">
@@ -246,7 +250,7 @@ async function fetchFullTransaction(signature: string) {
   <Accordion title="未收到日志">
     确保 Pump AMM 程序地址正确，并且程序上有活动。
   </Accordion>
-  <Accordion title="连接中断">
+  <Accordion title="连接断开">
     实施更强大的重连逻辑或检查网络稳定性。
   </Accordion>
 </AccordionGroup>

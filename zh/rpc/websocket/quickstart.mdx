@@ -1,21 +1,20 @@
 ---
-title: WebSocket 快速入门：构建实时 Solana 应用
+title: Solana WebSocket 快速入门指南
 sidebarTitle: 快速入门
-description: 几分钟内开始使用 Solana WebSockets。提供账户监控、交易跟踪和实时应用的实用示例的分步指南。
+description: 通过本分步指南，在几分钟内开始使用 Solana WebSockets，涵盖账户监控、交易跟踪和构建实时应用程序。
 ---
-
-准备将实时区块链数据添加到您的应用程序中吗？本指南将帮助您在几分钟内连接并订阅 Solana 数据。
 
 ## 快速入门指南
 
 <Steps>
-  <Step title="获取您的API密钥">
-    从[仪表板](https://dashboard.helius.dev)获取您的Helius API密钥。您需要此密钥进行身份验证。
+  <Step title="获取您的 API 密钥">
+    从 [dashboard](https://dashboard.helius.dev) 获取您的 Helius API 密钥。您需要它进行身份验证。代理可以使用 [the Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli) 获取密钥。
   </Step>
   
   <Step title="选择您的网络">
-    选择适当的终端：
+    选择适当的 [endpoint](https://www.helius.dev/docs/api-reference/endpoints):
     - **Mainnet**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+    - **Mainnet (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
     - **Devnet**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
   </Step>
   
@@ -221,7 +220,7 @@ description: 几分钟内开始使用 Solana WebSockets。提供账户监控、�
 
 ### 交易监控
 
-跟踪特定交易或监控提到某些账户的交易。
+跟踪特定交易或监控提及特定账户的交易。
 
 <CodeGroup>
 
@@ -306,9 +305,9 @@ description: 几分钟内开始使用 Solana WebSockets。提供账户监控、�
 
 </CodeGroup>
 
-## 准生产环境实现
+## 生产就绪的实现
 
-这是一个具有重连逻辑、错误处理和适当状态管理的健壮的 WebSocket 实现：
+这是一个具有重连逻辑、错误处理和适当状态管理的健壮的WebSocket实现：
 
 ```javascript [expandable]
 class WebSocketManager {
@@ -396,17 +395,17 @@ wsManager.subscribe(
 );
 ```
 
-## 探索更多 WebSocket 方法
+## 探索更多的WebSocket方法
 
-上面的示例涵盖了最常用的订阅类型，但 Solana 的 WebSocket API 提供了更多用于专业监控需求的方法。
+以上示例涵盖了最常用的订阅类型，但Solana的WebSocket API还提供更多方法以满足特殊监控需求。
 
-<Card title="完整的 WebSocket API 参考" icon="book" href="/zh/api-reference/rpc/websocket-methods">
-  **发现 18+ WebSocket 方法**，包括详细的文档、参数和响应格式。
+<Card title="完整的WebSocket API参考" icon="book" href="/zh/api-reference/rpc/websocket-methods">
+  **发现18+种WebSocket方法**，提供详细的文档、参数和响应格式。
 </Card>
 
-## 真实世界的用例
+## 实际使用案例
 
-### DeFi 交易仪表板
+### 去中心化金融交易仪表板
 
 ```javascript [expandable]
 class LiquidityPoolMonitor {
@@ -578,7 +577,7 @@ class PortfolioTracker {
 }
 ```
 
-### NFT 市场集成
+### NFT市场集成
 
 ```javascript [expandable]
 class NFTActivityMonitor {
@@ -693,7 +692,7 @@ class NFTActivityMonitor {
 }
 ```
 
-### React 集成示例
+### React集成示例
 
 ```javascript [expandable]
 import React, { useEffect, useState } from 'react';
@@ -825,7 +824,7 @@ function WebSocketComponent() {
 ## 错误处理和调试
 
 <Info>
-健壮的错误处理对于生产环境中的 WebSocket 应用程序至关重要。实施这些模式以优雅地处理网络问题、速率限制和 API 错误。
+对于生产中的WebSocket应用程序，健全的错误处理至关重要。实施这些模式以优雅地处理网络问题、速率限制和API错误。
 </Info>
 
 ```javascript [expandable]
@@ -932,18 +931,18 @@ class ErrorHandlingWebSocket extends SolanaWebSocketManager {
 ## 下一步
 
 <CardGroup cols={2}>
-  <Card title="WebSocket 概述" icon="book" href="/zh/rpc/websocket">
-    了解 WebSocket 概念、承诺级别和高级重连模式
-  </Card>
-  <Card title="增强型 WebSockets" icon="signal-stream" href="/zh/enhanced-websockets">
-    探索具有附加功能和更好过滤的 Helius 增强型 WebSockets
-  </Card>
-  <Card title="LaserStream" icon="bolt" href="/zh/laserstream">
-    升级到 LaserStream 以实现超高速数据流和历史重播
-  </Card>
   <Card title="API 参考" icon="code" href="/zh/api-reference/rpc/websocket-methods">
     完整的 WebSocket 订阅方法文档
   </Card>
+  <Card title="增强型 WebSockets" icon="signal-stream" href="/zh/enhanced-websockets">
+    探索具有附加功能和过滤器的 Helius 增强型 WebSockets
+  </Card>
+  <Card title="LaserStream" icon="bolt" href="/zh/laserstream">
+    升级到 LaserStream，享受超快速数据流和历史回放功能
+  </Card>
+  <Card title="LaserStream 指南" icon="book" href="/zh/laserstream/guides/account-subscription">
+    学习如何使用 LaserStream 流式传输实时帐户更新
+  </Card>
 </CardGroup>
 
-如有疑问或需要额外支持，请加入我们的 [Discord 社区](https://discord.com/invite/6GXdee3gBj)，我们的团队和社区成员随时准备提供帮助！
+如有疑问或需额外支持，请加入我们的[Discord 社区](https://discord.com/invite/6GXdee3gBj)，我们的团队和社区成员随时准备提供帮助！
