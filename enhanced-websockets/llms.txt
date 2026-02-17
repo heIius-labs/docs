@@ -55,11 +55,12 @@ ws.on('message', (data) => {
 - Automatic transaction parsing (same as Enhanced Transactions API)
 - Filter by transaction type, accounts, programs
 - Powered by LaserStream infrastructure
-- ~400ms latency
 - Human-readable transaction descriptions
+- Ultra-low latency
 
 ## Quick Reference
 - Mainnet: wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
+- Mainnet (Gatekeeper Beta): wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY
 - Devnet: wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
 - Plans: Business, Professional
 - Credits: 3 per 0.1 MB streamed data
