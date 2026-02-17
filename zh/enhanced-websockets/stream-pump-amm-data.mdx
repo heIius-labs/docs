@@ -1,31 +1,25 @@
 ---
-title: 流式传输 Solana Pump AMM 数据：增强型 WebSocket 指南
+title: 如何流式传输 Pump AMM 数据
 sidebarTitle: 流式传输 Pump AMM 数据
-description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时 Solana Pump AMM 数据。实时令牌数据、价格馈送和交易活动监控。
+description: 学习如何使用 Enhanced WebSockets 流式传输 Solana Pump AMM 实时数据。实时监控代币数据、价格信息和交易活动。
 ---
 
-## 增强型 WebSocket
+Enhanced WebSockets 提供快速的 JSON 流，包含解码的账户和交易。无需自定义网络栈。Enhanced WebSockets 可用于商业计划及以上。
 
-<p>
-  <strong>为什么选择增强型 WebSocket</strong> – 快速的 JSON 流，包含解码的账户和交易。无需自定义网络堆栈。
-</p>
+## 工作原理
 
-<Info>
-  可用于<strong>商业</strong>及更高计划。
-</Info>
-
-<p>
-  工作原理 – 连接到 Atlas 端点，订阅 Pump AMM 交易，并监听更新。示例重试五次，采用指数退避策略。
-</p>
+* 连接到 [Enhanced WebSocket 端点](https://www.helius.dev/docs/api-reference/endpoints)
+* 订阅 [Pump AMM 程序](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history) 并监听交易
+* 代码示例重试五次，使用指数退避
 
 ## 要求
 
 <Card>
   <ul>
-    <li><strong>Node.js ≥ 18</strong>（已在 v20 上测试）</li>
-    <li>如果计划使用 <code>ts‑node</code> 运行 <code>.ts</code> 示例，则需要 <strong>TypeScript ≥ 5</strong></li>
-    <li>需要 <strong>Helius 商业计划或更高</strong></li>
-    <li>一个名为 <code>HELIUS_API_KEY</code> 的<strong>环境变量</strong>，用于存储您的 API 密钥</li>
+    <li><strong>Node.js ≥ 18</strong> （测试版本为 v20）</li>
+    <li>如果计划使用 <code>ts‑node</code> 运行 <code>.ts</code> 示例，需要 <strong>TypeScript ≥ 5</strong></li>
+    <li>需要 <strong>Helius 商业计划或更高版本</strong></li>
+    <li>需要一个名为 <code>HELIUS_API_KEY</code> 的<strong>环境变量</strong>来存储您的 API 密钥</li>
   </ul>
 
   <Tip>
@@ -33,7 +27,7 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
   </Tip>
 </Card>
 
-## 实施
+## 实现
 
 <Steps>
   <Step title="安装依赖项">
@@ -45,7 +39,7 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
   </Step>
 
   <Step title="创建 WebSocket 客户端">
-    创建一个名为 `enhanced-ws-pump.ts` 的文件，并包含以下代码：
+    创建一个名为 `enhanced-ws-pump.ts` 的文件，包含以下代码：
     
 
     ```ts
@@ -60,7 +54,7 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
 
     // Function to create a new WebSocket connection
     function createWebSocket() {
-      return new WebSocket(`wss://atlas-mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`);
+      return new WebSocket(`wss://mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`);
     }
 
     // Function to send a request to the WebSocket server
@@ -170,7 +164,7 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
   </Step>
 
   <Step title="设置环境变量">
-    将您的 Helius API 密钥添加为环境变量：
+    添加您的 Helius API 密钥作为环境变量：
     
 
     ```bash
@@ -178,7 +172,9 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
     ```
 
     
-    将 `your-helius-api-key` 替换为你在仪表板上的实际 Helius API 密钥。
+    将 `your-helius-api-key` 替换为您从仪表板中获取的实际 Helius API 密钥。
+
+    如果您没有 API 密钥，[注册](https://dashboard.helius.dev/signup) 一个账户，或者让您的代理使用 [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli) 以编程方式创建一个。 
   </Step>
 
   <Step title="运行应用程序">
@@ -196,22 +192,22 @@ description: 了解如何使用 Helius 的增强型 WebSocket 流式传输实时
 
 ## 主要优势
 
-- **浏览器兼容** - WebSocket 协议在 Node.js 和浏览器环境中均可使用
-- **丰富的数据** - 获取完全解析的交易对象，包含解码的指令和账户
-- **简单的实现** - 除了标准的 WebSocket 客户端外，不需要特殊的库
+- **浏览器兼容** - WSS 在 Node.js 和浏览器环境中均可使用
+- **丰富数据** - 全解析的交易对象，包含解码指令和账户
+- **简单实现** - 无需特殊库（只需标准 WSS 客户端）
 - **自动重连** - 内置重试逻辑确保稳定连接
 
 ## 常见问题和解决方案
 
 <AccordionGroup>
-  <Accordion title="401 Unauthorized">
-    验证您的HELIUS_API_KEY是否正确。
+  <Accordion title="401 未授权">
+    验证你的 HELIUS_API_KEY 是否正确。
   </Accordion>
-  <Accordion title="No logs received">
-    确保Pump AMM程序地址正确，并且程序上有活动。
+  <Accordion title="未收到日志">
+    确保 [Pump AMM 程序地址](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history) 正确并且有活动。
   </Accordion>
-  <Accordion title="Connection dropping">
-    实施更强大的重连逻辑或检查网络稳定性。
+  <Accordion title="连接中断">
+    实现更健壮的重新连接逻辑或检查网络稳定性。
   </Accordion>
 </AccordionGroup>
 

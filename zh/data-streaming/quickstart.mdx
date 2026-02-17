@@ -47,7 +47,7 @@ ws.on('message', (data) => {
 });
 ```
 
-**将 `YOUR_API_KEY` 替换为您从 [dashboard.helius.dev](https://dashboard.helius.dev) 获取的密钥**
+**使用从[dashboard.helius.dev](https://dashboard.helius.dev)获取的密钥替换`YOUR_API_KEY`**
 
 <Card title="标准 WebSockets 指南" icon="arrow-right" href="/zh/rpc/websocket">
   完整参考，包含所有订阅方法和示例
@@ -60,7 +60,7 @@ ws.on('message', (data) => {
 ```javascript
 const WebSocket = require('ws');
 
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
 
 ws.on('open', () => {
   console.log('Enhanced WebSocket connected');

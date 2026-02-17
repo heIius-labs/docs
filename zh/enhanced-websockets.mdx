@@ -1,42 +1,63 @@
 ---
 title: Solana 增强型 WebSockets
 sidebarTitle: 概览
-description: 使用增强型 WebSockets 流式传输 Solana 实时交易和账户更新。获得更快的响应时间和高级过滤功能。
+description: 实时流式传输 Solana 交易和账户更新。获取更快的响应时间和高级过滤功能。
 ---
 
-增强型 WebSockets 使得实时监控 Solana 活动的延迟显著降低，并且相比标准 WebSocket APIs 提供了高级过滤功能。建立在与 LaserStream 相同的高性能基础设施之上，增强型 WebSockets 非常适合需要即时通知交易确认、账户状态变化或程序交互的应用程序，无需管理专用节点和 gRPC 连接的复杂性。
-
 ## 什么是增强型 Websockets？
+增强型 WebSockets 相较于[标准 WebSocket APIs](/zh/rpc/websocket)，可以进行 Solana 活动的实时监控并具备高级过滤功能。
 
-Helius 提供增强型 WebSockets，除了 Solana 的[标准 WebSocket 方法](/zh/rpc/websocket)之外，还提供比标准 WebSockets 更快的响应时间。
+增强型 WebSockets 构建在与 [LaserStream](https://www.helius.dev/docs/laserstream) 相同的高性能基础设施之上，这是我们为速度、简单性和容错性而构建的下一代 gRPC 流服务。
 
-今天，增强型 WSS 是[由与 LaserStream 相同的基础设施提供支持](https://www.helius.dev/blog/introducing-next-generation-enhanced-websockets)，这是为速度、简化和容错而构建的下一代 gRPC 流服务。
+增强型 WSS 非常适合需要低延迟通知交易确认、账户状态变化或程序交互的应用程序，而无需管理专用节点和 gRPC 连接。
+
+### 支持的方法
 
 增强型 WSS 支持两种订阅方法：
 
 * [`transactionSubscribe`](/zh/enhanced-websockets/transaction-subscribe)
 * [`accountSubscribe`](/zh/enhanced-websockets/account-subscribe)
 
-### 增强型 WSS 可用在哪些计划上？
+### 增强型 WSS 的可用性
 
 增强型 WSS 可在商务和专业[计划](/zh/billing/plans)中使用。
 
 ### 增强型 WSS 计量
 
-在**2025 年 10 月 16 日**后升级到商务和专业计划的用户按 **3 积分/0.1 MB** 的流数据进行计量。在此日期之前的用户不计量。
+在 **2025 年 10 月 16 日** 之后升级到商业和专业计划的用户，按照 **3 积分每 0.1 MB** 的流数据计量。
 
-### 增强型 WSS 数据附加包
+在此日期之前的这些计划的用户仍然不计费。
 
-对于专业计划上的大数据流，[**数据附加包**](/zh/billing/plans#data-add-ons)提供每月数据配额（5TB-100TB），成本可预测，可用于 LaserStream 和增强型 WSS。
+### 增强型 WSS 数据附加功能
+
+对于专业计划上的大容量数据流，[**数据附加包**](/zh/billing/plans#data-add-ons) 提供每月数据配额（5TB-100TB），费用可预测。
+
+数据附加包可以应用于 LaserStream 和增强型 WSS。
 
 ## 增强型 WSS 端点
 
-增强型 WSS 可用在 `mainnet` 和 `devnet`，其 URL 如下：
+增强型 WSS 现已在与标准 WSS 相同的[端点](https://www.helius.dev/docs/api-reference/endpoints)上支持，以提供统一的请求入口：
+
+**主网:** `wss://mainnet.helius-rpc.com/?api-key=<API_KEY>`
+**开发网络:** `wss://devnet.helius-rpc.com/?api-key=<API_KEY>`
+
+### Gatekeeper（贝塔版）
+
+要测试我们最快的 WSS 服务，请试用新的 Gatekeeper（贝塔版）端点：
+
+`wss://beta.helius-rpc.com/?api-key=<API_KEY>`
+
+#### 旧的增强型 WSS 端点是否会继续支持？
+
+是的，下面列出的旧的增强型 WSS 端点将继续支持在 `mainnet` 和 `devnet` 上。
+
+然而，我们鼓励所有开发人员迁移到新的统一端点，以简化开发体验。
 
 **主网:** `wss://atlas-mainnet.helius-rpc.com/?api-key=<API_KEY>`
+**开发网络:** `wss://atlas-devnet.helius-rpc.com/?api-key=<API_KEY>`
 
-**测试网:** `wss://atlas-devnet.helius-rpc.com/?api-key=<API_KEY>`
+## 故障排除
 
-<Warning>
-WebSockets 有 10 分钟的不活动计时器；为了使 WebSocket 连接保持活跃，我们建议实施[健康检查](/zh/faqs/websockets#why-are-my-enhanced-websockets-connections-disconnecting)，并每分钟发送 ping。
-</Warning>
+WebSockets 有 10 分钟的不活动计时器。
+
+为了保持 WebSocket 连接的活跃性，我们建议您实施[健康检查](/zh/faqs/websockets#why-are-my-enhanced-websockets-connections-disconnecting)，并每分钟发送一次 ping。

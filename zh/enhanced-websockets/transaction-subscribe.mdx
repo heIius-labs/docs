@@ -1,62 +1,60 @@
 ---
-title: Transaction Subscribe
+title: 如何使用 transactionSubscribe
 sidebarTitle: Transaction Subscribe
-description: 通过交易订阅流式传输Solana实时交易更新。监控区块链活动，按账户过滤，并接收即时通知。
+description: 使用 `transactionSubscribe` 实时流式获取 Solana
+  交易更新。监控区块链活动，按账户过滤，并接收即时通知。
 ---
 
-## 交易订阅
+## 什么是 `transactionSubscribe`？
 
-transactionSubscribe websocket 方法可实现实时交易事件。要使用它，请提供 `TransactionSubscribeFilter`，并可选地包括 `TransactionSubscribeOptions` 以进一步自定义。
+`transactionSubscribe` 增强的 WebSocket 方法支持实时交易事件。
 
-### **TransactionSubscribeFilter**
-
-`vote`：一个布尔标志，用于包含/排除与投票相关的交易。
-
-`failed`：一个布尔标志，用于包含/排除失败的交易。
-
-`signature`：根据交易签名过滤特定交易的更新。
-
-`accountInclude`：接受交易更新的账户列表。这意味着交易更新中只需包含一个账户（例如，账户1或账户2）。
-
-`accountExclude`：要从交易更新中排除的账户列表。
-
-`accountRequired`：交易必须涉及指定的账户以包含在更新中。这意味着交易更新中必须包含所有账户（例如，账户1和账户2）。
+要使用它，提供一个 `TransactionSubscribeFilter`，并可选地包括 `TransactionSubscribeOptions` 进行进一步定制。
 
 <Tip>
-您可以在accountsInclude、accountExclude和accountRequired数组中包含最多50,000个地址。
+增强的 WebSocket 现在在主 `wss://mainnet.helius-rpc.com` 和 `wss://devnet.helius-rpc.com` [端点](https://www.helius.dev/docs/api-reference/endpoints)上支持。从旧的 `wss://atlas-mainnet.helius-rpc.com` 和 `wss://atlas-devnet.helius-rpc.com` 端点切换，以获得统一的开发者体验。
 </Tip>
 
-### **TransactionSubscribeOptions（可选）**
+### `TransactionSubscribeFilter`
 
-`commitment`：指定获取数据的承诺级别，决定在交易生命周期的哪个阶段发送更新。可能的值是 **processed**、**confirmed** 和 **finalized**。
+* `vote`：布尔标志，用于包含/排除与投票相关的交易
+* `failed`：布尔标志，用于包含/排除失败的交易
+* `signature`：根据其签名过滤特定交易的更新
+* `accountInclude`：要接收交易更新的账户列表。交易更新中只需包含一个账户即可（例如，账户1或2）。
+* `accountExclude`：您希望从交易更新中排除的账户列表
+* `accountRequired`：交易必须包含所有指定的账户才能包含在更新中（例如，账户1和2）
 
-`encoding`：设置返回交易数据的编码格式。可能的值是 **base58**、**base64** 和 **jsonParsed**。
+<Tip>
+您可以在 `accountsInclude`、`accountExclude` 和 `accountRequired` 数组中包含最多 50,000 个地址。
+</Tip>
 
-`transactionDetails`：确定返回交易数据的详细级别。可能的值是 **full**、**signatures**、**accounts** 和 **none**。
+### TransactionSubscribeOptions（可选）
 
-`showRewards`：一个布尔标志，指示是否在交易更新中包含奖励数据。
-
-`maxSupportedTransactionVersion`：指定要接收更新的交易最高版本。要获取传统和 v0 交易，请将值设置为 `0`。
+* `commitment`：用于获取数据的确认级别（`processed`，`confirmed`，或 `finalized`）
+* `encoding`：返回数据的编码格式（`base58`，`base64`，或 `jsonParsed`）
+* `transactionDetails`：返回数据的详细程度（`full`，`signatures`，`accounts` 和 `none`）
+* `showRewards`：布尔标志，指示是否应在更新中包含奖励数据
+* `maxSupportedTransactionVersion`：指定您希望接收更新的交易的最高版本。要获取传统和 v0 交易，请将值设置为 `0`。
 
 <Info>
 `maxSupportedTransactionVersion` 是返回给定交易的账户和完整级别详细信息所必需的（即，`transactionDetails: "accounts" | "full"`）。
 </Info>
 
-## 示例
+## 交易订阅示例
 
-### 基本交易订阅示例
+在此示例中，我们正在订阅包含 Raydium 账户 `675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8` 的交易。
 
-<AccordionGroup>
-<Accordion title="Code Example">
-在此示例中，我们订阅包含 Raydium 账户的交易 `675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8`。每当发生包含 `675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8` 的交易时，我们将在交易的 `accountKeys` 中收到 websocket 通知。
+当发生包含 `675k...1Mp8` 账户在交易的 `accountKeys` 中的交易时，我们将收到 WSS 通知。
 
-根据订阅选项，交易通知将在 `processed` 承诺级别、`jsonParsed` 编码、`full` 交易详情，并显示奖励。
+根据订阅选项，交易通知将在 `processed` 承诺级别，`jsonParsed` 编码，`full` 交易详细信息，并显示奖励时发送。
+
+<CodeGroup>
 
 ```javascript
 const WebSocket = require('ws');
 
 // Create a WebSocket connection
-const ws = new WebSocket('wss://atlas-mainnet.helius-rpc.com/?api-key=<API_KEY>');
+const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=<API_KEY>');
 
 // Function to send a request to the WebSocket server
 function sendRequest(ws) {
@@ -117,8 +115,11 @@ ws.on('close', function close() {
 });
 ```
 
-</Accordion>
-<Accordion title="示例通知">
+</CodeGroup>
+
+### 示例通知
+
+<CodeGroup>
 
 ```json
 {
@@ -171,15 +172,13 @@ ws.on('close', function close() {
 }
 ```
 
-</Accordion>
-</AccordionGroup>
+</CodeGroup>
 
-### 使用 Transaction Subscribe + getAsset 监控新的 Jupiter DCA
+## 监控新的 Jupiter DCA
 
-Jupiter DCA，也就是定期定额投资，是在Solana上为代币安排定期交易的一种方式。因为这些定期的买/卖订单是在链上记录的，交易者可以使用 `transactionSubscribe` 方法和 [`getAsset`](/zh/api-reference/das/getasset) DAS API 方法来监听新订单。
+Jupiter DCA，即定投，是在 Solana 上安排定期交易的一种方式。因为这些定期买入/卖出订单是在链上记录的，交易者可以使用 `transactionSubscribe` 方法和 [`getAsset`](/zh/api-reference/das/getasset) 来监听新订单。
 
-<AccordionGroup>
-<Accordion title="代码示例">
+<CodeGroup>
 
 ```javascript
 const WebSocket = require('ws');   
@@ -187,7 +186,7 @@ const bs58      = require('bs58').default;
 
 /* ───────────────────── 1.  CONFIG ──────────────────────────── */
 const API_KEY   = process.env.HELIUS_API_KEY || (() => { throw new Error('Set HELIUS_API_KEY'); })();
-const HELIUS_WS  = `wss://atlas-mainnet.helius-rpc.com?api-key=${API_KEY}`;
+const HELIUS_WS  = `wss://mainnet.helius-rpc.com?api-key=${API_KEY}`;
 const HELIUS_RPC = `https://mainnet.helius-rpc.com/?api-key=${API_KEY}`;
 const DCA_PROGRAM_ID = 'DCA265Vj8a9CEuX1eb1LWRnDT7uK6q1xMipnNyatn23M';
 
@@ -311,24 +310,23 @@ ws.on('error', console.error);
 ws.on('close', () => process.exit(1));
 ```
 
-</Accordion>
-<Accordion title="示例通知">
+</CodeGroup>
+
+### 示例通知
+
 <Frame>
   <img src="/images/enhanced-websockets-example-1.png" />
 </Frame>
-</Accordion>
-</AccordionGroup>
 
-### 使用Transaction Subscribe监控新的pump.fun代币
+## 监控新的 pump.fun 代币
 
-<AccordionGroup>
-<Accordion title="代码示例">
+<CodeGroup>
 
 ```javascript
 const WebSocket = require('ws');
 
 const KEY    = process.env.HELIUS_API_KEY ?? (() => { throw new Error('Set HELIUS_API_KEY'); })();
-const WS_URL = `wss://atlas-mainnet.helius-rpc.com?api-key=${KEY}`;
+const WS_URL = `wss://mainnet.helius-rpc.com?api-key=${KEY}`;
 const PUMP_FUN_PROG = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
 
 /* ────────── 2.  OPEN WEBSOCKET & SUBSCRIBE ──────────────────── */
@@ -345,7 +343,7 @@ ws.on('open', () => {
         transactionDetails:'full', maxSupportedTransactionVersion:0 }
     ]
   }));
-  // ping every 10 s so Atlas doesn't drop us
+  // ping every 10 s so we don't get dropped
   setInterval(() => ws.ping(), 10_000);
 });
 
@@ -375,10 +373,10 @@ ws.on('error', console.error);
 ws.on('close', () => process.exit(1));  
 ```
 
-</Accordion>
-<Accordion title="通知示例">
+</CodeGroup>
+
+### 示例通知
+
 <Frame>
   <img src="/images/enhanced-websockets-example-2.png" />
 </Frame>
-</Accordion>
-</AccordionGroup>
