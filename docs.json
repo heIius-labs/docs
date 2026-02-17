@@ -675,7 +675,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "快速开始",
+                "group": "入门",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -688,7 +688,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper（测试版）",
+                    "group": "Gatekeeper （测试版）",
                     "pages": [
                       "zh/gatekeeper/overview",
                       "zh/gatekeeper/migration-guide"
@@ -798,7 +798,7 @@
                     ]
                   },
                   {
-                    "group": "增强的 Websockets",
+                    "group": "增强型 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -829,7 +829,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius Sender（适用于交易者）",
+                    "group": "Helius 发送器（针对交易员）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -853,7 +853,7 @@
                   "zh/getting-data",
                   "zh/rpc/gettransactionsforaddress",
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "pages": [
                       "zh/das-api",
                       "zh/das/get-tokens",
@@ -864,14 +864,14 @@
                     ]
                   },
                   {
-                    "group": "索引与历史数据",
+                    "group": "索引和历史数据",
                     "pages": [
                       "zh/rpc/historical-data",
                       "zh/rpc/how-to-index-solana-data"
                     ]
                   },
                   {
-                    "group": "增强的交易 API",
+                    "group": "增强型交易 API",
                     "pages": [
                       "zh/enhanced-transactions/overview",
                       "zh/enhanced-transactions/parse-transactions",
@@ -879,7 +879,7 @@
                     ]
                   },
                   {
-                    "group": "Wallet API（测试版）",
+                    "group": "钱包 API （测试版）",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -1063,7 +1063,7 @@
                 "group": "Solana APIs",
                 "pages": [
                   {
-                    "group": "Helius Sender",
+                    "group": "Helius 发送器",
                     "icon": "satellite-dish",
                     "pages": [
                       "zh/api-reference/sender/sendtransaction",
@@ -1071,7 +1071,7 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "icon": "hexagon-image",
                     "pages": [
                       "zh/api-reference/das",
@@ -1096,7 +1096,7 @@
                     ]
                   },
                   {
-                    "group": "增强的交易",
+                    "group": "增强型交易",
                     "icon": "receipt",
                     "pages": [
                       "zh/api-reference/enhanced-transactions/overview",
@@ -1105,7 +1105,7 @@
                     ]
                   },
                   {
-                    "group": "Wallet API（测试版）",
+                    "group": "钱包 API （测试版）",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1198,7 +1198,7 @@
                     ]
                   },
                   {
-                    "group": "铸币",
+                    "group": "铸造",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"
@@ -1213,7 +1213,7 @@
             "icon": "question",
             "groups": [
               {
-                "group": "常见问题概览",
+                "group": "常见问题概述",
                 "pages": [
                   "zh/faqs"
                 ]
@@ -1374,7 +1374,7 @@
         "items": [
           {
             "label": "Orb",
-            "href": "https://orb.helius.dev"
+            "href": "https://orbmarkets.io"
           },
           {
             "label": "Blog",

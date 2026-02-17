@@ -35,10 +35,10 @@ export const Quickstart = () => {
         const selectedNft = data.result.items[randomIndex]
         setRandomNft(selectedNft)
       } else {
-        setError('此钱包未找到NFTs')
+        setError('此钱包未找到NFT')
       }
     } catch (err) {
-      setError(err.message || '获取数据失败')
+      setError(err.message || '数据获取失败')
     } finally {
       setLoading(false)
     }
@@ -53,14 +53,14 @@ export const Quickstart = () => {
             type="text"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder="输入您的API密钥"
+            placeholder="请输入您的API密钥"
             className="w-full p-2 border rounded dark:bg-zinc-900 dark:border-zinc-700"
             required
           />
         </div>
         
         <div>
-          <label className="block text-sm text-zinc-950/70 dark:text-white/70 mb-1">所有者地址</label>
+          <label className="block text-sm text-zinc-950/70 dark:text-white/70 mb-1">拥有者地址</label>
           <input
             type="text"
             value={ownerAddress}
@@ -86,7 +86,7 @@ export const Quickstart = () => {
       
       {error && (
         <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded text-red-700 dark:text-red-300">
-          <strong>错误:</strong> {error}
+          <strong>错误：</strong> {error}
         </div>
       )}
       
@@ -94,14 +94,14 @@ export const Quickstart = () => {
         <div className="mt-6">
           <div className="text-center mb-4">
             <h3 className="text-lg font-semibold mb-1 text-zinc-950 dark:text-white">
-              {randomNft.content?.metadata?.name || '未命名NFT'}
+              {randomNft.content?.metadata?.name || '未命名的NFT'}
             </h3>
             <div className="flex items-center justify-center gap-2">
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
                 {randomNft.id}
               </p>
               <a 
-                href={`https://orb.helius.dev/address/${randomNft.id}?cluster=mainnet-beta`}
+                href={`https://orbmarkets.io/address/${randomNft.id}?cluster=mainnet-beta`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:text-primary/80 transition-colors"
@@ -123,7 +123,7 @@ export const Quickstart = () => {
               />
             ) : (
               <div className="bg-gray-200 dark:bg-zinc-800 rounded-lg w-64 h-64 flex items-center justify-center">
-                <span className="text-zinc-500 dark:text-zinc-400">没有可用图片</span>
+                <span className="text-zinc-500 dark:text-zinc-400">没有图片可用</span>
               </div>
             )}
           </div>
