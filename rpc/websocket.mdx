@@ -1,25 +1,25 @@
 ---
 title: "Solana WebSocket: Real-Time Blockchain Data Streaming"
 sidebarTitle: Overview
-description: "Stream real-time Solana blockchain data with WebSockets. Learn concepts, patterns, and production-ready implementations for account monitoring, transaction tracking, and DeFi applications."
+description: "Stream real-time Solana blockchain data with WebSockets, now powered by LaserStream for up to 200 ms faster responses vs. standard Agave RPC-based WebSockets."
 ---
 
-## What Are WebSockets and Why Use Them?
+## What are Solana WebSockets and why use them?
 
 WebSockets provide a persistent, real-time connection between your application and the Solana blockchain. Unlike traditional HTTP requests where you repeatedly ask "has anything changed?", WebSockets let the blockchain notify you instantly when something happens.
 
 <CardGroup cols={2}>
   <Card title="Real-Time Updates" icon="bolt">
-    Get notified instantly when accounts change, transactions occur, or blocks are produced
+    Get instantly notified when Solana accounts change, transactions occur, or when new blocks are produced
   </Card>
   <Card title="Efficient Resource Usage" icon="leaf">
     One persistent connection instead of polling hundreds of HTTP requests
   </Card>
   <Card title="Low Latency" icon="clock">
-    Sub-second response times for time-critical trading and monitoring applications
+    Sub-second response times for time-critical trading and monitoring apps
   </Card>
-  <Card title="Standard Protocol" icon="globe">
-    Uses Solana's official WebSocket API - compatible with all Solana tooling
+  <Card title="Powered by LaserStream" icon="globe">
+    Up to 200 ms faster than standard RPC-based WSS
   </Card>
 </CardGroup>
 
@@ -108,7 +108,7 @@ The examples in this guide cover the most commonly used WebSocket methods, but S
   **Explore all 18+ WebSocket methods**. Each method includes detailed parameters, response formats, and examples.
 </Card>
 
-## Implementing Robust Reconnection Logic
+## How to Implement Reconnection Logic
 
 WebSocket connections can disconnect for various reasons - network issues, server maintenance, or temporary outages. Production applications **must** implement reconnection logic to ensure reliability.
 
@@ -703,23 +703,25 @@ class WebSocketAccountMonitor {
 
 ## Enhanced Capabilities
 
-For applications requiring even more advanced features, consider using [LaserStream gRPC](/laserstream):
+For apps requiring even more advanced features, consider using [LaserStream gRPC](/laserstream):
 
 <CardGroup cols={2}>
   <Card title="24-Hour Historical Replay" icon="clock-rotate-left">
-    Catch up on missed data when your application was offline
+    Catch up on missed data when your app was offline
   </Card>
   <Card title="Multi-Node Aggregation" icon="network-wired">
-    Enhanced reliability through data from multiple validator nodes
+    Better reliability via data from multiple validators
   </Card>
   <Card title="Higher Throughput" icon="gauge-high">
     Handle more subscriptions and higher message rates
   </Card>
   <Card title="Enterprise Features" icon="building">
-    Advanced monitoring, analytics, and custom data pipelines
+    Advanced monitoring, analytics, and data pipelines
   </Card>
 </CardGroup>
 
-<Note>
-**Ready to Get Started?** Check out our [WebSocket Quickstart Guide](/rpc/websocket/quickstart) for practical examples and step-by-step implementation guides.
-</Note>
+## Get Started
+
+Ready to Get Started?
+
+Check out our [WebSocket Quickstart Guide](/rpc/websocket/quickstart) for practical examples and a step-by-step implementation.

@@ -27,6 +27,18 @@ Implement reconnection and ping logic as shown in our documentation, then add yo
 
 ## Using WebSockets
 
+<Accordion title="What endpoints should I use for WebSockets?">
+Standard and Enhanced WebSockets now use the same endpoints for Solana Mainnet and Devnet respectively: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` and `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`. For the fastest Solana WebSockets, try the new [Gatekeeper (Beta)](https://www.helius.dev/docs/gatekeeper/overview) WebSockets endpoint: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`.
+</Accordion>
+
+<Accordion title="Will the original Enhanced WebSockets endpoints continue to be supported?">
+Yes, we will continue supporting the original `wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` and `wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY` endpoints for Enhanced WebSockets. However, we encourage developers to migrate to the new, [unified WebSockets endpoints](https://www.helius.dev/docs/api-reference/endpoints#solana-websocket-endpoints) for simplicity.
+</Accordion>
+
+<Accordion title="What is the difference between Standard and Enhanced WebSockets?">
+Historically, Standard WebSockets were served via RPCs and supported  all standard Solana subscription methods (e.g., accounts, programs, logs, etc.). while Enhanced WebSockets were served via Geyser and only supported `accountSubscribe` and `transactionSubscribe`. Today, Standard WSS and Enhanced WSS are both powered by LaserStream, and can be used from the same API endpoint. We recommend all developers use the [unified WSS endpoint](https://www.helius.dev/docs/api-reference/endpoints) for simplicity.
+</Accordion>
+
 <Accordion title="What is the maximum number of active WebSocket connections?">
 On the Free plan, you can make 5 simultaneous WebSocket connections. On the Developer Plan, 150 connections are possible. For Business and Professional, you can make 250 WebSocket connections.
 </Accordion>

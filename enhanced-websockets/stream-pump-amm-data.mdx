@@ -1,25 +1,17 @@
 ---
-title: "Stream Solana Pump AMM Data: Enhanced WebSocket Guide"
+title: "How to Stream Pump AMM Data"
 sidebarTitle: "Stream Pump AMM Data"
-description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSocket with Helius. Real-time token data, price feeds, and trading activity monitoring."
+description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSockets. Real-time token data, price feeds, and trading activity monitoring."
 ---
 
-## Enhanced WebSocket
 
-<p>
-  <strong>Why choose Enhanced WebSocket</strong> – fast JSON streams with
-  decoded accounts and transactions. No custom network stack is required.
-</p>
+Enhanced WebSockets provide fast JSON streams with decoded accounts and transactions. No custom network stack is required. Enhanced WebSockets are available on Business plans and higher.
 
-<Info>
-  Available on <strong>Business</strong> and higher plans.
-</Info>
+## How it Works
 
-<p>
-  How it works – connect to the Atlas endpoint, subscribe to Pump AMM
-  transactions, and listen for updates. The sample retries five times with
-  exponential back‑off.
-</p>
+* Connect to the [Enhanced WebSocket endpoint](https://www.helius.dev/docs/api-reference/endpoints)
+* Subscribe to [Pump AMM program](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history) and listen for transactions
+* The code example retries five times with an exponential back‑off
 
 ## Requirements
 
@@ -60,7 +52,7 @@ description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSo
 
     // Function to create a new WebSocket connection
     function createWebSocket() {
-      return new WebSocket(`wss://atlas-mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`);
+      return new WebSocket(`wss://mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`);
     }
 
     // Function to send a request to the WebSocket server
@@ -176,6 +168,8 @@ description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSo
     ```
     
     Replace `your-helius-api-key` with your actual Helius API key from the dashboard.
+
+    If you don't have an API key, [sign up](https://dashboard.helius.dev/signup) for an account, or have your agent create one programmatically with the [Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli).
   </Step>
 
   <Step title="Run the Application">
@@ -191,9 +185,9 @@ description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSo
 
 ## Key benefits
 
-- **Browser-compatible** - The WebSocket protocol works in both Node.js and browser environments
-- **Rich data** - Get fully parsed transaction objects with decoded instructions and accounts
-- **Simple implementation** - No special libraries required beyond a standard WebSocket client
+- **Browser-compatible** - WSS works in both Node.js and browser environments
+- **Rich data** - fully parsed transaction objects with decoded instructions and accounts
+- **Simple implementation** - No special libraries required (just a standard WSS client)
 - **Auto-reconnect** - Built-in retry logic ensures a stable connection
 
 ## Common issues and solutions
@@ -203,7 +197,7 @@ description: "Learn how to stream live Solana Pump AMM data using Enhanced WebSo
     Verify your HELIUS_API_KEY is correct.
   </Accordion>
   <Accordion title="No logs received">
-    Ensure the Pump AMM program address is correct and there is activity on the program.
+    Ensure the [Pump AMM program address](https://orbmarkets.io/address/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA/history) is correct and there is activity.
   </Accordion>
   <Accordion title="Connection dropping">
     Implement more robust reconnection logic or check network stability.

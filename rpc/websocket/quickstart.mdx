@@ -1,21 +1,20 @@
 ---
-title: "WebSocket Quickstart: Build Real-Time Solana Apps"
+title: "Solana WebSocket Quickstart Guide"
 sidebarTitle: "Quickstart"
-description: "Get started with Solana WebSockets in minutes. Step-by-step guide with practical examples for account monitoring, transaction tracking, and real-time applications."
+description: "Start using Solana WebSockets in minutes with this step-by-step guide covering account monitoring, transaction tracking, and building real-time apps."
 ---
-
-Ready to add real-time blockchain data to your application? This guide will get you connected and subscribing to Solana data in minutes.
 
 ## Quick Start Guide
 
 <Steps>
   <Step title="Get Your API Key">
-    Obtain your Helius API key from the [dashboard](https://dashboard.helius.dev). You'll need this for authentication.
+    Obtain your Helius API key from the [dashboard](https://dashboard.helius.dev). You'll need this for authentication. Agents can get a key using [the Helius CLI](https://www.helius.dev/docs/api-reference/helius-cli).
   </Step>
   
   <Step title="Choose Your Network">
-    Select the appropriate endpoint:
+    Select the appropriate [endpoint](https://www.helius.dev/docs/api-reference/endpoints):
     - **Mainnet**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+    - **Mainnet (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
     - **Devnet**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
   </Step>
   
@@ -918,17 +917,17 @@ class ErrorHandlingWebSocket extends SolanaWebSocketManager {
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="WebSocket Overview" icon="book" href="/rpc/websocket">
-    Learn about WebSocket concepts, commitment levels, and advanced reconnection patterns
+  <Card title="API Reference" icon="code" href="/api-reference/rpc/websocket-methods">
+    Complete documentation for all WebSocket subscription methods
   </Card>
   <Card title="Enhanced WebSockets" icon="signal-stream" href="/enhanced-websockets">
-    Explore Helius Enhanced WebSockets with additional features and better filtering
+    Explore Helius Enhanced WebSockets with additional features and filters
   </Card>
   <Card title="LaserStream" icon="bolt" href="/laserstream">
     Upgrade to LaserStream for ultra-fast data streaming with historical replay
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference/rpc/websocket-methods">
-    Complete documentation for all WebSocket subscription methods
+  <Card title="LaserStream Guide" icon="book" href="/laserstream/guides/account-subscription">
+    Learn how to stream real-time account updates using LaserStream
   </Card>
 </CardGroup>
 
