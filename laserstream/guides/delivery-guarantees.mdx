@@ -29,16 +29,12 @@ All **confirmed** and **finalized** messages are delivered in order. You can rel
 All **processed** messages are emitted in ascending slot order unless there is a fork. In the event of a fork, the slot order may temporarily deviate as the network reorganizes around the canonical chain. Once the fork resolves, ascending order resumes.
 
 <Warning>
-At the processed commitment level, there is a small chance (~5-10%) that a processed slot may later be skipped or forked away. Geyser does **not** send explicit rollback notifications for forked-away updates. If your application consumes processed-level data, you must account for the possibility that some updates may belong to slots that are ultimately abandoned. For applications that require certainty, use the **confirmed** or **finalized** commitment level.
+At the processed commitment level, there is a small chance  that a processed slot may later be skipped or forked away. Geyser does **not** send explicit rollback notifications for forked-away updates. If your application consumes processed-level data, you must account for the possibility that some updates may belong to slots that are ultimately abandoned. For applications that require certainty, use the **confirmed** or **finalized** commitment level.
 </Warning>
 
 ## Slot notifications
 
 **Processed slot notifications** arrive after all messages for that slot have been delivered. This means that when you receive a processed slot notification, you can be confident that all transaction and account update data associated with that slot has already been sent to your stream. You can use slot notifications as a signal to flush or release buffered data for that slot.
-
-### Missing finalized slot notifications
-
-Due to a known Geyser behavior, not every finalized slot produces an explicit notification. This issue has been reported to Anza. When you receive a finalized slot notification, you should retroactively mark its ancestor slots as finalized too, even if you did not receive individual notifications for them. This ensures your application maintains an accurate view of chain finality.
 
 ## Data continuity on disconnect
 
@@ -50,6 +46,6 @@ When using a [LaserStream SDK client](/laserstream/clients), this recovery is ha
 
 | Level | Description | Latency | Ordering | Revert Risk |
 |---|---|---|---|---|
-| **Processed** | Included in the most recent block the node knows about; no cluster-wide votes yet | ~400ms | Ascending slot order (may break during forks) | Possible (~5-10% of slots may be skipped or forked) |
+| **Processed** | Included in the most recent block the node knows about; no cluster-wide votes yet | ~400ms | Ascending slot order (may break during forks) | Small chance of slots being skipped or forked |
 | **Confirmed** | Supermajority of stake (≥66%) has voted on the block (optimistic confirmation) | A few seconds | Strictly ordered | Negligible |
 | **Finalized** | Confirmed and at least 31 additional confirmed blocks built on top (32-vote lockout) | ~12-15 seconds | Strictly ordered | Effectively irreversible |
