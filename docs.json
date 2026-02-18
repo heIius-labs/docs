@@ -171,6 +171,7 @@
                       {
                         "group": "LaserStream Guides",
                         "pages": [
+                          "laserstream/guides/delivery-guarantees",
                           "laserstream/guides/decoding-transaction-data",
                           "laserstream/guides/account-subscription",
                           "laserstream/guides/measuring-latency"
