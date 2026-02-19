@@ -14,8 +14,6 @@ Preprocessed transactions are the fastest way to receive Solana transactions. In
 
 This guide explains when to use preprocessed transactions, what data is available, and how to implement them across all LaserStream SDKs.
 
----
-
 ## What are preprocessed transactions?
 
 In Solana's architecture, transactions flow through several stages before becoming fully processed:
@@ -30,9 +28,7 @@ Standard transaction subscriptions deliver data at stage 5 - after full executio
 
 **The tradeoff:** You receive transaction data milliseconds earlier, but without execution metadata like balance changes, logs, or error information.
 
----
-
-## Best-effort delivery guarantees
+## Best-effort Delivery Guarantees
 
 <Info>
 **Important:** Preprocessed transaction delivery is best-effort, not guaranteed. We target 99.99% delivery rate, but some transactions may be lost during:
@@ -44,13 +40,11 @@ Standard transaction subscriptions deliver data at stage 5 - after full executio
 For critical applications requiring guaranteed delivery, use standard [transaction subscriptions](/laserstream/guides/decoding-transaction-data) instead.
 </Info>
 
----
-
 ## What data is available?
 
 Preprocessed transactions include the complete transaction message but lack execution metadata:
 
-### Available data
+### Available Data
 
 - ✅ **Transaction signature** - Unique transaction identifier
 - ✅ **Account keys** - All accounts referenced by the transaction
@@ -60,7 +54,7 @@ Preprocessed transactions include the complete transaction message but lack exec
 - ✅ **Is vote transaction** - Whether this is a vote transaction
 - ✅ **Slot number** - Which slot contained this transaction
 
-### Missing data
+### Missing Data
 
 - ❌ **Transaction metadata** - Token balances changes, pre/post balances, transaction status
 - ❌ **Transaction errors** - We cannot determine if the transaction failed
@@ -70,9 +64,8 @@ Preprocessed transactions include the complete transaction message but lack exec
 
 Think of preprocessed transactions as receiving the "proposal" without the "result." You see what the user tried to do, but not what actually happened.
 
----
 
-## SDK support and version requirements
+## SDK Support and Version Requirements
 
 Preprocessed transaction subscriptions are supported across all LaserStream SDKs:
 
@@ -90,7 +83,7 @@ Preprocessed transaction subscriptions are supported across all LaserStream SDKs
 
 ---
 
-## Implementation examples
+## Implementation Examples
 
 ### JavaScript/TypeScript
 
@@ -289,9 +282,9 @@ func main() {
 
 ---
 
-## Subscription structure and filtering
+## Subscription Structure and Filtering
 
-### Request structure
+### Request Structure
 
 The preprocessed subscription request follows a similar structure to standard subscriptions but with a focused set of filters:
 
@@ -312,7 +305,7 @@ interface SubscribePreprocessedRequestFilterTransactions {
 }
 ```
 
-### Response structure
+### Response Structure
 
 Updates arrive with the complete transaction message and basic metadata:
 
