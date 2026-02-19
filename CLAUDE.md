@@ -53,9 +53,24 @@ Before writing any link to a Helius docs page:
 ├── llms.txt             # AI context file with all major links and product overview
 ├── index.mdx            # Homepage
 ├── quickstart.mdx       # Quickstart guide
-├── api-reference/       # API reference pages (DAS, RPC, webhooks, wallet-api, etc.)
-├── rpc/                 # RPC-specific guides
+├── api-reference/       # API reference pages
+│   ├── das/             # Digital Asset Standard (NFTs, tokens, cNFTs)
+│   ├── rpc/             # Standard Solana RPC methods
+│   ├── enhanced-transactions/ # Parsed transaction history
+│   ├── webhooks/        # Real-time HTTP notifications
+│   ├── wallet-api/      # REST endpoints for wallet data
+│   ├── laserstream/     # gRPC streaming API reference
+│   ├── sender/          # Transaction sending service
+│   ├── priority-fee/    # Priority fee estimation
+│   ├── zk-compression/  # Compressed account operations
+│   ├── token-metadata/  # (Deprecated) token metadata
+│   └── mint/            # (Deprecated) NFT minting
+├── rpc/                 # RPC guides and method docs
+│   ├── http/            # HTTP JSON-RPC method pages
+│   ├── websocket/       # WebSocket subscription pages
+│   └── guides/          # RPC-specific how-to guides
 ├── laserstream/         # LaserStream gRPC docs
+│   └── guides/          # LaserStream how-to guides
 ├── data-streaming/      # Data streaming guides
 ├── billing/             # Billing and plans
 ├── enhanced-websockets/ # Enhanced WebSocket guides
