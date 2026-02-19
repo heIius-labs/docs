@@ -53,6 +53,12 @@ The `tokenAccounts` filter gives you control over this behavior:
 - **`balanceChanged`** (recommended): Returns transactions that reference the wallet address OR modify the balance of a token account owned by the wallet. This filters out spam and unrelated operations like fee collections or delegations, giving you a clean view of meaningful wallet activity.
 - **`all`**: Returns all transactions that reference the wallet address or any token account owned by the wallet.
 
+<Warning>
+**Limitation for Legacy Transactions**: This feauture does not support transactions prior to December 2022.
+It depends on a feature that was introduced to Solana on slot 111,491,819 (token transfer metadata).
+If you need to support these legacy transactions, please use our [workaround](#workaround-historical-token-account-discovery).
+</Warning>
+
 ## Network Support
 
 | Network | Supported | Retention Period |
@@ -768,6 +774,144 @@ Requests are forwarded to new our new archival system, however the data is not i
 | `SysvarStakeHistory1111111111111111111111111` | [Stake History Sysvar](https://orbmarkets.io/address/SysvarStakeHistory1111111111111111111111111/history) |
 | `SysvarEpochRewards11111111111111111111111111` | [Epoch Rewards Sysvar](https://orbmarkets.io/address/SysvarEpochRewards11111111111111111111111111/history) |
 | `SysvarLastRestartS1ot1111111111111111111111` | [Last Restart Slot Sysvar](https://orbmarkets.io/address/SysvarLastRestartS1ot1111111111111111111111/history) |
+
+## Workaround: Historical Token Account Discovery
+
+For addresses with token account activity before slot 111,491,819, the `tokenAccounts` filter cannot determine ownership because the `owner` field in token balance metadata didn't exist yet. To get complete results, you can discover those token accounts manually by parsing early transaction instructions, then query gTFA in parallel for each one.
+
+<Accordion title="View full workaround code">
+
+```javascript
+const HELIUS_RPC = "https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY";
+const OWNER_CUTOFF_SLOT = 111_491_819;
+
+async function rpcCall(method, params) {
+  const res = await fetch(HELIUS_RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: "1", method, params }),
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message);
+  return json.result;
+}
+
+// Step 1: Discover token accounts owned by the address before the cutoff slot
+// by parsing initializeAccount instructions and transfer authorities.
+async function discoverHistoricalTokenAccounts(address) {
+  const tokenAccounts = new Set();
+  let paginationToken = null;
+
+  do {
+    const result = await rpcCall("getTransactionsForAddress", [
+      address,
+      {
+        transactionDetails: "full",
+        encoding: "jsonParsed",
+        maxSupportedTransactionVersion: 0,
+        sortOrder: "asc",
+        limit: 100,
+        filters: { slot: { lt: OWNER_CUTOFF_SLOT } },
+        ...(paginationToken && { paginationToken }),
+      },
+    ]);
+    if (!result?.data?.length) break;
+
+    for (const entry of result.data) {
+      const tx = entry.transaction;
+      const meta = entry.meta;
+      if (!tx || !meta) continue;
+
+      const allInstructions = [
+        ...(tx.message?.instructions ?? []),
+        ...(meta.innerInstructions ?? []).flatMap((inner) => inner.instructions ?? []),
+      ];
+
+      for (const ix of allInstructions) {
+        // AToken program "create" instruction
+        if (ix.program === "spl-associated-token-account") {
+          if (ix.parsed?.type === "create" && ix.parsed.info?.wallet === address && ix.parsed.info?.account) {
+            tokenAccounts.add(ix.parsed.info.account);
+          }
+          continue;
+        }
+
+        if (ix.program !== "spl-token" && ix.program !== "spl-token-2022") continue;
+        const type = ix.parsed?.type;
+        const info = ix.parsed?.info;
+
+        // Token account initialization
+        if (type === "initializeAccount" || type === "initializeAccount2" || type === "initializeAccount3") {
+          if (info?.owner === address && info?.account) tokenAccounts.add(info.account);
+        }
+
+        // Transfers where our address is the authority (source account is ours)
+        if (type === "transfer" || type === "transferChecked") {
+          if (info?.authority === address && info?.source) tokenAccounts.add(info.source);
+        }
+      }
+    }
+    paginationToken = result.paginationToken;
+  } while (paginationToken);
+
+  return Array.from(tokenAccounts);
+}
+
+// Step 2: Fetch all signatures for an address with pagination
+async function fetchAllSignatures(address, filters) {
+  const allSignatures = [];
+  let paginationToken = null;
+
+  do {
+    const result = await rpcCall("getTransactionsForAddress", [
+      address,
+      {
+        transactionDetails: "signatures",
+        sortOrder: "asc",
+        limit: 1000,
+        ...(filters && { filters }),
+        ...(paginationToken && { paginationToken }),
+      },
+    ]);
+    if (!result?.data?.length) break;
+    allSignatures.push(...result.data);
+    paginationToken = result.paginationToken;
+  } while (paginationToken);
+
+  return allSignatures;
+}
+
+// Step 3: Get complete history by combining tokenAccounts:"all" with
+// individual queries for historical token accounts
+async function getCompleteHistory(address) {
+  const historicalAccounts = await discoverHistoricalTokenAccounts(address);
+
+  if (historicalAccounts.length === 0) {
+    return fetchAllSignatures(address, { tokenAccounts: "all" });
+  }
+
+  // Query main address with tokenAccounts:"all" + each historical account in parallel
+  const results = await Promise.all([
+    fetchAllSignatures(address, { tokenAccounts: "all" }),
+    ...historicalAccounts.map((addr) => fetchAllSignatures(addr)),
+  ]);
+
+  // Merge and deduplicate by signature
+  const seen = new Set();
+  const merged = [];
+  for (const batch of results) {
+    for (const tx of batch) {
+      if (!seen.has(tx.signature)) {
+        seen.add(tx.signature);
+        merged.push(tx);
+      }
+    }
+  }
+  return merged.sort((a, b) => a.slot - b.slot);
+}
+```
+
+</Accordion>
 
 ## Support & Community
 

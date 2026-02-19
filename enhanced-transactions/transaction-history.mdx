@@ -37,6 +37,9 @@ The `token-accounts` filter gives you control over this behavior:
 - **`balanceChanged`** (recommended): Returns transactions that reference the wallet address OR modify the balance of a token account owned by the wallet. This filters out spam and unrelated operations like fee collections or delegations, giving you a clean view of meaningful wallet activity.
 - **`all`**: Returns all transactions that reference the wallet address or any token account owned by the wallet.
 
+<Warning>
+**Limitation for Legacy Transactions**: The `token-accounts` filter relies on the `owner` field in token balance metadata, which was not available before slot 111,491,819 (~December 2022). Transactions involving token accounts active before this slot may be missing from `balanceChanged` and `all` results. See the [getTransactionsForAddress tutorial](/rpc/gettransactionsforaddress#workaround-historical-token-account-discovery) for a workaround with full code example.
+</Warning>
 
 ## Network Support
 

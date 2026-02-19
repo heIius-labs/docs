@@ -19,6 +19,10 @@ Returns transactions in reverse chronological order (newest first).
 - `none`: Only direct wallet interactions
 - `all`: All token account transactions including spam
 
+<Warning>
+**Limitation for Legacy Transactions**: The `tokenAccounts` filter relies on the `owner` field in token balance metadata, which was not available before slot 111,491,819 (~December 2022). Transactions involving token accounts active before this slot may be missing. See the [getTransactionsForAddress tutorial](/rpc/gettransactionsforaddress#workaround-historical-token-account-discovery) for a workaround.
+</Warning>
+
 **Pagination:** Use the `before` parameter with `pagination.nextCursor` to fetch the next page. The response includes `pagination.hasMore` to indicate if more results are available. Each request makes a single API call and costs 100 credits.
 
 <Card title="API Reference" horizontal icon="code" href="/api-reference/wallet-api/history">
