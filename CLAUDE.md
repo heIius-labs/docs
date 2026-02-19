@@ -161,3 +161,7 @@ mint dev        # Start dev server from repo root
 ```
 
 If `mint dev` fails, run `mint update` once and retry.
+
+---
+
+For PR checklist, writing rules, and community guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
