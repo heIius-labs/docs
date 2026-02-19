@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Stream real-time Solana blocks, account updates, transaction data, and blockchain events. LaserStream gRPC, Enhanced WebSockets, and Webhooks solutions."
 ---
 
-## What is Data Streaming on Solana?
+## What is data streaming on Solana?
 
 Data streaming allows applications to receive real-time updates from the Solana blockchain as events occur on-chain. Instead of repeatedly polling for updates, streaming establishes persistent connections that push data to your application instantly when transactions are processed, accounts change, or blocks are produced.
 
@@ -16,7 +16,7 @@ This is essential for applications that require up-to-the-second data such as:
 - **Analytics platforms** collecting comprehensive blockchain metrics
 - **Wallets** showing real-time balance and transaction updates
 
-## Why Choose Helius for Data Streaming?
+## Why choose Helius for data streaming?
 
 <CardGroup cols={2}>
   <Card title="Ultra-Low Latency" icon="bolt">
@@ -39,7 +39,7 @@ We offer multiple streaming options to match your app's specific needs, from sim
 
 ### Shred Delivery (Beta)
 
-[Shred Delivery](/shred-delivery) is a specialized, ultra-low latency feed of raw Solana shreds delivered via UDP.
+[Shred Delivery](/shred-delivery) is a specialized, ultra-low latency feed of raw Solana shreds delivered via UDP. Requires deshredding capabilities
 
 #### Key Features
 
@@ -51,11 +51,11 @@ We offer multiple streaming options to match your app's specific needs, from sim
 
 #### Best For
 
-High-frequency trading desks, arbitrage traders, liquidation systems, and other latency-critical strategies where milliseconds determine profitability
+High-frequency trading desks, arbitrage traders, liquidation systems, and other latency-critical strategies where milliseconds determine profitability.
 
-<Card title="Preprocessed Transactions (Beta)" icon="rocket" href="/laserstream/preprocessed-transactions">
-  Receive decoded shreds delivered via LaserStream
-</Card>
+<Tip>
+Interested in trying Shred Delivery? [Request a free trial](https://www.helius.dev/shreds-contact).
+</Tip>
 
 ### LaserStream (Developer+ Devnet, Professional+ Mainnet)
 
@@ -69,9 +69,21 @@ LaserStream provides ultra low-latency data streaming via gRPC, and includes adv
 - Global Endpoints: Available in [9 regions](/laserstream#mainnet-endpoints) worldwide for optimal latency
 - Drop-in Replacement: Compatible with existing Yellowstone gRPC implementations
 
+#### Preprocessed Transactions (Beta)
+
+In addition to streaming processed, confirmed, and finalized data, LaserStream can also serve [preprocessed transactions](/laserstream/preprocessed-transactions), or decoded shreds.
+
+Instead of waiting for full transaction processing, LaserStream decodes transactions directly from shreds as they arrive at the validator, giving you access to transaction data milliseconds faster than standard commitment levels.
+
+To try Preprocessed Transactions (Beta), please contact our team via [Telegram](https://t.me/helius_help) or [Discord](https://discord.com/invite/6GXdee3gBj).
+
 #### Best For
 
 Backend services, high-throughput applications, mission-critical systems requiring guaranteed data delivery
+
+<Tip> 
+Interested in trying LaserStream? [Request a free trial](https://form.typeform.com/to/W6HeES3S). 
+</Tip>
 
 ### Enhanced WebSockets (Business+)
 

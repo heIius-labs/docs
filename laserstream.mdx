@@ -4,13 +4,11 @@ sidebarTitle: "Overview"
 description: "Next-generation Solana data streaming with ultra-low latency, historical replay, and multi-node reliability. Purpose-built for high-performance applications."
 ---
 
-<Info>
-**Plan Requirements**: LaserStream devnet is available for Developer and Business plan subscribers. LaserStream mainnet access requires a Professional plan. [View plans and pricing](https://dashboard.helius.dev/) to get started with LaserStream.
-</Info>
-
 ## What is LaserStream?
 
-LaserStream is a next-generation streaming service **purpose-built for developers who need reliable, low-latency Solana data**. It delivers on-chain events (transactions, slots, blocks, accounts, and more) directly to your application with industry-leading reliability, performance, and flexibility. Similar to our gRPC offerings, LaserStream nodes tap directly into Solana leaders to receive shreds as they're produced, delivering ultra-low latency data to your application.
+LaserStream is a next-generation streaming service **purpose-built for developers who need reliable, low-latency Solana data**. 
+
+It delivers on-chain events (transactions, slots, blocks, accounts, and more) directly to your application with industry-leading reliability, performance, and flexibility. Similar to our gRPC offerings, LaserStream nodes tap directly into Solana leaders to receive shreds as they're produced, delivering ultra-low latency data to your application.
 
 Unlike standard Solana RPC nodes, LaserStream is specifically designed for streaming use cases, offering features not available in conventional node setups:
 
@@ -29,10 +27,18 @@ Unlike standard Solana RPC nodes, LaserStream is specifically designed for strea
   </Card>
 </CardGroup>
 
+### Plan Requirements
+
+LaserStream Devnet is available for Developer and Business [plan](https://www.helius.dev/docs/billing/plans) subscribers. LaserStream mainnet access requires a Professional plan.
+
+<Tip> 
+Interested in trying LaserStream? [Request a free trial](https://form.typeform.com/to/W6HeES3S). 
+</Tip>
+
 ## LaserStream vs. Shred Delivery: Quick Comparison
 
 <Tip>
-**TL;DR**: LaserStream delivers **processed data** with commitment-level guarantees (processed, confirmed, finalized), making it turnkey and production-ready. For the **earliest possible raw data** before any processing occurs, see [Shred Delivery](/shred-delivery) (requires custom deshredding logic). For decoded shreds, see [Pre-processed Transactions (beta)](/laserstream/preprocessed-transactions).
+**TL;DR**: LaserStream delivers **processed data** with commitment-level guarantees (processed, confirmed, finalized), making it turnkey and production-ready. For the **earliest possible raw data** before any processing occurs, see [Shred Delivery](/shred-delivery) (requires custom deshredding logic). For decoded shreds, see [Preprocessed Transactions (beta)](/laserstream/preprocessed-transactions).
 </Tip>
 
 | Feature | LaserStream | Shred Delivery |
