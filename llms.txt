@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs
-last_updated: 2026-02-13
+last_updated: 2026-02-20
 ---
 
 # Helius Documentation
@@ -75,9 +75,10 @@ Extract RPC URL: `response.endpoints.mainnet` or `response.endpoints.devnet`
 ## Quick Reference
 
 - Mainnet RPC: https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
-- Mainnet RPC (Beta): https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+- Mainnet RPC (Gatekeeper Beta): https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
 - Devnet RPC: https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY
 - Mainnet WSS: wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY (Standard and Enhanced WebSockets)
+- Mainnet WSS (Gatekeeper Beta): wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY (Standard and Enhanced WebSockets)
 - Devnet WSS: wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY (Standard and Enhanced WebSockets)
 - Auth: API key via query parameter (?api-key=YOUR_API_KEY)
 - Billing: https://www.helius.dev/docs/billing/llms.txt

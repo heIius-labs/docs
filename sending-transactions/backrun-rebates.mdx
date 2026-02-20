@@ -8,11 +8,9 @@ description: "Earn automatic SOL rebates via post-trade backruns with no additio
 **This is an optional feature.** Helius will never participate in backrun rebates without your explicit permission. You must opt in by adding the `rebate-address` parameter to your transaction requests.
 </Note>
 
-## What Are Backrun Rebates?
+## What are Backrun Rebates?
 
 Helius Backrun Rebates let you earn a share of the MEV (Maximum Extractable Value) your transactions create. When your trade generates profitable arbitrage opportunities, searchers compete to backrun your transaction - and you get paid a portion of their profits in SOL.
-
-
 
 <CardGroup cols={2}>
   <Card title="No Additional MEV Risk" icon="shield-check">
@@ -25,7 +23,9 @@ Helius Backrun Rebates let you earn a share of the MEV (Maximum Extractable Valu
 
 ## How It Works
 
-The rebate system runs a private order-flow auction alongside the regular RPC flow. For each transaction, Helius forwards an unsigned copy to the auction while submitting the signed transaction through the normal RPC path. Because both paths happen in parallel, there's no extra latency and the auction is never exclusive.
+The rebate system runs a private order-flow auction alongside the regular RPC flow. 
+
+For each transaction, Helius forwards an unsigned copy to the auction while submitting the signed transaction through the normal RPC path. Because both paths happen in parallel, there's no extra latency and the auction is never exclusive.
 
 <Steps titleSize="h3">
   <Step title="Opt In">
@@ -63,7 +63,7 @@ Backrunning is a beneficial form of arbitrage that helps keep prices consistent 
 **MEV Protection**: Your transaction executes first in bundles and MEV is extracted after execution, letting you profit from arbitrage opportunities you create.
 </Info>
 
-## Quick Start Guide
+## Quickstart Guide
 
 Ready to start earning rebates from your trades? Get started in under 5 minutes with your existing transaction code.
 
@@ -211,9 +211,7 @@ Unlike other validators who could engage in malicious forms of MEV, your transac
   </Card>
 </CardGroup>
 
-
-
-## FAQ
+## FAQs
 
 <AccordionGroup>
   <Accordion title="What is MEV?">
@@ -236,6 +234,8 @@ Unlike other validators who could engage in malicious forms of MEV, your transac
     Yes. Your transaction executes first in bundles with pre-approved searchers who can only perform post-trade backruns.
   </Accordion>
 </AccordionGroup>
+
+## Support
 
 Have questions or need help getting started? Reach out to our support team:
 

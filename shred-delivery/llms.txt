@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/shred-delivery
-last_updated: 2026-02-03
+last_updated: 2026-02-20
 ---
 
 # Shred Delivery API
@@ -9,7 +9,7 @@ Specialized delivery of raw Solana shreds via UDP—the earliest possible on-cha
 
 ## Getting Started
 
-1. Request access at https://form.typeform.com/to/aE6sUFRj
+1. Request access at https://www.helius.dev/shreds-contact
 2. Await white glove provisioning from the Helius team
 3. Configure UDP endpoint for shred reception
 4. Implement custom deshredding logic to reconstruct transactions
@@ -152,20 +152,20 @@ Q: What commitment level is shred data?
 A: Shreds are pre-commitment—this is raw data before any processing. Transactions may not land or may be in blocks that get rolled back. Your logic must handle this uncertainty.
 
 Q: How do I get access?
-A: Submit an access request at https://form.typeform.com/to/aE6sUFRj. The Helius team reviews applications and provisions access based on technical readiness and use case fit.
+A: Submit an access request at https://www.helius.dev/shreds-contact. The Helius team reviews applications and provisions access based on technical readiness and use case fit.
 
 ## Request Access
 
 Shred Delivery requires approval and white glove provisioning:
 
-1. Apply: https://form.typeform.com/to/aE6sUFRj
+1. Apply: https://www.helius.dev/shreds-contact
 2. Review: Helius team evaluates technical requirements and use case
 3. Provisioning: Dedicated setup and configuration with Helius engineers
 4. Go live: Receive raw shreds via UDP
 
 ## Related
-- LaserStream: /docs/laserstream/grpc/llms.txt
-- Pre-processed Transactions: /docs/laserstream/preprocessed-transactions.md
+- LaserStream: https://www.helius.dev/docs/laserstream/grpc/llms.txt
+- Pre-processed Transactions: https://www.helius.dev/docs/laserstream/preprocessed-transactions.md
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt

@@ -6,8 +6,8 @@ description: "Optimize Solana transactions to minimize confirmation latency and 
 
 There are two primary methods for sending transactions on Solana:
 
-1. Using [staked connections](https://www.helius.dev/staked-connections)
-2. Using specialized landing services like [Sender](https://www.helius.dev/sender)
+1. Using [staked connections](https://www.helius.dev/staked-connections) (default)
+2. Using specialized landing services like [Sender](https://www.helius.dev/sender) (recommended)
 
 This article covers transaction optimization best practices for using staked connections, which is the default method for all Helius paid plans. 
 
@@ -41,9 +41,11 @@ However, if you're using staked connections and want to optimize your setup for 
 - Only one warming thread is required per region - any more will have zero benefit.
 - Send a [`getHealth`](/rpc/guides/gethealth) RPC call every second using the same endpoint and API key you use for sending transactions.
 
-<Note>
-  These benefits will only be noticeable to experienced traders. For general app developers, we recommend following the guidelines in the Sending Smart Transactions section below.
-</Note>
+These benefits will only be noticeable to experienced traders. For general app developers, we recommend following the guidelines in the Sending Smart Transactions section below.
+
+<Tip>
+Get on-chain transaction data as fast as possible with [Shred Delivery](/shred-delivery). Request a [free trial](https://www.helius.dev/shreds-contact).
+</Tip>
 
 ## Sending Smart Transactions
 
