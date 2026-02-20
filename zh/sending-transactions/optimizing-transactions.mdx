@@ -6,8 +6,8 @@ description: 优化 Solana 交易以最小化确认延迟并最大化交付率�
 
 在 Solana 上发送交易有两种主要方法：
 
-1. 使用 [staked connections](https://www.helius.dev/staked-connections)
-2. 使用专门的着陆服务，如 [Sender](https://www.helius.dev/sender)
+1. 使用[抵押连接](https://www.helius.dev/staked-connections) （默认）
+2. 使用专业着陆服务如[Sender](https://www.helius.dev/sender) （推荐）
 
 本文涵盖使用 staked connections 的交易优化最佳实践，这是所有 Helius 付费计划的默认方法。
 
@@ -18,11 +18,11 @@ Staked connections 最适合于延迟对您的业务不关键的用例（例如�
 ## 总结
 Helius 的 staked connections 保证 100% 的交易交付，确认时间最短。为了优化使用 staked connections 的交易着陆率，我们建议以下最佳实践：
 
-- 使用承诺级别“confirmed”来获取[最新的区块哈希](/zh/rpc/guides/getlatestblockhash)
+- 使用提交 "confirmed" 来获取[最新区块哈希](/zh/rpc/guides/getlatestblockhash)
 - 添加[优先费用](/zh/sending-transactions/optimizing-transactions#setting-the-right-priority-fee)并动态计算
-- 优化计算单元（CU）的使用
-- 将`maxRetries`设置为0，并实现强大的重试逻辑
-- 设置`skipPreflight`为`true`（可选）进行发送
+- 优化计算单元（CU）使用
+- 设置 `maxRetries` 为0并实施强大的重试逻辑
+- 将 `skipPreflight` 设置为 `true` (可选)
 
 <Tip>
   想深入了解吗？我们在这篇 [博客文章](https://www.helius.dev/blog/how-to-land-transactions-on-solana) 中涵盖了所有基础知识。
@@ -34,50 +34,52 @@ Helius 的 staked connections 保证 100% 的交易交付，确认时间最短�
 
 但是，如果您使用 staked connections 并希望优化您的设置以获得尽可能低的延迟，我们建议以下优化（除了应用上述最佳实践）：
 
-- 您的客户端服务器（用于发送交易的机器）应位于美国东部或西欧。
-- 如果希望与Helius交易发送服务器共同定位，请选择FRA或PIT。
-- 避免从远离验证器网络的地区发送（例如，拉美、南非）。
-- 预热Helius区域缓存以最小化尾延迟。
-- 每个区域只需一个预热线程 - 再多也没有任何好处。
-- 每秒发送一个[`getHealth`](/zh/rpc/guides/gethealth) RPC调用，使用相同的端点和API密钥进行交易发送。
+- 你的客户端服务器（用于发送交易的机器）应该位于美国东部或西欧。
+- 如果想与Helius交易发送服务器共同定位，请选择FRA或PIT。
+- 避免从离验证器网络较远的地区（如 LATAM，南非）发送。
+- 预热Helius区域缓存以最小化尾部延迟。
+- 每个区域只需一个预热线程——多余的没有任何好处。
+- 每秒使用相同的端点和API密钥发送一个[`getHealth`](/zh/rpc/guides/gethealth) RPC 调用。
 
-<Note>
-  这些好处只有经验丰富的交易者才能注意到。对于一般的应用程序开发者，我们建议遵循下面“发送智能交易”部分中的指南。
-</Note>
+这些优势只有经验丰富的交易员才能察觉。对于普通应用开发人员，我们建议遵循下面智能交易发送部分的指南。
+
+<Tip>
+通过[碎片交付](/zh/shred-delivery)尽快获取链上交易数据。申请[免费试用](https://www.helius.dev/shreds-contact)。
+</Tip>
 
 ## 发送智能交易
 
-Helius 的 [Node.js](/zh/sending-transactions/optimizing-transactions#node-js-sdk) 和 [Rust](/zh/sending-transactions/optimizing-transactions#rust-sdk) SDK 都可以发送智能交易。这种新方法在处理确认状态的同时构建并发送优化的交易。
+Helius [Node.js](/zh/sending-transactions/optimizing-transactions#node-js-sdk) 和 [Rust](/zh/sending-transactions/optimizing-transactions#rust-sdk) SDK 都可以发送智能交易。这种新方法构建并发送优化的交易，同时处理其确认状态。
 
-用户可以配置交易的发送选项，例如交易是否应跳过预检检查。
+用户可以配置交易的发送选项，比如是否应跳过预检。
 
-在最基本的层面上，用户必须提供他们的密钥对和他们希望执行的指令，其余的由我们处理。
+在最基本的层面上，用户必须提供他们的密钥对和要执行的指令，其他的我们来处理。
 
 我们：
 
 - 获取最新的区块哈希
 - 构建初始交易
 - 模拟初始交易以获取消耗的计算单元（CUs）
-- 将 CU 限制设置为上一步中消耗的 CUs，并留有一定余量
-- 通过我们的 [Priority Fee API](/zh/priority-fee-api) 获取 Helius 推荐的优先费用
-- 将优先费用（每 CU 的微 lamports）设置为 Helius 推荐的费用
-- 添加一个小的缓冲费用，以防推荐费用在接下来的几秒钟内发生变化
-- 构建并发送优化的交易
+- 将CU限制设置为上一步消耗的CUs，加上一些余量
+- 通过我们的[优先费API](/zh/priority-fee-api)获取Helius推荐的优先费用
+- 将优先费用（每CU的微拉姆波兹）设置为Helius推荐的费用
+- 添加一个小的缓冲费用以防推荐费用在接下来的几秒内发生变化
+- 构建并发送优化后的交易
 - 如果成功，返回交易签名
 
 <Note>
-  要求推荐值（或更高）用于我们的质押连接，确保 Helius 发送高质量的交易，并且不会被验证者限速。
+  要求我们的质押连接使用推荐值（或更高）可确保Helius发送高质量的交易，并且不会受到验证者的速率限制。
 </Note>
 
-这种方法是构建、发送和在 Solana 上完成交易的最简单方法。
+这种方法是在Solana上构建、发送和执行交易的最简单方法。
 
-通过使用 Helius 推荐的费用，使用我们 [标准付费计划](/zh/billing/plans) 的 Helius 用户发送的交易将通过我们的质押连接路由，几乎保证 100% 的交易交付和最小的延迟。
+通过使用Helius推荐的费用，Helius用户发送的交易在我们一个[标准付费计划](/zh/billing/plans)上将通过我们的质押连接路由，保证几乎100%的交易交付和最小的延迟。
 
 ### Node.js SDK
 
-`sendSmartTransaction`方法可在我们的[Helius Node.js SDK](/zh/sdks)中使用，适用于[版本\>= 1.3.2](https://www.npmjs.com/package/helius-sdk)。要更新到更新版本的SDK，请运行`npm update helius-sdk`。
+`sendSmartTransaction`方法在我们的[Helius Node.js SDK](/zh/sdks)中可用，[版本\>= 1.3.2](https://www.npmjs.com/package/helius-sdk)。要更新到更高版本的SDK，请运行`npm update helius-sdk`。
 
-此示例将SOL转移到您选择的帐户。它使用`sendSmartTransaction`发送一个经过优化的交易，不跳过预飞检查：
+此示例将SOL转移到您选择的账户。它使用`sendSmartTransaction`发送不跳过飞行前检查的优化交易：
 
 ```typescript
 import { Helius } from "helius-sdk";
@@ -107,11 +109,11 @@ console.log(`Successful transfer: ${transactionSignature}`);
 
 ### Rust SDK
 
-`send_smart_transaction`方法可在我们的[Rust SDK](/zh/sdks)中使用，适用于[版本\>= 0.1.5](https://crates.io/crates/helius)。要更新到更新版本的SDK，请运行`cargo update helius`。
+`send_smart_transaction`方法在我们的[Rust SDK](/zh/sdks)中可用，[版本\>= 0.1.5](https://crates.io/crates/helius)。要更新到更高版本的SDK，请运行`cargo update helius`。
 
 以下示例将 0.01 SOL 转移到您选择的账户。
 
-它利用`send_smart_transaction`发送一个经过优化的交易，跳过预飞检查并在必要时重试两次：
+它利用 `send_smart_transaction` 发送一个优化的交易，该交易跳过预检并在必要时重试两次：
 
 ```rust
 use helius::types::*;
@@ -164,17 +166,17 @@ async fn main() {
 
 ## 不使用 SDK 发送交易
 
-我们建议使用我们的 SDK 之一发送智能交易，但不使用 SDK 也可以实现相同的功能。
+我们建议使用我们的 SDK 之一发送智能交易，但同样的功能也可以不使用 SDK 来实现。
 
 Node.js SDK 和 Rust SDK 都是开源的，因此可以随时查看发送智能交易功能的底层代码。
 
-### 准备和构建初始交易
+### 准备并构建初始交易
 
-首先，准备和构建初始交易。这包括创建一个包含一组指令的新交易，添加最近的区块哈希，并指定费用支付者。
+首先，准备并构建初始交易。这包括创建带有一组指令的新交易，添加最近的区块哈希，并指定费用支付者。
 
-对于版本化交易，如果存在查找表，创建一个 `TransactionMessage` 并进行编译。
+对于版本化交易，创建一个 `TransactionMessage`，并在存在查找表时对其进行编译。
 
-然后，创建一个新的版本化交易并对其进行签名——这是模拟交易时所必需的，因为交易必须签名。
+然后，创建新版本化交易并签署它——这在模拟交易的下一步中是必要的，因为交易必须签名。
 
 例如，如果我们想准备一个版本化交易：
 
@@ -194,11 +196,11 @@ versionedTransaction.sign([fromKeypair]);
 
 ### 优化交易的计算单元 (CU) 使用
 
-要[优化交易的计算单元（CU）使用](https://www.helius.dev/blog/optimizing-solana-programs)，我们可以使用 `simulateTransaction` RPC 方法来模拟交易。
+要[优化交易的计算单元 (CU) 使用](https://www.helius.dev/blog/optimizing-solana-programs)，我们可以使用 `simulateTransaction` RPC 方法来模拟交易。
 
-[模拟交易](/zh/api-reference/rpc/http/simulatetransaction)将返回使用的CU数量，因此我们可以使用此值来相应地设置我们的计算限制。
+[模拟交易](/zh/api-reference/rpc/http/simulatetransaction)将返回使用的 CU 数量，因此我们可以使用此值相应地设置我们的计算限制。
 
-建议首先使用带有所需指令的测试交易，加上一条将计算限制设置为1.4百万CU的指令。
+建议首先使用具有所需指令的测试交易，加上一个将计算限制设置为 1.4m CU 的指令。
 
 这样做是为了确保交易模拟成功。
 
@@ -226,13 +228,13 @@ const rpcResponse = await this.connection.simulateTransaction(testTransaction, {
 const unitsConsumed = rpcResponse.value.unitsConsumed;
 ```
 
-还建议增加一些余量以确保交易顺利执行。我们可以通过设置以下内容来实现：
+建议增加一些余量以确保交易顺利执行。我们可以通过设置以下内容来实现：
 
 ```typescript
 let customersCU = Math.ceil(unitsConsumed * 1.1);
 ```
 
-然后，创建一个指令，将计算单元限制设置为此值，并将其添加到您的指令数组中：
+然后，创建一个设置计算单元限制为此值的指令，并将其添加到您的指令数组中：
 
 ```typescript
 const computeUnitIx = ComputeBudgetProgram.setComputeUnitLimit({
@@ -243,15 +245,15 @@ instructions.push(computeUnitIx);
 
 ### 序列化和编码交易
 
-这相对简单。
+这比较简单。
 
-首先，为了序列化交易，Transaction 和 VersionedTransaction 类型都有一个 `.serialize()` 方法。然后使用 [bs58 包](https://www.npmjs.com/package/bs58)对交易进行编码。
+首先，为了序列化交易，Transaction 和 VersionedTransaction 类型都有一个 `.serialize()` 方法。然后使用 [bs58 包](https://www.npmjs.com/package/bs58) 对交易进行编码。
 
-你的代码应类似于 `bs58.encode(txt.serialize());`
+您的代码应类似于 `bs58.encode(txt.serialize());`
 
 ### 设置正确的优先费用
 
-首先，使用[优先费用API](/zh/priority-fee-api)获取优先费用估算。我们希望传入我们的交易并通过推荐参数获取Helius推荐的费用：
+首先，使用 [Priority Fee API](/zh/priority-fee-api) 获取优先费用估算。我们希望传入交易，并通过推荐参数获取 Helius 推荐的费用：
 
 ```typescript
 const response = await fetch(HeliusURL, {
@@ -274,7 +276,7 @@ const data = await response.json();
 const priorityFeeRecommendation = data.result.priorityFeeEstimate;
 ```
 
-然后，创建一个指令，将计算单元价格设置为此值，并将该指令添加到您之前的指令中：
+然后，创建一个将计算单元价格设置为此值的指令，并将该指令添加到之前的指令中：
 
 ```typescript
 const computeBudgetIx = ComputeBudgetProgram.setComputeUnitPrice({
@@ -286,33 +288,33 @@ instructions.push(computeBudgetIx);
 
 ### 构建并发送优化后的交易
 
-这一步几乎是第一步的重复。然而，初始指令数组已被更改，以添加两个指令来优化设置计算单元限制和价格。
+这一步几乎是第一步的重复。然而，初始指令数组已经被更改，以最佳方式添加两个指令来设置计算单元限制和价格。
 
 现在，发送交易。
 
-无论是否进行预检或更改其他发送选项，交易都会通过我们为所有付费计划提供的质押连接进行路由。
+无论是否使用预检检查发送或更改其他发送选项，交易都会通过我们所有付费计划的已质押连接进行路由。
 
 ### 轮询交易状态和重新广播
 
 <Warning>
-  虽然质押连接会将交易直接转发给领导者，但交易仍有可能在[银行阶段](https://www.helius.dev/blog/solana-virtual-machine#the-banking-stage)被丢弃。建议用户使用自己的重新广播逻辑，而不是依赖RPC为他们重试交易。
+  虽然已质押连接会直接将交易转发给领导者，但交易仍有可能在 [Banking Stage](https://www.helius.dev/blog/solana-virtual-machine#the-banking-stage) 中被丢弃。建议用户使用自己的重新广播逻辑，而不是依赖于 RPC 为其重试交易。
 </Warning>
 
-[`sendTransaction` RPC 方法](/zh/api-reference/rpc/http/sendtransaction)有一个 `maxRetries` 参数，可设置以覆盖 RPC 的默认重试逻辑，给予开发者更多重试过程的控制权。
+[`sendTransaction` RPC 方法](/zh/api-reference/rpc/http/sendtransaction) 有一个 `maxRetries` 参数，可以设置为覆盖 RPC 的默认重试逻辑，使开发者能够更好地控制重试过程。
 
-获取当前的 blockhash 是常见模式，通过 [`getLatestBlockhash`](/zh/rpc/guides/getlatestblockhash) 获取，存储 `lastValidBlockHeight`，并在 blockhash 过期前重试交易。
+常见的模式是通过 [`getLatestBlockhash`](/zh/rpc/guides/getlatestblockhash) 获取当前 blockhash，存储 `lastValidBlockHeight`，并在 blockhash 过期前重试交易。
 
-关键是只有在区块哈希不再有效时才重新签署交易，否则网络可能会接受两个交易。
+只有在 blockhash 不再有效时才重新签名交易是至关重要的，否则有可能两个交易都会被网络接受。
 
-发送交易后，重要的是轮询其确认状态，以查看网络是否已处理并确认它，然后再重试。使用 [`getSignatureStatuses` RPC 方法](/zh/rpc/guides/getsignaturestatuses)来检查交易列表的确认状态。
+一旦发送交易，重要的是轮询其确认状态，以查看网络是否已处理和确认，然后再重试。使用 [`getSignatureStatuses` RPC 方法](/zh/rpc/guides/getsignaturestatuses) 检查交易列表的确认状态。
 
-@solana/web3.js SDK 在其 `Connection` 类上也有一个 `getSignatureStatuses` 方法来获取多个签名的当前状态。
+@solana/web3.js SDK 也有一个 `getSignatureStatuses` 方法在其 `Connection` 类上用于获取多个签名的当前状态。
 
-### sendSmartTransaction如何处理轮询和重新广播
+### sendSmartTransaction 如何处理轮询和重广播
 
-`sendSmartTransaction` 方法的超时时间为 60 秒。由于一个 blockhash 在 150 个插槽内有效，并假设完美的 400ms 插槽，我们可以合理假设交易的 blockhash 在一分钟后将失效。
+`sendSmartTransaction` 方法有一个 60 秒的超时时间。由于 blockhash 在 150 个槽中有效，并假设每个槽 400ms，我们可以合理地假设交易的 blockhash 在一分钟后将无效。
 
-该方法发送交易并使用此超时时间轮询其签名：
+该方法发送交易并在此超时时间内轮询其签名：
 
 ```typescript
 try {
@@ -342,9 +344,9 @@ try {
 
 `txtSig` 被设置为刚刚发送的交易的签名。
 
-然后，该方法使用 `pollTransactionConfirmation()` 方法轮询交易的确认状态。此方法每五秒检查一次交易状态，最多检查三次。
+然后，方法使用 `pollTransactionConfirmation()` 方法轮询交易的确认状态。此方法每五秒检查一次交易状态，最多检查三次。
 
-如果在此期间交易未被确认，则返回错误：
+如果在此期间交易未确认，则返回错误：
 
 ```typescript
 async pollTransactionConfirmation(txtSig: TransactionSignature): Promise<TransactionSignature> {

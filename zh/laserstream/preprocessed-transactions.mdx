@@ -7,7 +7,7 @@ description: 最快的方式来流式传输Solana交易。
 <Warning>
 **测试版功能 - 需要申请访问**
 
-预处理交易目前处于测试阶段。要申请访问，请通过[Telegram](https://t.me/helius_help)或[Discord](https://discord.gg/EqanqfQU)联系Helius团队。
+预处理交易目前处于测试阶段。要申请访问，请通过[Telegram](https://t.me/helius_help)或[Discord](https://discord.com/invite/6GXdee3gBj)联系Helius团队。
 </Warning>
 
 预处理交易是接收Solana交易的最快方式。与等待完整交易处理相比，LaserStream直接从碎片到达验证器时解码交易，使您能够比标准订阅更早地获得交易数据，以毫秒计算。
@@ -28,17 +28,18 @@ description: 最快的方式来流式传输Solana交易。
 
 **权衡：** 您可以提前几毫秒收到交易数据，但没有执行元数据，如余额变化、日志或错误信息。
 
-## 尽力而为的交付保证
+<Tip>
+需要原始Solana数据片吗？试试[Helius Shred Delivery](/zh/shred-delivery)并申请[免费试用](https://www.helius.dev/shreds-contact)。
+</Tip>
 
-<Info>
-**重要提示：** 预处理交易交付是尽力而为的，不保证。我们的目标是99.99%的交付率，但在以下情况下可能会丢失一些交易：
+## 尽力交付保证
+预处理交易交付是尽力而为，没有保证。我们的目标是99.99%的交付率，但在以下情况下，某些交易可能会丢失：
 
 - 基础设施更新和重新部署
 - 网络问题或验证者连接问题
 - 碎片解码或处理中的边缘情况
 
-对于需要保证交付的关键应用，请使用标准[交易订阅](/zh/laserstream/guides/decoding-transaction-data)。
-</Info>
+对于需要保证交付的关键应用，建议使用标准的[交易订阅](/zh/laserstream/guides/decoding-transaction-data)。
 
 ## 可用数据是什么？
 
