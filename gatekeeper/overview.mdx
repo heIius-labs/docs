@@ -4,19 +4,15 @@ sidebarTitle: "Overview"
 description: "Helius's high-performance edge gateway purpose-built for Solana"
 ---
 
-Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path. Eliminating our edge latency unlocks the true speed of our core APIs and services—response time improvements range anywhere from tens to hundreds of milliseconds.
+Gatekeeper is Helius's new edge gateway, now in public beta, that removes Cloudflare from the critical path. Eliminating our edge latency unlocks the true speed of our core APIs and services—response time improvements range from tens to hundreds of milliseconds.
 
-Gatekeeper acts as a single, unified entry-point for all requests (e.g., JSON-RPC, WebSockets, and Helius APIs): it terminates connections at geographically distributed edge locations, and intelligently routes requests to our backend infrastructure. For latency-critical workloads, Gatekeeper provides the shortest network path, reducing hops and shaving off milliseconds.
+Gatekeeper acts as a single, unified entry-point for all requests (e.g., JSON-RPC, WebSockets, and Helius APIs): it terminates connections at geographically distributed edge locations, and intelligently routes requests to our backend infrastructure. 
 
-<Note>
-**Currently not supported**: [LaserStream](/laserstream#mainnet-endpoints) is not yet available on Gatekeeper. Use the dedicated LaserStream endpoints for gRPC connections.
-</Note>
+For latency-critical workloads, Gatekeeper provides the shortest network path, reducing hops and shaving off milliseconds.
 
-## Quick Start
+## Quickstart
 
-### Switch to the Beta Endpoint
-
-Replace your existing endpoint with the Gatekeeper beta:
+To use Gatekeeper, replace your existing endpoint with the Gatekeeper (Beta) endpoint:
 
 <CodeGroup>
 
@@ -30,7 +26,25 @@ const url = "https://beta.helius-rpc.com?api-key=YOUR_API_KEY";
 
 </CodeGroup>
 
-**That's it!** Your existing API key works without any changes. All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API.
+**That's it!** 
+
+Your existing API key works without any additional changes. 
+
+## Supported Methods
+
+Gatekeeper currently supports:
+
+- All standard Solana RPC endpoints
+- All Helius-specific RPC endpoints (e.g., gTFA) 
+- All Standard and Enhanced WebSockets endpoints
+- All DAS API endpoints
+- All Photon API endpoints (i.e., ZK Compression)
+- The Helius Priority Fee API
+- The Enhanced Transactions API
+
+<Note>
+**Currently not supported**: LaserStream is not yet available on Gatekeeper. Continue using the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) for gRPC connections.
+</Note>
 
 ## Usage Examples
 
@@ -112,7 +126,7 @@ curl https://beta.helius-rpc.com?api-key=YOUR_API_KEY \
 
 ## WebSocket Support
 
-Gatekeeper also supports WebSocket connections with the same performance improvements:
+Gatekeeper supports Standard and Enhanced WebSocket connections with the same performance improvements.
 
 ```javascript
 const ws = new WebSocket(`wss://beta.helius-rpc.com?api-key=${YOUR_API_KEY}`);
@@ -226,37 +240,42 @@ We're actively monitoring Gatekeeper's performance and would love your feedback:
 <AccordionGroup>
 
 <Accordion title="Do I need a new API key?">
-  No! Your existing API key works with Gatekeeper without any changes.
+  No. Your existing API key works with Gatekeeper without any changes.
 </Accordion>
 
-<Accordion title="Will this cost extra?">
+<Accordion title="Will Gatekeeper cost extra?">
   No. Gatekeeper is available at no additional cost. Your existing pricing plan applies.
 </Accordion>
 
-<Accordion title="What endpoints are supported?">
-  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API. WebSocket connections are also supported. Note: LaserStream is not yet available on Gatekeeper—use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints) instead.
+<Accordion title="What endpoints are supported on Gatekeeper?">
+  All JSON-RPC endpoints are fully supported, including standard Solana RPC methods, Helius-specific RPC endpoints (e.g., gTFA), DAS, Photon, Priority Fee API, and the Enhanced Transactions API. Standard and Enhanced WebSockets are also supported.
 </Accordion>
 
-<Accordion title="What if I encounter issues?">
-  You can easily rollback by switching back to `mainnet.helius-rpc.com`. Contact support if you need help.
+<Accordion title="What endpoints are not yet supported on Gatekeeper?">
+  LaserStream is not yet available on Gatekeeper. For gRPC connections, use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints).
+</Accordion>
+
+<Accordion title="What if I encounter issues using Gatekeeper?">
+  You can easily rollback by switching back to `mainnet.helius-rpc.com`. Contact [support](https://www.helius.dev/docs/support) if you need help.
 </Accordion>
 
 <Accordion title="When will Gatekeeper become the default?">
-  We're planning a gradual rollout over the coming months. We'll notify all users before making any changes to default endpoints.
+  We're planning a gradual rollout over the coming months. We'll notify all users before making any changes to the default Helius endpoints.
 </Accordion>
 
-<Accordion title="Can I use Gatekeeper on testnet/devnet?">
-  Currently, Gatekeeper is available for mainnet only. Testnet/devnet support is coming soon.
-</Accordion>
-
-<Accordion title="What services are not yet supported on Gatekeeper?">
-  LaserStream is not yet available on Gatekeeper. For gRPC connections, use the dedicated [LaserStream endpoints](/laserstream#mainnet-endpoints).
+<Accordion title="Can I use Gatekeeper on Solana Devnet or Testnet?">
+  No, Gatekeeper is currently only available on Solana Mainnet. Solana Devnet and Testnet support is coming soon.
 </Accordion>
 
 </AccordionGroup>
 
----
+## Get Started
 
-<Card title="Ready to try Gatekeeper?" icon="rocket" href="#quick-start">
-  Get started in less than 5 minutes by updating your endpoint URL
-</Card>
+<CardGroup cols={2}>
+  <Card title="Try Gatekeeper" icon="rocket" href="https://www.helius.dev/docs/gatekeeper/migration-guide">
+    Migrate to Gatekeeper in less than 5 minutes
+  </Card>
+  <Card title="Learn About Gatekeeper" icon="book" href="https://www.helius.dev/blog/introducing-gatekeeper">
+    Read our blog to understand how Gatekeeper works
+  </Card>
+</CardGroup>
