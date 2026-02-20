@@ -28,17 +28,18 @@ Standard transaction subscriptions deliver data at stage 5 - after full executio
 
 **The tradeoff:** You receive transaction data milliseconds earlier, but without execution metadata like balance changes, logs, or error information.
 
-## Best-effort Delivery Guarantees
+<Tip>
+Need raw Solana shreds? Try Helius Shred Delivery(/shred-delivery) and request a [free trial](https://www.helius.dev/shreds-contact).
+</Tip>
 
-<Info>
-**Important:** Preprocessed transaction delivery is best-effort, not guaranteed. We target 99.99% delivery rate, but some transactions may be lost during:
+## Best-effort Delivery Guarantees
+Preprocessed transaction delivery is best-effort, not guaranteed. We target 99.99% delivery rate, but some transactions may be lost during:
 
 - Infrastructure updates and redeployments
 - Network issues or validator connectivity problems
 - Edge cases in shred decoding or processing
 
 For critical applications requiring guaranteed delivery, use standard [transaction subscriptions](/laserstream/guides/decoding-transaction-data) instead.
-</Info>
 
 ## What data is available?
 
