@@ -38,6 +38,10 @@ pnpm add helius-laserstream
 
 </CodeGroup>
 
+<Tip>
+还未使用LaserStream？立即申请[免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
+
 ### 快速开始
 
 ```typescript [expandable]
@@ -88,13 +92,13 @@ streamTransactions().catch(console.error);
 | 功能 | LaserStream | Yellowstone |
 |---------|------------|-------------|
 | 自动重播 | ✅ 内置 | ❌ 需要手动实现 |
-| 渐进延迟 | ❌ 无 | ✅ 在高带宽时 |
+| 渐进延迟 | ❌ 无 | ✅ 在高带宽下 |
 | 数据丢失保护 | ✅ 自动 | ❌ 应用程序负责 |
-| 重新连接 | ✅ 无缝 | ❌ 无内置支持 |
+| 重连 | ✅ 无缝 | ❌ 无内置支持 |
 
 ## Rust 客户端
 
-[Rust 客户端](https://github.com/helius-labs/laserstream-sdk/tree/main/rust)为需要最大控制的应用程序提供零拷贝反序列化和本地性能。
+[Rust 客户端](https://github.com/helius-labs/laserstream-sdk/tree/main/rust)提供零拷贝反序列化和本机性能，适用于需要最大控制的应用程序。
 
 ### 安装
 
@@ -145,7 +149,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Go 客户端
 
-[Go 客户端](https://github.com/helius-labs/laserstream-sdk/tree/main/go)提供惯用的Go接口。
+[Go 客户端](https://github.com/helius-labs/laserstream-sdk/tree/main/go)提供惯用的 Go 接口。
 
 ### 安装
 
@@ -199,13 +203,13 @@ func main() {
 }
 ```
 
-## 为什么从Yellowstone迁移到LaserStream
+## 为什么从 Yellowstone 迁移到 LaserStream
 
-Yellowstone 客户面临的关键限制将随着 Solana 的扩展而恶化：
+Yellowstone 客户端面临的关键限制将在 Solana 扩展时变得更加严重：
 
-1. **性能瓶颈**：Yellowstone JavaScript 客户端的最大速度为 30MB/s——对于高吞吐量应用程序来说不够
-2. **渐进延迟**：在高带宽订阅中，延迟会随着时间的推移而累积
-3. **手动重播**：您必须实现自己的重新连接和重播逻辑
+1. **性能瓶颈**：Yellowstone JavaScript 客户端的最大速度为 30MB/s —— 对于高吞吐量应用不足
+2. **渐进延迟**：在高带宽订阅中，延迟会随着时间增加
+3. **手动重播**：您必须自行实现重连和重播逻辑
 4. **数据丢失风险**：没有内置重播，网络中断意味着错过交易
 
-**LaserStream 解决了这些问题**。凭借 40 倍的性能提升、自动重播和零数据丢失保证，迁移到 LaserStream 确保您的应用程序在 Solana 发展时保持竞争力。
+**LaserStream今天就解决了这些问题**。通过40倍的性能提升、自动重播和零数据丢失保证，迁移到LaserStream确保您的应用程序在Solana发展过程中保持竞争力。

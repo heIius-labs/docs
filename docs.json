@@ -676,7 +676,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "入门指南",
+                "group": "快速开始",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -689,7 +689,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper (Beta)",
+                    "group": "Gatekeeper（测试版）",
                     "pages": [
                       "zh/gatekeeper/overview",
                       "zh/gatekeeper/migration-guide"
@@ -757,12 +757,12 @@
                 ]
               },
               {
-                "group": "数据流和事件监听",
+                "group": "数据流 & 事件监听",
                 "pages": [
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "Shred 传输",
+                    "group": "分片传输",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -779,6 +779,7 @@
                       {
                         "group": "LaserStream 指南",
                         "pages": [
+                          "zh/laserstream/guides/delivery-guarantees",
                           "zh/laserstream/guides/decoding-transaction-data",
                           "zh/laserstream/guides/account-subscription",
                           "zh/laserstream/guides/measuring-latency"
@@ -799,7 +800,7 @@
                     ]
                   },
                   {
-                    "group": "增强的 Websockets",
+                    "group": "增强型 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -830,7 +831,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius 发送器 (供交易者)",
+                    "group": "Helius Sender（适用于交易员）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -865,14 +866,14 @@
                     ]
                   },
                   {
-                    "group": "索引和历史数据",
+                    "group": "索引 & 历史数据",
                     "pages": [
                       "zh/rpc/historical-data",
                       "zh/rpc/how-to-index-solana-data"
                     ]
                   },
                   {
-                    "group": "增强的交易 API",
+                    "group": "增强交易 API",
                     "pages": [
                       "zh/enhanced-transactions/overview",
                       "zh/enhanced-transactions/parse-transactions",
@@ -880,7 +881,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API（测试版）",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -901,7 +902,7 @@
                 ]
               },
               {
-                "group": "数据压缩",
+                "group": "压缩",
                 "pages": [
                   "zh/nfts/nft-compression",
                   "zh/nfts/cnft-event-listening",
@@ -1064,7 +1065,7 @@
                 "group": "Solana APIs",
                 "pages": [
                   {
-                    "group": "Helius 发送器",
+                    "group": "Helius Sender",
                     "icon": "satellite-dish",
                     "pages": [
                       "zh/api-reference/sender/sendtransaction",
@@ -1097,7 +1098,7 @@
                     ]
                   },
                   {
-                    "group": "增强的交易",
+                    "group": "增强交易",
                     "icon": "receipt",
                     "pages": [
                       "zh/api-reference/enhanced-transactions/overview",
@@ -1106,7 +1107,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API（测试版）",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1153,7 +1154,7 @@
                 ]
               },
               {
-                "group": "数据流 APIs",
+                "group": "数据流 API",
                 "pages": [
                   {
                     "group": "LaserStream gRPC",
@@ -1172,7 +1173,7 @@
                 ]
               },
               {
-                "group": "事件监听 APIs",
+                "group": "事件监听 API",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -1189,7 +1190,7 @@
                 ]
               },
               {
-                "group": "已弃用的 APIs",
+                "group": "弃用 API",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1199,7 +1200,7 @@
                     ]
                   },
                   {
-                    "group": "Mint",
+                    "group": "铸造",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"
@@ -1210,7 +1211,7 @@
             ]
           },
           {
-            "anchor": "常见问题",
+            "anchor": "常见问题解答",
             "icon": "question",
             "groups": [
               {
@@ -1220,14 +1221,14 @@
                 ]
               },
               {
-                "group": "账户和计费",
+                "group": "帐户 & 计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
                 ]
               },
               {
-                "group": "基础设施与节点",
+                "group": "基础设施 & 节点",
                 "pages": [
                   "zh/faqs/rpc",
                   "zh/faqs/dedicated-nodes",
@@ -1243,7 +1244,7 @@
                 ]
               },
               {
-                "group": "交易和费用 APIs",
+                "group": "交易 & 费用 APIs",
                 "pages": [
                   "zh/faqs/priority-fee",
                   "zh/faqs/sender",

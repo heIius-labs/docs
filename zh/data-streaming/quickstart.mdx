@@ -8,16 +8,20 @@ description: 在不到 5 分钟内运行您的第一个实时 Solana 数据流�
 
 通过工作代码示例在几分钟内获取流式 Solana 数据。根据您的需求选择方法：
 
-| 方法 | 最适合 | 所需计划 | 延迟 |
+| 方法 | 最适合 | 计划要求 | 延迟 |
 |--------|----------|---------------|---------|
-| **LaserStream gRPC** | 关键任务，后端服务 | Developer+ (Devnet), Professional+ (Mainnet) | **最快** |
-| **增强型 WebSockets** | 高级过滤，高性能应用 | Business+ | **快** |
-| **标准 WebSockets** | 大多数应用程序，现有 Solana 代码 | Free+ | **良好** |
+| **LaserStream gRPC** | 关键任务，后端服务 | Developer+ (Devnet)，Professional+ (Mainnet) | **最快** |
+| **增强型 WSS** | 高级过滤，高性能应用 | Business+ | **快** |
+| **标准 WSS** | 大多数应用程序，现有 Solana 代码 | Free+ | **良好** |
 | **Webhooks** | 服务器通知，事件驱动应用 | Free+ | **可变** |
+
+<Tip>
+想尝试 LaserStream？[申请免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
 
 ## 选项 1：标准 WebSockets
 
-适用于大多数用例，并与现有的 Solana WebSocket 代码兼容。
+非常适合大多数用例，并与现有的 Solana WebSocket 代码兼容。
 
 ```javascript
 const WebSocket = require('ws');
@@ -47,10 +51,10 @@ ws.on('message', (data) => {
 });
 ```
 
-**使用从[dashboard.helius.dev](https://dashboard.helius.dev)获取的密钥替换`YOUR_API_KEY`**
+**将 `YOUR_API_KEY` 替换为你的密钥**，来自 [dashboard.helius.dev](https://dashboard.helius.dev)
 
 <Card title="标准 WebSockets 指南" icon="arrow-right" href="/zh/rpc/websocket">
-  完整参考，包含所有订阅方法和示例
+  提供所有订阅方法和示例的完整参考
 </Card>
 
 ## 选项 2：增强型 WebSockets
@@ -100,7 +104,7 @@ ws.on('message', (data) => {
 
 ## 选项 3：LaserStream gRPC
 
-最可靠的选项，包含[24小时历史重播](/zh/laserstream/historical-replay)和多节点故障切换。
+最可靠的选项，带有[24小时历史重播](/zh/laserstream/historical-replay)和多节点故障转移。
 
 ```bash
 npm install helius-laserstream
@@ -145,9 +149,14 @@ async function main() {
 main().catch(console.error);
 ```
 
-<Card title="LaserStream 指南" icon="arrow-right" href="/zh/laserstream">
-  完整的 LaserStream 文档，包含历史重播
-</Card>
+<CardGroup cols={2}>
+  <Card title="LaserStream 指南" icon="book" href="/zh/laserstream">
+    完整的 LaserStream 文档，包含历史重播
+  </Card>
+  <Card title="LaserStream 免费试用" icon="arrow-right" href="https://form.typeform.com/to/W6HeES3S">
+    在升级计划前免费试用 LaserStream
+  </Card>
+</CardGroup>
 
 ## 选项 4：Webhooks
 
@@ -198,7 +207,7 @@ method: "programSubscribe",
 params: ["M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K", {...}]
 ```
 
-**监视钱包活动**
+**监控钱包活动**
 
 ```javascript
 // Monitor specific wallet
@@ -209,12 +218,12 @@ params: ["WALLET_ADDRESS", {...}]
 ## 下一步
 
 <CardGroup cols={2}>
-  <Card title="Streaming Overview" icon="play" href="/zh/data-streaming">
-    了解所有流选项及其使用时机
+  <Card title="流媒体概述" icon="play" href="/zh/data-streaming">
+    了解所有流媒体选项以及何时使用每个选项
   </Card>
-  <Card title="API Reference" icon="book" href="/zh/api-reference">
+  <Card title="API 参考" icon="book" href="/zh/api-reference">
     完整的方法文档和参数
   </Card>
 </CardGroup>
 
-**需要帮助吗？** 加入我们的 [Discord](https://discord.com/invite/6GXdee3gBj) 或查看 [支持文档](/zh/support)。
+**需要帮助？** 加入我们的[Discord](https://discord.com/invite/6GXdee3gBj)或查看[支持文档](/zh/support)。

@@ -14,87 +14,79 @@ description: 最快的方式来流式传输Solana交易。
 
 本指南解释了何时使用预处理交易、可用的数据以及如何在所有LaserStream SDK中实现它们。
 
----
-
 ## 什么是预处理交易？
 
-在Solana的架构中，交易在完全处理前会通过几个阶段：
+在Solana的体系结构中，交易在完全处理之前需要经过多个阶段：
 
-1. **碎片接收** → 验证器接收交易碎片（数据片段）
-2. **碎片解码** → 碎片被解码为原始交易 ← **预处理交易在此处可用**
-3. **交易执行** → 交易由运行时执行
-4. **元数据生成** → 计算预/后余额、日志和错误信息
-5. **确认** → 交易达到已处理/已确认/已最终状态
+1. **Shred 接收** → 验证者接收交易碎片（数据片段）
+2. **Shred 解码** → 将碎片解码为原始交易 ← **预处理交易在这里可用**
+3. **交易执行** → 由运行时执行交易
+4. **元数据生成** → 计算前/后余额、日志和错误信息
+5. **承诺** → 交易达到已处理/确认/最终状态
 
-标准交易订阅在第5阶段提供数据 - 完整执行和元数据生成之后。预处理订阅在第2阶段提供 - 碎片解码后、执行完成之前。
+标准交易订阅在第5阶段提供数据 - 完整执行和元数据生成后。预处理订阅在第2阶段提供 - 碎片解码后立即提供，在执行完成之前。
 
-**权衡：** 您可以毫秒级更早收到交易数据，但没有执行元数据，如余额变化、日志或错误信息。
-
----
+**权衡：** 您可以提前几毫秒收到交易数据，但没有执行元数据，如余额变化、日志或错误信息。
 
 ## 尽力而为的交付保证
 
 <Info>
-**重要：** 预处理交易交付是尽力而为，不保证。我们的目标是99.99%的交付率，但某些交易可能在以下情况下丢失：
+**重要提示：** 预处理交易交付是尽力而为的，不保证。我们的目标是99.99%的交付率，但在以下情况下可能会丢失一些交易：
 
 - 基础设施更新和重新部署
-- 网络问题或验证器连接问题
-- 碎片解码或处理的极端情况
+- 网络问题或验证者连接问题
+- 碎片解码或处理中的边缘情况
 
-对于需要保证交付的关键应用程序，请改用标准的[事务订阅](/zh/laserstream/guides/decoding-transaction-data)。
+对于需要保证交付的关键应用，请使用标准[交易订阅](/zh/laserstream/guides/decoding-transaction-data)。
 </Info>
 
----
+## 可用数据是什么？
 
-## 可用的数据有哪些？
-
-预处理事务包括完整的事务消息，但缺乏执行元数据：
+预处理交易包括完整的交易消息，但缺少执行元数据：
 
 ### 可用数据
 
-- ✅ **Transaction signature** - 唯一的事务标识符
-- ✅ **Account keys** - 事务引用的所有账户
-- ✅ **Instructions** - 完整的指令数据和程序调用
-- ✅ **Recent blockhash** - 事务到期引用
-- ✅ **Signatures** - 所有事务签名
-- ✅ **Is vote transaction** - 是否是投票交易
-- ✅ **Slot number** - 该事务所在插槽
+- ✅ **交易签名** - 唯一的交易标识符
+- ✅ **账户密钥** - 交易引用的所有账户
+- ✅ **指令** - 完整的指令数据和程序调用
+- ✅ **最近区块哈希** - 交易过期参考
+- ✅ **签名** - 所有交易签名
+- ✅ **是否为投票交易** - 是否是投票交易
+- ✅ **槽位号** - 该交易所在的槽位
 
-### 缺失数据
+### 数据缺失
 
-- ❌ **Transaction metadata** - 令牌余额变化、前/后余额、事务状态
-- ❌ **Transaction errors** - 我们无法确定事务是否失败
-- ❌ **Inner instructions** - 不包括跨程序调用（CPI）
-- ❌ **Log messages** - 执行期间生成的程序日志
-- ❌ **Compute units consumed** - 无法获得执行指标
+- ❌ **交易元数据** - 代币余额变动、前/后余额、交易状态
+- ❌ **交易错误** - 我们无法确定交易是否失败
+- ❌ **内部指令** - 不包括跨程序调用（CPI）
+- ❌ **日志消息** - 程序执行期间生成的日志
+- ❌ **消耗的计算单元** - 执行指标不可用
 
-可以将预处理事务视为接收到“提案”而没有“结果”。您可以看到用户尝试执行的操作，但不知道实际发生了什么。
+将预处理交易视为收到“提案”而没有“结果”。你会看到用户尝试做什么，但不知道实际发生了什么。
 
----
+## SDK 支持和版本要求
 
-## SDK支持和版本要求
-
-所有LaserStream SDK都支持预处理的事务订阅：
+所有 LaserStream SDK 均支持预处理交易订阅：
 
 <CardGroup cols={3}>
   <Card title="JavaScript/TypeScript" icon="js" href="https://github.com/helius-labs/laserstream-sdk/tree/main/javascript">
-    版本 **0.2.8** 或更新版本
+    版本 **0.2.8** 或更高
   </Card>
   <Card title="Rust" icon="rust" href="https://github.com/helius-labs/laserstream-sdk/tree/main/rust">
-    版本 **0.1.5** 或更新版本
+    版本 **0.1.5** 或更高
   </Card>
   <Card title="Go" icon="golang" href="https://github.com/helius-labs/laserstream-sdk/tree/main/go">
-    版本 **0.1.0** 或更新版本
+    版本 **0.1.0** 或更高
   </Card>
 </CardGroup>
 
 ---
 
-## 实现示例
+## 实施示例
 
 ### JavaScript/TypeScript
 
-JavaScript SDK 提供了一个专用的`subscribePreprocessed`函数，带有自动重新连接功能：
+JavaScript SDK 提供了具有自动重新连接的专用 `subscribePreprocessed` 函数：
 
 ```typescript [expandable]
 import {
@@ -159,7 +151,7 @@ streamPreprocessedTransactions().catch(console.error);
 
 ### Rust
 
-Rust SDK 提供本地性能：
+Rust SDK 提供本机性能：
 
 ```rust [expandable]
 use futures::StreamExt;
@@ -214,7 +206,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-**完整示例：**[preprocessed_transaction_sub.rs](https://github.com/helius-labs/laserstream-sdk/blob/main/rust/examples/preprocessed_transaction_sub.rs)
+**完整示例：** [preprocessed_transaction_sub.rs](https://github.com/helius-labs/laserstream-sdk/blob/main/rust/examples/preprocessed_transaction_sub.rs)
 
 ### Go
 
@@ -285,7 +277,7 @@ func main() {
 }
 ```
 
-**完整示例：**[preprocessed-transaction-sub.go](https://github.com/helius-labs/laserstream-sdk/blob/main/go/examples/preprocessed-transaction-sub.go)
+**完整示例：** [preprocessed-transaction-sub.go](https://github.com/helius-labs/laserstream-sdk/blob/main/go/examples/preprocessed-transaction-sub.go)
 
 ---
 
@@ -293,7 +285,7 @@ func main() {
 
 ### 请求结构
 
-预处理订阅请求遵循与标准订阅类似的结构，但具有集中的过滤集：
+预处理订阅请求的结构类似于标准订阅，但具有重点过滤器集：
 
 ```typescript
 interface SubscribePreprocessedRequest {
@@ -314,7 +306,7 @@ interface SubscribePreprocessedRequestFilterTransactions {
 
 ### 响应结构
 
-更新附带完整的交易消息和基本元数据：
+更新包含完整的交易消息和基本元数据：
 
 ```typescript
 interface SubscribePreprocessedUpdate {
@@ -341,6 +333,6 @@ interface SubscribePreprocessedTransactionInfo {
 
 - **消息** - 账户密钥、指令、最近的区块哈希
 - **签名** - 所有交易签名
-- **地址表查询** - 针对版本化交易
+- **地址表查找** - 用于版本化交易
 
-这与标准订阅中的交易结构相同，但不包括包含执行结果的 `meta` 字段。
+这与标准订阅中的交易结构相同，但没有包含执行结果的 `meta` 字段。

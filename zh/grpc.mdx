@@ -69,44 +69,57 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
 
 ## 如何访问 Yellowstone gRPC
 
-<Note>
-选择最适合您需求的选项：
+选择最符合您需求的选项：
 
-**[LaserStream](/zh/laserstream/)** - 多租户，高可用的 gRPC 服务，具有自动故障转移和[24小时历史重放功能](/zh/laserstream/historical-replay )。适用于大多数生产应用程序。
+### LaserStream
 
-**[Dedicated Nodes](/zh/dedicated-nodes/)** - 独享的 gRPC 端点，提供资源隔离保障。最适合特殊需求。
+[LaserStream](/zh/laserstream/) 是一个多租户、高可用的 gRPC 服务，具有自动故障切换和[24小时历史回放功能](/zh/laserstream/historical-replay )。适合大多数生产应用。
 
-**需要帮助选择？** 查看我们的[详细比较指南](/zh/laserstream/laserstream-vs-dedicated-nodes)，了解哪种选项适合您的使用场景。
-</Note>
+<Tip>
+对试用 LaserStream 感兴趣？[申请免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
 
-## 快速开始
+### 专用节点
 
-准备好开始流式传输了吗？从我们的综合设置指南开始：
+[专用节点](/zh/dedicated-nodes/) 提供专属 gRPC 端点，确保资源隔离。最适合特殊需求和高级操作员。
 
+### 比较 gRPC 选项
+
+需要帮助做决定？阅读我们的[gRPC 比较指南](/zh/laserstream/laserstream-vs-dedicated-nodes)以确定 LaserStream 或专用节点更适合您的用例。
+
+## 快速入门
+
+准备好开始流媒体了吗？
+
+首先阅读我们的综合设置指南，或申请免费 LaserStream 试用：
+
+<CardGroup>
 <Card title="Yellowstone gRPC 快速入门" icon="rocket" href="/zh/grpc/quickstart">
-  包含安装、认证和首次流式传输的完整设置指南
+  涵盖安装、身份验证和配置您的第一个流
 </Card>
-
----
+<Card title="LaserStream 免费试用" icon="arrow-right" href="https://form.typeform.com/to/W6HeES3S">
+  免费测试 LaserStream，然后再升级或购买专用节点
+</Card>
+</CardGroup>
 
 ## 订阅请求结构
 
-每个 gRPC 订阅都需要一个正确结构化的请求。以下是构建方法：
+每个 gRPC 订阅都需要一个结构正确的请求。以下是构建方法：
 
 ### 核心参数
 
 <ParamField path="commitment" type="string" required>
   **数据一致性的承诺级别**
   
-  - `processed` - 节点处理的事务
-  - `confirmed` - 集群确认的事务  
-  - `finalized` - 集群最终确认的事务
+  - `processed` - 节点处理的交易
+  - `confirmed` - 集群确认的交易
+  - `finalized` - 集群完成的交易
 </ParamField>
 
 <ParamField path="ping" type="boolean" optional>
   **保持连接活跃**
   
-  设置为 `true` 以每15秒接收一次 pong 消息，防止负载均衡器或代理的连接超时。
+  设置为 `true` 每 15 秒接收一次 pong 消息，防止负载均衡器或代理连接超时。
 </ParamField>
 
 <ParamField path="accounts_data_slice" type="array" optional>
@@ -127,15 +140,15 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
 
 <Accordion title="账户过滤器">
   <ParamField path="account" type="array<string>">
-    要监控的账户公钥数组（逻辑或）
+    要监控的账户公钥数组（逻辑 OR）
   </ParamField>
   
   <ParamField path="owner" type="array<string>">
-    要监控的所有者公钥数组（逻辑或）  
+    要监控的所有者公钥数组（逻辑 OR）
   </ParamField>
   
   <ParamField path="filters" type="array<object>">
-    DataSize 和 Memcmp 过滤器（逻辑与）：
+    DataSize 和 Memcmp 过滤器（逻辑 AND）：
 
     ```json
     [
@@ -147,7 +160,7 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
   </ParamField>
   
   <Info>
-    当使用多种过滤器类型时，它们以逻辑与方式操作。在数组内，值以逻辑或方式操作。
+    当使用多种过滤器类型时，它们作为逻辑 AND 操作。在数组中，值作为逻辑 OR 操作。
   </Info>
 </Accordion>
 
@@ -165,15 +178,15 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
   </ParamField>
   
   <ParamField path="account_include" type="array<string>">
-    包含涉及以下任意账户的交易（逻辑或）
+    包含涉及任何这些账户的交易（逻辑 OR）
   </ParamField>
   
   <ParamField path="account_exclude" type="array<string>">
-    排除涉及以下账户的交易
+    排除涉及任何这些账户的交易
   </ParamField>
   
   <ParamField path="account_required" type="array<string>">
-    包含涉及以下所有账户的交易（逻辑与）
+    包含涉及所有这些账户的交易（逻辑 AND）
   </ParamField>
 </Accordion>
 
@@ -195,7 +208,7 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
   </ParamField>
 </Accordion>
 
-<Accordion title="Slot Filters">
+<Accordion title="槽过滤器">
   <ParamField path="filter_by_commitment" type="boolean" default="false">
     当 `true` 时，仅接收指定承诺级别的槽更新。当 `false` 时，接收所有承诺级别的更新。
   </ParamField>
@@ -203,9 +216,9 @@ Yellowstone gRPC 通过直接连接到 Solana 的领导者节点，接收实时�
 
 ---
 
-## 示例：基础交易监控
+## 示例：基本交易监控
 
-以下是一个完整的示例，帮助您快速入门：
+这是一个完整的示例，帮助您入门：
 
 ```typescript
 import Client, { CommitmentLevel, SubscribeRequest } from "@triton-one/yellowstone-grpc";
@@ -246,24 +259,24 @@ stream.write(subscribeRequest);
 ```
 
 <Note>
-这是一个基础示例。用于生产环境时，请实现适当的错误处理、重连逻辑和数据处理。有关完整实现，请参阅我们的详细指南。
+这是一个基本示例。用于生产时，请实现正确的错误处理、重新连接逻辑和数据处理。查看我们的详细指南以获取完整实现。
 </Note>
 
 ---
 
-## 准备好开始了吗？
+## 准备开始了吗？
 
 <CardGroup cols={2}>
   <Card title="完整设置指南" icon="rocket" href="/zh/grpc/quickstart">
-    安装、认证和首次流实现
+    安装、认证和第一个流实现
   </Card>
-  <Card title="流式监控 Pump AMM 数据" icon="chart-line" href="/zh/grpc/stream-pump-amm-data">
-    实际示例：监控 Pump AMM 交易
+  <Card title="流泵 AMM 数据" icon="chart-line" href="/zh/grpc/stream-pump-amm-data">
+    实际示例：监控泵 AMM 交易
   </Card>
 </CardGroup>
 
 ## 高级资源
 
 - **[Yellowstone gRPC 源代码库](https://github.com/rpcpool/yellowstone-grpc)** - 完整的 protobuf 定义和示例
-- **[Discord 社区](https://discord.com/invite/6GXdee3gBj)** - 获取开发者和 Helius 团队的帮助
-- **[LaserStream 文档](/zh/laserstream/)** - 提供额外功能的增强型 gRPC 服务
+- **[Discord 社区](https://discord.com/invite/6GXdee3gBj)** - 从开发者和 Helius 团队获得帮助
+- **[LaserStream 文档](/zh/laserstream/)** - 增强的 gRPC 服务，具有附加功能

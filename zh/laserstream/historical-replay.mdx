@@ -10,7 +10,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
 ## 什么是历史重播？
 
-历史重播是LaserStream的一个功能，让您可以重播过去最多216,000个槽位的近期区块链数据（大约24小时的区块链活动）。这对于处理断开连接并确保实时应用程序中的数据连续性特别有用。
+历史重放是LaserStream的一项功能，可以重放过去最多216,000个插槽的最近区块链数据（大约24小时的区块链活动）。这对于处理断线并确保实时应用中的数据连续性很有用。
 
 <Warning>
 **时间窗口有限**：历史重播目前限制在过去24小时的区块链活动中。您无法重播过去任意时间点的数据。
@@ -35,16 +35,16 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
 <Steps>
   <Step title="指定起始点">
-    使用`fromSlot`参数设置您的重播起始点（必须在最近的~216,000个槽位内）
+    使用 `fromSlot` 参数设置重放的起始点（必须在最近~216,000个插槽内）
   </Step>
-  <Step title="流式历史数据">
-    LaserStream将从您指定的槽位开始传送所有事件
+  <Step title="流式传输历史数据">
+    LaserStream 从您指定的插槽开始传送所有事件
   </Step>
-  <Step title="赶上实时数据">
-    历史数据流一直持续到您达到当前槽位
+  <Step title="赶超至实时">
+    历史数据流传输直到您达到当前插槽
   </Step>
-  <Step title="继续实时流式传输">
-    无缝过渡到实时数据流
+  <Step title="继续实时流传输">
+    无缝过渡到实时数据流传输
   </Step>
 </Steps>
 
@@ -52,7 +52,11 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 **自动重新连接**： [LaserStream SDK](https://github.com/helius-labs/laserstream-sdk) 自动处理重新连接和重播。无需额外代码！
 </Note>
 
-## 快速开始
+## 快速入门
+
+<Tip> 
+有兴趣尝试LaserStream? [请求免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
 
 <Tabs>
   <Tab title="gRPC">
@@ -132,18 +136,18 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 ## 配置选项
 
 <ParamField path="fromSlot" type="string" required>
-  开始重播的槽号。必须在重播窗口内（从当前槽位起过去约216,000个槽位）。
+  开始重放的插槽号。必须在重放窗口内（当前插槽的最近~216,000个插槽内）。
   
   **示例**: `"224339000"`
   
-  **重要**: 槽号必须足够近期以落在24小时的重播窗口内。
+  **重要**: 插槽必须足够新，才能在24小时的重放窗口内。
 </ParamField>
 
-## 用例
+## 使用案例
 
 <AccordionGroup>
   <Accordion title="短暂断线后的重连">
-    当您的应用程序在短时间断开连接后重新连接（少于24小时）时，可以使用历史回放来确保数据不丢失：
+    当应用在短暂断线（低于24小时）后重新连接时，可以使用历史重放以确保没有数据丢失:
 
     ```typescript
     // Store the last processed slot
@@ -175,8 +179,8 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
   </Accordion>
   
-  <Accordion title="使用最近的上下文启动">
-    使用最近几分钟的上下文启动您的应用程序：
+  <Accordion title="最近上下文的引导">
+    从最后几分钟的最近上下文开始应用:
 
     ```typescript
     // Get a slot from 10 minutes ago (within the 24-hour window)
@@ -192,7 +196,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
   </Accordion>
 
   <Accordion title="使用最近数据进行测试">
-    使用最近的历史数据进行测试（仅限于过去24小时内的数据）：
+    使用最近的历史数据进行测试（限最近24小时内）：
 
     ```typescript
     // Test with data from the last 5 minutes
@@ -222,17 +226,17 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
 ## 下一步
 
-<CardGroup cols={1}>
-  <Card title="LaserStream gRPC" icon="bolt" href="/zh/laserstream/grpc">
-    了解更多关于 gRPC 流功能的信息
-  </Card>
-</CardGroup> 
-
 <CardGroup cols={2}>
-  <Card title="SDK 文档" icon="github" href="https://github.com/helius-labs/laserstream-sdk">
-    查看完整的 SDK 文档
+  <Card title="LaserStream gRPC" icon="bolt" href="/zh/laserstream/grpc">
+    了解有关gRPC流式传输功能和特性的更多信息
   </Card>
-  <Card title="联系支持" icon="headset" href="/zh/support">
+  <Card title="LaserStream 免费试用" icon="right-arrow" href="https://form.typeform.com/to/W6HeES3S">
+    在升级订阅之前免费试用LaserStream
+  </Card>
+  <Card title="SDK 文档" icon="github" href="https://github.com/helius-labs/laserstream-sdk">
+    查看完整的SDK文档
+  </Card>
+  <Card title="联系客服支持" icon="headset" href="/zh/support">
     获取实施帮助
   </Card>
 </CardGroup>
