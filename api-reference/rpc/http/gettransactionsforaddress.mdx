@@ -135,8 +135,4 @@ openapi: "/openapi/rpc-http/getTransactionsForAddress.yaml POST /"
   - `none`
   - `balanceChanged`
   - `all`
-
-  <Warning>
-  The `balanceChanged` and `all` filters rely on the `owner` field in token balance metadata, which was not available before slot 111,491,819 (~December 2022). See the [workaround](/rpc/gettransactionsforaddress#workaround-historical-token-account-discovery).
-  </Warning>
 </ParamField>

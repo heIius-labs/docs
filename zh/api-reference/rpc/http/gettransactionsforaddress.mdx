@@ -11,83 +11,129 @@ openapi: /zh/openapi/rpc-http/getTransactionsForAddress.yaml POST /
 ## 请求参数
 
 <ParamField body="address" type="string" required>
-  要查询交易历史的账户的 Base-58 编码公钥
+  用于检索交易历史的Solana账户地址（钱包、代币、程序、NFT等）。
 </ParamField>
 
 <ParamField body="transactionDetails" type="string" default="signatures">
-  返回的交易细节级别：
-  - `signatures`: 基本签名信息（更快）
-  - `full`: 完整交易数据（消除 getTransaction 调用的需要，限额 ≤ 100）
+  返回的交易详细程度。
+  - `signatures`
+  - `full`
 </ParamField>
 
 <ParamField body="sortOrder" type="string" default="desc">
-  结果的排序顺序：
-  - `desc`: 最新优先（默认）
-  - `asc`: 最旧优先（按时间顺序，适合历史分析）
-</ParamField>
-
-<ParamField body="limit" type="number" default="1000">
-  返回的最大交易数：
-  - 当 `transactionDetails: "signatures"` 时最多 1000
-  - 当 `transactionDetails: "full"` 时最多 100
-</ParamField>
-
-<ParamField body="paginationToken" type="string">
-  来自上一个响应的分页令牌（格式：`"slot:position"`）
+  返回交易的排序顺序。
+  - `asc`
+  - `desc`
 </ParamField>
 
 <ParamField body="commitment" type="string" default="finalized">
-  承诺级别：`finalized` 或 `confirmed`。不支持 `processed` 承诺。
-</ParamField>
-
-<ParamField body="filters" type="object">
-  用于缩小结果范围的高级筛选选项。
-</ParamField>
-
-<ParamField body="filters.slot" type="object">
-  使用比较运算符按插槽号码筛选：`gte`, `gt`, `lte`, `lt`
-  
-  示例：`{ "slot": { "gte": 1000, "lte": 2000 } }`
-</ParamField>
-
-<ParamField body="filters.blockTime" type="object">
-  使用比较运算符按 Unix 时间戳筛选：`gte`, `gt`, `lte`, `lt`, `eq`
-  
-  示例：`{ "blockTime": { "gte": 1640995200, "lte": 1641081600 } }`
-</ParamField>
-
-<ParamField body="filters.signature" type="object">
-  使用比较运算符按交易签名筛选：`gte`, `gt`, `lte`, `lt`
-  
-  示例：`{ "signature": { "lt": "SIGNATURE_STRING" } }`
-</ParamField>
-
-<ParamField body="filters.status" type="string">
-  按交易成功/失败状态筛选：
-  - `succeeded`: 仅成功的交易
-  - `failed`: 仅失败的交易
-  - `any`: 成功和失败的交易（默认）
-  
-  示例：`{ "status": "succeeded" }`
-</ParamField>
-
-<ParamField body="filters.tokenAccounts" type="string" default="none">
-  筛选相关代币账户的交易：
-  - `none`: 仅返回引用所提供地址的交易（默认）
-  - `balanceChanged`: 返回引用所提供地址或修改由所提供地址拥有的代币账户余额的交易（推荐）
-  - `all`: 返回引用所提供地址或由所提供地址拥有的任何代币账户的交易
-
-  示例: `{ "tokenAccounts": "balanceChanged" }`
-</ParamField>
-
-<ParamField body="encoding" type="string">
-  交易数据的编码格式（仅当 `transactionDetails: "full"` 时适用）。与 `getTransaction` API 相同。选项: `json`, `jsonParsed`, `base64`, `base58`
-</ParamField>
-
-<ParamField body="maxSupportedTransactionVersion" type="number">
-  设置要返回的最大交易版本。如果省略，则只返回传统交易。设置为 `0` 以包括所有版本的交易。
+  请求的承诺级别。不支持的`processed`级别。
+  - `confirmed`
+  - `finalized`
 </ParamField>
 
 <ParamField body="minContextSlot" type="number">
-  请求可被评估的最低插槽
+  请求使用的最小上下文槽（可选）。
+</ParamField>
+
+<ParamField body="limit" type="number" default="1000">
+  每个请求的最大交易数量。对于transactionDetails:"signatures"使用1–1000，对于transactionDetails:"full"使用1–100。
+</ParamField>
+
+<ParamField body="paginationToken" type="string">
+  从上一个响应中获取下一页结果的分页令牌（格式为"slot:position"）。
+</ParamField>
+
+<ParamField body="encoding" type="string" default="json">
+  交易数据的编码格式（仅适用于transactionDetails=full时）。
+  - `json`
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="maxSupportedTransactionVersion" type="number">
+  返回的最大交易版本（仅适用于transactionDetails=full时）。
+</ParamField>
+
+<ParamField body="filters" type="object">
+  用于缩小交易结果的高级筛选器。
+</ParamField>
+
+<ParamField body="filters.slot" type="object">
+  按插槽编号过滤。
+</ParamField>
+
+<ParamField body="filters.slot.gte" type="number">
+  大于或等于插槽编号。
+</ParamField>
+
+<ParamField body="filters.slot.gt" type="number">
+  大于插槽编号。
+</ParamField>
+
+<ParamField body="filters.slot.lte" type="number">
+  小于或等于插槽编号。
+</ParamField>
+
+<ParamField body="filters.slot.lt" type="number">
+  小于插槽编号。
+</ParamField>
+
+<ParamField body="filters.blockTime" type="object">
+  按区块时间戳（Unix时间戳）过滤。
+</ParamField>
+
+<ParamField body="filters.blockTime.gte" type="number">
+  大于或等于时间戳。
+</ParamField>
+
+<ParamField body="filters.blockTime.gt" type="number">
+  大于时间戳。
+</ParamField>
+
+<ParamField body="filters.blockTime.lte" type="number">
+  小于或等于时间戳。
+</ParamField>
+
+<ParamField body="filters.blockTime.lt" type="number">
+  小于时间戳。
+</ParamField>
+
+<ParamField body="filters.blockTime.eq" type="number">
+  等于时间戳。
+</ParamField>
+
+<ParamField body="filters.signature" type="object">
+  通过交易签名进行过滤。
+</ParamField>
+
+<ParamField body="filters.signature.gte" type="string">
+  获取签名大于或等于此值的交易。
+</ParamField>
+
+<ParamField body="filters.signature.gt" type="string">
+  获取此签名之后的交易。
+</ParamField>
+
+<ParamField body="filters.signature.lte" type="string">
+  获取签名小于或等于此值的交易。
+</ParamField>
+
+<ParamField body="filters.signature.lt" type="string">
+  获取此签名之前的交易。
+</ParamField>
+
+<ParamField body="filters.status" type="string" default="any">
+  通过交易状态进行过滤。
+  - `succeeded`
+  - `failed`
+  - `any`
+</ParamField>
+
+<ParamField body="filters.tokenAccounts" type="string" default="none">
+  筛选相关代币账户的交易。控制是否包括涉及地址所拥有的代币账户的交易。
+  - `none`
+  - `balanceChanged`
+  - `all`
 </ParamField>

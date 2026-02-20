@@ -10,7 +10,7 @@ LaserStream的gRPC服务基于Yellowstone接口，并通过历史重放、多节
 
 LaserStream使用开源的gRPC协议，确保没有供应商锁定，并与现有的gRPC实现最大限度兼容。
 
-您可以直接使用`@yellowstone-grpc`连接，或者使用性能优化的**[Helius LaserStream SDK](laserstream/clients)**，以获得更高吞吐量、自动重连、订阅管理、错误处理等额外优势。
+您可以直接使用 `@yellowstone-grpc` 进行连接，或者使用性能优化的 **[Helius LaserStream SDK](laserstream/clients)** 来获得额外的优势，包括更高的吞吐量、自动重连、订阅管理、错误处理等。
 
 <Card title="LaserStream SDK比JavaScript Yellowstone客户端快40倍" icon="bolt" href="https://www.helius.dev/blog/laserstream-sdks">
   了解我们如何使用Rust Core与零拷贝NAPI绑定来最大化JavaScript SDK的性能
@@ -30,12 +30,12 @@ LaserStream在全球多个地区提供服务。
 
 ### 主网LaserStream端点
 
-| 地区 | 位置 | 端点 |
+| 区域 | 位置 | 端点 |
 |--------|----------|----------|
-| **ewr** | 纽瓦克，新泽西（纽约附近） | `https://laserstream-mainnet-ewr.helius-rpc.com` |
-| **pitt** | 匹兹堡，美国（中部） | `https://laserstream-mainnet-pitt.helius-rpc.com` |
-| **slc** | 盐湖城，美国（西海岸） | `https://laserstream-mainnet-slc.helius-rpc.com` |
-| **lax** | 洛杉矶，美国（西海岸） | `https://laserstream-mainnet-lax.helius-rpc.com` |
+| **ewr** | 纽瓦克，新泽西（靠近纽约） | `https://laserstream-mainnet-ewr.helius-rpc.com` |
+| **pitt** | 美国匹兹堡（中央） | `https://laserstream-mainnet-pitt.helius-rpc.com` |
+| **slc** | 美国盐湖城（西海岸） | `https://laserstream-mainnet-slc.helius-rpc.com` |
+| **lax** | 美国洛杉矶（西海岸） | `https://laserstream-mainnet-lax.helius-rpc.com` |
 | **lon** | 伦敦，欧洲 | `https://laserstream-mainnet-lon.helius-rpc.com` |
 | **ams** | 阿姆斯特丹，欧洲 | `https://laserstream-mainnet-ams.helius-rpc.com` |
 | **fra** | 法兰克福，欧洲 | `https://laserstream-mainnet-fra.helius-rpc.com` |
@@ -44,17 +44,21 @@ LaserStream在全球多个地区提供服务。
 
 ### Devnet LaserStream 终端
 
-| 网络 | 位置 | 终端 |
+| 网络 | 位置 | 端点 |
 |---------|----------|----------|
 | **Devnet** | 纽瓦克，新泽西（靠近纽约） | `https://laserstream-devnet-ewr.helius-rpc.com` |
 
-<Tip>
-**网络与区域选择**：
-- 对于**生产应用**，选择离服务器最近的主网终端，以获得最佳性能。例如，如果在欧洲部署，请使用阿姆斯特丹 (`ams`) 或法兰克福 (`fra`)。
+<Note>
+**网络和区域选择**：
+- 对于**生产应用**，请选择离您的服务器最近的主网端点以获得最佳性能（例如，如果在欧洲部署，请使用阿姆斯特丹 (`ams`) 或法兰克福 (`fra`)）
 - 对于**测试**，使用：`https://laserstream-devnet-ewr.helius-rpc.com`。
-</Tip>
+</Note>
 
 ## 快速入门
+
+<Tip>
+想尝试 LaserStream？[申请免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
 
 <Steps>
   <Step title="创建新项目">
@@ -76,12 +80,12 @@ LaserStream在全球多个地区提供服务。
 
   </Step>
   <Step title="获取您的 API 密钥">
-    从 [Helius 仪表板](https://dashboard.helius.dev/) 生成一个密钥。
+    从 [Helius Dashboard](https://dashboard.helius.dev/) 生成一个密钥。
     
-    此密钥将作为 LaserStream 的身份验证令牌。
+    这个密钥将作为 LaserStream 的身份验证令牌。
     
     <Note>
-    **计划要求**：LaserStream devnet 需要开发者或商业 [计划](/zh/billing/plans)。LaserStream 主网需要专业计划。
+    **计划要求**：LaserStream devnet 需要开发者或企业[计划](/zh/billing/plans)。LaserStream mainnet 需要专业计划。
     </Note>
   </Step>
   <Step title="创建订阅脚本">
@@ -134,9 +138,9 @@ LaserStream在全球多个地区提供服务。
 
   </Step>
   <Step title="替换您的 API 密钥并选择您的区域">
-    在 `index.ts` 中，更新 `config` 对象：
-    1. 从 [Helius 仪表板](https://dashboard.helius.dev/) 获取实际 API 密钥
-    2. 离服务器位置最近的 LaserStream 终端
+    在 `index.ts` 中，更新 `config` 对象，包括：
+    1. 您从 [Helius Dashboard](https://dashboard.helius.dev/) 获得的实际 API 密钥
+    2. 最接近您服务器位置的 LaserStream 端点
 
     ```typescript
     const config: LaserstreamConfig = {
@@ -146,22 +150,22 @@ LaserStream在全球多个地区提供服务。
     }
     ```
 
-    **网络与区域选择示例：**
-    - **生产（主网）**：
+    **网络和区域选择示例：**
+    - **用于生产环境（Mainnet）**：
       - 欧洲：使用 `fra`（法兰克福）、`ams`（阿姆斯特丹）或 `lon`（伦敦）
       - 美国东部：使用 `ewr`（纽约）
       - 美国西部：使用 `slc`（盐湖城）或 `lax`（洛杉矶）
       - 亚洲：使用 `tyo`（东京）或 `sgp`（新加坡）
-    - **开发（Devnet）**：
+    - **用于开发环境（Devnet）**：
       - 使用 `https://laserstream-devnet-ewr.helius-rpc.com`
   </Step>
-  <Step title="运行并查看结果">
+  <Step title="运行和查看结果">
 
     ```bash
     npx ts-node index.ts
     ```
 
-    每当一个 `confirmed` 令牌交易涉及 `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` 时，你会在控制台中看到数据。
+    每当一个 `confirmed` 代币交易涉及到 `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` 时，你将在控制台中看到数据。
   </Step>
 </Steps>
 
@@ -169,10 +173,10 @@ LaserStream在全球多个地区提供服务。
 
 ## 订阅请求
 
-在订阅请求中，你需要包含以下一般参数：
+在订阅请求中，你需要包含以下通用参数：
 
 <Note>
-  **历史重播：** 你可以选择在主要的 `SubscribeRequest` 对象中包含一个 `fromSlot: string` 字段，以从特定槽位开始重播数据。目前，重播支持最多返回过去216,000个槽位（24小时）。
+  **历史回放：** 你可以在主 `SubscribeRequest` 对象中可选地包含一个 `fromSlot: string` 字段，以便从特定槽位开始回放数据。目前，支持回放的时间最长可达过去 216,000 个槽位（24 小时）。
 </Note>
 
 <ParamField type="enum">
@@ -180,11 +184,11 @@ LaserStream在全球多个地区提供服务。
 </ParamField>
 
 <ParamField type="array">
-  一个对象数组 `{ offset: uint64, length: uint64 }`，允许你仅接收所需的账户数据切片。
+  一个对象数组 `{ offset: uint64, length: uint64 }`，允许你仅接收来自账户的所需数据片段。
 </ParamField>
 
 <ParamField type="boolean">
-  一些云提供商（如Cloudflare）可能在一段时间不活跃后关闭空闲流。为了防止这种情况并保持连接活跃而不需要重新发送过滤器，将此设为 **true**。服务器将每15秒回复一个Pong消息。
+  一些云提供商（如 Cloudflare）可能在空闲一段时间后关闭流。为了防止这种情况并保持连接活跃而无需重新发送过滤器，请设置为 **true**。服务器将每 15 秒响应一个 Pong 消息。
 </ParamField>
 
 ```typescript
@@ -200,16 +204,16 @@ const subscriptionRequest: SubscribeRequest = {
 }
 ```
 
-接下来，你需要指定要订阅的数据过滤器，例如账户、区块、槽位或交易。
+接下来，你需要指定你想要订阅的数据的过滤器，例如账户、区块、槽或交易。
 
-<Accordion title="Slots">
-  定义槽位更新的过滤器。你使用的键（例如，`mySlotLabel`）是此特定过滤器配置的**用户定义标签**，可以根据需要定义多个命名配置（尽管通常一个就足够）。
+<Accordion title="槽"> 
+  定义槽更新的过滤器。你使用的键（例如，`mySlotLabel`）是此特定过滤器配置的**用户定义标签**，允许你在需要时定义多个命名配置（虽然通常一个就足够）。
 
   <ParamField type="boolean">
-    默认情况下，槽位会发送所有承诺级别。使用此过滤器，你可以选择仅接收所选承诺级别。
+    默认情况下，插槽会为所有承诺级别发送。使用此过滤器，您可以选择仅接收选定的承诺级别。
   </ParamField>
   <ParamField type="boolean">
-    启用订阅以接收槽位内部变化的更新，而不仅仅是在新槽位开始时。这对于更细粒度的低延迟槽位数据非常有用。
+    启用订阅以接收插槽内变化的更新，而不仅仅是在新插槽开始时。这对于更细粒度、低延迟的插槽数据非常有用。
   </ParamField>
 
   ```typescript
@@ -227,7 +231,7 @@ const subscriptionRequest: SubscribeRequest = {
 </Accordion>
 
 <Accordion title="Accounts">
-  定义账户数据更新的过滤器。您使用的键（例如，`tokenAccounts`）是此特定过滤器配置的**用户定义标签**。
+  定义账户数据更新的过滤器。您使用的键（例如，`tokenAccounts`）是该特定过滤器配置的**用户定义标签**。
 
   <ParamField type="array">
     匹配提供数组中的任何公钥。
@@ -236,12 +240,12 @@ const subscriptionRequest: SubscribeRequest = {
     账户所有者的公钥。匹配提供数组中的任何公钥。
   </ParamField>
   <ParamField type="array">
-    类似于[getProgramAccounts](https://solana.com/docs/rpc/http/getprogramaccounts)中的过滤器。这是一个由`dataSize`和/或`memcmp`过滤器组成的数组。支持的编码包括`bytes`、`base58`和`base64`。
+    与[getProgramAccounts](https://solana.com/docs/rpc/http/getprogramaccounts)中的过滤器类似。这是一个包含`dataSize`和/或`memcmp`过滤器的数组。支持的编码包括`bytes`、`base58`和`base64`。
   </ParamField>
-  如果所有字段为空，则所有账户都会广播。否则：
+  如果所有字段为空，则会广播所有账户。否则：
 
-  - 字段作为逻辑**与**运算。
-  - 数组中的值作为逻辑**或**运算（除了`filters`，其作为逻辑**与**运算）。
+  - 字段操作为逻辑**AND**。
+  - 数组内的值作为逻辑**OR**（`filters`内除外，其作为逻辑**AND**）。
 
   ```typescript
   accounts: {
@@ -268,7 +272,7 @@ const subscriptionRequest: SubscribeRequest = {
 </Accordion>
 
 <Accordion title="Transaction">
-  定义交易更新的过滤器。您使用的键（例如，`myTxSubscription`）是此特定过滤器配置的**用户定义标签**。
+  定义交易更新的过滤器。您使用的键（例如，`myTxSubscription`）是该特定过滤器配置的**用户定义标签**。
 
   <ParamField type="boolean">
     启用或禁用投票交易的广播。
@@ -288,10 +292,10 @@ const subscriptionRequest: SubscribeRequest = {
   <ParamField type="array">
     过滤涉及提供列表中所有账户的交易（必须使用所有账户）。
   </ParamField>
-  如果所有字段留空，则所有交易都会广播。否则：
+  如果所有字段为空，则会广播所有交易。否则：
 
-  - 字段作为逻辑**与**运算。
-  - 数组中的值被视为逻辑**或**运算（除非是`accountRequired`，其中所有必须匹配）。
+  - 字段作为逻辑 **AND** 操作。
+  - 数组中的值被视为逻辑 **OR**（`accountRequired` 除外，其中所有值必须匹配）。
 
   ```typescript
   transactions: {
@@ -313,19 +317,20 @@ const subscriptionRequest: SubscribeRequest = {
 </Accordion>
 
 <Accordion title="Block">
-  定义块更新的过滤器。您使用的键（例如，`myBlockLabel`）是此特定过滤器配置的**用户定义标签**。
+  定义区块更新的过滤器。你使用的键（例如，`myBlockLabel`）是此特定过滤器配置的**用户定义标签**。
 
   <ParamField type="array">
     过滤涉及提供列表中任何账户的交易和账户。
-
+  </ParamField>
   <ParamField type="boolean">
-    在广播中包括所有交易。
-
+    包括广播中的所有交易。
+  </ParamField>
   <ParamField type="boolean">
-    在广播中包括所有账户更新。
-
+    包括广播中的所有账户更新。
+  </ParamField>
   <ParamField type="boolean">
-    在广播中包括所有条目。
+    包括广播中的所有条目。
+  </ParamField>
 
   ```typescript
   blocks: {
@@ -340,8 +345,10 @@ const subscriptionRequest: SubscribeRequest = {
   },
   ```
 
+</Accordion>
+
 <Accordion title="Blocks Meta">
-  其功能类似于Blocks，但不包括交易、账户和条目。您使用的键（例如，`blockmetadata`）是此订阅的**用户定义标签**。目前，块元数据没有可用过滤器——所有消息默认广播。
+  其功能类似于区块，但不包括交易、账户和条目。你使用的键（例如，`blockmetadata`）是此订阅的**用户定义标签**。目前，区块元数据没有可用过滤器——所有消息默认广播。
 
   ```typescript
   blocksMeta: {
@@ -349,8 +356,10 @@ const subscriptionRequest: SubscribeRequest = {
   },
   ```
 
+</Accordion>
+
 <Accordion title="Entries">
-  订阅分类账条目。您使用的键（例如，`entrySubscribe`）是此订阅的**用户定义标签**。目前，条目没有可用过滤器；所有条目均被广播。
+  订阅分类帐条目。你使用的键（例如，`entrySubscribe`）是此订阅的**用户定义标签**。目前，条目没有可用过滤器；所有条目均被广播。
 
   ```typescript
   entry: {
@@ -557,7 +566,7 @@ const subscriptionRequest: SubscribeRequest = {
     ```
 
   </Tab>
-  <Tab title="Entries">
+  <Tab title="条目">
 
     ```typescript
     import { subscribe, CommitmentLevel, LaserstreamConfig, SubscribeRequest } from 'helius-laserstream'
@@ -605,26 +614,26 @@ const subscriptionRequest: SubscribeRequest = {
 - **Rust**: [LaserStream Rust SDK](https://github.com/helius-labs/laserstream-sdk/tree/main/rust)
 - **Go**: [LaserStream Go SDK](https://github.com/helius-labs/laserstream-sdk/tree/main/go)
 
-对于其他语言或自定义实现，您可以直接使用 [Yellowstone gRPC proto 文件](https://github.com/rpcpool/yellowstone-grpc/tree/v6.0.0%2Bsolana.2.2.12/yellowstone-grpc-proto/proto) 生成您喜欢的语言的 gRPC 客户端。
+对于其他语言或自定义实现，您可以直接使用 [Yellowstone gRPC proto 文件](https://github.com/rpcpool/yellowstone-grpc/tree/v6.0.0%2Bsolana.2.2.12/yellowstone-grpc-proto/proto) 来生成您首选语言的 gRPC 客户端。
 
 <Divider />
 
 ## 疑难解答 / 常见问题
 
-<Accordion title="Q: 我的 LaserStream 连接出现延迟或性能缓慢。可能是什么原因导致的？">
-  **A:** LaserStream 连接的性能问题通常由以下原因引起：
+<Accordion title="问: 我在使用 LaserStream 时遇到延迟或性能缓慢的问题。可能是什么原因？">
+  **答:** LaserStream 连接的性能问题通常是由以下原因引起的：
 
-  - **JavaScript 客户端缓慢**: 当处理太多消息或消耗过多带宽时，JavaScript 客户端可能会滞后。请考虑缩小订阅范围以减少消息量，切换到 [LaserStream JavaScript SDK](/zh/laserstream/clients)，或尝试使用其他语言。
+  - **JavaScript 客户端速度慢**：JavaScript 客户端在处理过多消息或消耗过多带宽时可能会滞后。考虑更精细地筛选您的订阅以减少消息量，切换到 [LaserStream JavaScript SDK](/zh/laserstream/clients)，或尝试使用其他语言。
 
-  - **本地带宽限制**: 大量订阅可能会使网络带宽有限的客户端不堪重负。请监控网络使用情况，并考虑升级您的连接或减少订阅范围。
+  - **本地带宽有限**：繁重的订阅可能会使带宽有限的客户端不堪重负。监控您的网络使用并考虑升级您的连接或缩小订阅范围。
 
-  - **地理距离**: 长距离网络路由会增加延迟和数据包丢失。请使用距离您的服务器最近的 [端点](#mainnet-endpoints)。对于高延迟连接，请增加网络读取缓冲区大小（可以提高带宽 5 倍以上）：
+  - **地理距离**：长网络路由会增加延迟和数据包丢失。使用[离您的服务器最近的终端](#mainnet-endpoints)。对于高延迟连接，增加网络读取缓冲区大小（可以提高 5 倍以上的带宽）：
 
     ```bash
     sudo sysctl -w net.core.rmem_max=67108864 net.ipv4.tcp_rmem="4096 87380 67108864"
     ```
 
-    要在重启后持久化，请添加到 `/etc/sysctl.conf`：
+    为了一直有效，请添加到 `/etc/sysctl.conf`：
 
     ```bash
     net.core.rmem_max=67108864
@@ -641,28 +650,28 @@ const subscriptionRequest: SubscribeRequest = {
         .await?;
     ```
 
-  - **客户端处理瓶颈**: 确保您的消息处理逻辑经过优化，并且不会长时间阻塞主线程。
+  - **客户端处理瓶颈**：确保您的消息处理逻辑已优化，并且不会长时间阻塞主线程。
 
-**调试客户端延迟**: 为帮助您调试客户端，我们构建了一个工具来测试从您的节点到 LaserStream gRPC 服务器的最大带宽。使用方法：
+**调试客户端延迟**：为帮助您调试客户端，我们构建了一种工具来测试从您的节点到 Laserstream gRPC 服务器的最大带宽。使用方法：运行：
 
 ```
 cargo install helius-laserstream-bandwidth
 helius-laserstream-bandwidth --laserstream-url $LASERSTREAM_URL --api-key $API_KEY
 ```
 
-输出返回您的服务器与Laserstream服务器之间的最大网络容量。最低要求是10MB/s来订阅所有交易数据，80MB/s来订阅所有账户数据。我们建议至少有2倍的所需容量以达到最佳性能。
+输出返回您的服务器与Laserstream服务器之间的最大网络容量。至少需要10MB/s来订阅所有交易数据，需要80MB/s来订阅所有账户数据。我们建议具有至少2倍所需容量以获得最佳性能。 
 </Accordion>
 
-<Accordion title="Q: 我遇到了连接错误。应该检查些什么？">
-  **A:** 请确认您的API密钥和端点是正确的，并确保您的网络允许向指定端点的gRPC出站连接。请检查[Helius状态页面](https://helius.statuspage.io/)以了解任何进行中的事件。
+<Accordion title="Q: 我收到连接错误。我应该检查些什么？">
+  **A:** 验证您的API密钥和端点是否正确，并确保您的网络允许到指定端点的出站gRPC连接。检查[Helius状态页](https://helius.statuspage.io/)以获取任何正在发生的事件。
 </Accordion>
 
 <Accordion title="Q: 为什么我的过滤器没有按预期工作？">
-  **A:** 请仔细检查过滤器部分中描述的逻辑运算符（AND/OR）。确保公钥正确。查看您的请求中指定的承诺级别。
+  **A:** 仔细检查过滤器部分中描述的逻辑运算符（AND/OR）。确保公钥正确。查看请求中指定的承诺级别。
 </Accordion>
 
-<Accordion title="Q: 我可以在一个请求中订阅多种类型的数据（例如，账户和交易）吗？">
-  **A:** 可以，您可以在同一个`SubscribeRequest`对象下定义多个键的过滤配置（例如，`accounts`, `transactions`）。
+<Accordion title="Q: 我可以在一个请求中订阅多种数据类型（例如，账户和交易）吗？">
+  **A:** 可以，您可以在同一个`SubscribeRequest`对象下定义多个键的过滤配置（例如，`accounts`，`transactions`）。
 </Accordion>
 
 <Accordion title="Q: LaserStream支持消费者组吗？">

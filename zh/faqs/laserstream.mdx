@@ -9,82 +9,90 @@ description: 获取关于 LaserStream 的最常见问题的答案，包括购买
 激光流支持[九个区域端点](https://www.helius.dev/docs/laserstream#mainnet-endpoints)，并通过重播实现自动故障转移，是 Geyser 的替代方案。与专用节点相比，您将获得更高的吞吐量和弹性。更多信息，请查看我们的[比较](https://www.helius.dev/docs/laserstream/laserstream-vs-dedicated-nodes)。
 </Accordion>
 
-<Accordion title="激光流 Plus 附加组件是什么以及价格如何？">
-激光流 Plus 附加组件将您的专业计划的按使用付费模式转变为可预测的每月费用。提供五个级别：每月 5TB (\$500)、10TB (\$900)、25TB (\$2,000)、50TB (\$2,500) 和 100TB (\$4,500)。每个级别包含指定的数据限额，无需耗费积分，而超额部分则按每 0.1 MB 3 积分计费。[查看详细定价](/zh/billing/plans)。
+<Accordion title="LaserStream 提供免费试用吗？">
+是的，您可以在购买之前免费试用 LaserStream。要获取访问权限，请填写 [LaserStream 免费试用申请表](https://form.typeform.com/to/W6HeES3S)，团队成员会联系您以设置试用。
 </Accordion>
 
-<Accordion title="Solana 数据流产品中哪种提供最低延迟的数据流？">
-对于绝对最低延迟，**Shred Delivery** 提供来自网络的原始、未处理的分片，以尽早访问交易数据。作为持有量最大的验证者，Helius 在大多数其他网络参与者之前接收到分片。
-
-对于需要处理数据和承诺保证的生产应用程序，**LaserStream** 在处理过的流解决方案中提供最低延迟。它直接连接到 Solana 领导者，并跨多个区域端点以最小化地理延迟。
-
-[了解更多关于 Shred Delivery](/zh/shred-delivery)
+<Accordion title="LaserStream Plus 附加组件有哪些，价格是多少？">
+LaserStream Plus 附加组件将您的专业计划的按次付费模式转变为可预测的每月费用。提供五个级别：5TB（\$500）、10TB（\$900）、25TB（\$2,000）、50TB（\$2,500）和 100TB（\$4,500）每月。每个级别包括指定的数据允许量，无需使用任何积分，超出部分按每 0.1 MB 3 积分计算。 [查看详细价格](/zh/billing/plans)。
 </Accordion>
 
-<Accordion title="Helius 是否提供类似 Jito 的 ShreadStream 的分片流产品？">
-是的！Helius 提供 **Shred Delivery**，这是我们首屈一指的低延迟分片交付服务，提供尽早访问原始 Solana 交易数据的机会。Shred Delivery 直接从网络传递未处理的分片，为高频交易和套利策略提供显著的竞争优势。
+<Accordion title="哪个 Solana 数据流产品提供最低延迟的数据流？">
+对于绝对最低延迟，**Shred Delivery** 提供来自网络的原始、未处理碎片，确保尽早访问交易数据。作为权益排名第一的验证者，Helius 在大多数其他网络参与者之前收到碎片。
 
-作为持有量最大的验证者，Helius 比持有量较少的验证者和未持有的 RPC 节点更快地接收到分片，确保您能第一时间查看链上发生的交易。
+对于需要具有承诺保证的处理数据的生产应用程序，**LaserStream** 在处理过的流媒体解决方案中提供最低延迟。它直接连接到 Solana 领导者，并跨多个区域端点扩展，以尽量减少地理延迟。
 
-**与激光流的主要区别：**
-- **切片交付**：原始、未处理的切片，具有绝对最低的延迟。目前处于白手套供应的测试阶段。需要自定义去切片逻辑。
-- **激光流**：经过处理的数据，具有承诺等级的保证、24 小时历史重播，并为开发人员友好的 SDK 提供生产应用支持。
-
-[了解更多关于 Shred Delivery](/zh/shred-delivery) 或 [请求测试访问](https://form.typeform.com/to/aE6sUFRj?typeform-source=t.co)。
+[了解更多关于 Shred Delivery 的信息](/zh/shred-delivery)
 </Accordion>
 
-<Accordion title="LaserStream 的实际过滤限制是什么？">
-每个流最多 **1000 万** 个账户包含，无限的程序过滤器，以及每个项目 **100 个并发连接**。
+<Accordion title="Helius 是否提供类似 Jito 的 ShreadStream 的碎片流产品？">
+是的！Helius 提供 **Shred Delivery**，我们顶级的低延迟碎片传输服务，提供尽早访问 Solana 交易数据的原始碎片。Shred Delivery 直接从网络传输未处理的碎片，为高频交易和套利策略提供显著的竞争优势。
+
+作为权益排名最高的验证者，Helius 比较少权益的验证者和非权益 RPC 节点更快收到碎片，确保您在链上交易发生时第一时间查看。
+
+**与 LaserStream 的关键区别：**
+- **碎片传送**：未处理的原始碎片，延迟最低。目前正处于白手套配置的测试版阶段。需要自定义去碎片化逻辑。
+- **LaserStream**：经过处理的数据，提供承诺级别保证、24小时历史重播和适合生产应用的开发者友好型 SDK。
+
+[了解更多关于碎片传送](/zh/shred-delivery)或[请求测试版访问](https://form.typeform.com/to/aE6sUFRj?typeform-source=t.co)。
+</Accordion>
+
+<Accordion title="LaserStream 的实际过滤器限制是多少？">
+每个流最多支持**1000万个**账户，包括不限数量的程序过滤器，每个项目支持**100个并发连接**。
 </Accordion>
 
 ## 使用 LaserStream
 
-<Accordion title="LaserStream是否与Yellowstone客户端兼容？">
-是的！LaserStream gRPC被设计为Yellowstone gRPC的直接替代品。只需更改您的端点和API令牌，您现有的gRPC代码即可立即与LaserStream一起工作。LaserStream使用开源的gRPC协议。
+<Accordion title="LaserStream 是否兼容 Yellowstone 客户端？">
+是的！LaserStream gRPC 被设计为 Yellowstone gRPC 的无缝替代品。只需更改您的端点和 API 令牌，现有的 gRPC 代码即可立即与 LaserStream 一起使用。LaserStream 使用开源的 gRPC 协议。
 </Accordion>
 
-<Accordion title="我在哪里可以找到LaserStream的带宽指标？">
-您可以在Helius仪表板的[LaserStream](https://dashboard.helius.dev/laserstream)页面上找到LaserStream的带宽指标。
+<Accordion title="我在哪里可以找到 LaserStream 带宽指标？">
+您可以在 Helius 仪表板的[LaserStream](https://dashboard.helius.dev/laserstream)页面找到 LaserStream 带宽指标。
 </Accordion>
 
-<Accordion title="是否可以获取早于已处理承诺级别的数据？">
-不，“已处理”已经是Solana上最快的承诺级别（约400毫秒延迟）。它代表由单个验证者处理的数据，尚未经过网络确认。LaserStream通过直接领导者连接和shredstream技术优化了已处理级别数据的传输。
+<Accordion title="是否可以获得早于处理承诺级别的数据？">
+不，“处理”已经是 Solana 上最快的承诺级别（大约400毫秒延迟）。它代表由单个验证节点处理的、在网络确认前的数据。LaserStream 通过直接领导连接和碎片流技术优化已处理级别数据的传送。
 </Accordion>
 
-<Accordion title="我可以在一个激光流请求中订阅多种数据类型（例如账户和交易）吗？">
-是的，您可以在单个请求中订阅多种数据类型。添加单独的过滤配置（如 `SubscribeRequest` 和 `accounts`）以在一个流中接收账户更新和交易数据。
+<Accordion title="我可以在一个 LaserStream 请求中订阅多种数据类型（例如账户和交易）吗？">
+可以，您可以在一个 `SubscribeRequest` 中订阅多种数据类型。添加单独的过滤器配置（例如 `accounts` 和 `transactions`）即可在一个流中接收账户更新和交易数据。
 </Accordion>
 
 ## 消息顺序
 
 <Accordion title="LaserStream 是否保证消息发送的顺序？">
-不，LaserStream 不保证消息的顺序。您可能会收到乱序的交易和账户更新，即使在同一个槽中也是如此。
+不，LaserStream 不保证消息顺序。您可能会收到顺序错误的交易和账户更新，即使是在同一个槽内。
 </Accordion>
 
-<Accordion title="LaserStream 是否按账户写入的顺序进行流式传输？">
-不，LaserStream 不按账户写入的顺序进行流式传输。账户更新可能会以不同于写入账本的顺序到达。
+<Accordion title="LaserStream会按写入顺序流式传输账户吗？">
+不，LaserStream不会按写入顺序流式传输账户。账户更新的到达顺序可能与写入账本的顺序不同。
 </Accordion>
 
-<Accordion title="如何按顺序流式传输 LaserStream 交易？">
-您无法按顺序流式传输交易，但可以在客户端重建顺序。您可以这样做：
+<Accordion title="如何按顺序流式传输LaserStream交易？">
+无法按顺序流式传输交易，但可以在客户端重建顺序。你可以这样做：
 
-1. 在客户端缓冲消息
-2. 提取每个消息中包含的 `slot` 和 `index` 字段
-3. 基于这些字段对交易进行排序
+1. 在客户端缓存消息
+2. 提取每个消息中包含的`slot`和`index`字段
+3. 根据这些字段对交易进行排序
 
-`slot` 字段指示交易所属的槽位，而 `index` 字段指示其在该槽位内的位置。通过使用这两个字段，可以重建顺序。
+`slot`字段指示交易所属的槽位，`index`字段指示其在该槽位中的位置。通过使用这两个字段，你可以重建顺序。
 </Accordion>
 
-## LaserStream 故障排除
+## LaserStream故障排除
 
-<Accordion title="为什么我的 LaserStream 连接出现延迟或性能缓慢？">
-• **客户端瓶颈**：JavaScript 客户端在负载过重时可能会出现延迟。缩小过滤器范围或切换到更快的语言。
+<Accordion title="为什么我的LaserStream连接会出现延迟或性能缓慢？">
+• **客户端瓶颈**：JavaScript客户端在负载过大时可能会出现延迟。缩小过滤器或切换到更快的语言。
 
-• **本地带宽限制**：大量订阅可能会使慢速链接饱和。监控网络使用情况或升级您的连接。
 
-• **地理距离**：选择离您最近的 LaserStream 端点；长距离路由会丢包并增加延迟。
+• **局部带宽限制**：大量订阅可能会耗尽慢速网络连接。监控网络使用或升级网络连接。
+
+
+• **地理距离**：选择离LaserStream端点最近的区域；长距离路由会丢包并增加延迟。
+
 
 • **处理逻辑**：避免阻塞主线程；使用异步队列或工作线程。
+
 
 *基准测试提示*：
 
@@ -95,16 +103,16 @@ helius-laserstream-bandwidth --laserstream-url $LASERSTREAM_URL --api-key $API_K
 
 </Accordion>
 
-<Accordion title="如何检查我的 LaserStream 连接是否有错误？">
-验证您的 x-token 和端点，确保允许出站 gRPC。检查您的仪表板以获取连接状态，并查看应用程序中的错误日志以查找身份验证或网络问题。
+<Accordion title="如何检查我的LaserStream连接是否有错误？">
+验证你的x-token和端点，确保允许出站gRPC。检查仪表板上的连接状态，并查看应用程序中的错误日志，以查找认证或网络问题。
 </Accordion>
 
-<Accordion title="为什么我的 LaserStream 过滤器没有按预期工作？">
-确认公钥和承诺级别，并查看您的 `AND`/`OR` 逻辑。过滤器的评估方式如[文档](https://www.helius.dev/docs/laserstream/grpc#subscribe-request)中所述。
+<Accordion title="为什么我的LaserStream过滤器没有按预期工作？">
+确认公钥和承诺级别，并检查你的`AND`/`OR`逻辑。过滤器的评估描述可参考[文档](https://www.helius.dev/docs/laserstream/grpc#subscribe-request)。
 </Accordion>
 
-<Accordion title="为什么 LaserStream 每 15 秒发送一个空事件？">
-这些是维持连接健康和防止超时的 ping/心跳事件。它们是 gRPC 协议连接管理的一部分。您可以安全地忽略这些事件，或在您的应用程序中使用它们来监控连接状态。
+<Accordion title="为何 LaserStream 每隔 15 秒发送一个空事件？">
+这些是保持连接健康和防止超时的ping/心跳事件。它们是 gRPC 协议连接管理的一部分。您可以安全地忽略这些事件或在应用程序中使用它们来监控连接状态。
 </Accordion>
 
 ---
@@ -117,7 +125,7 @@ helius-laserstream-bandwidth --laserstream-url $LASERSTREAM_URL --api-key $API_K
     icon="headset"
     href="/zh/support/contact-support"
   >
-    通过 Discord、聊天或电子邮件支持从我们的团队获取帮助。
+    通过 Discord、聊天或电子邮件支持从我们的团队获得帮助。
   </Card>
   <Card
     title="状态页面"

@@ -5,7 +5,7 @@ description: 流式传输实时 Solana 区块、账户更新、交易数据和�
   Webhooks 解决方案。
 ---
 
-## 什么是 Solana 数据流？
+## 什么是 Solana 上的数据流？
 
 数据流允许应用程序在 Solana 区块链上发生事件时接收实时更新。与其反复轮询更新，不如建立持久连接，当交易被处理、账户发生变化或区块生成时，立即将数据推送到您的应用程序。
 
@@ -40,7 +40,7 @@ description: 流式传输实时 Solana 区块、账户更新、交易数据和�
 
 ### Shred Delivery (Beta)
 
-[Shred Delivery](/zh/shred-delivery)是一种专门的、超低延迟的Solana原始shred数据流，通过UDP传输。
+[Shred Delivery](/zh/shred-delivery) 是通过 UDP 提供的原始 Solana 分片的专业化、超低延迟馈送。需要解碎能力。
 
 #### 主要特性
 
@@ -52,108 +52,127 @@ description: 流式传输实时 Solana 区块、账户更新、交易数据和�
 
 #### 适用对象
 
-高频交易柜台、套利交易员、清算系统和其他对延迟要求高的策略，毫秒可决定盈利能力
+原始分片非常适合对毫秒决定盈利能力的延迟关键策略，例如：
 
-<Card title="预处理的交易（测试版）" icon="rocket" href="/zh/laserstream/preprocessed-transactions">
-  接收通过LaserStream传输的解码shred数据
-</Card>
+- 高频交易台
+- 套利交易者
+- 清算系统
+- MEV 搜索者
 
-### LaserStream（开发者+Devnet，专业+Mainnet）
+<Tip>
+有兴趣尝试 Shred Delivery？[申请免费试用](https://www.helius.dev/shreds-contact)。
+</Tip>
 
-LaserStream通过gRPC提供超低延迟的数据流，并包括高级功能如历史重播、自动重连和多节点可靠性。
+### LaserStream (开发者+ Devnet，专业+ Mainnet)
 
-#### 主要特性
+LaserStream 通过 gRPC 提供超低延迟数据流，并包括高级功能，如历史重播、自动重新连接和多节点可靠性。
 
-- 即时可用：无需管理硬件或升级，即可获得更快的gRPC流
-- 24小时历史重播：自动回填最多24小时的遗漏数据
+#### 主要特点
+
+- 一体化：无需处理硬件或升级的麻烦即可获得更快的 gRPC 流
+- 24 小时历史重播：自动补充多达 24 小时的丢失数据
 - 自动重连：内置连接管理，具有智能重试逻辑
-- 全球端点：在全球[9个地区](/zh/laserstream#mainnet-endpoints)提供，优化延迟
-- 即插即用替代：与现有Yellowstone gRPC实现兼容
+- 全球端点：在全球 [9 个地区](/zh/laserstream#mainnet-endpoints) 提供，优化延迟
+- 即插即用替代：兼容现有的 Yellowstone gRPC 实现
+
+#### 预处理交易 (测试版)
+
+除了流处理、确认和最终确定的数据外，LaserStream 还可以提供[预处理交易](/zh/laserstream/preprocessed-transactions)，或解码的分片。
+
+与等待完整交易处理不同，LaserStream 从分片到达验证器时直接解码交易，使您能比标准一致性级别更快地访问交易数据。
+
+要尝试预处理交易 (测试版)，请通过 [Telegram](https://t.me/helius_help) 或 [Discord](https://discord.com/invite/6GXdee3gBj) 联系我们的团队。
 
 #### 最适合
 
-后端服务、高吞吐量应用程序、需要保证数据传递的关键任务系统
+- 后端服务
+- 高吞吐量应用
+- 需要保证数据交付的关键任务系统
 
-### 增强型 WebSockets（Business+）
+<Tip>
+想要尝试 LaserStream？[申请免费试用](https://form.typeform.com/to/W6HeES3S)。
+</Tip>
 
-[增强型 WSS](/zh/enhanced-websockets) 是性能优化的 WebSocket，[由相同的基础设施提供支持](https://www.helius.dev/blog/introducing-next-generation-enhanced-websockets)，也是 LaserStream 的动力来源。增强型 WSS 包括高级过滤，账户和交易订阅。
+### 增强的 WebSockets (商业+)
+
+[增强型 WSS](/zh/enhanced-websockets) 是经过性能优化的 WebSockets，[由相同的基础设施](https://www.helius.dev/blog/introducing-next-generation-enhanced-websockets)驱动，这些基础设施也为 LaserStream 提供支持。增强型 WSS 包括高级过滤，以及账户和交易订阅。
 
 #### 关键特点
 
 - 更快的响应时间：针对比标准 WebSockets 更低的延迟进行了优化
-- 增强的过滤：精确数据定位的高级订阅选项
+- 增强型过滤：高级订阅选项，用于精准的数据定位
 - 账户和交易订阅：监控特定账户或交易模式
-- 下一代基础设施：由与 LaserStream 相同的高性能流后端提供支持
+- 下一代基础设施：由与 LaserStream 使用相同的高性能流媒体后端驱动
 
 #### 最适合
 
-实时前端应用程序、中等规模后端、定制过滤需求
+实时前端应用程序、中等流量后端、定制过滤要求
 
 ### 标准 WebSockets
 
-标准 [Solana WebSocket API](/zh/rpc/websocket)，增强了 Helius 基础设施的可靠性。
+标准 [Solana WebSocket API](/zh/rpc/websocket) 增强了 Helius 基础设施的可靠性。
 
 #### 关键特点
 
 - 完全兼容性：适用于任何 Solana WebSocket 客户端库
 - 标准方法：支持所有 Solana 订阅类型（账户、程序、日志、签名、插槽）
-- 多网络：可用于主网和开发网
-- Helius 可靠性：增强的正常运行时间和标准 RPC 节点性能
+- 多种网络：可在主网和开发网使用
+- Helius 可靠性：相较于标准 RPC 节点，改进了正常运行时间和性能
 
 #### 最适合
 
-现有应用程序、标准用例、广泛的兼容性要求
+现有应用程序，标准用例，广泛的兼容性需求
 
 ### Webhooks
 
-事件驱动的服务器到服务器的 [webhook](/zh/webhooks) 通知，用于传递到链上活动到您的端点。
+事件驱动的服务器到服务器 [webhook](/zh/webhooks) 通知，用于将链上活动传递到您的端点。
 
-#### 关键特点
+#### 关键功能
 
-- 解析的事件数据：人类可读的交易数据，如销售、交换等
-- 多种类型：增强型、原生和 Discord webhook 选项
-- 交易过滤：订阅特定的事件类型和地址
-- 可靠的传递：自动重试和传递确认
+- 解析事件数据：可读的交易数据，如销售、兑换等
+- 多种类型：增强型、原始型和 Discord webhook 选项
+- 交易过滤：订阅特定事件类型和地址
+- 可靠交付：自动重试和交付确认
 
-#### 最适合
+#### 适用对象
 
-事件驱动的架构、通知、与外部服务的集成
+事件驱动架构、通知、与外部服务的集成
 
 ## 入门指南
 
 <Steps>
   <Step title="选择您的解决方案">
-    选择最适合您的应用需求和基础设施的流方法。
+    选择最适合您的应用程序和基础架构需求的流式方法。
   </Step>
   <Step title="获取您的 API 密钥">
     在 [dashboard.helius.dev](https://dashboard.helius.dev) 注册并获取您的 API 密钥。
   </Step>
   <Step title="遵循快速入门指南">
-    每个解决方案都有专门的快速入门指南和代码示例。
+    每种解决方案都有专门的快速入门指南和代码示例。
   </Step>
-  <Step title="监控和扩展">
-    使用 Helius 仪表板监控使用情况并根据需要扩展您的计划。
+  <Step title="监控与扩展">
+    使用 Helius 仪表板监控使用情况，并根据需要扩展您的计划。
   </Step>
 </Steps>
 
 <Card title="数据流快速入门" icon="play" href="/zh/data-streaming/quickstart">
-  几分钟内即可启动您的第一个流连接。
+  只需几分钟即可启动并运行您的第一个流连接
 </Card>
 
 ## 支持与社区
 
 <CardGroup cols={3}>
   <Card title="文档" icon="book-open" href="/zh/api-reference">
-    所有流方法的全面API参考和指南。
+    全面的API参考和所有流方法的指南
   </Card>
-  <Card title="Discord 社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
-    加入数千名在Solana上通过Helius构建的开发者。
+  <Card title="Discord社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
+    加入成千上万在Solana上使用Helius构建的开发者
   </Card>
   <Card title="企业支持" icon="headset" href="/zh/support">
-    为企业和专业客户提供优先支持渠道。
+    为企业和专业客户提供优先支持渠道
   </Card>
 </CardGroup>
 
-准备好开始流式传输Solana数据了吗？
+准备开始流式传输Solana数据了吗？
 
-选择上面您喜欢的方法并深入阅读文档！
+选择您喜欢的方法并深入阅读文档！
