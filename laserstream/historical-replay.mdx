@@ -10,7 +10,7 @@ description: "Recover from disconnections and backfill missing Solana blockchain
 
 ## What is Historical Replay?
 
-Historical Replay is LaserStream's feature that lets you replay recent blockchain data from up to 216,000 slots in the past (approximately 24 hours of blockchain activity). This is particularly useful for handling disconnections and ensuring data continuity in real-time applications.
+Historical Replay is LaserStream's feature that lets you replay recent blockchain data from up to 216,000 slots in the past (approximately 24 hours of blockchain activity). This is useful for handling disconnections and ensuring data continuity in real-time apps.
 
 <Warning>
 **Limited Time Window**: Historical replay is currently limited to the last 24 hours of blockchain activity. You cannot replay data from arbitrary points in the past.
@@ -52,7 +52,11 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
 **Automatic Reconnection**: The [LaserStream SDK](https://github.com/helius-labs/laserstream-sdk) handles reconnections and replay automatically. No additional code required!
 </Note>
 
-## Quick Start
+## Quickstart
+
+<Tip> 
+Interested in trying LaserStream? [Request a free trial](https://form.typeform.com/to/W6HeES3S). 
+</Tip>
 
 <Tabs>
   <Tab title="gRPC">
@@ -215,15 +219,15 @@ Historical Replay is LaserStream's feature that lets you replay recent blockchai
 
 ## Next Steps
 
-<CardGroup cols={1}>
-  <Card title="LaserStream gRPC" icon="bolt" href="/laserstream/grpc">
-    Learn more about gRPC streaming capabilities
-  </Card>
-</CardGroup> 
-
 <CardGroup cols={2}>
+  <Card title="LaserStream gRPC" icon="bolt" href="/laserstream/grpc">
+    Learn more about gRPC streaming capabilities and features
+  </Card>
+  <Card title="LaserStream Free Trial" icon="right-arrow" href="https://form.typeform.com/to/W6HeES3S">
+    Try LaserStream for free before you upgrade your subscription
+  </Card>
   <Card title="SDK Documentation" icon="github" href="https://github.com/helius-labs/laserstream-sdk">
-    View the complete SDK documentation
+    View the complete SDK docs
   </Card>
   <Card title="Contact Support" icon="headset" href="/support">
     Get help with your implementation
