@@ -20,6 +20,10 @@ LaserStream使用开源的gRPC协议，确保没有供应商锁定，并与现�
 **性能提示**：如果您在使用LaserStream连接时遇到任何延迟或性能问题，请参考[故障排除部分](#troubleshooting-%2F-faq)以了解常见原因和解决方案。
 </Warning>
 
+<Warning>
+**压缩**：我们强烈不建议使用 gZip 压缩，推荐使用 **zstd** 代替。gZip 的压缩和解压速度极慢，会成为流处理的瓶颈。zstd 提供与 gZip 类似的压缩率，同时具有显著更快的压缩和解压带宽。**gZip 支持将在未来弃用。**
+</Warning>
+
 <Divider />
 
 ## 端点和区域
