@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/shred-delivery
-last_updated: 2026-02-03
+last_updated: 2026-02-20
 ---
 
 # Shred Delivery API
@@ -164,8 +164,8 @@ Shred Delivery requires approval and white glove provisioning:
 4. Go live: Receive raw shreds via UDP
 
 ## Related
-- LaserStream: /docs/laserstream/grpc/llms.txt
-- Pre-processed Transactions: /docs/laserstream/preprocessed-transactions.md
+- LaserStream: https://www.helius.dev/docs/laserstream/grpc/llms.txt
+- Pre-processed Transactions: https://www.helius.dev/docs/laserstream/preprocessed-transactions.md
 
 ---
-Full documentation index: /docs/llms.txt
+Full documentation index: https://www.helius.dev/docs/llms.txt

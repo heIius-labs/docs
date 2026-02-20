@@ -18,22 +18,28 @@ LaserStream Plus add-ons transform your Professional plan's pay-per-use model in
 </Accordion>
 
 <Accordion title="What Solana data streaming product offers the lowest latency data streams?">
-For the absolute lowest latency, [Shred Delivery](/shred-delivery) provides raw, unprocessed shreds directly from the network with the earliest possible access to transaction data. As the top validator by stake, Helius receives shreds before most other network participants. To try Shred Delivery, [request a free trial](https://www.helius.dev/shreds-contact).
+For the absolute lowest latency, [Shred Delivery](/shred-delivery) provides raw, unprocessed shreds directly from the network with the earliest possible access to transaction data. 
 
-For production applications requiring processed data with commitment guarantees, [LaserStream](/laserstream) offers the lowest latency among processed streaming solutions. It connects directly to Solana leaders and spans multiple regional endpoints to minimize geographic latency. To try LaserStream, [request a free trial](https://form.typeform.com/to/W6HeES3S).
+As the top validator by stake, Helius receives shreds before most other network participants. To try Shred Delivery, [request a free trial](https://www.helius.dev/shreds-contact).
 
+For production applications requiring processed data with commitment guarantees, [LaserStream](/laserstream) offers the lowest latency among processed streaming solutions. 
+
+It connects directly to Solana leaders and spans multiple regional endpoints to minimize geographic latency. To try LaserStream, [request a free trial](https://form.typeform.com/to/W6HeES3S).
 </Accordion>
 
 <Accordion title="Does Helius offer a shred streaming product like Jito's ShreadStream?">
-Yes! Helius offers **Shred Delivery**, our premier low-latency shred delivery service that provides the earliest possible access to raw Solana transaction data. Shred Delivery delivers unprocessed shreds directly from the network, offering a significant competitive edge for high-frequency trading and arbitrage strategies. To try Shred Delivery, [request a free trial](https://www.helius.dev/shreds-contact).
+Yes! Helius offers [Shred Delivery](/shred-delivery), our premier low-latency shred delivery service that provides the earliest possible access to raw Solana transaction data. 
+
+Shred Delivery delivers unprocessed shreds directly from the network, offering a significant competitive edge for high-frequency trading and arbitrage strategies. 
+
+To try Shred Delivery, [request a free trial](https://www.helius.dev/shreds-contact).
 
 As the top validator by stake, Helius receives shreds faster than validators with less stake and non-staked RPC nodes, ensuring you get the first look at transactions as they occur on-chain.
 
 **Key differences from LaserStream:**
-- **Shred Delivery**: Raw, unprocessed shreds with the absolute lowest latency. Currently in beta with white glove provisioning. Requires custom deshredding logic.
+- **Shred Delivery**: Raw, unprocessed shreds with the absolute lowest latency. Currently in beta with white glove provisioning. Requires deshredding logic.
 - **LaserStream**: Processed data with commitment-level guarantees, 24-hour historical replay, and developer-friendly SDKs for production applications.
 
-[Learn more about Shred Delivery](/shred-delivery) or [request beta access](https://www.helius.dev/shreds-contact).
 </Accordion>
 
 <Accordion title="What are LaserStream's practical filter limits?">
@@ -51,7 +57,9 @@ You can find LaserStream bandwidth metrics on the [LaserStream](https://dashboar
 </Accordion>
 
 <Accordion title="Is it possible to get data earlier than the processed commitment level?">
-No, "processed" is already the fastest commitment level available on Solana (~400ms latency). It represents data processed by a single validator before network confirmation. LaserStream optimizes delivery of processed-level data through direct leader connections and shredstream technology.
+Yes, LaserStream currently supports [Preprocessed Transactions (Beta)](https://www.helius.dev/docs/laserstream/preprocessed-transactions), also referred to decoded shreds, which are faster than the "processed" Solana commitment level. However, Preprocessed Transactions do not include execution metadata like balance changes, logs, or error information. To request access, please reach out on [Telegram](https://t.me/helius_help) or [Discord](https://discord.com/invite/6GXdee3gBj).
+
+For the lowest latency on-chain data, use [Shred Delivery](/shred-delivery) to receive raw Solana shreds over UDP (requires custom deshredding logic). To try Shred Delivery, request a [free trial](https://www.helius.dev/shreds-contact).
 </Accordion>
 
 <Accordion title="Can I subscribe to multiple data types in one LaserStream request (e.g., accounts and transactions)?">
@@ -62,10 +70,12 @@ Yes, you can subscribe to multiple data types in a single `SubscribeRequest`. Ad
 
 <Accordion title="Does LaserStream guarantee the order in which messages are sent?">
 No, LaserStream does not guarantee message ordering. You may receive transactions and account updates out of order, even within the same slot.
+
+For more information, read our documentation on [LaserStream delivery guarantees](https://www.helius.dev/docs/laserstream/guides/delivery-guarantees).
 </Accordion>
 
 <Accordion title="Does LaserStream stream accounts in the order that they're written to?">
-No, LaserStream does not stream accounts in the same order that they’re written to. Account updates may arrive in a different sequence than they were written to the ledger.
+No, LaserStream does not stream accounts in the same order that they’re written to. Account updates may arrive in a different sequence than they were written to the ledger. For more details, read our [LaserStream delivery guarantees](https://www.helius.dev/docs/laserstream/guides/delivery-guarantees).
 </Accordion>
 
 <Accordion title="How do I stream LaserStream transactions in order?">
