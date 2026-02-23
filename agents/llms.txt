@@ -51,11 +51,11 @@ Autonomous account creation, API key generation, and project management for AI a
 https://www.helius.dev/docs/agents/mcp/skills/cli.md
 
 ### TypeScript SDK
-Complete guide to the Helius TypeScript SDK (`helius-sdk` v2.x). Covers all namespaces: DAS API, RPC V2, Transactions (Smart Transactions and Helius Sender), Enhanced Transactions, Webhooks, WebSockets, Staking, ZK Compression, Wallet API, and programmatic Auth signup. Includes client options, pagination patterns, `tokenAccounts` filter, `changedSinceSlot` incremental fetching, common gotchas, error handling with retries, and full API quick reference for every method.
+Complete guide to the Helius TypeScript SDK (`helius-sdk` v2.x). Covers all namespaces: DAS API, RPC V2, Transactions (Smart Transactions and Helius Sender), Enhanced Transactions, Webhooks, WebSockets, Staking, ZK Compression, Wallet API, and programmatic Auth signup. Includes client options, pagination patterns, `tokenAccounts` filter, `changedSinceSlot` incremental fetching, common mistakes, error handling with retries, and full API quick reference for every method.
 https://www.helius.dev/docs/agents/typescript-sdk.md
 
 ### Rust SDK
-Complete guide to the Helius Rust SDK (`helius` crate v1.x, async tokio). Covers all client constructors (Helius::new, new_async, HeliusBuilder, HeliusFactory), DAS API, RPC V2, Smart Transactions, Helius Sender, Enhanced Transactions, Webhooks, Wallet API, Staking, embedded Solana client access, pagination patterns, `token_accounts` filter, `changed_since_slot` incremental fetching, typed error handling with `HeliusError` enum, common gotchas, and full API quick reference for every method.
+Complete guide to the Helius Rust SDK (`helius` crate v1.x, async tokio). Covers all client constructors (Helius::new, new_async, HeliusBuilder, HeliusFactory), DAS API, RPC V2, Smart Transactions, Helius Sender, Enhanced Transactions, Webhooks, Wallet API, Staking, embedded Solana client access, pagination patterns, `token_accounts` filter, `changed_since_slot` incremental fetching, typed error handling with `HeliusError` enum, common mistakes, and full API quick reference for every method.
 https://www.helius.dev/docs/agents/rust-sdk.md
 
 ## Quick Start: Agent Signup
