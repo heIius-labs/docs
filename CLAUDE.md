@@ -53,8 +53,9 @@ Before writing any link to a Helius docs page:
 ├── llms.txt             # AI context file with all major links and product overview
 ├── index.mdx            # Homepage
 ├── quickstart.mdx       # Quickstart guide
-├── agents.md            # Machine-readable agents index (for AI consumption)
+├── AGENTS.mdx           # Machine-readable agents index (repo reference)
 ├── agents/              # Agents section (top-level nav anchor)
+│   ├── llms.txt         # Machine-readable agents index (served by Mintlify)
 │   ├── overview.mdx     # Agents landing page (API guidance, workflows, error handling)
 │   ├── cli.mdx          # Helius CLI (programmatic signup)
 │   ├── mcp.mdx          # Helius MCP server documentation

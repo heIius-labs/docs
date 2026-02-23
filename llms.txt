@@ -229,7 +229,7 @@ Official SDKs that wrap all Helius APIs with type-safe methods and built-in erro
 
 ## Agents
 AI agent documentation, including programmatic signup, API guidance, MCP skills, and SDK usage.
-- Agents Index: https://www.helius.dev/docs/agents.md
+- Agents Index: https://www.helius.dev/docs/agents/llms.txt
 - Agents Overview: https://www.helius.dev/docs/agents/overview.md
 - Helius CLI (Agent Signup): https://www.helius.dev/docs/agents/cli.md
 - Helius MCP: https://www.helius.dev/docs/agents/mcp.md
