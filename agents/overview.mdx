@@ -40,6 +40,17 @@ Append this to any RPC or API endpoint. For example: `https://mainnet.helius-rpc
 
 Get an API key from the [Helius Dashboard](https://dashboard.helius.dev) or programmatically via the [Helius CLI](/agents/cli).
 
+<Tip>
+**Use Gatekeeper for lower latency** — [Gatekeeper (Beta)](/gatekeeper/overview) removes Cloudflare from the critical path, reducing response times by tens to hundreds of milliseconds. Same API key, same methods — just swap the endpoint:
+
+```
+https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+```
+
+Supports all RPC, DAS, WebSocket, ZK Compression, Priority Fee, and Enhanced Transaction methods. See the [migration guide](/gatekeeper/migration-guide) for details.
+</Tip>
+
 ## Helius-Specific API Guidance
 
 Use these Helius-optimized APIs instead of chaining standard Solana RPC methods:
@@ -58,10 +69,10 @@ Use these Helius-optimized APIs instead of chaining standard Solana RPC methods:
 
 | Building... | Helius Products to Use |
 |-------------|------------------------|
-| Trading bot | [Sender](/sending-transactions/sender) (fast tx submission) + [Priority Fee API](/priority-fee-api) + [LaserStream](/laserstream) (real-time prices) |
+| Trading bot | [Gatekeeper](/gatekeeper/overview) (lowest latency RPC) + [Sender](/sending-transactions/sender) (fast tx submission) + [Priority Fee API](/priority-fee-api) + [LaserStream](/laserstream) (real-time prices) |
 | Wallet app | [DAS API](/das-api) (`getAssetsByOwner`) + [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) (complete history) |
 | NFT marketplace | [DAS API](/das-api) (`searchAssets`, `getAssetsByGroup`) + [Webhooks](/webhooks) (track sales/listings) |
-| Token sniper | [LaserStream gRPC](/laserstream) (lowest latency) + [Sender](/sending-transactions/sender) (staked connections) |
+| Token sniper | [Gatekeeper](/gatekeeper/overview) (edge-routed RPC) + [LaserStream gRPC](/laserstream) (lowest latency) + [Sender](/sending-transactions/sender) (staked connections) |
 | Portfolio tracker | [DAS API](/das-api) (`getAssetsByOwner` with `showFungible`) + [Enhanced Transactions](/enhanced-transactions/overview) |
 | Wallet monitor | [Enhanced WebSockets](/enhanced-websockets) or [Webhooks](/webhooks) for real-time notifications |
 | Analytics dashboard | [Enhanced Transactions API](/enhanced-transactions/overview) + [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) |
@@ -152,6 +163,7 @@ helius usage --json
 - **Mainnet RPC (Gatekeeper Beta)**: `https://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet RPC**: `https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Mainnet WSS**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet WSS (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Devnet WSS**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 - **Sender endpoint**: `https://sender.helius-rpc.com/fast`
 - **MCP server**: `https://docs.helius.dev/mcp`

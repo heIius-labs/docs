@@ -7,8 +7,10 @@ Machine-readable index of all agent-focused documentation for the Helius Solana 
 All Helius API requests require an API key passed as a query parameter: `?api-key=YOUR_API_KEY`
 
 - Mainnet RPC: `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- Mainnet RPC (Gatekeeper Beta — lower latency): `https://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - Devnet RPC: `https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
 - Mainnet WSS: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- Mainnet WSS (Gatekeeper Beta): `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - Sender: `https://sender.helius-rpc.com/fast`
 
 Get an API key from https://dashboard.helius.dev or programmatically via the Helius CLI (see below).
@@ -38,6 +40,10 @@ https://www.helius.dev/docs/agents/mcp/skills/orb.md
 #### Sender Skill
 Ultra-low latency transaction submission with dual routing to validators and Jito.
 https://www.helius.dev/docs/agents/mcp/skills/sender.md
+
+#### CLI Skill
+Autonomous account creation, API key generation, and project management for AI agents.
+https://www.helius.dev/docs/agents/mcp/skills/cli.md
 
 ### TypeScript SDK
 Complete guide to the Helius TypeScript SDK (`helius-sdk` v2.x). Covers all namespaces: DAS API, RPC V2, Transactions (Smart Transactions and Helius Sender), Enhanced Transactions, Webhooks, WebSockets, Staking, ZK Compression, Wallet API, and programmatic Auth signup. Includes client options, pagination patterns, `tokenAccounts` filter, `changedSinceSlot` incremental fetching, common gotchas, error handling with retries, and full API quick reference for every method.

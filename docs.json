@@ -625,7 +625,8 @@
                     "pages": [
                       "agents/mcp/skills",
                       "agents/mcp/skills/orb",
-                      "agents/mcp/skills/sender"
+                      "agents/mcp/skills/sender",
+                      "agents/mcp/skills/cli"
                     ]
                   },
                   "agents/typescript-sdk",
