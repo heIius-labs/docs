@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.helius.dev/docs/agents/llms.txt</loc>
+    <lastmod>2026-02-23</lastmod>
+  </url>
+  <url>
     <loc>https://www.helius.dev/docs/api-reference/das/llms.txt</loc>
     <lastmod>2026-02-03</lastmod>
   </url>
@@ -55,11 +59,137 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/llms.txt</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-02-23</lastmod>
   </url>
   <url>
     <loc>https://www.helius.dev/docs/shred-delivery/llms.txt</loc>
     <lastmod>2026-02-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/cli</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/cli"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/cli</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/cli"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/mcp</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/mcp</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/mcp/skills</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/mcp/skills/cli</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/cli</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/cli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/mcp/skills/orb</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/orb"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/orb</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/orb"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/mcp/skills/sender</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/sender"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/sender</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/sender"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/overview</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/overview"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/overview"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/overview</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/overview"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/overview"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/rust-sdk</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/rust-sdk"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/rust-sdk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/rust-sdk"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/rust-sdk</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/rust-sdk"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/rust-sdk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/rust-sdk"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/agents/typescript-sdk</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/typescript-sdk"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/typescript-sdk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/typescript-sdk"/>
+  </url>
+  <url>
+    <loc>https://www.helius.dev/docs/zh/agents/typescript-sdk</loc>
+    <lastmod>2026-02-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/typescript-sdk"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/typescript-sdk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/typescript-sdk"/>
   </url>
   <url>
     <loc>https://www.helius.dev/docs/airship/getting-started</loc>
@@ -105,7 +235,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/api-reference/authentication</loc>
-    <lastmod>2026-02-11</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/authentication"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/authentication"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/authentication"/>
@@ -354,20 +484,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/enhanced-transactions/overview"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/enhanced-transactions/overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/enhanced-transactions/overview"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/api-reference/helius-cli</loc>
-    <lastmod>2026-02-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/helius-cli"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/helius-cli"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/helius-cli"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/api-reference/helius-cli</loc>
-    <lastmod>2026-02-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/api-reference/helius-cli"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/api-reference/helius-cli"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/api-reference/helius-cli"/>
   </url>
   <url>
     <loc>https://www.helius.dev/docs/api-reference/laserstream-grpc</loc>
@@ -2198,7 +2314,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/billing/plans</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/billing/plans"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/billing/plans"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/billing/plans"/>
@@ -2576,7 +2692,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/faqs/laserstream</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/faqs/laserstream"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/faqs/laserstream"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/faqs/laserstream"/>
@@ -2806,20 +2922,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/grpc/transaction-monitoring"/>
   </url>
   <url>
-    <loc>https://www.helius.dev/docs/helius-mcp</loc>
-    <lastmod>2025-09-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/helius-mcp"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/helius-mcp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/helius-mcp"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/helius-mcp</loc>
-    <lastmod>2026-02-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/helius-mcp"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/helius-mcp"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/helius-mcp"/>
-  </url>
-  <url>
     <loc>https://www.helius.dev/docs</loc>
     <lastmod>2026-02-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs"/>
@@ -3003,7 +3105,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb"/>
@@ -3087,7 +3189,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-programs</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-programs"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-programs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-programs"/>
@@ -3101,7 +3203,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-tokens</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-tokens"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-tokens"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-tokens"/>
@@ -3129,7 +3231,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/orb/explore-validators</loc>
-    <lastmod>2026-02-12</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/orb/explore-validators"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/orb/explore-validators"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/orb/explore-validators"/>
@@ -4158,7 +4260,7 @@
   </url>
   <url>
     <loc>https://www.helius.dev/docs/zh/sending-transactions/sender</loc>
-    <lastmod>2026-02-20</lastmod>
+    <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/sending-transactions/sender"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/sending-transactions/sender"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/sending-transactions/sender"/>

@@ -1,0 +1,52 @@
+---
+title: MCP技能：Orb Explorer
+sidebarTitle: Orb
+description: 使用Helius MCP服务器通过Orb探索Solana区块、代币、钱包、验证者、程序和交易。
+---
+
+[Orb](https://orbmarkets.io/)是一个由Helius构建和维护的功能齐全的Solana区块浏览器。通过Helius MCP服务器，AI工具可以访问Orb的功能，帮助您探索链上数据。
+
+## 功能
+
+| 功能 | 描述 | 文档 |
+|------------|-------------|------|
+| 探索区块 | 检查区块、执行的交易、程序、区块奖励、计算单元 | [指南](/zh/orb/explore-blocks) |
+| 探索代币 | 代币交易历史、价格、持有者、市场、交易量、元数据 | [指南](/zh/orb/explore-tokens) |
+| 探索钱包 | 跟踪、检查和监控Solana钱包、交易历史、余额、资金 | [指南](/zh/orb/explore-wallets) |
+| 探索交易 | 研究交易：摘要、余额、内部指令、原始JSON | [指南](/zh/orb/explore-transactions) |
+| 探索程序 | 研究程序：交易历史、IDL、验证状态、升级权限 | [指南](/zh/orb/explore-programs) |
+| 探索验证者 | 研究顶级验证者：总质押、APY、质押账户、性能指标 | [指南](/zh/orb/explore-validators) |
+| 探索权限 | 研究铸造、冻结和更新权限 | [指南](/zh/orb/explore-authorities) |
+| 探索市场 | 查找主要、DeFi、DePIN、稳定币等Solana代币 | [指南](/zh/orb/explore-markets) |
+| 交换代币 | 直接从Orb UI查找和交易任何Solana资产 | [指南](/zh/orb/swap-tokens) |
+| 查找铸造地址 | 查找Solana代币和相关代币账户的铸造地址 | [指南](/zh/orb/explore-mint-addresses) |
+| Devnet支持 | 分析Solana Devnet上的区块、程序和调试交易 | [指南](/zh/orb/explore-devnet) |
+
+## 示例代理提示
+
+使用这些提示与连接到Helius MCP服务器的AI工具一起使用：
+
+- "使用 Orb 查看按交易量排名的 Solana 代币"
+- "如何使用 Orb 查找特定签名的交易详情？"
+- "使用 Orb 找到 Solana 程序的 IDL"
+- "如何在 Orb 上跟踪特定钱包的交易历史？"
+- "哪些验证者在 Solana 上具有最高 APY？"
+
+## 底层 API
+
+Orb 由 Helius API 驱动，特别是：
+
+- [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) 用于快速历史查询
+- [DAS API](/zh/das-api) 提供资产和代币数据
+- [Enhanced Transactions API](/zh/enhanced-transactions/overview) 提供解析的交易数据
+
+## 资源
+
+<CardGroup cols={2}>
+  <Card title="Orb Explorer" icon="globe" href="https://orbmarkets.io">
+    在浏览器中打开 Orb
+  </Card>
+  <Card title="Orb Documentation" icon="book" href="/zh/orb">
+    完整的 Orb 文档和教程
+  </Card>
+</CardGroup>

@@ -4,159 +4,177 @@ sidebarTitle: 探索验证者
 description: 学习如何使用 Orb 区块浏览器找到顶级 Solana 验证者。探索验证者奖励、总抵押、APY、拖欠、正常运行时间等。
 ---
 
-[Orb](https://orbmarkets.io) 区块浏览器为每个 Solana 验证器提供专属页面，其中包含关键信息，如投票地址、总质押、APY、交易历史等。
+[Orb](https://orbmarkets.io) 区块浏览器为每个 Solana 验证者提供专门的页面，包含关键信息如投票地址、总质押量、年收益率、历史记录等。
 
 本教程将解释如何在 Orb 上研究 Solana 验证者，选择[最佳的 SOL 抵押地点](https://www.helius.dev/staking/calculator)，并开始赚取[SOL 抵押奖励](https://www.helius.dev/staking/rewards)。
 
 ## **查找顶级 Solana 验证者**
 
-在 Orb 浏览器上搜索验证者有两种主要方式：
+在 Orb 浏览器上搜索验证者主要有三种方式：
 
-1. 使用搜索栏
-2. 从网络部分
+1. Orb 的 Solana 验证者目录
+2. 网络页面上的验证者表格
+3. 按名称搜索验证者
 
-### **搜索验证者**
+### Solana 验证者目录
 
-要在 Orb 上找到验证者，只需在搜索栏中输入其名称或投票身份。如果您的查询有多个结果，请按“验证者”类别进行筛选。
+当前所有活跃的 Solana 验证者都按质押权重列在 [Solana 验证者目录](https://orbmarkets.io/validators)中。
+
+<Frame caption="在 Solana 验证者目录中查看、搜索和排序所有验证者">
+
+  ![Orb 上的 Solana 验证者目录](/images/the-orb-solana-validator-directory.jpg)
+
+</Frame>
+
+在目录中，用户可以：
+
+* 按年收益率和佣金率排序
+* 按质押量和质押权重排序
+* 按名称和投票账户搜索
+* 过滤活跃验证者
+
+### 搜索验证者
+
+要在 Orb 上找到验证者，只需在搜索栏中输入其名称或投票身份。如果查询有多个结果，请通过“验证者”类别进行过滤。
 
 <Frame caption="在 Orb 浏览器上按名称或身份搜索 Solana 验证者">
 
-  ![Solana Validator Explorer Orb Jp](/images/solana-validator-explorer-orb.jpg)
+  ![Solana 验证者浏览器 Orb Jp](/images/solana-validator-explorer-orb.jpg)
 
 </Frame>
 
-结果出现后，点击它访问其验证者页面。
+结果出现后，点击即可访问其验证者页面。
 
 ### **网络部分**
 
-[Solana 网络统计](https://orbmarkets.io/stats) 页面提供了按总质押排名的前 10 名 Solana 验证器的摘要视图。在这里，您可以快速查看顶级验证器、对结果进行排序，并分页浏览列表。
+[Solana 网络统计](https://orbmarkets.io/stats)页面提供了前 10 大 Solana 验证者（按总质押量排序）的摘要视图。在这里，您可以快速查看顶级验证者，排序结果，并分页浏览列表。
 
 <Frame caption="在 Orb 浏览器网络统计页面上探索顶级 Solana 验证者">
 
-  ![Explore Top Solana Validators On Orb Jp](/images/explore-top-solana-validators-on-orb.jpg)
+  ![在 Orb 上探索顶级 Solana 验证者 Jp](/images/explore-top-solana-validators-on-orb.jpg)
 
 </Frame>
 
-要访问验证者页面，只需点击结果。
+要访问验证者页面，只需点击结果即可。
 
-## **研究 Solana 验证者**
+## **研究 Solana 验证节点**
 
-让我们来分解一下您可以在 Orb 上找到的 Solana 验证者性能指标。
+让我们分解一下您可以在 Orb 上找到的 Solana 验证节点性能指标。
 
-### **验证者权益和年收益率**
+### **验证节点的权益和年收益率**
 
-在页面顶部，你可以看到验证者的总活跃权益、年收益率、佣金率和其他高级信息。
+在页面顶部，您可以看到验证节点的总活跃质押、年收益率、佣金率和其他高级信息。
 
-<Frame caption="Orb上Helius验证者的性能指标概述">
+<Frame caption="Orb 上 Helius 验证节点的性能指标摘要">
 
-  ![Solana验证者性能浏览器Orb Jp](/images/solana-validator-performance-explorer-orb.jpg)
+  ![Solana 验证节点性能探测器 Orb Jp](/images/solana-validator-performance-explorer-orb.jpg)
 
 </Frame>
 
-当寻找一个地方来抵押你的Solana时，确保检查佣金率，因为它们直接影响你可以赚取的收益量。
+在寻找质押您的 Solana 的地方时，请确保检查佣金率，因为它们会直接影响您可以赚取的收益。
 
-在概述部分的正下方，你可以找到一些验证者的元数据，包括：
+就在摘要部分下方，您可以找到一些验证节点的元数据，包括：
 
-- **授权投票地址：** 允许代表验证者权益投票的公钥
-- **授权提取人：** 允许从权益账户中提取SOL的公钥
-- **身份账户：** 支付提交到投票账户的投票交易费用的系统账户
+- **授权投票者地址：** 允许代表验证节点的权益投票的公钥
+- **授权提取者：** 允许从权益账户中提取 SOL 的公钥
+- **身份账户：** 支付提交到投票账户的投票交易费的系统账户
 
-### **验证者交易历史**
+### **验证节点交易历史**
 
-在元数据部分下方，你会发现一个有五个不同部分的表格。
+在元数据部分下方，您会找到一个包含五个不同部分的表格。
 
 可以使用键盘快捷键导航这些部分。只需输入数字1-5即可访问每个选项卡。
 
-在 **历史** 部分，你会找到验证者最近的交易。这些主要是对最近区块进行的投票。点击 **查看更多详情** 来[检查交易](https://www.helius.dev/docs/orb/explore-transactions)。
+在 **历史** 部分，您会找到验证节点的最新交易。这些交易主要是在最近的区块上投的票。点击 **查看更多详情** 以[查看交易](https://www.helius.dev/docs/orb/explore-transactions)。
 
-<Frame caption="Helius验证者执行的最新交易">
+<Frame caption="Helius 验证节点执行的最新交易">
 
-  ![Solana验证者交易历史浏览器Orb Jp](/images/solana-validator-transaction-history-explorer-orb.jpg)
-
-</Frame>
-
-### **验证者权益账户**
-
-使用快捷键“2”，导航到 **权益账户** 部分。在此表格中，可以查看账户、总委托权益、激活时代、账户创建日期和账户元数据，包括提取和权益授权。
-
-<Frame caption="前10个委托给Helius验证者的Solana权益账户">
-
-  ![Solana 验证器委托账户浏览器 Orb Jp](/images/solana-validator-stake-account-explorer-orb.jpg)
+  ![Solana 验证节点交易历史探测器 Orb Jp](/images/solana-validator-transaction-history-explorer-orb.jpg)
 
 </Frame>
 
-### **验证器投票历史**
+### **验证节点权益账户**
 
-在键盘上输入“3”将带您到 **投票历史** 页面。此页面显示验证器最近投票的槽位以及确认次数。
+使用快捷键“2”，导航到 **权益账户** 部分。在此表中，查看账号、总委托权益、激活纪元、账户创建日期以及账户元数据，包括提取和权益权限。
 
-为了在 Solana 上使区块“根化”，它们需要获得32次确认。这将赋予其 [“最终”承诺](https://www.helius.dev/blog/solana-commitment-levels)。
+<Frame caption="前10个委托给Helius验证者的Solana质押账户">
 
-<Frame caption="Helius 的 Solana 验证器投票历史页面在 Orb 浏览器上">
+  ![Solana验证者质押账户探测器Orb Jp](/images/solana-validator-stake-account-explorer-orb.jpg)
 
-  ![Solana 验证器投票历史浏览器 Orb Jp](/images/solana-validator-vote-history-explorer-orb.jpg)
+</Frame>
+
+### **验证者投票历史**
+
+在键盘上输入“3”将带您到**投票历史**页面。此页面显示验证者最近投票的slot及确认次数。
+
+要在Solana上“根植”区块，它们需要获得32次确认。这将给予它[“最终确定”承诺](https://www.helius.dev/blog/solana-commitment-levels)。
+
+<Frame caption="Helius的Solana验证者投票历史页面在Orb explorer上">
+
+  ![Solana验证者投票历史探测器Orb Jp](/images/solana-validator-vote-history-explorer-orb.jpg)
 
 </Frame>
 
 <Info>
-  随着 [Alpenglow](https://www.helius.dev/blog/alpenglow) 的引入，最终确认级别将发生变化，这是 Solana 即将推出的共识升级，将取代 TowerBFT。
+  随着[Alpenglow](https://www.helius.dev/blog/alpenglow)的引入，最终承诺级别将改变，这是Solana即将推出的共识升级，以取代TowerBFT。
 </Info>
 
-### **验证器拖欠指标**
+### **验证者失职指标**
 
-**拖欠** 选项卡显示过去12个月内拖欠的总天数和总分钟数。您可以以热图或表格查看。
+**失职**选项卡显示过去12个月内总失职天数和总失职分钟数。您可以以热图或表格形式查看。
 
-拖欠股份是指验证器在指定时间内未能在网络上投票的总股份，落后于集群。
+失职质押指的是验证者在指定时间内未能在网络上投票的总质押，从而落后于集群。
 
-例如，[Binance 的 Solana 验证器](https://orbmarkets.io/address/3N7s9zXMZ4QqvHQR15t5GNHyqc89KduzMP7423eWiD5g/delinquency) 在过去 12 个月中出现了 **40 次违规天数** 和 **651 分钟违规**。
+例如，[Binance的Solana验证者](https://orbmarkets.io/address/3N7s9zXMZ4QqvHQR15t5GNHyqc89KduzMP7423eWiD5g/delinquency)在过去12个月内经历了**40天失职**和**651分钟失职**。
 
-<Frame caption="币安的 Solana 验证器拖欠热图在 Orb 浏览器上">
+<Frame caption="Orb explorer上Binance的Solana验证者失职热图">
 
-  ![币安 Solana 验证器拖欠指标在 Orb 浏览器 Jp](/images/binance-solana-validator-delinquency-metrics-on-the-orb-explorer.jpg)
+  ![Binance Solana验证者失职指标在Orb Explorer Jp](/images/binance-solana-validator-delinquency-metrics-on-the-orb-explorer.jpg)
 
 </Frame>
 
-当验证器处于拖欠状态时，其股份将无法赚取质押奖励，这会对委托者的 SOL 质押年收益率产生负面影响。在选择质押 SOL 的地方时，选择一个不拖欠的验证器非常重要。
+当验证者失职时，验证者的质押不会获得质押奖励，这将对委托者的SOL质押年收益率产生负面影响。在选择质押SOL的地点时，选择一个不失职的验证者很重要。
 
 ### **验证器信息**
 
-**信息** 选项卡显示验证器的描述以及关键信息，例如：
+**信息**选项卡显示验证器的描述以及关键细节，例如：
 
-- **身份:** 标识验证者的唯一公钥
-- **质押权重:** 委托给此验证者的SOL总量
-- **客户端版本:** 验证者当前运行的软件版本
-- **佣金:** 验证者作为费用扣除的质押奖励百分比
-- **网站:** 验证者操作员网站或信息页面的链接
-- **位置:** 验证者服务器的地理位置
-- **网络:** 托管验证者服务器的提供商（例如，Teraswitch, Latitude等）
-- **ASN:** 标识网络提供商的自治系统编号
-- **跳过率:** 验证者错过生产的计划区块百分比
-- **投票成功率:** 验证者成功提交的有效投票百分比
-- **正常运行时间:** 验证者积极验证和投票的持续时间
-- **最近投票:** 验证者投票的最近区块的槽号
-- **首次纪元:** 验证者首次开始参与的纪元号
-- **根槽:** 验证者已完成的最新槽号
-- **纪元积分:** 验证者在当前纪元内获得的投票积分数
-- **总积分:** 验证者获得的累计投票积分数
+- **身份：**标识验证器的唯一公钥
+- **权益权重：**委托给此验证器的SOL总量
+- **客户端版本：**验证器当前运行的软件版本
+- **佣金：**验证器作为费用收取的质押奖励百分比
+- **网站：**验证器运营商网站或信息页面的链接
+- **位置：**验证器服务器的地理位置
+- **网络：**托管验证器服务器的提供商（例如，Teraswitch，Latitude等）
+- **ASN：**标识网络提供商的自治系统号码
+- **跳过率：**验证器错过生产的计划区块的百分比
+- **投票成功率：**验证器成功提交的有效投票百分比
+- **正常运行时间：**验证器积极验证和投票的时间长度
+- **最后投票：**验证器投票的最近区块的槽号
+- **首次纪元：**验证器首次开始参与的纪元号
+- **根槽：**验证器已完成的最新槽号
+- **纪元积分：**验证器在当前纪元内获得的投票积分数量
+- **总积分：**验证器所有时间累计获得的投票积分数量
 
-<Frame caption="Orb探索器中的Helius验证者信息标签">
+<Frame caption="Orb浏览器上的Helius验证器信息选项卡">
 
-![Helius Solana验证者信息部分在Orb验证者探索器上Jp](/images/helius-solana-validator-info-section-on-orb-validator-explorer.jpg)
+  ![Helius在Orb验证器浏览器上的庞大验证器信息区域Jp](/images/helius-solana-validator-info-section-on-orb-validator-explorer.jpg)
 
 </Frame>
 
-在选择质押SOL的位置时，寻找具有低跳过率、高正常运行时间和高投票成功率的验证者，因为这些指标都会影响您的SOL总收益。
+选择一个地方来质押SOL时，寻找具有低跳过率、高正常运行时间和高投票成功率的验证器，因为这些指标都会影响您的SOL总收益。
 
-- **正常运行时间:** 低正常运行时间意味着更多的区块被跳过，奖励更少
-- **跳过率:** 更多被跳过的区块意味着获得的发行和MEV奖励更少
-- **投票成功率:** 成功率越低意味着投票积分和奖励越少
+- **正常运行时间：** 低正常运行时间意味着更多的跳过区块和更少的奖励
+- **跳过率：** 更多的跳过区块意味着获得的发行和 MEV 奖励更少
+- **投票成功率：** 成功率较低意味着获得的投票积分和奖励较少
 
 ## **结论**
 
-[Orb 区块浏览器](https://orbmarkets.io) 是研究 Solana 顶级验证器的强大工具。
+[Orb 区块浏览器](https://orbmarkets.io) 是研究 Solana 顶级验证者的强大工具。
 
-在比较完 Solana 质押提供者并准备通过 SOL 赚取收益后，开始质押吧！如果您想与 Helius 一起质押，请访问 [Orb 质押门户](https://orbmarkets.io/stake)。
+在比较完 Solana 的质押提供者并准备好通过 SOL 赚取收益后，开始质押吧！如果您想与 Helius 一起质押，请访问 [Orb 质押门户](https://orbmarkets.io/stake)。
 
-欲了解更多信息，请查看以下附加的质押资源：
+想了解更多信息，请查看以下额外的质押资源：
 
 - [Solana 奖励](https://www.helius.dev/staking/rewards)
 - [SOL 质押计算器](https://www.helius.dev/staking/calculator)

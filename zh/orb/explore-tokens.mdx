@@ -3,9 +3,10 @@ title: 如何查找 Solana 代币地址
 sidebarTitle: 探索代币
 description: 了解如何使用 Orb，一个新的 Solana 区块浏览器，研究代币，包括交易历史、价格、持有者、市场、交易量和元数据。
 ---
-人们使用 [Solana 浏览器](https://www.helius.dev/blog/top-solana-block-explorers) 的一个常见原因是通过输入代币的地址来查找 Solana 代币的详细信息，这通常被称为“合约地址”（CA），在 Solana 上更准确地称为代币铸造账户。
 
-使用 [Orb](https://orbmarkets.io)，交易者可以探索代币的价格、交易量、持有者数量、流通供应量、市场、流动性、代币元数据、权限，并访问交易图表。
+人们使用[Solana 区块链浏览器](https://www.helius.dev/blog/top-solana-block-explorers)的常见原因是通过输入代币地址来查找 Solana 代币的详细信息，通常称为“合约地址”（CA），而在 Solana 上更准确地称为[代币铸造账户](https://www.helius.dev/docs/orb/explore-mint-addresses)。
+
+使用[Orb](https://orbmarkets.io)，交易者可以探索代币的价格、交易量、持有者、流通代币供应量、市场、流动性、代币元数据、权限，并访问交易图表。
 
 在下面的例子中，我们将查看 [Solana 代币 \$ORE 的页面](https://orbmarkets.io/address/oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp/history)：
 
@@ -27,29 +28,33 @@ description: 了解如何使用 Orb，一个新的 Solana 区块浏览器，研�
 
 </Frame>
 
+<Tip>
+**代币标志目录**：使用 Orb 的[代币标志目录](https://orbmarkets.io/logos)下载数千 Solana 代币的官方链上标志。
+</Tip>
+
 ## 代币交易历史
 
-**历史** 标签显示代币最近活动的列表，包括交易类型、摘要、执行时间、调用的程序和交易签名。
+**历史**选项卡显示代币的近期活动列表，包括交易类型、摘要、执行时间、调用的程序和交易签名。
 
-<Frame caption="\$ORE 的实时代币交易动态，显示最近的交换、铸造和转账。">
+<Frame caption="$ORE 的实时代币交易信息流，显示最近的交换、铸造和转移。">
 
-  ![Ore 的实时代币交易动态，显示最近的交换、铸造和转账](/images/orb/explore-tokens/solana-token-transaction-history-detail-page-orb-explorer.jpg)
+  ![Ore 的实时代币交易信息流，显示最近的交换、铸造和转移](/images/orb/explore-tokens/solana-token-transaction-history-detail-page-orb-explorer.jpg)
 
 </Frame>
 
-选择“过滤器”会打开一个面板，提供按以下选项过滤的功能：
+选择“过滤器”可打开一个面板，提供按以下选项过滤的功能：
 
 - 状态（例如，成功/失败）
 - 代币（例如，USDC）
 - 程序（例如，DFlow Aggregator v4）
 
 <Tip>
-  您还可以隐藏垃圾信息，并按最早排序结果，以查看代币的最早交易。
+  您还可以隐藏垃圾信息，并按最旧优先排序结果以查看代币的最早交易。
 </Tip>
 
 ## 代币市场
 
-点击 **市场** 标签查看所有流动性对（例如，ORE-SOL，ORE-USDC）、交易场所（例如，Orca，Meteora DLMM）以及包括流动性、24小时交易量、总交易次数和独立交易者数量在内的指标。
+单击**市场**选项卡查看所有流动性对（例如，ORE-SOL，ORE-USDC）、交易场所（例如，Orca，Meteora DLMM）以及包括流动性、24 小时交易量、总交易数和独立交易员数量的指标。
 
 <Frame caption="Solana 上 $ORE 的顶级市场和流动性池，包括 ORE-SOL 和 ORE-USDC。">
 
@@ -59,7 +64,7 @@ description: 了解如何使用 Orb，一个新的 Solana 区块浏览器，研�
 
 ## 代币持有者
 
-交易者可能希望验证代币的供应是否没有高度集中在少数持有者手中。点击 Orb 中的 **持有者** 标签，可以快速分析顶级钱包、其供应百分比和价值（以美元计价）。
+交易者可能想要验证代币的供应量不是高度集中在少数持有者手中。点击 Orb 中的**持有者**选项卡可以快速分析顶级钱包、其供应百分比和价值（以美元计价）。
 
 <Frame caption="ORE 的代币持有者列表、代币数量、百分比和持有价值。">
 
@@ -69,9 +74,9 @@ description: 了解如何使用 Orb，一个新的 Solana 区块浏览器，研�
 
 ## 代币元数据
 
-要查看或复制任何 Solana 代币的元数据，请点击 Orb 中的 **元数据** 标签。
+要查看或复制任何 Solana 代币的元数据，请单击 Orb 中的 **Metadata** 标签。
 
-JSON 视图提供了代币的关键信息，包括链接、描述、版税、所有权详情和代币信息（例如，代码、供应量、小数位和铸造权限）。
+JSON 视图提供了代币的关键信息，包括链接、描述、版税、所有权详情和代币信息（例如，符号、供应量、小数和铸造权限）。
 
 <Frame caption="ORE 的 JSON 代币元数据，包括文件、描述和链接。">
 
@@ -83,7 +88,7 @@ JSON 视图提供了代币的关键信息，包括链接、描述、版税、所
 
 权限定义了 Solana 上代币的控制和权限（例如，铸造新代币、冻结账户和修改属性）。
 
-点击 **权限** 标签，我们可以看到 ORE 的代币权限及其影响。
+点击 **Authority** 标签，我们可以看到 ORE 的代币权限及其影响。
 
 <Frame caption="代币权限页面显示 ORE 的权限、铸造权限、代币程序和总供应量。">
 
@@ -93,12 +98,12 @@ JSON 视图提供了代币的关键信息，包括链接、描述、版税、所
 
 ## 结论
 
-Solana 上有数百万个代币，每天都有数千个新代币推出。学习如何查看代币权限、持有者、价格和元数据是使用像 Orb 这样的 Solana 区块链浏览器的基本用例。
+Solana 上有数百万个代币，每天都有成千上万的新代币发布。了解如何查看代币权限、持有者、价格和元数据是 Orb 等 Solana 区块链浏览器的基本用例。
 
-要开始，请在 Orb 上按名称或地址[搜索 Solana 代币](https://orbmarkets.io/)。
+要开始，简单地在 Orb 上按名称或地址[搜索一个 Solana 代币](https://orbmarkets.io/)。
 
-有关如何使用 Orb 的更多教程，请阅读：
+有关使用 Orb 的更多教程，请阅读：
 
 - [如何在 Orb 上交换代币](https://www.helius.dev/docs/orb/swap-tokens)
-- [如何查找顶级 Solana 币](https://www.helius.dev/docs/orb/explore-markets)
-- [如何在 Solana 上授权代币](https://www.helius.dev/docs/orb/explore-authorities)
+- [如何找到顶级的 Solana 代币](https://www.helius.dev/docs/orb/explore-markets)
+- [如何在 Solana 上查看代币权限](https://www.helius.dev/docs/orb/explore-authorities)

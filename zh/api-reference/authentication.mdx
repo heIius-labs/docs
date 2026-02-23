@@ -74,7 +74,7 @@ response = requests.post(url, json=payload)
 
 ## 入门指南（针对代理）
 
-代理可以使用 Helius CLI 工具以编程方式注册 Helius 账户、创建项目并生成 API 密钥。
+代理可以通过编程方式注册Helius账户、创建项目，并使用[Helius CLI](/zh/agents/cli)生成API密钥。
 
 完整说明请参阅：https://dashboard.helius.dev/agents.md
 
@@ -255,7 +255,36 @@ def make_request(url, data):
 
 ## 故障排除
 
-<AccordionGroup> <Accordion title="无效的API密钥错误"> **症状**：401未经授权或“无效的API密钥”错误 **解决方案**： - 验证您的API密钥是否正确且未再生成 - 检查您是否将API密钥作为查询参数包含：`?api-key=YOUR_KEY` - 确保您的API密钥中没有多余的空格或字符 - 确认您的API密钥没有过期或被撤销 </Accordion> <Accordion title="超出速率限制"> **症状**：429请求过多错误 **解决方案**： - 在仪表板中检查您当前的使用情况 - 在重试逻辑中实现指数退避 - 考虑升级您的计划以获得更高的限制 - 优化您的请求以减少不必要的调用 </Accordion> <Accordion title="拒绝访问"> **症状**：403禁止错误 **解决方案**： - 验证IP限制没有阻止您的请求 - 检查您的订阅是否包括对端点的访问 - 确保您的API密钥具有必要的权限 </Accordion> </AccordionGroup>
+<AccordionGroup>
+  <Accordion title="无效API密钥错误">
+    **症状**: 401 Unauthorized或“无效API密钥”错误
+    
+    **解决方案**:
+    - 验证您的API密钥是否正确且未被重新生成
+    - 检查您是否将API密钥作为查询参数包含: `?api-key=YOUR_KEY`
+    - 确保API密钥中没有多余的空格或字符
+    - 确认您的API密钥没有过期或被撤销
+  </Accordion>
+  
+  <Accordion title="超出速率限制">
+    **症状**: 429 Too Many Requests错误
+    
+    **解决方案**:
+    - 在控制面板中检查您当前的使用情况
+    - 在重试逻辑中实施指数退避
+    - 考虑升级计划以获得更高的限制
+    - 优化请求以减少不必要的调用
+  </Accordion>
+  
+  <Accordion title="禁止访问">
+    **症状**: 403 Forbidden错误
+    
+    **解决方案**:
+    - 验证IP限制是否未阻止您的请求
+    - 检查您的订阅是否包括对该端点的访问
+    - 确保您的API密钥具有必要的权限
+  </Accordion>
+</AccordionGroup>
 
 ## 下一步
 
