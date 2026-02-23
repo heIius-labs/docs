@@ -14,13 +14,13 @@ Helius Sender 是一种专门用于超低延迟交易提交的服务。它通过
     同时发送给验证器和Jito以获得最佳速度
   </Card>
   <Card title="全球端点" icon="globe">
-    HTTPS端点会自动路由到最近的位置用于前端，区域HTTP用于后端
+    HTTPS端点自动路由到最近位置用于前端，区域HTTP用于后端
   </Card>
-  <Card title="无额度" icon="coins">
-    所有计划中都可以使用而不消耗API额度
+  <Card title="无积分" icon="coins">
+    在所有计划中可用，不消耗API积分
   </Card>
   <Card title="高吞吐量，低延迟" icon="gauge-high" href="https://www.helius.dev/contact">
-    默认15 TPS。需要更多？请求更高限制并探索自定义小费安排
+    默认50 TPS。需要更多？请求更高限制并探索自定义小费安排
   </Card>
 </CardGroup>
 
@@ -1296,9 +1296,9 @@ export { sendWithSender };
 
 ## 速率限制和扩展
 
-- **默认速率限制**: 每秒15笔交易
-- **无信用使用**: 发送方交易不消耗您计划中的API积分
-- **专业计划升级**: 专业计划用户可以请求显著的速率限制增加，以支持高吞吐量交易应用程序
+- **默认速率限制**：每秒50笔交易
+- **无积分使用**：发送者交易不消耗您计划中的API积分
+- **专业计划升级**：专业计划用户可以请求显著的速率限制增加以支持高吞吐量交易应用
 
 ### 使用API密钥认证的自定义TPS
 
@@ -1359,8 +1359,8 @@ const response = await fetch(SENDER_ENDPOINT, {
 
 对于需要更高吞吐量的生产部署：
 
-<Card title="在超低延迟下请求更高的TPS限制" icon="rocket" href="https://www.helius.dev/contact">
-需要超过15 TPS？填写我们的申请表。专业计划用户可以为高频交易应用访问显著的速率限制升级。
+<Card title="在超低延迟下请求更高TPS限制" icon="rocket" href="https://www.helius.dev/contact">
+需要超过50 TPS？填写我们的请求表格。专业计划用户可以获得显著的速率限制升级以支持高频交易应用。
 </Card>
 
 其他支持选项：
