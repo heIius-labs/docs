@@ -181,7 +181,7 @@ See the full [MCP Skills index](/agents/mcp/skills) for all available skills.
 // Ask your AI: "Create a transaction monitor using Helius websockets"
 // The AI will generate something like this with current API patterns:
 
-const WebSocket = require('ws');
+import WebSocket from 'ws';
 
 // Create WebSocket connection
 const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
