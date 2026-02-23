@@ -676,7 +676,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "快速开始",
+                "group": "入门指南",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -689,7 +689,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper (Beta)",
+                    "group": "Gatekeeper (测试版)",
                     "pages": [
                       "zh/gatekeeper/overview",
                       "zh/gatekeeper/migration-guide"
@@ -800,7 +800,7 @@
                     ]
                   },
                   {
-                    "group": "增强 Websockets",
+                    "group": "增强型 Websockets",
                     "pages": [
                       "zh/enhanced-websockets",
                       "zh/enhanced-websockets/transaction-subscribe",
@@ -831,7 +831,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius Sender (适用于交易员)",
+                    "group": "Helius Sender（交易员用）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -840,7 +840,7 @@
                   "zh/sending-transactions/backrun-rebates",
                   "zh/sending-transactions/optimizing-transactions",
                   {
-                    "group": "优先费 API",
+                    "group": "优先费用 API",
                     "pages": [
                       "zh/priority-fee-api",
                       "zh/priority-fee/estimating-fees-using-serialized-transaction",
@@ -866,7 +866,7 @@
                     ]
                   },
                   {
-                    "group": "索引和历史数据",
+                    "group": "索引与历史数据",
                     "pages": [
                       "zh/rpc/historical-data",
                       "zh/rpc/how-to-index-solana-data"
@@ -881,7 +881,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API (测试版)",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -1091,7 +1091,7 @@
                     ]
                   },
                   {
-                    "group": "优先费",
+                    "group": "优先费用",
                     "icon": "star",
                     "pages": [
                       "zh/api-reference/priority-fee/getpriorityfeeestimate"
@@ -1107,7 +1107,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (Beta)",
+                    "group": "钱包 API (测试版)",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1154,7 +1154,7 @@
                 ]
               },
               {
-                "group": "数据流 APIs",
+                "group": "数据流 API",
                 "pages": [
                   {
                     "group": "LaserStream gRPC",
@@ -1173,7 +1173,7 @@
                 ]
               },
               {
-                "group": "事件监听 APIs",
+                "group": "事件监听 API",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -1190,7 +1190,7 @@
                 ]
               },
               {
-                "group": "已弃用的 APIs",
+                "group": "已弃用 API",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1215,20 +1215,20 @@
             "icon": "question",
             "groups": [
               {
-                "group": "常见问题概览",
+                "group": "常见问题概述",
                 "pages": [
                   "zh/faqs"
                 ]
               },
               {
-                "group": "账户和计费",
+                "group": "账户与计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
                 ]
               },
               {
-                "group": "基础设施和节点",
+                "group": "基础设施与节点",
                 "pages": [
                   "zh/faqs/rpc",
                   "zh/faqs/dedicated-nodes",
@@ -1244,7 +1244,7 @@
                 ]
               },
               {
-                "group": "交易和费用 APIs",
+                "group": "交易与费用 API",
                 "pages": [
                   "zh/faqs/priority-fee",
                   "zh/faqs/sender",
@@ -1252,7 +1252,7 @@
                 ]
               },
               {
-                "group": "数据 APIs",
+                "group": "数据 API",
                 "pages": [
                   "zh/faqs/das-api",
                   "zh/faqs/zk-compression"
