@@ -17,7 +17,7 @@ The leading Solana RPC and infrastructure platform. Fast, reliable APIs for buil
 
 Programmatically create a Helius account and generate an API key.
 
-Guide: https://www.helius.dev/docs/api-reference/helius-cli.md
+Guide: https://www.helius.dev/docs/agents/cli.md
 Full instructions: https://dashboard.helius.dev/agents.md
 
 ### Step 1: Install CLI
@@ -223,9 +223,19 @@ Official SDKs that wrap all Helius APIs with type-safe methods and built-in erro
 
 ## Developer Tools
 
-- Helius MCP: https://www.helius.dev/docs/helius-mcp.md
+- Helius MCP: https://www.helius.dev/docs/agents/mcp.md
 - Orb Explorer: https://orbmarkets.io
 - AirShip: https://www.helius.dev/docs/airship/getting-started.md
+
+## Agents
+AI agent documentation, including programmatic signup, API guidance, MCP skills, and SDK usage.
+- Agents Index: https://www.helius.dev/docs/agents.md
+- Agents Overview: https://www.helius.dev/docs/agents/overview.md
+- Helius CLI (Agent Signup): https://www.helius.dev/docs/agents/cli.md
+- Helius MCP: https://www.helius.dev/docs/agents/mcp.md
+- MCP Skills: https://www.helius.dev/docs/agents/mcp/skills.md
+- TypeScript SDK for Agents: https://www.helius.dev/docs/agents/typescript-sdk.md
+- Rust SDK for Agents: https://www.helius.dev/docs/agents/rust-sdk.md
 
 ## Resources
 - Dashboard: https://dashboard.helius.dev

@@ -1,17 +1,18 @@
 ---
 title: 'Helius CLI'
+sidebarTitle: 'Helius CLI'
 description: 'Learn how agents can programmatically sign up for Helius accounts, create projects, and generate API keys.'
 ---
 
 Helius uses API keys to authenticate requests. Every API request must include your API key to verify your identity and permissions.
 
-Agents can programmatically sign up for Helius accounts, create projects, and generate API keys using the [Helius CLI](https://github.com/helius-labs/helius-cli). 
+Agents can programmatically sign up for Helius accounts, create projects, and generate API keys using the [Helius CLI](https://github.com/helius-labs/helius-cli).
 
 This article explains the basics of installing the Helius CLI, setting up your first account, and logging into an existing account.
 
 ## Getting Started For Agents
 
-Here are the basic instructions for agents to programmatically create Helius accounts. 
+Here are the basic instructions for agents to programmatically create Helius accounts.
 
 For complete workflows, commands, exit codes, and more, reference the [Helius CLI agent file](https://dashboard.helius.dev/agents.md).
 
@@ -41,7 +42,7 @@ Send 1 [USDC on Solana](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC
 
 ### Signup and Get an API Key
 
-Once your agent's wallet is funded, it can sign up for an account and create an API key: 
+Once your agent's wallet is funded, it can sign up for an account and create an API key:
 
 <CodeGroup>
 ```bash
@@ -77,7 +78,7 @@ Once your project is created, you'll receive a response like this:
 
 To extract your API key, use `response.apiKey`.
 
-To extract the RPC URL [endpoints](https://www.helius.dev/docs/api-reference/endpoints), use `response.endpoints.mainnet` or `response.endpoints.devnet`
+To extract the RPC URL [endpoints](/api-reference/endpoints), use `response.endpoints.mainnet` or `response.endpoints.devnet`
 
 That's it!
 
@@ -105,13 +106,13 @@ helius apikeys --json
 
 - 1,000,000 credits on signup
 - Use `helius usage --json` to monitor remaining credits
-- [Rate limits](https://www.helius.dev/docs/billing/rate-limits) vary by plan
+- [Rate limits](/billing/rate-limits) vary by plan
 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
-    Start making your first API calls with Helius
+  <Card title="Agents Overview" icon="robot" href="/agents/overview">
+    API guidance, workflows, and error handling for agents
   </Card>
   <Card title="API Reference" icon="book" href="/api-reference">
     Explore all available endpoints and methods
@@ -135,4 +136,4 @@ Need help with the Helius CLI or have questions about API keys?
   <Card title="Email Support" icon="envelope" href="mailto:support@helius.xyz">
     Contact our support team directly
   </Card>
-</CardGroup> 
+</CardGroup>
