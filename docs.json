@@ -58,6 +58,16 @@
       "redirect": false
     }
   },
+  "redirects": [
+    {
+      "source": "/docs/api-reference/helius-cli",
+      "destination": "/docs/agents/cli"
+    },
+    {
+      "source": "/docs/helius-mcp",
+      "destination": "/docs/agents/mcp"
+    }
+  ],
   "navigation": {
     "languages": [
       {
@@ -341,8 +351,7 @@
               {
                 "group": "Resources",
                 "pages": [
-                  "sdks",
-                  "helius-mcp"
+                  "sdks"
                 ]
               }
             ]
@@ -356,8 +365,7 @@
                 "pages": [
                   "api-reference",
                   "api-reference/authentication",
-                  "api-reference/endpoints",
-                  "api-reference/helius-cli"
+                  "api-reference/endpoints"
                 ]
               },
               {
@@ -598,6 +606,31 @@
                       "api-reference/mint/mintcompressednft"
                     ]
                   }
+                ]
+              }
+            ]
+          },
+          {
+            "anchor": "Agents",
+            "icon": "robot",
+            "groups": [
+              {
+                "group": "For Agents",
+                "pages": [
+                  "agents/overview",
+                  "agents/cli",
+                  "agents/mcp",
+                  {
+                    "group": "MCP Skills",
+                    "pages": [
+                      "agents/mcp/skills",
+                      "agents/mcp/skills/orb",
+                      "agents/mcp/skills/sender",
+                      "agents/mcp/skills/cli"
+                    ]
+                  },
+                  "agents/typescript-sdk",
+                  "agents/rust-sdk"
                 ]
               }
             ]
@@ -1399,8 +1432,8 @@
             "href": "https://dashboard.helius.dev/signup"
           },
           {
-            "label": "Agent Sign Up",
-            "href": "https://dashboard.helius.dev/agents.md"
+            "label": "Agents Docs",
+            "href": "https://www.helius.dev/docs/agents/overview"
           },
           {
             "label": "Stake with Us",

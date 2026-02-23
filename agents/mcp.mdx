@@ -29,11 +29,11 @@ Model Context Protocol (MCP) is an open standard that creates standardized conne
 
 ## How Helius MCP Works
 
-The Helius MCP server is automatically generated and hosted at `https://docs.helius.dev/mcp`, providing AI tools with access to:
+The Helius MCP server is automatically generated and hosted at `https://www.helius.dev/docs/mcp`, providing AI tools with access to:
 
 - **Complete API Documentation**: All Helius API methods, parameters, and examples
 - **Search Capabilities**: Query any part of our documentation for specific information
-- **Code Examples**: Working implementations for common use cases  
+- **Code Examples**: Working implementations for common use cases
 - **Best Practices**: Recommended patterns for using Helius services
 - **Real-time Updates**: Always current with the latest documentation changes
 
@@ -47,21 +47,21 @@ The Helius MCP server is automatically generated and hosted at `https://docs.hel
   <Step title="Choose Your AI Tool">
     Make sure your AI tool supports MCP. Popular options include:
     - **Cursor**: Built-in MCP support
-    - **Windsurf**: Native MCP integration  
+    - **Windsurf**: Native MCP integration
     - **Claude Desktop**: MCP server support
     - **VS Code**: via MCP extensions
   </Step>
-  
+
   <Step title="Connect to Helius MCP Server">
     Add the Helius MCP server URL to your AI tool:
 
     ```
-    https://docs.helius.dev/mcp
+    https://www.helius.dev/docs/mcp
     ```
 
     Each tool has different configuration methods - see the specific instructions below for your AI tool.
   </Step>
-  
+
   <Step title="Start Using AI with Helius Context">
     Once connected, start asking questions about Helius APIs. The AI will automatically search our MCP server for accurate, contextual documentation to help generate code.
   </Step>
@@ -76,32 +76,32 @@ Choose your AI tool and follow the specific setup instructions:
     1. Open Cursor IDE
     2. Use the contextual menu (see below) or manually add the MCP server:
        - Open Settings → MCP Servers
-       - Add server URL: `https://docs.helius.dev/mcp`
+       - Add server URL: `https://www.helius.dev/docs/mcp`
     3. Open Agent mode (Ctrl/Cmd + K)
-    4. Ask: "Write a Node.js script for sending transactions using Helius"
+    4. Ask: "Write a script using the Helius TypeScript SDK for sending transactions"
     5. The AI will search our documentation via MCP to generate accurate code
   </Tab>
-  
+
   <Tab title="Windsurf">
     1. Open Windsurf IDE
     2. Configure MCP server in settings:
-       - Add server URL: `https://docs.helius.dev/mcp`
+       - Add server URL: `https://www.helius.dev/docs/mcp`
     3. Open the AI assistant
     4. Ask: "Show me how to get NFT data using Helius DAS API"
     5. The AI will reference our docs via MCP and generate code with proper imports and error handling
   </Tab>
-  
+
   <Tab title="Claude Desktop">
     1. Install Claude Desktop
     2. Configure MCP server in your Claude configuration file
-    3. Add the Helius MCP server URL: `https://docs.helius.dev/mcp`
+    3. Add the Helius MCP server URL: `https://www.helius.dev/docs/mcp`
     4. Open Claude and ask: "Help me build a Solana transaction monitor with Helius"
     5. Get contextual responses with working code examples based on our documentation
   </Tab>
-  
+
   <Tab title="VS Code">
     1. Install an MCP extension for VS Code
-    2. Configure the extension to connect to: `https://docs.helius.dev/mcp`
+    2. Configure the extension to connect to: `https://www.helius.dev/docs/mcp`
     3. Use the AI features provided by your chosen extension
     4. Ask questions about Helius APIs to get contextual assistance
   </Tab>
@@ -111,7 +111,7 @@ Choose your AI tool and follow the specific setup instructions:
 
 For quick access, use the contextual menu available on any page of our documentation:
 
-- **Copy MCP server URL**: Copies `https://docs.helius.dev/mcp` to your clipboard
+- **Copy MCP server URL**: Copies `https://www.helius.dev/docs/mcp` to your clipboard
 - **Connect to Cursor**: Automatically installs the MCP server in Cursor
 - **Connect to VS Code**: Automatically installs the MCP server in VS Code
 
@@ -119,38 +119,56 @@ For quick access, use the contextual menu available on any page of our documenta
 The contextual menu provides the easiest way to connect to our MCP server. Look for the menu icon in the top-right corner of any documentation page.
 </Note>
 
+## MCP Skills
+
+The Helius MCP server provides access to specific product skills. Each skill exposes specialized capabilities for different Helius products.
+
+<CardGroup cols={2}>
+  <Card title="Orb Explorer" icon="magnifying-glass" href="/agents/mcp/skills/orb">
+    Explore Solana blocks, tokens, wallets, validators, and transactions
+  </Card>
+  <Card title="Sender" icon="paper-plane" href="/agents/mcp/skills/sender">
+    Ultra-low latency transaction submission with dual routing
+  </Card>
+  <Card title="Helius CLI" icon="terminal" href="/agents/mcp/skills/cli">
+    Autonomous account creation and API key management for agents
+  </Card>
+</CardGroup>
+
+See the full [MCP Skills index](/agents/mcp/skills) for all available skills.
+
 ## Use Cases
 
 <AccordionGroup>
   <Accordion title="Rapid Prototyping">
     **Scenario**: You need to quickly build a demo that fetches NFT data and displays it.
-    
+
     **With MCP**: Ask your AI tool "Create a React component that fetches and displays NFTs for a wallet using Helius DAS API"
-    
+
     **Result**: Get a complete component with proper error handling, loading states, and current API usage.
   </Accordion>
-  
+
   <Accordion title="API Integration">
     **Scenario**: Integrating Helius websockets into your application.
-    
+
     **With MCP**: "Show me how to set up Helius websockets for monitoring account changes"
-    
+
     **Result**: Complete websocket setup code with proper connection handling and real-time updates.
   </Accordion>
-  
+
   <Accordion title="Documentation Generation">
     **Scenario**: Need to document your Helius integration for your team.
-    
+
     **With MCP**: "Generate documentation for our Helius RPC usage patterns"
-    
+
     **Result**: Comprehensive docs with code examples and best practices.
   </Accordion>
-  
+
   <Accordion title="Debugging & Optimization">
     **Scenario**: Your Helius API calls are failing or performing poorly.
-    
+
     **With MCP**: "Help me optimize these Helius API calls and handle errors properly"
-    
+
     **Result**: Improved code with proper error handling and performance optimizations.
   </Accordion>
 </AccordionGroup>
@@ -170,7 +188,7 @@ const ws = new WebSocket('wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY');
 
 ws.on('open', function open() {
   console.log('WebSocket connected');
-  
+
   // Subscribe to account changes
   const request = {
     jsonrpc: "2.0",
@@ -184,7 +202,7 @@ ws.on('open', function open() {
       }
     ]
   };
-  
+
   ws.send(JSON.stringify(request));
 });
 
@@ -215,7 +233,7 @@ const getNFTPortfolio = async (walletAddress: string) => {
       },
     }),
   });
-  
+
   const data = await response.json();
   return data.result;
 };
@@ -226,25 +244,25 @@ const getNFTPortfolio = async (walletAddress: string) => {
 <Tabs>
   <Tab title="Context-Aware Suggestions">
     The MCP server provides documentation context so AI tools can make intelligent suggestions:
-    
+
     - **API Method Selection**: AI recommends the most appropriate Helius API based on our docs
     - **Error Handling**: AI suggests proper error handling patterns from our documentation
     - **Performance Tips**: AI identifies optimization opportunities using our best practices
   </Tab>
-  
+
   <Tab title="Multi-API Orchestration">
     Get help combining multiple Helius services:
-    
+
     ```typescript
     // Ask: "Combine RPC, DAS, and websocket APIs to build a complete NFT marketplace backend"
     // The AI understands how these services work together from our documentation
     ```
   </Tab>
-  
+
   <Tab title="Real-time Updates">
     The MCP server stays current with our documentation for:
     - New API endpoints and methods
-    - Updated parameter requirements  
+    - Updated parameter requirements
     - Latest SDK versions and features
     - Current best practices and patterns
   </Tab>
@@ -254,10 +272,10 @@ const getNFTPortfolio = async (walletAddress: string) => {
 
 | Tool | Support Level | Setup Difficulty | Best For |
 |------|---------------|------------------|----------|
-| **Cursor** | ✅ Native | Easy | Full-stack development |
-| **Windsurf** | ✅ Native | Easy | AI-assisted coding |
-| **Claude Desktop** | ✅ Supported | Medium | Documentation and planning |
-| **VS Code** | ⚠️ Extension Required | Medium | Existing VS Code workflows |
+| **Cursor** | Native | Easy | Full-stack development |
+| **Windsurf** | Native | Easy | AI-assisted coding |
+| **Claude Desktop** | Supported | Medium | Documentation and planning |
+| **VS Code** | Extension Required | Medium | Existing VS Code workflows |
 
 ## Best Practices
 
@@ -281,50 +299,50 @@ const getNFTPortfolio = async (walletAddress: string) => {
 <AccordionGroup>
   <Accordion title="MCP Server Connection Issues">
     **Issue**: AI tool can't connect to the Helius MCP server
-    
-    **Solution**: 
-    1. Verify the MCP server URL is correct: `https://docs.helius.dev/mcp`
+
+    **Solution**:
+    1. Verify the MCP server URL is correct: `https://www.helius.dev/docs/mcp`
     2. Check your internet connection
     3. Restart your AI tool and try reconnecting
     4. Ensure your AI tool supports MCP (check tool documentation)
   </Accordion>
-  
+
   <Accordion title="Search Tool Only Available">
     **Issue**: Only the search tool appears, no API endpoints
-    
-    **Solution**: 
+
+    **Solution**:
     1. This is expected - our MCP server exposes documentation search capabilities
     2. API endpoints are accessed through the search tool when the AI needs specific information
     3. The search tool provides access to all our documentation and API specifications
   </Accordion>
-  
+
   <Accordion title="Outdated Information">
     **Issue**: AI is providing outdated API information
-    
-    **Solution**: 
+
+    **Solution**:
     1. The MCP server auto-updates with our documentation
     2. Refresh your AI session or restart the tool
     3. Ask specifically for "the latest" information about the API
     4. Verify you're connected to the correct MCP server URL
   </Accordion>
-  
+
   <Accordion title="Generated Code Doesn't Work">
     **Issue**: AI-generated code has errors or doesn't run
-    
+
     **Solution**:
     1. Share the error message with the AI for debugging
     2. Ask the AI to search for specific error handling patterns
     3. Verify your API key and network connectivity
     4. Ask for working examples from our documentation
   </Accordion>
-  
+
   <Accordion title="Contextual Menu Not Working">
     **Issue**: Can't find or use the contextual menu
-    
+
     **Solution**:
     1. Look for the menu icon in the top-right corner of documentation pages
     2. Ensure you're viewing the documentation in a supported browser
-    3. Manually copy the MCP server URL: `https://docs.helius.dev/mcp`
+    3. Manually copy the MCP server URL: `https://www.helius.dev/docs/mcp`
     4. Configure your AI tool manually using the connection instructions above
   </Accordion>
 </AccordionGroup>
@@ -345,5 +363,3 @@ const getNFTPortfolio = async (walletAddress: string) => {
     Get help from our developer community
   </Card>
 </CardGroup>
-
-Ready to supercharge your development workflow? Connect to the Helius MCP server and start building with AI assistance today! 

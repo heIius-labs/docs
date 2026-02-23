@@ -53,6 +53,16 @@ Before writing any link to a Helius docs page:
 ├── llms.txt             # AI context file with all major links and product overview
 ├── index.mdx            # Homepage
 ├── quickstart.mdx       # Quickstart guide
+├── AGENTS.mdx           # Machine-readable agents index (repo reference)
+├── agents/              # Agents section (top-level nav anchor)
+│   ├── llms.txt         # Machine-readable agents index (served by Mintlify)
+│   ├── overview.mdx     # Agents landing page (API guidance, workflows, error handling)
+│   ├── cli.mdx          # Helius CLI (programmatic signup)
+│   ├── mcp.mdx          # Helius MCP server documentation
+│   ├── mcp/             # MCP sub-pages
+│   │   └── skills/      # MCP skills (orb.mdx, sender.mdx)
+│   ├── typescript-sdk.mdx # TypeScript SDK for agents
+│   └── rust-sdk.mdx     # Rust SDK for agents
 ├── api-reference/       # API reference pages
 │   ├── das/             # Digital Asset Standard (NFTs, tokens, cNFTs)
 │   ├── rpc/             # Standard Solana RPC methods

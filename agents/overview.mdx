@@ -1,0 +1,172 @@
+---
+title: "Helius for Agents"
+sidebarTitle: "Overview"
+description: "Everything AI agents need to build on Solana with Helius: programmatic signup, API access, SDKs, MCP integration, and recommended workflows."
+---
+
+Helius provides first-class support for AI agents building on Solana. From programmatic account creation to real-time data streaming, agents can access the full power of Helius without any manual intervention.
+
+- [Helius CLI](/agents/cli) — Programmatically create accounts and get API keys
+- [Helius MCP](/agents/mcp) — Connect AI tools directly to Helius documentation and APIs
+- [MCP Skills](/agents/mcp/skills) — Specialized MCP skills for Helius products (Orb, Sender, CLI)
+- [TypeScript SDK](/agents/typescript-sdk) — Type-safe methods for all Helius APIs
+- [Rust SDK](/agents/rust-sdk) — High-performance Rust SDK for Helius APIs
+
+<Note>
+A machine-readable version of this section is available at [agents/llms.txt](https://www.helius.dev/docs/agents/llms.txt) for AI agent consumption.
+</Note>
+
+## Quick Start: Agent Signup
+
+Agents can create a Helius account and get an API key in four steps using the [Helius CLI](/agents/cli):
+
+```bash
+npm install -g helius-cli    # Install CLI
+helius keygen                 # Generate keypair
+# Fund wallet with 1 USDC + ~0.001 SOL
+helius signup --json          # Get API key (JSON output)
+```
+
+On success, your agent receives an API key, RPC endpoints, and 1,000,000 credits. See the [full CLI guide](/agents/cli) for details.
+
+## Authentication
+
+All Helius API requests require an API key passed as a query parameter:
+
+```
+?api-key=YOUR_API_KEY
+```
+
+Append this to any RPC or API endpoint. For example: `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+
+Get an API key from the [Helius Dashboard](https://dashboard.helius.dev) or programmatically via the [Helius CLI](/agents/cli).
+
+<Tip>
+**Use Gatekeeper for lower latency** — [Gatekeeper (Beta)](/gatekeeper/overview) removes Cloudflare from the critical path, reducing response times by tens to hundreds of milliseconds. Same API key, same methods — just swap the endpoint:
+
+```
+https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+```
+
+Supports all RPC, DAS, WebSocket, ZK Compression, Priority Fee, and Enhanced Transaction methods. See the [migration guide](/gatekeeper/migration-guide) for details.
+</Tip>
+
+## Helius-Specific API Guidance
+
+Use these Helius-optimized APIs instead of chaining standard Solana RPC methods:
+
+| Instead of... | Use this | Why |
+|---------------|----------|-----|
+| `getSignaturesForAddress` + `getTransaction` | [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) | Single call returns full transaction history with token account data |
+| `getTokenAccountsByOwner` | [`getAssetsByOwner`](/api-reference/das/getassetsbyowner) (DAS API) | Returns rich metadata, not just raw accounts |
+| `getRecentPrioritizationFees` | [`getPriorityFeeEstimate`](/api-reference/priority-fee/getpriorityfeeestimate) | Pre-calculated optimal fees, no manual computation |
+| `getSignaturesForAddress` (for cNFTs) | [`getSignaturesForAsset`](/api-reference/das/getsignaturesforasset) (DAS API) | Standard RPC doesn't work for compressed NFTs |
+| `getProgramAccounts` (for NFT search) | [`searchAssets`](/api-reference/das/searchassets) or [`getAssetsByGroup`](/api-reference/das/getassetsbygroup) | Faster, cheaper, indexed data |
+| Polling for real-time data | [Enhanced WebSockets](/enhanced-websockets) or [LaserStream gRPC](/laserstream) | Lower latency, more efficient |
+| Standard `sendTransaction` | [Helius Sender](/sending-transactions/sender) | Dual routing (validators + Jito), higher landing rates |
+
+## Recommended Workflows
+
+| Building... | Helius Products to Use |
+|-------------|------------------------|
+| Trading bot | [Gatekeeper](/gatekeeper/overview) (lowest latency RPC) + [Sender](/sending-transactions/sender) (fast tx submission) + [Priority Fee API](/priority-fee-api) + [LaserStream](/laserstream) (real-time prices) |
+| Wallet app | [DAS API](/das-api) (`getAssetsByOwner`) + [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) (complete history) |
+| NFT marketplace | [DAS API](/das-api) (`searchAssets`, `getAssetsByGroup`) + [Webhooks](/webhooks) (track sales/listings) |
+| Token sniper | [Gatekeeper](/gatekeeper/overview) (edge-routed RPC) + [LaserStream gRPC](/laserstream) (lowest latency) + [Sender](/sending-transactions/sender) (staked connections) |
+| Portfolio tracker | [DAS API](/das-api) (`getAssetsByOwner` with `showFungible`) + [Enhanced Transactions](/enhanced-transactions/overview) |
+| Wallet monitor | [Enhanced WebSockets](/enhanced-websockets) or [Webhooks](/webhooks) for real-time notifications |
+| Analytics dashboard | [Enhanced Transactions API](/enhanced-transactions/overview) + [`getTransactionsForAddress`](/rpc/gettransactionsforaddress) |
+| Airdrop tool | [AirShip](/airship/getting-started) (95% cheaper with ZK compression) |
+
+## Rate Limits Quick Reference
+
+Rate limits depend on your [plan](/billing/plans). Agents start on the Free tier with 1,000,000 credits.
+
+| Plan | Price | Monthly Credits | RPC Rate Limit | DAS & Enhanced APIs |
+|------|-------|-----------------|----------------|---------------------|
+| Free | $0/mo | 1M | 10 req/s | 2 req/s |
+| Developer | $49/mo | 10M | 50 req/s | 10 req/s |
+| Business | $499/mo | 100M | 200 req/s | 50 req/s |
+| Professional | $999/mo | 200M | 500 req/s | 100 req/s |
+
+For detailed rate limits per API, see [Rate Limits](/billing/rate-limits).
+
+## Credits Per API Call
+
+| API | Credits | Notes |
+|-----|---------|-------|
+| Standard RPC calls | 1 | Most Solana RPC methods |
+| `getProgramAccounts` | 10 | Use DAS API instead when possible |
+| DAS API | 10 | All DAS endpoints |
+| Enhanced Transactions | 100 | Parsed transaction data |
+| `getTransactionsForAddress` | 100 | Developer+ plans only |
+| Wallet API | 100 | All Wallet API endpoints |
+| Priority Fee API | 1 | Fee estimation |
+| Sender | 0 | Free on all plans |
+| Webhook events | 1 | Per event delivered |
+| Webhook management | 100 | Create, edit, delete |
+
+For the full breakdown, see [Credits](/billing/credits).
+
+## Retries and Error Handling
+
+### HTTP Status Codes
+
+| Code | Meaning | Action |
+|------|---------|--------|
+| 200 | Success | Process response |
+| 400 | Bad request | Fix request parameters |
+| 401 | Unauthorized | Check API key |
+| 429 | Rate limited | Back off and retry |
+| 5xx | Server error | Retry with exponential backoff |
+
+### Retry Pattern
+
+```typescript
+async function heliusRequest(url: string, data: object, maxRetries = 3) {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    if (response.ok) return response.json();
+
+    if (response.status === 429) {
+      const retryAfter = response.headers.get('Retry-After');
+      const delay = retryAfter ? parseInt(retryAfter) * 1000 : Math.pow(2, attempt) * 1000;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
+    }
+
+    if (response.status >= 500) {
+      await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+      continue;
+    }
+
+    throw new Error(`Request failed: ${response.status} ${await response.text()}`);
+  }
+  throw new Error('Max retries exceeded');
+}
+```
+
+### Monitor Credit Usage
+
+```bash
+helius usage --json
+```
+
+## Quick Reference
+
+- **Mainnet RPC**: `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet RPC (Gatekeeper Beta)**: `https://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Devnet RPC**: `https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet WSS**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet WSS (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Devnet WSS**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Sender endpoint**: `https://sender.helius-rpc.com/fast`
+- **MCP server**: `https://www.helius.dev/docs/mcp`
+- **Dashboard**: [dashboard.helius.dev](https://dashboard.helius.dev)
+- **Status**: [helius.statuspage.io](https://helius.statuspage.io)
