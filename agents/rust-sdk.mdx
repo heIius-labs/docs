@@ -297,7 +297,7 @@ When querying `get_transactions_for_address`, the `token_accounts` filter contro
 
 ## `changed_since_slot` — Incremental Account Fetching
 
-`get_program_accounts_v2` and `get_token_accounts_by_owner_v2` support `changed_since_slot`, which returns only accounts modified after a given slot. Useful for syncing or indexing workflows.
+`changed_since_slot` returns only accounts modified after a given slot. Useful for syncing or indexing workflows. Supported by `get_program_accounts_v2`, `get_token_accounts_by_owner_v2`, `get_account_info`, `get_multiple_accounts`, `get_program_accounts`, and `get_token_accounts_by_owner`.
 
 ```rust
 // First fetch: get all accounts
@@ -318,7 +318,7 @@ let updates = helius.rpc().get_program_accounts_v2(
 ).await?;
 ```
 
-## Common Gotchas
+## Common Mistakes
 
 1. **`transaction_details: Some(TransactionDetails::Full)` is not the default** — By default, `get_transactions_for_address` returns signatures only. Set `TransactionDetails::Full` to get full transaction data.
 
@@ -389,6 +389,8 @@ where
 | `Timeout` | — | Increase timeout or retry |
 
 ## API Quick Reference
+
+Here is a full list of all API methods supported by the Helius Rust SDK:
 
 ### DAS API (Digital Asset Standard)
 

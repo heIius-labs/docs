@@ -227,7 +227,7 @@ When querying `getTransactionsForAddress`, the `tokenAccounts` filter controls w
 
 ## `changedSinceSlot` — Incremental Account Fetching
 
-`getProgramAccountsV2` and `getTokenAccountsByOwnerV2` support `changedSinceSlot`, which returns only accounts modified after a given slot. Useful for syncing or indexing workflows.
+`changedSinceSlot` returns only accounts modified after a given slot. Useful for syncing or indexing workflows. Supported by `getProgramAccountsV2`, `getTokenAccountsByOwnerV2`, `getAccountInfo`, `getMultipleAccounts`, `getProgramAccounts`, and `getTokenAccountsByOwner`.
 
 ```typescript
 // First fetch: get all accounts
@@ -241,7 +241,7 @@ const updates = await helius.getProgramAccountsV2([
 ]);
 ```
 
-## Common Gotchas
+## Common Mistakes
 
 1. **`transactionDetails: "full"` is not the default** — By default, `getTransactionsForAddress` returns signatures only. Set `transactionDetails: "full"` to get full transaction data.
 
@@ -307,6 +307,8 @@ const apiKey = await auth.createApiKey(token, project.id, address);
 ```
 
 ## API Quick Reference
+
+Here is a full list of all API methods supported by the Helius TypeScript SDK:
 
 ### DAS API (Digital Asset Standard)
 
