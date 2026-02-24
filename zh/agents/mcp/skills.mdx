@@ -1,0 +1,43 @@
+---
+title: Helius MCP 技能
+sidebarTitle: 概述
+description: 通过 Helius MCP 服务器可用的所有 MCP 技能索引。每个技能为特定的 Helius 产品提供专门的功能。
+---
+
+Helius MCP 服务器为不同的 Helius 产品提供专门的技能。每个技能为其各自的产品领域提供上下文文档、代码生成和最佳实践。
+
+## 可用技能
+
+<CardGroup cols={2}>
+  <Card title="Orb Explorer" icon="magnifying-glass" href="/zh/agents/mcp/skills/orb">
+    使用 Orb 区块浏览器探索 Solana 区块、代币、钱包、验证器、程序和交易
+  </Card>
+  <Card title="Sender" icon="paper-plane" href="/zh/agents/mcp/skills/sender">
+    通过双重路由到验证器和 Jito 基础架构实现超低延迟交易提交
+  </Card>
+  <Card title="Helius CLI" icon="terminal" href="/zh/agents/mcp/skills/cli">
+    为 AI 代理实现自主账户创建、API 密钥生成和项目管理
+  </Card>
+</CardGroup>
+
+## 技能如何工作
+
+每个 MCP 技能为 AI 工具提供有关 Helius 产品的专业知识：
+
+- **文档搜索** 范围限定为特定产品
+- **代码生成** 使用当前 API 模式和最佳实践
+- **参数指导** 包含正确的类型、默认值和约束
+- **工作流示例** 用于常见用例
+
+当 AI 工具连接到 Helius MCP 服务器时，可以在所有技能中搜索以找到与您的查询最相关的文档。
+
+## 机器可读版本
+
+每个技能页面都有一个自动生成的机器可读版本供代理使用：
+
+| 技能 | 人类可读 | 机器可读 |
+|-------|----------------|------------------|
+| 技能索引 | [/agents/mcp/skills](/zh/agents/mcp/skills) | `https://www.helius.dev/docs/agents/mcp/skills.md` |
+| Orb | [/agents/mcp/skills/orb](/zh/agents/mcp/skills/orb) | `https://www.helius.dev/docs/agents/mcp/skills/orb.md` |
+| Sender | [/agents/mcp/skills/sender](/zh/agents/mcp/skills/sender) | `https://www.helius.dev/docs/agents/mcp/skills/sender.md` |
+| CLI | [/agents/mcp/skills/cli](/zh/agents/mcp/skills/cli) | `https://www.helius.dev/docs/agents/mcp/skills/cli.md` |

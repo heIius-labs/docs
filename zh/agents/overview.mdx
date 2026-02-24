@@ -1,0 +1,172 @@
+---
+title: Helius 给代理商
+sidebarTitle: 概览
+description: AI 代理的所有需求在使用 Helius 建立 Solana：程序化注册、API 访问、SDK、MCP 集成和推荐工作流程。
+---
+
+Helius 为在 Solana 上构建的 AI 代理提供一流支持。从程序化帐户创建到实时数据流，代理可以在无需人工干预的情况下访问 Helius 的全部功能。
+
+- [Helius CLI](/zh/agents/cli) — 程序化创建帐户并获取 API 密钥
+- [Helius MCP](/zh/agents/mcp) — 将 AI 工具直接连接到 Helius 文档和 API
+- [MCP Skills](/zh/agents/mcp/skills) — Helius 产品的专门 MCP 技能（Orb、Sender、CLI）
+- [TypeScript SDK](/zh/agents/typescript-sdk) — 所有 Helius API 的类型安全方法
+- [Rust SDK](/zh/agents/rust-sdk) — Helius APIs 的高性能 Rust SDK
+
+<Note>
+本节的机器可读版本可在 [agents/llms.txt](https://www.helius.dev/docs/agents/llms.txt) 获得，以供 AI 代理使用。
+</Note>
+
+## 快速开始：代理注册
+
+代理可以通过以下四个步骤使用 [Helius CLI](/zh/agents/cli) 创建 Helius 帐户并获取 API 密钥：
+
+```bash
+npm install -g helius-cli    # Install CLI
+helius keygen                 # Generate keypair
+# Fund wallet with 1 USDC + ~0.001 SOL
+helius signup --json          # Get API key (JSON output)
+```
+
+成功后，您的代理将收到 API 密钥、RPC 端点和 1,000,000 积分。有关详细信息，请参阅[完整 CLI 指南](/zh/agents/cli)。
+
+## 认证
+
+所有 Helius API 请求都需要作为查询参数传递的 API 密钥：
+
+```
+?api-key=YOUR_API_KEY
+```
+
+将此添加到任何 RPC 或 API 端点。例如：`https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+
+从 [Helius 管理面板](https://dashboard.helius.dev) 或通过 [Helius CLI](/zh/agents/cli) 程序化获取一个 API 密钥。
+
+<Tip>
+**使用 Gatekeeper 以降低延迟** — [Gatekeeper (Beta)](/zh/gatekeeper/overview) 从关键路径中移除 Cloudflare，减少响应时间数十到数百毫秒。相同的 API 密钥，相同的方法 — 只需更换端点：
+
+```
+https://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY
+```
+
+支持所有 RPC、DAS、WebSocket、ZK 压缩、优先费和增强交易方法。详情请参阅[迁移指南](/zh/gatekeeper/migration-guide)。
+</Tip>
+
+## Helius 特定的 API 指南
+
+使用这些 Helius 优化的 API，而不是链接标准的 Solana RPC 方法：
+
+| 替代... | 使用这个 | 原因 |
+|---------------|----------|-----|
+| `getSignaturesForAddress` + `getTransaction` | [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) | 单次调用返回完整的交易历史和代币账户数据 |
+| `getTokenAccountsByOwner` | [`getAssetsByOwner`](/zh/api-reference/das/getassetsbyowner) (DAS API) | 返回详细的元数据，而不仅仅是原始账户 |
+| `getRecentPrioritizationFees` | [`getPriorityFeeEstimate`](/zh/api-reference/priority-fee/getpriorityfeeestimate) | 预先计算的最佳费用，无需手动计算 |
+| `getSignaturesForAddress` (用于 cNFTs) | [`getSignaturesForAsset`](/zh/api-reference/das/getsignaturesforasset) (DAS API) | 标准 RPC 无法处理压缩的 NFTs |
+| `getProgramAccounts` (用于 NFT 搜索) | [`searchAssets`](/zh/api-reference/das/searchassets) 或 [`getAssetsByGroup`](/zh/api-reference/das/getassetsbygroup) | 更快、更便宜、经过索引的数据 |
+| 实时数据轮询 | [Enhanced WebSockets](/zh/enhanced-websockets) 或 [LaserStream gRPC](/zh/laserstream) | 更低的延迟，更高效 |
+| 标准 `sendTransaction` | [Helius Sender](/zh/sending-transactions/sender) | 双路由（验证器 + Jito），更高的着陆率 |
+
+## 推荐的工作流程
+
+| 构建... | 使用的 Helius 产品 |
+|-------------|------------------------|
+| 交易机器人 | [Gatekeeper](/zh/gatekeeper/overview) （最低延迟的 RPC）+ [Sender](/zh/sending-transactions/sender) （快速交易提交）+ [Priority Fee API](/zh/priority-fee-api) + [LaserStream](/zh/laserstream) （实时价格）|
+| 钱包应用 | [DAS API](/zh/das-api) (`getAssetsByOwner`) + [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) （完整历史）|
+| NFT 市场 | [DAS API](/zh/das-api) (`searchAssets`, `getAssetsByGroup`) + [Webhooks](/zh/webhooks) （跟踪销售/上市）|
+| 代币狙击手 | [Gatekeeper](/zh/gatekeeper/overview) （边缘路由的 RPC）+ [LaserStream gRPC](/zh/laserstream) （最低延迟）+ [Sender](/zh/sending-transactions/sender) （桩连接）|
+| 投资组合追踪器 | [DAS API](/zh/das-api) (`getAssetsByOwner` with `showFungible`) + [Enhanced Transactions](/zh/enhanced-transactions/overview) |
+| 钱包监控器 | [Enhanced WebSockets](/zh/enhanced-websockets) 或 [Webhooks](/zh/webhooks) 用于实时通知 |
+| 分析仪表板 | [Enhanced Transactions API](/zh/enhanced-transactions/overview) + [`getTransactionsForAddress`](/zh/rpc/gettransactionsforaddress) |
+| 空投工具 | [AirShip](/zh/airship/getting-started) （通过 ZK 压缩节省 95%）|
+
+## 速率限制快速参考
+
+速率限制取决于您的[计划](/zh/billing/plans)。代理从免费等级开始，拥有1,000,000积分。
+
+| 计划 | 价格 | 每月积分 | RPC 速率限制 | DAS 和增强 API |
+|------|-------|--------------------|---------------|---------------------|
+| 免费 | $0/月 | 1M | 10 次请求/秒 | 2 次请求/秒 |
+| 开发者 | $49/月 | 10M | 50 次请求/秒 | 10 次请求/秒 |
+| 商业 | $499/月 | 100M | 200 次请求/秒 | 50 次请求/秒 |
+| 专业 | $999/月 | 200M | 500 次请求/秒 | 100 次请求/秒 |
+
+有关每个 API 的详细速率限制，请参阅[速率限制](/zh/billing/rate-limits)。
+
+## 每次 API 调用的积分
+
+| API | 积分 | 备注 |
+|-----|---------|-------|
+| 标准 RPC 调用 | 1 | 大多数 Solana RPC 方法 |
+| `getProgramAccounts` | 10 | 尽可能使用 DAS API |
+| DAS API | 10 | 所有 DAS 端点 |
+| 增强交易 | 100 | 已解析的交易数据 |
+| `getTransactionsForAddress` | 100 | 仅限开发者及以上计划 |
+| 钱包 API | 100 | 所有钱包 API 端点 |
+| 优先费用 API | 1 | 费用估算 |
+| 发件人 | 0 | 所有计划免费 |
+| Webhook 事件 | 1 | 每次事件传递 |
+| Webhook 管理 | 100 | 创建、编辑、删除 |
+
+有关完整细分，请参阅[积分](/zh/billing/credits)。
+
+## 重试和错误处理
+
+### HTTP 状态代码
+
+| 代码 | 含义 | 动作 |
+|------|---------|--------|
+| 200 | 成功 | 处理响应 |
+| 400 | 错误请求 | 修正请求参数 |
+| 401 | 未授权 | 检查 API 密钥 |
+| 429 | 速率限制 | 退避并重试 |
+| 5xx | 服务器错误 | 指数退避重试 |
+
+### 重试模式
+
+```typescript
+async function heliusRequest(url: string, data: object, maxRetries = 3) {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    if (response.ok) return response.json();
+
+    if (response.status === 429) {
+      const retryAfter = response.headers.get('Retry-After');
+      const delay = retryAfter ? parseInt(retryAfter) * 1000 : Math.pow(2, attempt) * 1000;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      continue;
+    }
+
+    if (response.status >= 500) {
+      await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+      continue;
+    }
+
+    throw new Error(`Request failed: ${response.status} ${await response.text()}`);
+  }
+  throw new Error('Max retries exceeded');
+}
+```
+
+### 监控信用使用
+
+```bash
+helius usage --json
+```
+
+## 快速参考
+
+- **Mainnet RPC**: `https://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet RPC (Gatekeeper Beta)**: `https://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Devnet RPC**: `https://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet WSS**: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Mainnet WSS (Gatekeeper Beta)**: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **Devnet WSS**: `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`
+- **发送方端点**: `https://sender.helius-rpc.com/fast`
+- **MCP 服务器**: `https://www.helius.dev/docs/mcp`
+- **仪表板**: [dashboard.helius.dev](https://dashboard.helius.dev)
+- **状态**: [helius.statuspage.io](https://helius.statuspage.io)
