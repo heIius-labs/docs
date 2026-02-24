@@ -569,6 +569,13 @@
                       "api-reference/laserstream/grpc/isblockhashvalid",
                       "api-reference/laserstream/grpc/ping"
                     ]
+                  },
+                  {
+                    "group": "Enhanced WebSockets",
+                    "icon": "signal-stream",
+                    "pages": [
+                      "api-reference/enhanced-websockets/transactionsubscribe"
+                    ]
                   }
                 ]
               },
@@ -1199,6 +1206,13 @@
                       "zh/api-reference/laserstream/grpc/getversion",
                       "zh/api-reference/laserstream/grpc/isblockhashvalid",
                       "zh/api-reference/laserstream/grpc/ping"
+                    ]
+                  },
+                  {
+                    "group": "增强型 WebSockets",
+                    "icon": "signal-stream",
+                    "pages": [
+                      "zh/api-reference/enhanced-websockets/transactionsubscribe"
                     ]
                   }
                 ]
