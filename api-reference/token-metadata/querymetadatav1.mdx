@@ -1,7 +1,9 @@
 ---
 title: "queryMetadataV1 (deprecated)"
+"og:title": "queryMetadataV1 (deprecated) - Helius"
 sidebarTitle: "queryMetadataV1"
 description: "Deprecated endpoint for querying token and NFT metadata on Solana. Use the DAS API instead for comprehensive asset data."
+"og:description": "Deprecated endpoint for querying Solana token metadata. Use the DAS API instead"
 openapi: "/openapi/openapi-definition.yaml POST /v0/token-metadata"
 ---
 
@@ -12,7 +14,7 @@ openapi: "/openapi/openapi-definition.yaml POST /v0/token-metadata"
 ## Request Parameters
 
 <ParamField body="mintAccounts" type="array">
-  
+  An array of mint account addresses to query metadata for.
 </ParamField>
 
 <ParamField body="includeOffChain" type="boolean" default="false">
