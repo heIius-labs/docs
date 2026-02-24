@@ -1,18 +1,18 @@
 ---
 title: "getLatestNonVotingSignatures"
-"og:title": "getLatestNonVotingSignatures Solana RPC Method"
+"og:title": "getLatestNonVotingSignatures - Helius ZK Compression"
 sidebarTitle: "getLatestNonVotingSignatures"
 description: "Returns the signatures of the latest transactions that are not voting transactions."
-"og:description": "Get a free RPC and explore the getLatestNonVotingSignatures RPC Method. Includes request parameters, response examples, code snippets, and in-browser testing for both Solana Mainnet and Devnet."
+"og:description": "Get the most recent Solana transaction signatures excluding validator vote transactions"
 openapi: "/openapi/zk-compression/getLatestNonVotingSignatures.yaml POST /"
 ---
 
 ## Request Parameters
 
 <ParamField body="cursor" type="string">
-  
+  Pagination cursor to fetch the next set of results.
 </ParamField>
 
 <ParamField body="limit" type="number">
-  
+  Maximum number of signatures to return.
 </ParamField>

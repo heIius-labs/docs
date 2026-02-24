@@ -1,6 +1,8 @@
 ---
 title: "getTokenAccounts"
+"og:title": "getTokenAccounts - Helius DAS API"
 description: "Retrieve all SPL token accounts owned by a wallet address including token balances, mint addresses, and account metadata with pagination"
+"og:description": "Retrieve all SPL token accounts for a Solana wallet including balances and mint addresses"
 openapi: "/openapi/das-api/getTokenAccounts.yaml POST /"
 ---
 
@@ -35,7 +37,7 @@ openapi: "/openapi/das-api/getTokenAccounts.yaml POST /"
 </ParamField>
 
 <ParamField body="options" type="object">
-  
+  Additional display options for the response.
 </ParamField>
 
 <ParamField body="options.showZeroBalance" type="boolean">
