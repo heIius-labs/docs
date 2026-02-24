@@ -34,22 +34,6 @@ https://www.helius.dev/docs/agents/cli.md
 Connect AI tools to Helius documentation and APIs via Model Context Protocol. Server URL: `https://www.helius.dev/docs/mcp`
 https://www.helius.dev/docs/agents/mcp.md
 
-### MCP Skills
-Index of specialized MCP skills for Helius products.
-https://www.helius.dev/docs/agents/mcp/skills.md
-
-#### Orb Explorer Skill
-Explore Solana blocks, tokens, wallets, validators, programs, and transactions.
-https://www.helius.dev/docs/agents/mcp/skills/orb.md
-
-#### Sender Skill
-Ultra-low latency transaction submission with dual routing to validators and Jito.
-https://www.helius.dev/docs/agents/mcp/skills/sender.md
-
-#### CLI Skill
-Autonomous account creation, API key generation, and project management for AI agents.
-https://www.helius.dev/docs/agents/mcp/skills/cli.md
-
 ### TypeScript SDK
 Complete guide to the Helius TypeScript SDK (`helius-sdk` v2.x). Covers all namespaces: DAS API, RPC V2, Transactions (Smart Transactions and Helius Sender), Enhanced Transactions, Webhooks, WebSockets, Staking, ZK Compression, Wallet API, and programmatic Auth signup. Includes client options, pagination patterns, `tokenAccounts` filter, `changedSinceSlot` incremental fetching, common mistakes, error handling with retries, and full API quick reference for every method.
 https://www.helius.dev/docs/agents/typescript-sdk.md
