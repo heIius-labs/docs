@@ -101,6 +101,36 @@ Enhanced WebSockets are available on mainnet and devnet:
   ]
 }
 ```
+
+```javascript Code Example
+const WebSocket = require("ws");
+
+const ws = new WebSocket("wss://mainnet.helius-rpc.com/?api-key=<API_KEY>");
+
+ws.on("open", () => {
+  ws.send(JSON.stringify({
+    jsonrpc: "2.0",
+    id: 420,
+    method: "transactionSubscribe",
+    params: [
+      { accountInclude: ["675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"] },
+      {
+        commitment: "processed",
+        encoding: "jsonParsed",
+        transactionDetails: "full",
+        maxSupportedTransactionVersion: 0,
+      },
+    ],
+  }));
+
+  // Keep connection alive
+  setInterval(() => ws.ping(), 30_000);
+});
+
+ws.on("message", (data) => {
+  console.log(JSON.parse(data.toString()));
+});
+```
 </RequestExample>
 
 <ResponseExample>
