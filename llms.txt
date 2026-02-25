@@ -233,7 +233,6 @@ AI agent documentation, including programmatic signup, API guidance, MCP skills,
 - Agents Overview: https://www.helius.dev/docs/agents/overview.md
 - Helius CLI (Agent Signup): https://www.helius.dev/docs/agents/cli.md
 - Helius MCP: https://www.helius.dev/docs/agents/mcp.md
-- MCP Skills: https://www.helius.dev/docs/agents/mcp/skills.md
 - TypeScript SDK for Agents: https://www.helius.dev/docs/agents/typescript-sdk.md
 - Rust SDK for Agents: https://www.helius.dev/docs/agents/rust-sdk.md
 

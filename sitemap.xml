@@ -94,62 +94,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp"/>
   </url>
   <url>
-    <loc>https://www.helius.dev/docs/agents/mcp/skills</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/agents/mcp/skills/cli</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/cli"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/cli</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/cli"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/cli"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/agents/mcp/skills/orb</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/orb"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/orb</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/orb"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/orb"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/agents/mcp/skills/sender</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/sender"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
-  </url>
-  <url>
-    <loc>https://www.helius.dev/docs/zh/agents/mcp/skills/sender</loc>
-    <lastmod>2026-02-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://www.helius.dev/docs/zh/agents/mcp/skills/sender"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.helius.dev/docs/agents/mcp/skills/sender"/>
-  </url>
-  <url>
     <loc>https://www.helius.dev/docs/agents/overview</loc>
     <lastmod>2026-02-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.helius.dev/docs/agents/overview"/>

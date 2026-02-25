@@ -627,15 +627,6 @@
                   "agents/overview",
                   "agents/cli",
                   "agents/mcp",
-                  {
-                    "group": "MCP Skills",
-                    "pages": [
-                      "agents/mcp/skills",
-                      "agents/mcp/skills/orb",
-                      "agents/mcp/skills/sender",
-                      "agents/mcp/skills/cli"
-                    ]
-                  },
                   "agents/typescript-sdk",
                   "agents/rust-sdk"
                 ]
@@ -1265,15 +1256,6 @@
                   "zh/agents/overview",
                   "zh/agents/cli",
                   "zh/agents/mcp",
-                  {
-                    "group": "MCP 技能",
-                    "pages": [
-                      "zh/agents/mcp/skills",
-                      "zh/agents/mcp/skills/orb",
-                      "zh/agents/mcp/skills/sender",
-                      "zh/agents/mcp/skills/cli"
-                    ]
-                  },
                   "zh/agents/typescript-sdk",
                   "zh/agents/rust-sdk"
                 ]
