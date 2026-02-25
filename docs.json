@@ -60,12 +60,12 @@
   },
   "redirects": [
     {
-      "source": "/docs/api-reference/helius-cli",
-      "destination": "/docs/agents/cli"
+      "source": "/api-reference/helius-cli",
+      "destination": "/agents/cli"
     },
     {
-      "source": "/docs/helius-mcp",
-      "destination": "/docs/agents/mcp"
+      "source": "/helius-mcp",
+      "destination": "/agents/mcp"
     }
   ],
   "navigation": {
