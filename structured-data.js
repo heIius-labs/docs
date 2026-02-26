@@ -427,7 +427,7 @@
       },
     };
     if (desc) schema.description = desc;
-    
+
     return schema;
   };
 
