@@ -19,7 +19,7 @@ description: "Optimize your Solana dedicated node performance with best practice
 While nodes don't have strict usage limits, they are bound by hardware constraints. A balanced workload helps maintain optimal performance and node liveliness.
 
 * **Use [`getProgramAccounts`](/api-reference/rpc/http/getprogramaccounts) carefully**: While supported, dedicated nodes are not optimized for these calls - heavy usage can impact performance or cause node failure
-  * Use your shared plan for `getProgramAccounts` queries as we have a [**custom indexer**](https://x.com/heliuslabs/status/1864750969755422797) that makes gPA calls much faster and more reliable. Shared plans also support `getProgramAccountsV2`, which adds support for pagination and incremental updates.
+  * Use your shared plan for `getProgramAccounts` queries as we have a [**custom indexer**](https://x.com/helius/status/1864750969755422797) that makes gPA calls much faster and more reliable. Shared plans also support `getProgramAccountsV2`, which adds support for pagination and incremental updates.
 * **Poor transaction landing rates**: While [`sendTransaction`](/api-reference/rpc/http/sendtransaction) is supported, it's not optimized - most transactions will not land; use your shared plan or [Sender](/sending-transactions/sender) for landing Solana transactions more reliably
 * Monitor your node's metrics to understand its performance based on response times, successful request %, and error counts
 * Consider distributing intensive workloads across multiple nodes in a dedicated fleet
