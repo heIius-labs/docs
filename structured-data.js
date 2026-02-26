@@ -164,7 +164,7 @@
 
   /** Strip /docs prefix, optional /zh/ lang prefix, and trailing slash */
   const getPagePath = () => {
-    var path = window.location.pathname
+    const path = window.location.pathname
       .replace(/^\/docs\/?/, "/")
       .replace(/\/$/, "");
     return path || "/";
@@ -172,27 +172,27 @@
 
   /** Detect language from URL path */
   const getLanguage = () => {
-    var path = window.location.pathname.replace(/^\/docs\/?/, "/");
+    const path = window.location.pathname.replace(/^\/docs\/?/, "/");
     return path.indexOf("/zh/") === 0 || path === "/zh" ? "zh" : "en";
   };
 
   /** Get the path without the language prefix (for page-type detection) */
   const getNormalizedPath = () => {
-    var path = getPagePath();
+    const path = getPagePath();
     return path.replace(/^\/zh\/?/, "/") || "/";
   };
 
   /** Read the page <title> text */
   const getPageTitle = () => {
-    var el = document.querySelector("title");
-    var raw = el ? el.textContent : "";
+    const el = document.querySelector("title");
+    const raw = el ? el.textContent : "";
     return raw.split("|")[0].trim() || "Helius Docs";
   };
 
   /** Read published/modified dates from Open Graph meta tags injected by Mintlify */
   const getPageDates = () => {
-    var published = document.querySelector('meta[property="article:published_time"]');
-    var modified = document.querySelector('meta[property="article:modified_time"]');
+    let published = document.querySelector('meta[property="article:published_time"]');
+    const modified = document.querySelector('meta[property="article:modified_time"]');
     if (!published) published = document.querySelector('meta[property="og:updated_time"]');
     return {
       datePublished: published ? published.getAttribute("content") || "" : "",
@@ -202,13 +202,13 @@
 
   /** Read the meta description */
   const getMetaDescription = () => {
-    var el = document.querySelector('meta[name="description"]');
+    const el = document.querySelector('meta[name="description"]');
     return el ? el.getAttribute("content") || "" : "";
   };
 
   /** Build the canonical URL for the current page */
   const getCanonicalUrl = () => {
-    var path = getPagePath();
+    const path = getPagePath();
     if (path === "/") return BASE_URL;
     return BASE_URL + path;
   };
@@ -222,7 +222,7 @@
 
   /** Inject a JSON-LD script element into the <head> with a marker attribute */
   const injectJsonLd = (data) => {
-    var script = document.createElement("script");
+    const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-helius-sd", "");
     script.textContent = JSON.stringify(data);
@@ -231,11 +231,11 @@
 
   /** Remove all previously injected JSON-LD elements */
   const cleanup = () => {
-    var scripts = document.querySelectorAll(
+    const scripts = document.querySelectorAll(
       'script[type="application/ld+json"][data-helius-sd]'
     );
 
-    for (var i = 0; i < scripts.length; i++) {
+    for (let i = 0; i < scripts.length; i++) {
       scripts[i].remove();
     }
   };
@@ -243,8 +243,8 @@
   // ── Breadcrumbs ──────────────────────────────────────────────────────
 
   const buildBreadcrumbList = () => {
-    var path = getPagePath();
-    var items = [
+    const path = getPagePath();
+    const items = [
       {
         "@type": "ListItem",
         position: 1,
@@ -255,10 +255,10 @@
 
     if (path === "/") return null;
 
-    var segments = path.split("/").filter(Boolean);
-    var cumulative = "";
+    const segments = path.split("/").filter(Boolean);
+    let cumulative = "";
 
-    for (var i = 0; i < segments.length; i++) {
+    for (let i = 0; i < segments.length; i++) {
       cumulative += "/" + segments[i];
       items.push({
         "@type": "ListItem",
@@ -348,10 +348,10 @@
   });
 
   const buildApiReferenceSchema = (normalizedPath) => {
-    var lang = getLanguage();
-    var desc = getMetaDescription();
-    var dates = getPageDates();
-    var schema = {
+    const lang = getLanguage();
+    const desc = getMetaDescription();
+    const dates = getPageDates();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "APIReference",
       headline: getPageTitle(),
@@ -371,10 +371,10 @@
   };
 
   const buildTechArticleSchema = () => {
-    var lang = getLanguage();
-    var desc = getMetaDescription();
-    var dates = getPageDates();
-    var schema = {
+    const lang = getLanguage();
+    const desc = getMetaDescription();
+    const dates = getPageDates();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       headline: getPageTitle(),
@@ -392,19 +392,19 @@
   };
 
   const buildFaqSchema = () => {
-    var questions = [];
+    const questions = [];
 
     // Extract Q&A from <details>/<summary> elements (Mintlify Accordions)
-    var details = document.querySelectorAll("details");
-    for (var i = 0; i < details.length; i++) {
-      var summary = details[i].querySelector("summary");
+    const details = document.querySelectorAll("details");
+    for (let i = 0; i < details.length; i++) {
+      const summary = details[i].querySelector("summary");
       if (!summary) continue;
 
-      var clone = details[i].cloneNode(true);
-      var summaryClone = clone.querySelector("summary");
+      const clone = details[i].cloneNode(true);
+      const summaryClone = clone.querySelector("summary");
       if (summaryClone) summaryClone.remove();
 
-      var answerText = (clone.textContent || "").trim();
+      const answerText = (clone.textContent || "").trim();
       if (answerText) {
         questions.push({
           "@type": "Question",
@@ -419,8 +419,8 @@
 
     if (questions.length === 0) return null;
 
-    var desc = getMetaDescription();
-    var schema = {
+    const desc = getMetaDescription();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       name: getPageTitle(),
@@ -435,9 +435,9 @@
   };
 
   const buildProductSchema = (normalizedPath) => {
-    var product = PRODUCT_OVERVIEWS[normalizedPath];
-    var desc = product.description || getMetaDescription();
-    var schema = {
+    const product = PRODUCT_OVERVIEWS[normalizedPath];
+    const desc = product.description || getMetaDescription();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: product.name,
@@ -460,9 +460,9 @@
   };
 
   const buildWebPageSchema = () => {
-    var lang = getLanguage();
-    var desc = getMetaDescription();
-    var schema = {
+    const lang = getLanguage();
+    const desc = getMetaDescription();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: getPageTitle(),
@@ -480,7 +480,7 @@
   const run = () => {
     cleanup();
 
-    var normalizedPath = getNormalizedPath();
+    const normalizedPath = getNormalizedPath();
 
     // 1. Standalone entity blocks (all pages) — injected so Google can resolve
     //    @id references in nested publisher/isPartOf fields across all pages
@@ -488,7 +488,7 @@
     injectJsonLd(DOCUMENTATION_SITE);
 
     // 2. Breadcrumbs (all pages except homepage)
-    var breadcrumbs = buildBreadcrumbList();
+    const breadcrumbs = buildBreadcrumbList();
     if (breadcrumbs) injectJsonLd(breadcrumbs);
 
     // 3. Page-specific schema
@@ -497,19 +497,19 @@
     } else if (isApiReference(normalizedPath)) {
       injectJsonLd(buildApiReferenceSchema(normalizedPath));
     } else if (isFaqPage(normalizedPath)) {
-      var faqSchema = buildFaqSchema();
+      const faqSchema = buildFaqSchema();
       if (faqSchema) {
         injectJsonLd(faqSchema);
       } else {
         // On SPA navigation the <title> changes before accordion content renders.
         // Fall back to WebPage immediately, then retry once content has settled.
         setTimeout(function () {
-          var retrySchema = buildFaqSchema();
+          const retrySchema = buildFaqSchema();
           if (retrySchema) {
             cleanup();
             injectJsonLd(ORGANIZATION);
             injectJsonLd(DOCUMENTATION_SITE);
-            var breadcrumbs = buildBreadcrumbList();
+            const breadcrumbs = buildBreadcrumbList();
             if (breadcrumbs) injectJsonLd(breadcrumbs);
             injectJsonLd(retrySchema);
           }
@@ -529,7 +529,7 @@
 
   // SPA navigation: re-run when Mintlify updates the <title> on route change
   const setupObserver = () => {
-    var debounceTimer;
+    let debounceTimer;
     const scheduleRun = () => {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(run, 150);
@@ -538,9 +538,9 @@
     // Watch <head> for <title> element being replaced (Next.js replaces the
     // entire element on route change rather than mutating its text in place)
     new MutationObserver((mutations) => {
-      for (var i = 0; i < mutations.length; i++) {
-        var added = mutations[i].addedNodes;
-        for (var j = 0; j < added.length; j++) {
+      for (let i = 0; i < mutations.length; i++) {
+        const added = mutations[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
           if (added[j].nodeName === "TITLE") {
             scheduleRun();
             return;
@@ -550,7 +550,7 @@
     }).observe(document.head, { childList: true });
 
     // Also watch the current title element for in-place text changes
-    var titleEl = document.querySelector("title");
+    const titleEl = document.querySelector("title");
     if (titleEl) {
       new MutationObserver(scheduleRun).observe(titleEl, {
         childList: true,
