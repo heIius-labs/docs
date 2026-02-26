@@ -15,8 +15,12 @@ if [ -n "$LAST_I18N" ]; then
   if [ "$COUNT" -gt 0 ]; then
     echo "Copying $COUNT changed files to en/"
     echo "$CHANGED" | while read f; do
-      mkdir -p "en/$(dirname "$f")"
-      cp "$f" "en/$f"
+      if [ -f "$f" ]; then
+        mkdir -p "en/$(dirname "$f")"
+        cp "$f" "en/$f"
+      else
+        echo "Skipping deleted file: $f"
+      fi
     done
   else
     echo "No files changed since last translation"
