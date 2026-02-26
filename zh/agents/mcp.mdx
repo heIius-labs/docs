@@ -119,61 +119,38 @@ Helius MCP服务器自动生成并托管在`https://www.helius.dev/docs/mcp`，�
 上下文菜单提供了连接到我们的 MCP 服务器的最简单方法。请在任何文档页面的右上角查找菜单图标。
 </Note>
 
-## MCP 技能
-
-Helius MCP 服务器提供特定产品技能的访问。每个技能为不同的 Helius 产品提供专门的能力。
-
-<CardGroup cols={2}>
-  <Card title="Orb Explorer" icon="magnifying-glass" href="/zh/agents/mcp/skills/orb">
-    探索 Solana 区块、代币、钱包、验证者和交易
-  </Card>
-  <Card title="Sender" icon="paper-plane" href="/zh/agents/mcp/skills/sender">
-    超低延迟交易提交和双路由
-  </Card>
-  <Card title="Helius CLI" icon="terminal" href="/zh/agents/mcp/skills/cli">
-    用于代理的自动帐户创建和 API 密钥管理
-  </Card>
-</CardGroup>
-
-查看完整[MCP 技能索引](/zh/agents/mcp/skills)以获取所有可用技能。
-
-## 使用案例
+## 用例
 
 <AccordionGroup>
   <Accordion title="快速原型设计">
-    **场景**：您需要快速构建一个获取 NFT 数据并显示其的演示。
+    **场景**：您需要快速构建一个获取NFT数据并显示的演示。
 
-    **使用 MCP**：询问您的 AI 工具"创建一个 React 组件，使用 Helius DAS API 获取并显示钱包的 NFTs"
+    **使用MCP**：让你的AI工具“创建一个React组件，用Helius DAS API为钱包获取和显示NFTs。”
 
-    **结果**：获取一个完整的组件，具有适当的错误处理、加载状态和当前 API 使用。
-  </Accordion>
+    **结果**：获得一个完整的组件，具有正确的错误处理、加载状态和当前的API使用。
 
-  <Accordion title="API 集成">
-    **场景**：将 Helius websockets 集成到您的应用程序中。
+  <Accordion title="API集成">
+    **场景**：将Helius websockets集成到您的应用程序中。
 
-    **使用 MCP**："展示如何设置 Helius websockets 以监控帐户更改"
+    **使用MCP**："展示如何设置Helius websockets以监控账户变化。"
 
-    **结果**：完整的 websocket 设置代码，具有适当的连接处理和实时更新。
-  </Accordion>
+    **结果**：完整的websocket设置代码，具有适当的连接处理和实时更新。
 
   <Accordion title="文档生成">
-    **场景**：需要为您的团队记录 Helius 集成。
+    **场景**：需要为您的团队记录Helius集成。
 
-    **使用 MCP**："生成我们的 Helius RPC 使用模式文档"
+    **使用MCP**："生成我们的Helius RPC使用模式的文档。"
 
-    **结果**：包含代码示例和最佳实践的全面文档。
-  </Accordion>
+    **结果**：详尽的文档，包含代码示例和最佳实践。
 
   <Accordion title="调试与优化">
-    **场景**：您的 Helius API 调用失败或性能不佳。
+    **场景**：您的Helius API调用失败或性能不佳。
 
-    **使用 MCP**："帮助我优化这些 Helius API 调用并正确处理错误"
+    **使用MCP**："帮助我优化这些Helius API调用并正确处理错误。"
 
-    **结果**：改进的代码具有适当的错误处理和性能优化。
-  </Accordion>
-</AccordionGroup>
+    **结果**：改进的代码，具有适当的错误处理和性能优化。
 
-## 示例工作流
+## 示例工作流程
 
 ### 构建交易监控器
 
@@ -212,7 +189,7 @@ ws.on('message', function incoming(data) {
 });
 ```
 
-### NFT 投资组合追踪器
+### NFT投资组合追踪器
 
 ```typescript
 // Ask: "Build an NFT portfolio tracker using Helius DAS API"
@@ -243,15 +220,14 @@ const getNFTPortfolio = async (walletAddress: string) => {
 
 <Tabs>
   <Tab title="上下文感知建议">
-    MCP 服务器提供文档上下文，使 AI 工具可以做出智能建议：
+    MCP服务器提供文档上下文，以便AI工具可以提出智能建议：
 
-    - **API 方法选择**：AI 根据我们的文档推荐最合适的 Helius API
-    - **错误处理**：AI 从我们的文档中建议正确的错误处理模式
-    - **性能提示**：AI 使用我们的最佳实践识别优化机会
-  </Tab>
+    - **API方法选择**: AI根据我们的文档推荐最合适的Helius API
+    - **错误处理**: AI从我们的文档中建议适当的错误处理模式
+    - **性能提示**: AI使用我们的最佳实践识别优化机会
 
-  <Tab title="多 API 编排">
-    获取组合多个 Helius 服务的帮助：
+  <Tab title="多API协作">
+    获得结合多个Helius服务的帮助：
 
     ```typescript
     // Ask: "Combine RPC, DAS, and websocket APIs to build a complete NFT marketplace backend"
@@ -261,7 +237,7 @@ const getNFTPortfolio = async (walletAddress: string) => {
   </Tab>
 
   <Tab title="实时更新">
-    MCP 服务器根据我们的文档保持最新：
+    MCP 服务器与我们的文档保持同步，包括：
     - 新的 API 端点和方法
     - 更新的参数要求
     - 最新的 SDK 版本和功能
@@ -272,79 +248,79 @@ const getNFTPortfolio = async (walletAddress: string) => {
 ## 支持的 AI 工具
 
 | 工具 | 支持级别 | 设置难度 | 最佳用途 |
-|------|----------|---------|---------|
+|------|---------------|------------------|----------|
 | **Cursor** | 原生 | 简单 | 全栈开发 |
 | **Windsurf** | 原生 | 简单 | AI 辅助编码 |
 | **Claude Desktop** | 支持 | 中等 | 文档和规划 |
-| **VS Code** | 需要扩展 | 中等 | 现有 VS Code 工作流 |
+| **VS Code** | 需要扩展 | 中等 | 现有 VS Code 工作流程 |
 
 ## 最佳实践
 
 <CardGroup cols={2}>
-  <Card title="具体问题" icon="bullseye">
-    提出具体问题，例如“如何分页获取NFT结果？”而不是“需要NFT帮助”
+  <Card title="具体明确" icon="bullseye">
+    提问要具体，例如 "如何对 NFT 结果进行分页？" 而不是 "帮助解决 NFT 问题"
   </Card>
   <Card title="包含上下文" icon="info">
-    提及你的技术栈：“使用Next.js和TypeScript，告诉我如何……”
+    提及你的技术栈：“使用 Next.js 和 TypeScript，展示如何…”
   </Card>
   <Card title="快速迭代" icon="arrow-right">
-    用生成的代码作为起点并请求修改
+    将生成的代码用作起点，并请求修改
   </Card>
   <Card title="测试生成的代码" icon="flask">
-    始终在你的开发环境中测试AI生成的代码
+    始终在你的开发环境中测试 AI 生成的代码
   </Card>
 </CardGroup>
 
-## 疑难解答
+## 故障排除
 
 <AccordionGroup>
-  <Accordion title="MCP服务器连接问题">
-    **问题**：AI工具无法连接到Helius MCP服务器
+  <Accordion title="MCP 服务器连接问题">
+    **问题**：AI 工具无法连接到 Helius MCP 服务器
 
     **解决方案**：
-    1. 验证MCP服务器URL是否正确：`https://www.helius.dev/docs/mcp`
+    1. 验证 MCP 服务器 URL 是否正确：`https://www.helius.dev/docs/mcp`
     2. 检查你的互联网连接
-    3. 重启AI工具并尝试重新连接
-    4. 确保你的AI工具支持MCP（查看工具文档）
+    3. 重启你的 AI 工具并尝试重新连接
+    4. 确保你的 AI 工具支持 MCP（查看工具文档）
   </Accordion>
 
-  <Accordion title="仅有搜索工具可用">
-    **问题**：只有搜索工具出现，没有API端点
+  <Accordion title="仅可用搜索工具">
+    **问题**：仅显示搜索工具，没有 API 端点
 
     **解决方案**：
-    1. 这是预期的行为 - 我们的MCP服务器提供文档搜索功能
-    2. 当AI需要具体信息时，API端点可通过搜索工具访问
-    3. 搜索工具提供所有文档和API规范的访问
+    1. 这是预期行为 - 我们的 MCP 服务器提供文档搜索功能
+    2. API 端点是通过搜索工具在 AI 需要特定信息时访问的
+    3. 搜索工具提供了对我们所有文档和 API 规范的访问
   </Accordion>
 
   <Accordion title="信息过时">
-    **问题**：AI提供了过时的API信息
+    **问题**: AI 提供的 API 信息过时
 
-    **解决方案**：
-    1. MCP服务器会自动更新我们的文档
-    2. 刷新你的AI会话或重启工具
-    3. 专门请求“最新”API信息
-    4. 验证你连接的是正确的MCP服务器URL
+    **解决方案**:
+    1. MCP 服务器会自动更新我们的文档
+    2. 刷新你的 AI 会话或重启工具
+    3. 专门请求“最新的”API 信息
+    4. 验证你连接到的是正确的 MCP 服务器 URL
   </Accordion>
 
-  <Accordion title="生成的代码无法运行">
-    **问题**：AI生成的代码有错误或无法运行
+  <Accordion title="生成的代码不可用">
+    **问题**: AI 生成的代码有错误或无法运行
 
-    **解决方案**：
-    1. 与AI共享错误信息以进行调试
-    2. 请求AI搜索特定的错误处理模式
-    3. 验证你的API密钥和网络连接
-    4. 从我们的文档中请求工作示例
+    **解决方案**:
+    1. 向 AI 分享错误信息以进行调试
+    2. 让 AI 搜索特定的错误处理模式
+    3. 验证你的 API 密钥和网络连接
+    4. 从我们的文档中请求可用的示例
   </Accordion>
 
-  <Accordion title="上下文菜单不起作用">
+  <Accordion title="上下文菜单不可用">
     **问题**: 无法找到或使用上下文菜单
 
     **解决方案**:
-    1. 查找文档页面右上角的菜单图标
-    2. 确保您在受支持的浏览器中查看文档
+    1. 在文档页面右上角查找菜单图标
+    2. 确保你在支持的浏览器中查看文档
     3. 手动复制 MCP 服务器 URL: `https://www.helius.dev/docs/mcp`
-    4. 使用上述连接说明手动配置您的 AI 工具
+    4. 使用上述连接说明手动配置你的 AI 工具
   </Accordion>
 </AccordionGroup>
 
@@ -361,6 +337,6 @@ const getNFTPortfolio = async (walletAddress: string) => {
     不同编程语言的官方 SDK
   </Card>
   <Card title="加入 Discord" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
-    从我们的开发者社区获取帮助
+    从我们的开发者社区获得帮助
   </Card>
 </CardGroup>

@@ -29,31 +29,15 @@ https://www.helius.dev/docs/agents/cli.md
 通过模型上下文协议将 AI 工具连接到 Helius 文档和 API。服务器 URL：`https://www.helius.dev/docs/mcp`
 https://www.helius.dev/docs/agents/mcp.md
 
-### MCP 技能
-Helius 产品的专用 MCP 技能索引。
-https://www.helius.dev/docs/agents/mcp/skills.md
-
-#### Orb Explorer 技能
-探索 Solana 区块、代币、钱包、验证者、程序和交易。
-https://www.helius.dev/docs/agents/mcp/skills/orb.md
-
-#### Sender 技能
-超低延迟交易提交，具有双重路由至验证者和 Jito。
-https://www.helius.dev/docs/agents/mcp/skills/sender.md
-
-#### CLI 技能
-自主账户创建、API 密钥生成和 AI 代理的项目管理。
-https://www.helius.dev/docs/agents/mcp/skills/cli.md
-
 ### TypeScript SDK
-Helius TypeScript SDK（`helius-sdk` v2.x）的完整指南。涵盖所有命名空间：DAS API、RPC V2、交易（智能交易和 Helius Sender）、增强交易、Webhook、WebSocket、Staking、ZK 压缩、钱包 API 和编程身份验证注册。包括客户端选项、分页模式、`tokenAccounts` 过滤器、`changedSinceSlot` 增量获取、常见错误、重试错误处理以及每个方法的完整 API 快速参考。
+完整指南 Helius TypeScript SDK (`helius-sdk` v2.x)。涵盖所有命名空间：DAS API、RPC V2、交易（智能交易和Helius Sender）、增强交易、Webhooks、WebSockets、抵押、ZK压缩、Wallet API和程序化认证注册。包括客户端选项、分页模式、`tokenAccounts` 过滤器、`changedSinceSlot` 增量获取、常见错误、带重试的错误处理以及每个方法的完整API快速参考。
 https://www.helius.dev/docs/agents/typescript-sdk.md
 
 ### Rust SDK
-Helius Rust SDK（`helius` crate v1.x，异步 tokio）的完整指南。涵盖所有客户端构造函数（Helius::new、new_async、HeliusBuilder、HeliusFactory）、DAS API、RPC V2、智能交易、Helius Sender、增强交易、Webhook、钱包 API、Staking、嵌入的 Solana 客户端访问、分页模式、`token_accounts` 过滤器、`changed_since_slot` 增量获取、带有 `HeliusError` 枚举的类型化错误处理、常见错误以及每个方法的完整 API 快速参考。
+完整指南 Helius Rust SDK (`helius` crate v1.x, async tokio)。涵盖所有客户端构造函数（Helius::new, new_async, HeliusBuilder, HeliusFactory）、DAS API、RPC V2、智能交易、Helius Sender、增强交易、Webhooks、Wallet API、抵押、嵌入式 Solana 客户端访问、分页模式、`token_accounts` 过滤器、`changed_since_slot` 增量获取、带有 `HeliusError` 枚举的类型化错误处理、常见错误和每个方法的完整API快速参考。
 https://www.helius.dev/docs/agents/rust-sdk.md
 
-## 快速开始：代理注册
+## 快速入门：代理注册
 
 ```bash
 npm install -g helius-cli
@@ -87,22 +71,22 @@ const result = await auth.agenticSignup({ secretKey: keypair.secretKey });
 
 ## 使用 Helius APIs 替代标准 Solana RPC
 
-| 代替... | 使用这个 | 为什么 |
+| 替代... | 使用此 | 原因 |
 |---------------|----------|-----|
-| `getSignaturesForAddress` + `getTransaction` | `getTransactionsForAddress` | 单次调用，具有服务器端过滤和代币账户支持 |
-| `getTokenAccountsByOwner` | `getAssetsByOwner` (DAS API) | 返回丰富的元数据，不只是原始账户 |
+| `getSignaturesForAddress` + `getTransaction` | `getTransactionsForAddress` | 单次调用，支持服务器端过滤和代币账户 |
+| `getTokenAccountsByOwner` | `getAssetsByOwner` (DAS API) | 返回丰富的元数据，而不仅仅是原始账户 |
 | `getRecentPrioritizationFees` | `getPriorityFeeEstimate` | 预先计算的最佳费用 |
-| `getProgramAccounts` (用于 NFT 搜索) | `searchAssets` 或 `getAssetsByGroup` (DAS API) | 更快、更便宜、已索引的数据 |
-| 实时数据轮询 | 增强的 WebSockets 或 LaserStream gRPC | 更低的延迟，更高效 |
-| 标准 `sendTransaction` | Helius Sender | 双重路由（验证者 + Jito），更高的着陆率 |
+| `getProgramAccounts` (用于NFT搜索) | `searchAssets` 或 `getAssetsByGroup` (DAS API) | 更快、更便宜、索引化的数据 |
+| 实时数据轮询 | 增强 WebSockets 或 LaserStream gRPC | 更低延迟，更高效 |
+| 标准 `sendTransaction` | Helius Sender | 双重路由（验证者 + Jito），更高着陆率 |
 
 ## 相关资源
 
-- 全部文档：https://www.helius.dev/docs
-- LLM 优化文档：https://www.helius.dev/docs/llms.txt
-- API 参考：https://www.helius.dev/docs/api-reference
-- 计费和积分：https://www.helius.dev/docs/billing/credits.md
-- 速率限制：https://www.helius.dev/docs/billing/rate-limits.md
-- 仪表板：https://dashboard.helius.dev
-- 状态：https://helius.statuspage.io
-- 完整的代理注册说明：https://dashboard.helius.dev/agents.md
+- 完整文档: https://www.helius.dev/docs
+- LLM优化文档: https://www.helius.dev/docs/llms.txt
+- API参考: https://www.helius.dev/docs/api-reference
+- 计费和额度: https://www.helius.dev/docs/billing/credits.md
+- 速率限制: https://www.helius.dev/docs/billing/rate-limits.md
+- 仪表板: https://dashboard.helius.dev
+- 状态: https://helius.statuspage.io
+- 完整代理注册说明: https://dashboard.helius.dev/agents.md
