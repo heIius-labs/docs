@@ -7,27 +7,30 @@
  *
  * Schema types used:
  *   - WebSite          → homepage
- *   - Organization     → homepage (publisher info reused across all pages)
+ *   - Organization     → every page (standalone top-level entity for Knowledge Panel)
  *   - BreadcrumbList   → all pages
  *   - APIReference     → /api-reference/* pages
  *   - TechArticle      → guides, tutorials, how-tos
  *   - FAQPage          → /faqs/* pages (when Q&A pairs are present)
- *   - Product          → product overview pages
+ *   - SoftwareApplication → product overview pages
  *   - WebPage          → everything else
  */
 (() => {
   "use strict";
 
-  var BASE_URL = "https://www.helius.dev/docs";
+  const BASE_URL = "https://www.helius.dev/docs";
 
-  var ORGANIZATION = {
+  const ORGANIZATION = {
+    "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://www.helius.dev/#organization",
     name: "Helius",
     url: "https://www.helius.dev",
     logo: {
       "@type": "ImageObject",
-      url: "https://www.helius.dev/docs/favicon.svg",
+      url: "https://www.helius.dev/Helius-Brandkit/Helius/PNG/Helius-Horizontal-Logo.png",
+      width: 562,
+      height: 118,
     },
     sameAs: [
       "https://github.com/helius-labs",
@@ -37,7 +40,8 @@
     ],
   };
 
-  var DOCUMENTATION_SITE = {
+  const DOCUMENTATION_SITE = {
+    "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": "https://www.helius.dev/docs#website",
     name: "Helius Documentation",
@@ -45,7 +49,7 @@
   };
 
   // Human-readable labels for known breadcrumb path segments
-  var BREADCRUMB_LABELS = {
+  const BREADCRUMB_LABELS = {
     "api-reference": "API Reference",
     rpc: "RPC",
     http: "HTTP Methods",
@@ -83,8 +87,8 @@
 
   // Product overview pages that should use Product schema
   // TODO: replace PRODUCT_IMAGE with per-product card images once available
-  var PRODUCT_IMAGE = "https://www.helius.dev/docs/images/hero-dark.png";
-  var PRODUCT_OVERVIEWS = {
+  const PRODUCT_IMAGE = "https://www.helius.dev/docs/images/hero-dark.png";
+  const PRODUCT_OVERVIEWS = {
     "/rpc/overview": {
       name: "Helius RPC",
       category: "Solana RPC Infrastructure",
@@ -185,6 +189,17 @@
     return raw.split("|")[0].trim() || "Helius Docs";
   };
 
+  /** Read published/modified dates from Open Graph meta tags injected by Mintlify */
+  const getPageDates = () => {
+    var published = document.querySelector('meta[property="article:published_time"]');
+    var modified = document.querySelector('meta[property="article:modified_time"]');
+    if (!published) published = document.querySelector('meta[property="og:updated_time"]');
+    return {
+      datePublished: published ? published.getAttribute("content") || "" : "",
+      dateModified: modified ? modified.getAttribute("content") || "" : "",
+    };
+  };
+
   /** Read the meta description */
   const getMetaDescription = () => {
     var el = document.querySelector('meta[name="description"]');
@@ -271,29 +286,34 @@
 
   const isProductOverview = (path) => PRODUCT_OVERVIEWS.hasOwnProperty(path);
 
+  const GUIDE_PREFIXES = [
+    "/rpc/",
+    "/laserstream/",
+    "/gatekeeper/",
+    "/grpc/",
+    "/sending-transactions/",
+    "/das/",
+    "/enhanced-transactions/",
+    "/enhanced-websockets/",
+    "/dedicated-nodes/",
+    "/webhooks/",
+    "/data-streaming/",
+    "/priority-fee/",
+    "/wallet-api/",
+    "/nfts/",
+    "/zk-compression/",
+    "/staking/",
+    "/shred-delivery/",
+    "/agents/",
+  ];
+
+  const GUIDE_EXACT = ["/grpc", "/agents", "/quickstart", "/getting-data", "/data-streaming"];
+
   const isGuide = (path) =>
-    path.indexOf("/rpc/") === 0 ||
-    path.indexOf("/laserstream/") === 0 ||
-    path.indexOf("/gatekeeper/") === 0 ||
-    path.indexOf("/grpc/") === 0 ||
-    path === "/grpc" ||
-    path.indexOf("/sending-transactions/") === 0 ||
-    path.indexOf("/das/") === 0 ||
-    path.indexOf("/enhanced-transactions/") === 0 ||
-    path.indexOf("/enhanced-websockets/") === 0 ||
-    path.indexOf("/dedicated-nodes/") === 0 ||
-    path.indexOf("/webhooks/") === 0 ||
-    path.indexOf("/data-streaming") === 0 ||
-    path.indexOf("/priority-fee/") === 0 ||
-    path.indexOf("/wallet-api/") === 0 ||
-    path.indexOf("/nfts/") === 0 ||
-    path.indexOf("/zk-compression/") === 0 ||
-    path.indexOf("/staking/") === 0 ||
-    path.indexOf("/shred-delivery/") === 0 ||
-    path.indexOf("/agents/") === 0 ||
-    path === "/agents" ||
-    path === "/quickstart" ||
-    path === "/getting-data";
+    GUIDE_EXACT.indexOf(path) !== -1 ||
+    GUIDE_PREFIXES.some(function (prefix) {
+      return path.indexOf(prefix) === 0;
+    });
 
   const isFaqPage = (path) => path.indexOf("/faqs") === 0;
 
@@ -319,29 +339,33 @@
   const buildWebSiteSchema = () => ({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://www.helius.dev/docs#website",
     name: "Helius Documentation",
     url: BASE_URL,
     description:
       "Developer documentation for Helius — the leading Solana RPC and infrastructure platform",
-    publisher: ORGANIZATION,
+    publisher: { "@id": "https://www.helius.dev/#organization" },
   });
 
   const buildApiReferenceSchema = (normalizedPath) => {
     var lang = getLanguage();
     var desc = getMetaDescription();
+    var dates = getPageDates();
     var schema = {
       "@context": "https://schema.org",
       "@type": "APIReference",
       headline: getPageTitle(),
       url: getCanonicalUrl(),
       mainEntityOfPage: { "@type": "WebPage", "@id": getCanonicalUrl() },
-      isPartOf: DOCUMENTATION_SITE,
-      publisher: ORGANIZATION,
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
+      publisher: { "@id": "https://www.helius.dev/#organization" },
       targetPlatform: "Solana",
       programmingModel: getProgrammingModel(normalizedPath),
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
+    if (dates.datePublished) schema.datePublished = dates.datePublished;
+    if (dates.dateModified) schema.dateModified = dates.dateModified;
 
     return schema;
   };
@@ -349,17 +373,20 @@
   const buildTechArticleSchema = () => {
     var lang = getLanguage();
     var desc = getMetaDescription();
+    var dates = getPageDates();
     var schema = {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       headline: getPageTitle(),
       url: getCanonicalUrl(),
       mainEntityOfPage: { "@type": "WebPage", "@id": getCanonicalUrl() },
-      isPartOf: DOCUMENTATION_SITE,
-      publisher: ORGANIZATION,
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
+      publisher: { "@id": "https://www.helius.dev/#organization" },
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
+    if (dates.datePublished) schema.datePublished = dates.datePublished;
+    if (dates.dateModified) schema.dateModified = dates.dateModified;
 
     return schema;
   };
@@ -398,7 +425,7 @@
       "@type": "FAQPage",
       name: getPageTitle(),
       url: getCanonicalUrl(),
-      isPartOf: DOCUMENTATION_SITE,
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       mainEntity: questions,
       inLanguage: getLanguage(),
     };
@@ -412,12 +439,14 @@
     var desc = product.description || getMetaDescription();
     var schema = {
       "@context": "https://schema.org",
-      "@type": "Product",
+      "@type": "SoftwareApplication",
       name: product.name,
       url: getCanonicalUrl(),
       image: product.image,
-      category: product.category,
-      brand: ORGANIZATION,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Solana",
+      description: desc,
+      author: { "@id": "https://www.helius.dev/#organization" },
       offers: {
         "@type": "Offer",
         price: "0",
@@ -426,7 +455,6 @@
         url: BASE_URL + "/billing/plans",
       },
     };
-    if (desc) schema.description = desc;
 
     return schema;
   };
@@ -439,8 +467,8 @@
       "@type": "WebPage",
       name: getPageTitle(),
       url: getCanonicalUrl(),
-      isPartOf: DOCUMENTATION_SITE,
-      publisher: ORGANIZATION,
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
+      publisher: { "@id": "https://www.helius.dev/#organization" },
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
@@ -454,11 +482,16 @@
 
     var normalizedPath = getNormalizedPath();
 
-    // 1. Breadcrumbs (all pages except homepage)
+    // 1. Standalone entity blocks (all pages) — injected so Google can resolve
+    //    @id references in nested publisher/isPartOf fields across all pages
+    injectJsonLd(ORGANIZATION);
+    injectJsonLd(DOCUMENTATION_SITE);
+
+    // 2. Breadcrumbs (all pages except homepage)
     var breadcrumbs = buildBreadcrumbList();
     if (breadcrumbs) injectJsonLd(breadcrumbs);
 
-    // 2. Page-specific schema
+    // 3. Page-specific schema
     if (isHomepage(normalizedPath)) {
       injectJsonLd(buildWebSiteSchema());
     } else if (isApiReference(normalizedPath)) {
@@ -468,6 +501,19 @@
       if (faqSchema) {
         injectJsonLd(faqSchema);
       } else {
+        // On SPA navigation the <title> changes before accordion content renders.
+        // Fall back to WebPage immediately, then retry once content has settled.
+        setTimeout(function () {
+          var retrySchema = buildFaqSchema();
+          if (retrySchema) {
+            cleanup();
+            injectJsonLd(ORGANIZATION);
+            injectJsonLd(DOCUMENTATION_SITE);
+            var breadcrumbs = buildBreadcrumbList();
+            if (breadcrumbs) injectJsonLd(breadcrumbs);
+            injectJsonLd(retrySchema);
+          }
+        }, 800);
         injectJsonLd(buildWebPageSchema());
       }
     } else if (isProductOverview(normalizedPath)) {
