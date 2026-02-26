@@ -1,0 +1,200 @@
+---
+title: transactionSubscribe
+og:title: transactionSubscribe - 增强的 WebSocket 方法
+sidebarTitle: transactionSubscribe
+description: 通过自定义过滤器订阅实时交易事件。监控特定账户，排除投票交易，并通过可配置的详细程度接收即时通知。
+og:description: 探索 transactionSubscribe 增强的 WebSocket 方法。包括请求参数、响应示例和 Solana
+  Mainnet 和 Devnet 的代码片段。
+---
+
+## 端点
+
+增强的 WebSockets 可用于主网和开发网：
+
+- **主网** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **开发网** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
+
+<Note>WebSockets 有 10 分钟的不活动计时器；强烈建议实现健康检查并每分钟发送心跳包以保持 WebSocket 连接活跃。</Note>
+
+## 授权
+
+<ParamField query="api-key" type="string" required>
+  您的 Helius API 密钥。您可以在[仪表板](https://dashboard.helius.dev/api-keys)中免费获取一个。
+</ParamField>
+
+## 请求体
+
+<ParamField body="params" type="array" required>
+    <Expandable title="TransactionSubscribeFilter" defaultOpen>
+        <ParamField body="vote" type="boolean">
+            包含或排除与投票相关的交易。
+        </ParamField>
+
+        <ParamField body="failed" type="boolean">
+            包含或排除失败的交易。
+        </ParamField>
+
+        <ParamField body="signature" type="string">
+            通过其签名过滤特定交易的更新。
+        </ParamField>
+
+        <ParamField body="accountInclude" type="string[]">
+            接收交易更新的账户列表。交易必须包含**至少一个**这些账户。支持多达 50,000 个地址。
+        </ParamField>
+
+        <ParamField body="accountExclude" type="string[]">
+            排除交易更新的账户列表。支持多达 50,000 个地址。
+        </ParamField>
+
+        <ParamField body="accountRequired" type="string[]">
+            交易必须**全部包含**在内的账户列表才能匹配。支持多达 50,000 个地址。
+        </ParamField>
+    </Expandable>
+
+    <Expandable title="TransactionSubscribeOptions">
+        <ParamField body="commitment" type="string">
+            用于获取数据的承诺级别。可以是 `processed`, `confirmed`, 或 `finalized`。
+        </ParamField>
+
+        <ParamField body="encoding" type="string">
+            返回数据的编码格式。可以是 `base58`, `base64`, 或 `jsonParsed`。
+        </ParamField>
+
+        <ParamField body="transactionDetails" type="string">
+            返回交易数据的详细级别。可以是 `full`, `signatures`, `accounts`, 或 `none`。
+        </ParamField>
+
+        <ParamField body="showRewards" type="boolean">
+            是否在更新中包含奖励数据。
+        </ParamField>
+
+        <ParamField body="maxSupportedTransactionVersion" type="integer">
+            接收更新的最高交易版本。设置为 `0` 可获取传统和版本化的交易。
+
+            <Note>当 `transactionDetails` 设置为 `"accounts"` 或 `"full"` 时需要。</Note>
+        </ParamField>
+    </Expandable>
+</ParamField>
+
+## Response
+
+<ResponseField name="result" type="integer">
+  订阅 ID（需要取消订阅时使用）
+</ResponseField>
+
+<RequestExample>
+
+```json Request
+{
+  "jsonrpc": "2.0",
+  "id": 420,
+  "method": "transactionSubscribe",
+  "params": [
+    {
+      "accountInclude": ["675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"]
+    },
+    {
+      "commitment": "processed",
+      "encoding": "jsonParsed",
+      "transactionDetails": "full",
+      "showRewards": true,
+      "maxSupportedTransactionVersion": 0
+    }
+  ]
+}
+```
+
+```javascript Code Example
+const WebSocket = require("ws");
+
+const ws = new WebSocket("wss://mainnet.helius-rpc.com/?api-key=<API_KEY>");
+
+ws.on("open", () => {
+  ws.send(JSON.stringify({
+    jsonrpc: "2.0",
+    id: 420,
+    method: "transactionSubscribe",
+    params: [
+      { accountInclude: ["675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"] },
+      {
+        commitment: "processed",
+        encoding: "jsonParsed",
+        transactionDetails: "full",
+        maxSupportedTransactionVersion: 0,
+      },
+    ],
+  }));
+
+  // Keep connection alive
+  setInterval(() => ws.ping(), 30_000);
+});
+
+ws.on("message", (data) => {
+  console.log(JSON.parse(data.toString()));
+});
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Response
+{
+  "jsonrpc": "2.0",
+  "result": 4743323479349712,
+  "id": 420
+}
+```
+
+```json Notification
+{
+  "jsonrpc": "2.0",
+  "method": "transactionNotification",
+  "params": {
+    "subscription": 4743323479349712,
+    "result": {
+      "transaction": {
+        "transaction": [
+          "Ae6zfSExLsJ/E1+q0jI+3ueAtSoW+6HnuDohmuFwagUo2BU4OpkSdUKYNI1dJfMOonWvjaumf4Vv1ghn9f3Avg0BAAEDGycH0OcYRpfnPNuu0DBQxTYPWpmwHdXPjb8y2P200JgK3hGiC2JyC9qjTd2lrug7O4cvSRUVWgwohbbefNgKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0HcpwKokfYDDAJTaF/TWRFWm0Gz5/me17PRnnywHurMBAgIAAQwCAAAAoIYBAAAAAAA=",
+          "base64"
+        ],
+        "meta": {
+          "err": null,
+          "status": {
+            "Ok": null
+          },
+          "fee": 5000,
+          "preBalances": [
+            28279852264,
+            158122684,
+            1
+          ],
+          "postBalances": [
+            28279747264,
+            158222684,
+            1
+          ],
+          "innerInstructions": [],
+          "logMessages": [
+            "Program 11111111111111111111111111111111 invoke [1]",
+            "Program 11111111111111111111111111111111 success"
+          ],
+          "preTokenBalances": [],
+          "postTokenBalances": [],
+          "rewards": null,
+          "loadedAddresses": {
+            "writable": [],
+            "readonly": []
+          },
+          "computeUnitsConsumed": 0
+        }
+      },
+      "signature": "5moMXe6VW7L7aQZskcAkKGQ1y19qqUT1teQKBNAAmipzdxdqVLAdG47WrsByFYNJSAGa9TByv15oygnqYvP6Hn2p",
+      "slot": 224341380,
+      "transactionIndex": 42
+    }
+  }
+}
+```
+
+</ResponseExample>
