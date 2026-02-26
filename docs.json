@@ -53,6 +53,9 @@
       "apiHost": "https://www.helius.dev/relay-RMqE"
     }
   },
+  "scripts": [
+    { "src": "https://www.helius.dev/docs/structured-data.js" }
+  ],
   "errors": {
     "404": {
       "redirect": false
