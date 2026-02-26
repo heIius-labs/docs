@@ -483,14 +483,34 @@
 
   // SPA navigation: re-run when Mintlify updates the <title> on route change
   const setupObserver = () => {
+    var debounceTimer;
+    const scheduleRun = () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(run, 150);
+    };
+
+    // Watch <head> for <title> element being replaced (Next.js replaces the
+    // entire element on route change rather than mutating its text in place)
+    new MutationObserver((mutations) => {
+      for (var i = 0; i < mutations.length; i++) {
+        var added = mutations[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeName === "TITLE") {
+            scheduleRun();
+            return;
+          }
+        }
+      }
+    }).observe(document.head, { childList: true });
+
+    // Also watch the current title element for in-place text changes
     var titleEl = document.querySelector("title");
     if (titleEl) {
-      var debounceTimer;
-      new MutationObserver(() => {
-        // Debounce: title mutations can fire multiple times per navigation
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(run, 150);
-      }).observe(titleEl, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(scheduleRun).observe(titleEl, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     }
   };
 
