@@ -1,11 +1,13 @@
 ---
 title: "getAssetProofBatch"
+"og:title": "getAssetProofBatch - Helius DAS API"
 description: "Retrieve Merkle proofs for multiple compressed Solana NFTs in a single batch request for efficient verification and on-chain operations"
+"og:description": "Batch fetch Merkle proofs for multiple compressed Solana NFTs in a single request"
 openapi: "/openapi/das-api/getAssetProofBatch.yaml POST /"
 ---
 
 ## Request Parameters
 
 <ParamField body="ids" type="array" required>
-  
+  An array of asset IDs to retrieve proofs for.
 </ParamField>

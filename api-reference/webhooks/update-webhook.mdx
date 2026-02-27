@@ -1,7 +1,9 @@
 ---
 title: "Update Webhook"
+"og:title": "Update Webhook - Helius Webhooks"
 sidebarTitle: "Update Webhook"
 description: "Update an existing webhook configuration including transaction types, monitored addresses, authentication headers, and endpoint URL"
+"og:description": "Update an existing webhook's configuration including addresses, event types, and endpoint URL"
 openapi: "/openapi/webhooks.yaml PUT /v0/webhooks/{webhookID}"
 ---
 
@@ -12,18 +14,19 @@ openapi: "/openapi/webhooks.yaml PUT /v0/webhooks/{webhookID}"
 </ParamField>
 
 <ParamField body="webhookURL" type="string">
-  
+  The URL that webhook events will be sent to.
 </ParamField>
 
 <ParamField body="transactionTypes" type="array">
-  
+  The transaction types to listen for (e.g. `"NFT_SALE"`, `"TRANSFER"`).
 </ParamField>
 
 <ParamField body="accountAddresses" type="array">
-  
+  Solana account addresses to monitor. Maximum 100,000 addresses.
 </ParamField>
 
 <ParamField body="webhookType" type="string">
+  The webhook delivery format.
   - `enhanced`
   - `raw`
   - `discord`
@@ -33,13 +36,13 @@ openapi: "/openapi/webhooks.yaml PUT /v0/webhooks/{webhookID}"
 </ParamField>
 
 <ParamField body="authHeader" type="string">
-  
+  An optional authorization header sent with each webhook request for verification.
 </ParamField>
 
 <ParamField body="encoding" type="string">
-  
+  The encoding format for raw webhook payloads.
 </ParamField>
 
 <ParamField body="txnStatus" type="string">
-  
+  Filter by transaction status (e.g. `"success"`, `"failed"`, or `"all"`).
 </ParamField>

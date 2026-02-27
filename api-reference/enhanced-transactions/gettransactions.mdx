@@ -1,7 +1,9 @@
 ---
 title: "Get Enhanced Transactions"
+"og:title": "Get Enhanced Transactions - Helius Enhanced Transactions API"
 sidebarTitle: "Get Transactions"
 description: "Parse one or more Solana transaction signatures into human-readable format including NFT sales, token swaps, transfers, and DeFi operations "
+"og:description": "Parse Solana transaction signatures into a human-readable format"
 openapi: "/openapi/openapi-definition.yaml POST /v0/transactions"
 ---
 
@@ -13,6 +15,6 @@ openapi: "/openapi/openapi-definition.yaml POST /v0/transactions"
   - `confirmed`
 </ParamField>
 
-<ParamField body="transactions" type="array" default="["4jzQxVTaJ4Fe4Fct9y1aaT9hmVyEjpCqE2bL8JMnuLZbzHZwaL4kZZvNEZ6bEj6fGmiAdCPjmNQHCf8v994PAgDf"]">
-  
+<ParamField body="transactions" type="array" required>
+  An array of transaction signatures to parse.
 </ParamField>
