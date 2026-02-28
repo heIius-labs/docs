@@ -7,7 +7,7 @@ description: "Ultra-low latency Solana transaction submission with dual routing 
 
 ## Overview
 
-Helius Sender is a specialized service for ultra-low latency transaction submission. It optimizes transaction latency by sending to both Solana validators and [Jito](https://docs.jito.wtf/) simultaneously, providing multiple pathways for your transactions to be included in blocks.
+Helius Sender is a specialized service for ultra-low latency transaction submission. It optimizes transaction latency by sending to both Solana validators and Jito simultaneously, providing multiple pathways for your transactions to be included in blocks.
 
 <CardGroup cols={2}>
   <Card title="Dual Routing" icon="route">
@@ -19,12 +19,12 @@ Helius Sender is a specialized service for ultra-low latency transaction submiss
   <Card title="No Credits" icon="coins">
     Available on all plans without consuming API credits
   </Card>
-  <Card title="High Throughput, Low Latency" icon="gauge-high" href="https://www.helius.dev/contact">
-    Default 50 TPS. Need more? Request higher limits and explore custom tip arrangements
+  <Card title="50 TPS (Default)" icon="gauge-high" href="https://www.helius.dev/contact">
+    Need more? Request higher limits and custom tip arrangements
   </Card>
 </CardGroup>
 
-## Quick Start Guide
+## Quickstart Guide
 
 Ready to submit your first ultra-low latency Solana transaction? This guide will get you started with Helius Sender in minutes. The best part: **you don't need any paid plan or special access** - Sender is available to all users and doesn't consume API credits.
 
@@ -33,7 +33,7 @@ Ready to submit your first ultra-low latency Solana transaction? This guide will
     Start by creating your free account at the [Helius Dashboard](https://dashboard.helius.dev/dashboard). Sender is available on all plans, including the free tier, and doesn't consume any API credits.
   </Step>
   <Step title="Get Your API Key">
-    Navigate to the [API Keys](https://dashboard.helius.dev/api-keys) section and copy your key. You'll use this for getting blockhashes and transaction confirmation, while Sender handles the transaction submission.
+    Go to the [API Keys](https://dashboard.helius.dev/api-keys) section and copy your key. Use this for getting blockhashes and transaction confirmation. Sender will handle transaction submission.
   </Step>
   <Step title="Send Your First Transaction">
     Let's send a simple SOL transfer using Sender. This example includes all required components: tip, priority fee, and skipped preflight.
@@ -230,14 +230,18 @@ Ready to submit your first ultra-low latency Solana transaction? This guide will
   <Step title="Success! Understanding What Happened">
     You've successfully submitted a transaction via Sender! Here's what made it work:
     - No credits consumed: Sender is free for all users
-    - Dual routing: Your transaction was sent to both validators and Jito simultaneously
+    - Dual routing: Your transaction was sent to validators and Jito simultaneously
     - Required tip: The 0.0002 SOL tip enables Jito's auction participation
     - Priority fee: Signals validators your willingness to pay for priority processing
     - Skipped preflight: Optimizes for speed over validation
   </Step>
 </Steps>
 
-**What's Next?** The code above works, but you can optimize further with dynamic fees, automatic compute unit calculation, and retry logic. Check out the [Simple Code Example](#simple-code-example) and [Advanced Example with Dynamic Optimization](#advanced-example-with-dynamic-optimization) below for production-ready implementations with detailed explanations.
+**What's Next?** 
+
+The code above works, but you can optimize further with dynamic fees, automatic compute unit calculation, and retry logic. 
+
+Check out the [Simple Code Example](#simple-code-example) and [Advanced Example with Dynamic Optimization](#advanced-example-with-dynamic-optimization) below for production-ready implementations with detailed explanations.
 
 ## Routing Options
 
@@ -317,7 +321,7 @@ Sender endpoints are available in multiple configurations depending on your use 
     ```
     
     <Note>
-    The HTTPS endpoint resolves CORS preflight failures that occur with browser-based applications when using the regional HTTP endpoints. This endpoint automatically routes to the nearest location for optimal performance. Use this for all frontend/browser implementations.
+    The HTTPS endpoint resolves CORS preflight failures that occur with browser-based applications when using the regional HTTP endpoints. This endpoint automatically routes to the nearest location for optimal performance. Use this for frontend/browser use cases.
     </Note>
   </Tab>
   <Tab title="Backend/Server Applications">
@@ -393,9 +397,9 @@ setInterval(() => {
 }, 30000);
 ```
 
-<Tip>
+<Note>
 Use connection warming when your application has gaps longer than 1 minute between transactions to maintain optimal submission latency.
-</Tip>
+</Note>
 
 ## Usage
 
@@ -1281,9 +1285,9 @@ export { sendWithSender };
 
 ### Custom TPS with API Key Authentication
 
-<Info>
+<Note>
 This section is only relevant if you have been granted increased TPS limits and received an API key from the Helius team. Standard users can skip this section.
-</Info>
+</Note>
 
 If you have been approved for higher TPS limits, you will receive a dedicated API key for Sender. To use it, append the API key as a query parameter to your endpoint URL:
 
@@ -1326,22 +1330,13 @@ const response = await fetch(SENDER_ENDPOINT, {
 });
 ```
 
-<Note>
-Don't have a custom TPS limit yet? [Request higher limits](https://www.helius.dev/contact) and explore custom tip arrangements for our ultra-low latency transaction submission service.
-</Note>
+<Tip>
+Need more than 50 TPS or a custom plan? [Request higher limits](https://www.helius.dev/contact) and explore custom tip arrangements for Sender by contacting our sales team.
+</Tip>
 
-## Support and Scaling
+## Support
 
-For production deployments requiring higher throughput:
-
-<Card title="Request Higher TPS Limits at Ultra-Low Latency" icon="rocket" href="https://www.helius.dev/contact">
-Need more than 50 TPS? Fill out our request form. Professional plan users can access significant rate limit upgrades for high-frequency trading applications.
-</Card>
-
-Additional support options:
-
-* Contact support through the [Helius Dashboard](https://dashboard.helius.dev)
-* Join our [Discord community](https://discord.com/invite/6GXdee3gBj) for real-time assistance
+Get support through the [Helius Dashboard](https://dashboard.helius.dev) or join [Discord](https://discord.com/invite/6GXdee3gBj) for assistance.
 
 ## See Also: Shred Delivery
 
