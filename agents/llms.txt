@@ -18,16 +18,23 @@ All Helius API requests require an API key passed as a query parameter: `?api-ke
 - Mainnet WSS (Gatekeeper Beta): `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`
 - Sender: `https://sender.helius-rpc.com/fast`
 
-Get an API key from https://dashboard.helius.dev or programmatically via the Helius CLI (see below).
+Get an API key from https://dashboard.helius.dev or programmatically via the Helius MCP server or CLI (see below).
+
+## Recommended: Use MCP (Not CLI) for AI Agents
+
+The Helius MCP server is the recommended way for AI agents to interact with Helius. It provides 60+ tools with structured inputs/outputs — the AI calls tools directly rather than spawning shell commands and parsing output. Use the CLI only for shell scripts, CI/CD, or when MCP is not available.
+
+- MCP: Structured tool calls, built-in signup (`generateKeypair` → `agenticSignup`), works with Claude Code, Cursor, Claude Desktop
+- CLI: Shell commands with `--json` output, for terminal workflows and automation scripts
 
 ## Pages
 
 ### Overview
-Helius-specific API guidance, recommended workflows, rate limits, credits, error handling, and endpoint quick reference for agents.
+Helius-specific API guidance, recommended workflows, rate limits, credits, error handling, and endpoint quick reference for agents. Includes MCP vs CLI comparison.
 https://www.helius.dev/docs/agents/overview.md
 
 ### Helius CLI
-Full-featured CLI for Helius (95+ commands). Account management, blockchain queries, transaction sending, webhooks, real-time streaming, staking, ZK compression, and more. Supports plan selection (Agent $1, Developer $49, Business $499, Professional $999). JSON output for every command.
+Full-featured CLI for Helius (95+ commands). Best for shell scripts, CI/CD pipelines, and terminal workflows. For AI agents, prefer the MCP server instead. Supports plan selection (Agent $1, Developer $49, Business $499, Professional $999). JSON output for every command.
 https://www.helius.dev/docs/agents/cli.md
 
 ### CLI Command Reference

@@ -6,16 +6,32 @@ description: "Everything AI agents need to build on Solana with Helius: programm
 
 Helius provides first-class support for AI agents building on Solana. From programmatic account creation to real-time data streaming, agents can access the full power of Helius without any manual intervention.
 
-- [Helius CLI](/agents/cli) — Programmatically create accounts and get API keys
 - [Helius MCP](/agents/mcp) — 60+ tools for querying the blockchain, sending transactions, and more
-- [Skills](/agents/skills/overview) — Expert instruction sets for Claude: [Build](/agents/skills/build), [Phantom](/agents/skills/phantom), [DFlow](/agents/skills/dflow), [SVM](/agents/skills/svm)
 - [Claude Code Plugin](/agents/claude-code-plugin) — One install: MCP servers + skills + reference files
+- [Skills](/agents/skills/overview) — Expert instruction sets for Claude: [Build](/agents/skills/build), [Phantom](/agents/skills/phantom), [DFlow](/agents/skills/dflow), [SVM](/agents/skills/svm)
 - [TypeScript SDK](/agents/typescript-sdk) — Type-safe methods for all Helius APIs
 - [Rust SDK](/agents/rust-sdk) — High-performance Rust SDK for Helius APIs
+- [Helius CLI](/agents/cli) — Account management and shell scripting
 
 <Note>
 A machine-readable version of this section is available at [agents/llms.txt](https://www.helius.dev/docs/agents/llms.txt) for AI agent consumption.
 </Note>
+
+## MCP vs CLI
+
+The [Helius MCP server](/agents/mcp) is the recommended way for AI agents to interact with Helius. It provides 60+ tools that give AI direct, structured access to Solana — no shell commands, no output parsing, no manual API calls.
+
+| | [MCP](/agents/mcp) | [CLI](/agents/cli) |
+|---|---|---|
+| **Best for** | AI agents in Claude Code, Cursor, Claude Desktop, and any MCP-compatible tool | Shell scripts, CI/CD pipelines, terminal workflows |
+| **Interface** | Structured tool calls with typed inputs/outputs | Command-line with `--json` output |
+| **Capabilities** | 60+ tools: blockchain queries, transactions, webhooks, streaming, wallet analysis, docs, and signup | 95+ commands: same capabilities plus config management and interactive flows |
+| **Account setup** | Built-in: `generateKeypair` → `agenticSignup` — no external tools needed | `helius keygen` → `helius signup` |
+| **When to use** | Default choice for any AI agent | When you need shell-level automation or are not using an MCP-compatible tool |
+
+<Tip>
+**Start with MCP.** If your AI tool supports MCP (Claude Code, Cursor, Claude Desktop, etc.), use the [MCP server](/agents/mcp) or the [Claude Code Plugin](/agents/claude-code-plugin). The CLI is useful for shell scripting and CI/CD, but for AI-driven workflows the MCP provides a more seamless experience — the AI calls tools directly rather than spawning shell commands and parsing output.
+</Tip>
 
 ## Quick Start: Agent Signup
 
