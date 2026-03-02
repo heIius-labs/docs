@@ -6,6 +6,18 @@ description: "Full list of all API methods in the Helius TypeScript SDK, organiz
 
 Complete method reference for the [Helius TypeScript SDK](https://github.com/helius-labs/helius-sdk). For installation and getting started, see the [TypeScript SDK overview](/agents/typescript-sdk).
 
+## Standard Solana RPC
+
+All standard Solana RPC methods are available directly on `helius.*` via a proxy to the underlying `@solana/kit` Rpc client:
+
+```typescript
+const balance = await helius.getBalance(address).send();
+const blockhash = await helius.getLatestBlockhash().send();
+const slot = await helius.getSlot().send();
+```
+
+The `helius.raw` property exposes the same `Rpc` client explicitly, useful when passing to third-party libraries that expect a standard `Rpc` object.
+
 ## DAS API (Digital Asset Standard)
 
 Query NFTs, compressed NFTs, fungible tokens, and other digital assets with a unified interface.
@@ -116,15 +128,3 @@ helius.zk.getCompressedAccountProof({ hash })              // Merkle proof
 helius.zk.getCompressedBalance({ address })                // Balance
 helius.zk.getValidityProof({ hashes })                     // Validity proof
 ```
-
-## Standard Solana RPC
-
-All standard Solana RPC methods are available directly on `helius.*` via a proxy to the underlying `@solana/kit` Rpc client:
-
-```typescript
-const balance = await helius.getBalance(address).send();
-const blockhash = await helius.getLatestBlockhash().send();
-const slot = await helius.getSlot().send();
-```
-
-The `helius.raw` property exposes the same `Rpc` client explicitly, useful when passing to third-party libraries that expect a standard `Rpc` object.
