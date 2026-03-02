@@ -654,3 +654,7 @@ The output returns the max network capacity between your server and the Laserstr
 <Accordion title="Q: Does LaserStream support consumer groups?">
   **A:** We don't implement consumer groups. Instead, LaserStream delivers the same outcomes teams want: resume, replay, and multi-node reliability without a coordination layer (and the latency/overhead that comes with it). We believe consumer groups are not needed for most workloads and they add latency and operational overhead. As an example a single LaserStream gRPC connection can emit up to 10× Solana's transaction + account data, and most clients subscribe to a small, filtered slice. Using consumer groups in this case burns performance headroom and introduces another point of failure.
 </Accordion>
+
+<Accordion title="Q: Why am I only receiving Pong responses with no account or slot data?">
+  **A:** Including a `ping` field in your initial `SubscribeRequest` causes LaserStream to silently ignore all subscription filters — only a Pong is returned with zero account, transaction, or slot data. To fix this, remove `ping` from the initial subscribe request and instead send pings separately via the stream's sink after the subscription is established. This keeps the connection alive without interfering with your filters.
+</Accordion>
