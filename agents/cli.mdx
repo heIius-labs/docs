@@ -1,112 +1,228 @@
 ---
-title: 'Helius CLI'
-sidebarTitle: 'Helius CLI'
-description: 'Learn how agents can programmatically sign up for Helius accounts, create projects, and generate API keys.'
+title: "Helius CLI"
+sidebarTitle: "Helius CLI"
+description: "Full-featured command-line interface for Helius. 95+ commands for account management, blockchain queries, transaction sending, webhooks, streaming, staking, and more. Designed for agents and automation."
 ---
 
-Helius uses API keys to authenticate requests. Every API request must include your API key to verify your identity and permissions.
+The [Helius CLI](https://www.npmjs.com/package/helius-cli) is a full-featured command-line interface for the Helius platform. It provides 95+ commands for account management, blockchain data queries, transaction sending, webhooks, real-time streaming, staking, ZK Compression, and more — with machine-readable JSON output for every command.
 
-Agents can programmatically sign up for Helius accounts, create projects, and generate API keys using the [Helius CLI](https://github.com/helius-labs/helius-cli).
+## Installation
 
-This article explains the basics of installing the Helius CLI, setting up your first account, and logging into an existing account.
-
-## Getting Started For Agents
-
-Here are the basic instructions for agents to programmatically create Helius accounts.
-
-For complete workflows, commands, exit codes, and more, reference the [Helius CLI agent file](https://dashboard.helius.dev/agents.md).
-
-### Install the Helius CLI
-
-<CodeGroup>
 ```bash
 npm install -g helius-cli
 ```
-</CodeGroup>
 
-For more info, see the [Helius CLI repo on GitHub](https://github.com/helius-labs/helius-cli).
+## Quick Start — Existing Users
 
-### Generate a Keypair
+If you already have a Helius API key, just set it and go:
 
-<CodeGroup>
 ```bash
-helius keygen
+helius config set-api-key YOUR_API_KEY
 ```
-</CodeGroup>
 
-This will create keypair at `~/.helius-cli/keypair.json` and return the wallet address to fund.
+Get your key from [dashboard.helius.dev](https://dashboard.helius.dev). That's it — skip the signup steps below.
 
-### Fund the Generated Wallet (Manual)
+## Quick Start — New Users
 
-Send 1 [USDC on Solana](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) and 0.001 SOL to the wallet address provided in Step 2.
+<Steps>
+  <Step title="Generate a keypair">
+    ```bash
+    helius keygen
+    ```
 
-### Signup and Get an API Key
+    Output:
+    ```
+    ✓ Keypair generated
+    Path: ~/.helius/keypair.json
+    Address: 7xKp...3nQm
 
-Once your agent's wallet is funded, it can sign up for an account and create an API key:
+    To use this wallet, fund it with:
+      • ~0.001 SOL for transaction fees
+      • 1 USDC for Helius signup
+    ```
+  </Step>
+  <Step title="Fund the wallet">
+    Send funds to the wallet address from the previous step:
 
-<CodeGroup>
-```bash
-helius signup --json
-```
-</CodeGroup>
+    | Asset | Amount | Purpose |
+    |-------|--------|---------|
+    | SOL | ~0.001 | Transaction fees + rent |
+    | [USDC](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) | 1+ | Plan payment (see pricing below) |
+  </Step>
+  <Step title="Create account">
+    ```bash
+    helius signup
+    ```
+
+    This checks balances, sends the USDC payment, and creates your Helius account and project.
+  </Step>
+  <Step title="Get your API keys and endpoints">
+    ```bash
+    helius projects
+    helius apikeys <project-id>
+    helius rpc <project-id>
+    ```
+  </Step>
+</Steps>
 
 <Warning>
 Your API key is sensitive information that grants access to your Helius account. Never expose it in client-side code, public repos, or browser-accessible areas.
 </Warning>
 
-### Using Your API Key
+## Plans & Pricing
 
-Once your project is created, you'll receive a response like this:
+You can purchase any Helius shared plan directly through the CLI. Pass `--plan` during signup or use `helius upgrade` later:
 
-<CodeGroup>
+| Plan | Price | Credits | `--plan` value |
+|------|-------|---------|----------------|
+| Agent (Basic) | $1 one-time | 1,000,000 | `basic` |
+| Developer | $49/mo | 10,000,000 | `developer` |
+| Business | $499/mo | 100,000,000 | `business` |
+| Professional | $999/mo | 200,000,000 | `professional` |
+
+<Note>
+The **Agent** plan (`basic`) is the default. It costs $1 (paid in USDC) to prevent abuse and gives you 1,000,000 credits. For higher rate limits and more credits, sign up with a paid plan or upgrade later.
+</Note>
+
+### Signup with a specific plan
+
+```bash
+# Default: Agent plan ($1)
+helius signup
+
+# Developer plan ($49/mo)
+helius signup --plan developer --email you@example.com --first-name Jane --last-name Doe
+
+# Yearly billing (paid plans only)
+helius signup --plan business --period yearly --email you@example.com --first-name Jane --last-name Doe
+```
+
+### Upgrade an existing account
+
+```bash
+helius upgrade --plan developer --email you@example.com --first-name Jane --last-name Doe
+```
+
+### Pay a renewal
+
+When a subscription renewal is due (monthly or yearly), Helius creates a **payment intent** — a pending payment with a unique ID, amount, and expiration. You'll receive the payment intent ID via email or the [dashboard](https://dashboard.helius.dev).
+
+```bash
+helius pay <payment-intent-id>
+```
+
+The command fetches the intent details, shows the amount and expiration, asks for confirmation, then sends the USDC payment from your keypair wallet.
+
+## Command Reference
+
+The CLI provides 95+ commands across 14 categories. Every command supports `--json` for machine-readable output and `--api-key <key>` / `--network <net>` global overrides.
+
+<Card title="Full Command Reference" icon="terminal" href="/agents/cli/commands">
+  All 95+ commands — account management, blockchain queries, DAS API, wallet, webhooks, transaction sending, WebSockets, staking, ZK compression, and more
+</Card>
+
+## JSON Output Mode
+
+Add `--json` to any command for machine-readable output:
+
+```bash
+helius projects --json
+helius balance Gh9ZwEm... --json
+helius asset owner 86xCnPe... --json
+```
+
+Example:
 ```json
 {
-  "status": "SUCCESS",
-  "wallet": "YourWalletAddress...",
-  "projectId": "project-uuid",
-  "projectName": "Project Name",
-  "apiKey": "your-api-key-here",
-  "endpoints": {
-    "mainnet": "https://mainnet.helius-rpc.com/?api-key=your-api-key-here",
-    "devnet": "https://devnet.helius-rpc.com/?api-key=your-api-key-here"
-  },
-  "credits": 1000000,
-  "transaction": "transaction-signature"
+  "projects": [
+    {
+      "id": "67b9d260-726b-4ba3-8bb0-dbbf794641bf",
+      "name": "My Project",
+      "plan": "free"
+    }
+  ]
 }
 ```
-</CodeGroup>
 
-To extract your API key, use `response.apiKey`.
+## Exit Codes
 
-To extract the RPC URL [endpoints](/api-reference/endpoints), use `response.endpoints.mainnet` or `response.endpoints.devnet`
+Agents should check exit codes for reliable automation:
 
-That's it!
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | General error |
+| 10 | Not logged in |
+| 11 | Keypair not found |
+| 20 | Insufficient SOL |
+| 21 | Insufficient USDC |
+| 30 | No projects found |
+| 31 | Project not found |
+| 40 | API error |
 
-Your agent now has a Helius API key that it can use as a query parameter in all requests.
+## Configuration
 
-## Log in with an Existing Wallet
+Config is stored in `~/.helius/`:
 
-If you already have a funded wallet with a Helius account use:
-
-<CodeGroup>
-```bash
-helius login --keypair /path/to/keypair.json --json
 ```
-</CodeGroup>
-
-Then retrieve API key with:
-
-<CodeGroup>
-```bash
-helius apikeys --json
+~/.helius/
+├── config.json    # JWT token, API key, network, default project
+└── keypair.json   # Solana keypair (if generated with keygen)
 ```
-</CodeGroup>
 
-## Rate Limits and Credits
+Manage config with:
 
-- 1,000,000 credits on signup
-- Use `helius usage --json` to monitor remaining credits
-- [Rate limits](/billing/rate-limits) vary by plan
+```bash
+helius config show              # View current config
+helius config set-api-key <key> # Set API key
+helius config set-network devnet # Switch to devnet
+helius config set-project <id>  # Set default project
+helius config clear             # Reset everything
+```
+
+### API Key Resolution Order
+
+API keys are resolved in this order:
+
+1. `--api-key <key>` flag (per-command override)
+2. `HELIUS_API_KEY` environment variable
+3. `~/.helius/config.json` (set via `helius config set-api-key`)
+
+## Global Options
+
+All commands accept these flags:
+
+| Flag | Description |
+|------|-------------|
+| `--api-key <key>` | Override the configured API key |
+| `--network <net>` | Override the network (`mainnet` or `devnet`) |
+| `--json` | Output in JSON format |
+| `-k, --keypair <path>` | Path to keypair file (commands that require signing) |
+
+## Full Agent Workflow
+
+```bash
+# Step 1: Generate keypair
+helius keygen
+
+# Step 2: Fund wallet externally
+# Send ~0.001 SOL + 1 USDC to the address
+
+# Step 3: Create account
+helius signup
+
+# Step 4: Get API keys
+helius projects
+helius apikeys <project-id>
+
+# Step 5: Get RPC endpoints
+helius rpc <project-id>
+
+# Step 6: Start querying
+helius balance <address>
+helius asset owner <wallet-address>
+helius tx history <address> --limit 10
+```
 
 ## Next Steps
 
@@ -114,8 +230,8 @@ helius apikeys --json
   <Card title="Agents Overview" icon="robot" href="/agents/overview">
     API guidance, workflows, and error handling for agents
   </Card>
-  <Card title="API Reference" icon="book" href="/api-reference">
-    Explore all available endpoints and methods
+  <Card title="Helius MCP" icon="plug" href="/agents/mcp">
+    Connect AI tools directly to Helius APIs
   </Card>
   <Card title="View Plans" icon="credit-card" href="/billing/plans">
     Understand Helius plans and upgrade options
@@ -126,8 +242,6 @@ helius apikeys --json
 </CardGroup>
 
 ## Support
-
-Need help with the Helius CLI or have questions about API keys?
 
 <CardGroup cols={2}>
   <Card title="Discord Community" icon="discord" href="https://discord.com/invite/6GXdee3gBj">

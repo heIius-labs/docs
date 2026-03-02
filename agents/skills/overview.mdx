@@ -1,0 +1,67 @@
+---
+title: "Skills"
+sidebarTitle: "Overview"
+description: "Expert instruction sets that teach Claude how to build on Solana using Helius MCP tools. Skills provide routing logic, correct SDK patterns, and deep reference files."
+---
+
+Skills are expert instruction sets that teach Claude how to route your requests to the right [MCP tools](/agents/mcp/tools) and reference files. They go beyond raw tool access — they include routing logic, correct SDK patterns, and rules that prevent common mistakes like hardcoded fees, wrong endpoints, or missing Sender tips.
+
+## Available Skills
+
+<CardGroup cols={2}>
+  <Card title="Build" icon="hammer" href="/agents/skills/build">
+    Core Solana development — DAS, Sender, WebSockets, LaserStream, Webhooks, Wallet API, and more
+  </Card>
+  <Card title="Phantom" icon="wallet" href="/agents/skills/phantom">
+    Frontend dApp development — Phantom Connect SDK (React, React Native, browser), token gating, payments
+  </Card>
+  <Card title="DFlow" icon="chart-line" href="/agents/skills/dflow">
+    Trading applications — spot swaps, prediction markets, real-time streaming, Proof KYC
+  </Card>
+  <Card title="SVM" icon="microchip" href="/agents/skills/svm">
+    Solana protocol internals — SVM execution, consensus, account model, validator economics
+  </Card>
+</CardGroup>
+
+## How Skills Work
+
+Each skill includes:
+
+- **Routing logic** — maps your request to the correct MCP tools and reference files
+- **Reference files** — deep documentation for each Helius product that Claude reads before writing code
+- **Rules** — prevents common mistakes (e.g., hardcoded priority fees, wrong RPC endpoints, missing error handling)
+
+When you ask Claude a question, the skill determines which tools to call and which reference files to read — no manual tool selection needed.
+
+## Installation
+
+Skills can be installed in two ways:
+
+<Tabs>
+  <Tab title="Claude Code Plugin (Recommended)">
+    The [Helius plugin](/agents/claude-code-plugin) bundles all skills + MCP servers in one install:
+
+    ```
+    /plugin marketplace add helius-labs/claude-plugins
+    /plugin install helius@helius
+    ```
+
+    Skills are invoked with `/helius:build`, `/helius:phantom`, `/helius:dflow`, or `/helius:svm`.
+  </Tab>
+  <Tab title="Standalone">
+    Each skill can be installed independently using its `install.sh` script. See the individual skill pages for installation instructions.
+
+    Standalone skills are auto-invoked as Agent Skills — no slash command needed.
+  </Tab>
+</Tabs>
+
+## Prerequisites
+
+All skills require the [Helius MCP server](/agents/mcp) to be running. The DFlow skill additionally requires the [DFlow MCP server](https://pond.dflow.net/build/mcp). The Phantom skill additionally requires a [Phantom Portal](https://phantom.com/portal) account for embedded wallets.
+
+| Skill | Requires | API Key Needed |
+|-------|----------|----------------|
+| [Build](/agents/skills/build) | Helius MCP | Yes (Helius) |
+| [Phantom](/agents/skills/phantom) | Helius MCP | Yes (Helius) |
+| [DFlow](/agents/skills/dflow) | Helius MCP + DFlow MCP | Yes (Helius + DFlow for production) |
+| [SVM](/agents/skills/svm) | Helius MCP | No |

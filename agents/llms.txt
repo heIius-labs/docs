@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/agents/llms.txt
-last_updated: 2026-02-23
+last_updated: 2026-03-02
 ---
 
 # Helius Agents Documentation
@@ -27,12 +27,44 @@ Helius-specific API guidance, recommended workflows, rate limits, credits, error
 https://www.helius.dev/docs/agents/overview.md
 
 ### Helius CLI
-Programmatic account creation, API key generation, and CLI commands for agents.
+Full-featured CLI for Helius (95+ commands). Account management, blockchain queries, transaction sending, webhooks, real-time streaming, staking, ZK compression, and more. Supports plan selection (Agent $1, Developer $49, Business $499, Professional $999). JSON output for every command.
 https://www.helius.dev/docs/agents/cli.md
 
+### CLI Command Reference
+Full reference for all 95+ Helius CLI commands organized by category: account management, projects, config, balance/tokens, transactions, DAS API, wallet, webhooks, transaction sending, WebSockets, program accounts, staking, ZK compression, account/network, and SIMDs.
+https://www.helius.dev/docs/agents/cli/commands.md
+
 ### Helius MCP
-Connect AI tools to Helius documentation and APIs via Model Context Protocol. Server URL: `https://www.helius.dev/docs/mcp`
+MCP server for Helius (`helius-mcp` npm package). 60+ tools for querying the blockchain, sending transactions, managing webhooks, streaming data, wallet analysis, and autonomous account signup. Install: `claude mcp add helius npx helius-mcp@latest`
 https://www.helius.dev/docs/agents/mcp.md
+
+### MCP Tool Catalog
+Full catalog of 60+ tools available in the Helius MCP server organized by category: onboarding, DAS API, RPC & network, transactions, transfers, priority fees, webhooks, Enhanced WebSockets, LaserStream gRPC, wallet, plans & billing, Solana knowledge, and docs & guides.
+https://www.helius.dev/docs/agents/mcp/tools.md
+
+### Skills Overview
+Expert instruction sets that teach Claude how to build on Solana using Helius MCP tools. Skills provide routing logic, correct SDK patterns, deep reference files, and rules that prevent common mistakes. Four skills available: Build (general Solana dev), Phantom (frontend dApps), DFlow (trading apps), SVM (protocol internals).
+https://www.helius.dev/docs/agents/skills/overview.md
+
+### Build Skill
+Core Helius skill for Claude Code. Makes Claude an expert Solana developer with routing to the right MCP tools and reference files for DAS API, Sender, WebSockets, LaserStream, Webhooks, Wallet API, Enhanced Transactions, onboarding, and Solana knowledge. Requires `helius-mcp`. Skill name: `/helius:build` (plugin) or standalone install via `install.sh`.
+https://www.helius.dev/docs/agents/skills/build.md
+
+### Phantom Skill
+Frontend dApp skill combining Phantom Connect SDK (React, React Native, browser) with Helius infrastructure. Covers wallet connection, transaction signing, token gating, NFT minting, crypto payments, portfolio display, real-time updates, and secure frontend architecture. Requires `helius-mcp`. Skill name: `/helius:phantom` (plugin) or standalone install via `install.sh`.
+https://www.helius.dev/docs/agents/skills/phantom.md
+
+### DFlow Trading Skill
+Trading skill combining DFlow APIs (spot swaps, prediction markets, real-time streaming, Proof KYC) with Helius infrastructure (Sender, priority fees, DAS, WebSockets, LaserStream, Wallet API). Requires `helius-mcp` + DFlow MCP. Skill name: `/helius:dflow` (plugin) or standalone.
+https://www.helius.dev/docs/agents/skills/dflow.md
+
+### SVM Skill
+Solana protocol expert skill. Explains SVM execution engine, account model, consensus (PoH, Tower BFT, Turbine), transactions and fee markets, validator economics, data layer, program development, and token extensions. Uses Helius blog, SIMDs, and Agave/Firedancer source code via MCP tools. No API key required. Skill name: `/helius:svm` (plugin) or standalone.
+https://www.helius.dev/docs/agents/skills/svm.md
+
+### Claude Code Plugin
+All-in-one Claude Code plugin. Bundles Helius MCP server (auto-starts `helius-mcp@latest`), DFlow MCP server (auto-starts `pond.dflow.net/mcp`), Build skill (`/helius:build`), Phantom skill (`/helius:phantom`), DFlow skill (`/helius:dflow`), and SVM skill (`/helius:svm`) with deep reference files. Install: `/plugin marketplace add helius-labs/claude-plugins` then `/plugin install helius@helius`.
+https://www.helius.dev/docs/agents/claude-code-plugin.md
 
 ### TypeScript SDK
 Complete guide to the Helius TypeScript SDK (`helius-sdk` v2.x). Covers all namespaces: DAS API, RPC V2, Transactions (Smart Transactions and Helius Sender), Enhanced Transactions, Webhooks, WebSockets, Staking, ZK Compression, Wallet API, and programmatic Auth signup. Includes client options, pagination patterns, `tokenAccounts` filter, `changedSinceSlot` incremental fetching, common mistakes, error handling with retries, and full API quick reference for every method.

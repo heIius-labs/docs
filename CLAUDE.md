@@ -58,9 +58,18 @@ Before writing any link to a Helius docs page:
 │   ├── llms.txt         # Machine-readable agents index (served by Mintlify)
 │   ├── overview.mdx     # Agents landing page (API guidance, workflows, error handling)
 │   ├── cli.mdx          # Helius CLI (programmatic signup)
+│   ├── cli/             # CLI sub-pages
+│   │   └── commands.mdx # Full CLI command reference
 │   ├── mcp.mdx          # Helius MCP server documentation
 │   ├── mcp/             # MCP sub-pages
-│   │   └── skills/      # MCP skills (orb.mdx, sender.mdx)
+│   │   └── tools.mdx    # Full MCP tool catalog
+│   ├── skills/          # Expert skills for Claude
+│   │   ├── overview.mdx # Skills landing page
+│   │   ├── build.mdx    # Build skill (general Solana dev)
+│   │   ├── phantom.mdx  # Phantom skill (frontend dApps)
+│   │   ├── dflow.mdx    # DFlow skill (trading apps)
+│   │   └── svm.mdx      # SVM skill (protocol internals)
+│   ├── claude-code-plugin.mdx # Claude Code plugin (bundles MCP + skills)
 │   ├── typescript-sdk.mdx # TypeScript SDK for agents
 │   └── rust-sdk.mdx     # Rust SDK for agents
 ├── api-reference/       # API reference pages
