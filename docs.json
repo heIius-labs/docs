@@ -655,8 +655,22 @@
                     ]
                   },
                   "agents/claude-code-plugin",
-                  "agents/typescript-sdk",
-                  "agents/rust-sdk"
+                  {
+                    "group": "TypeScript SDK",
+                    "pages": [
+                      "agents/typescript-sdk",
+                      "agents/typescript-sdk/best-practices",
+                      "agents/typescript-sdk/api-reference"
+                    ]
+                  },
+                  {
+                    "group": "Rust SDK",
+                    "pages": [
+                      "agents/rust-sdk",
+                      "agents/rust-sdk/best-practices",
+                      "agents/rust-sdk/api-reference"
+                    ]
+                  }
                 ]
               }
             ]
@@ -1307,8 +1321,22 @@
                     ]
                   },
                   "zh/agents/claude-code-plugin",
-                  "zh/agents/typescript-sdk",
-                  "zh/agents/rust-sdk"
+                  {
+                    "group": "TypeScript SDK",
+                    "pages": [
+                      "zh/agents/typescript-sdk",
+                      "zh/agents/typescript-sdk/best-practices",
+                      "zh/agents/typescript-sdk/api-reference"
+                    ]
+                  },
+                  {
+                    "group": "Rust SDK",
+                    "pages": [
+                      "zh/agents/rust-sdk",
+                      "zh/agents/rust-sdk/best-practices",
+                      "zh/agents/rust-sdk/api-reference"
+                    ]
+                  }
                 ]
               }
             ]
