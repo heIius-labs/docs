@@ -244,6 +244,10 @@ const url = `https://api.helius.xyz/v1/wallet/${address}/balances?api-key=YOUR_A
 }
 ```
 
+<Note>
+**Amounts are human-readable.** The `balance` field is already adjusted for decimals — `1.5` means 1.5 SOL and `1000.5` means 1000.5 USDC. No lamport conversion is needed. The `decimals` field is provided for reference only. This endpoint does not expose a raw `amountRaw` field; if you need the exact integer value, derive it as `Math.round(balance * 10 ** decimals)`.
+</Note>
+
 ## Use Cases
 
 ### Build a Portfolio Dashboard

@@ -190,9 +190,9 @@ Get only incoming or outgoing transfers:
 ```
 
 <Note>
-- **`amount`**: Human-readable transfer amount (divided by decimals)
-- **`amountRaw`**: Raw transfer amount in smallest unit (lamports for SOL, raw token amount for SPL tokens)
-- **`mint`**: Token mint address (`So11111111111111111111111111111111111111112` for SOL)
+- **`amount`**: Human-readable transfer amount, already divided by `decimals`. Use this for display (e.g., `1.5` SOL, `100.0` USDC).
+- **`amountRaw`**: The same amount as a raw integer string, before decimal adjustment (e.g., `"1500000000"` for 1.5 SOL). Serialized as a string to avoid floating-point precision loss. Use this for on-chain instructions or precise arithmetic: `amount = parseInt(amountRaw) / 10^decimals`.
+- **`mint`**: Token mint address (`So11111111111111111111111111111111111111112` for native SOL).
 </Note>
 
 ## Understanding Direction

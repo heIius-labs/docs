@@ -445,6 +445,10 @@ Each transaction includes an array of `balanceChanges` showing how the wallet's 
 - **`mint` field**: Token mint address (or `"SOL"` for native SOL)
 - **`decimals` field**: Number of decimals for the token
 
+<Note>
+All `amount` values in `balanceChanges` are **human-readable** — already divided by `decimals`. For example, `-0.05` means −0.05 SOL, not −0.05 lamports. This endpoint does not include a raw `amountRaw` field.
+</Note>
+
 ### Example Balance Changes
 
 ```javascript
