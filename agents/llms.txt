@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/agents/llms.txt
-last_updated: 2026-03-02
+last_updated: 2026-03-03
 ---
 
 # Helius Agents Documentation
@@ -24,7 +24,7 @@ Get an API key from https://dashboard.helius.dev or programmatically via the Hel
 
 The Helius MCP server is the recommended way for AI agents to interact with Helius. It provides 60+ tools with structured inputs/outputs — the AI calls tools directly rather than spawning shell commands and parsing output. Use the CLI only for shell scripts, CI/CD, or when MCP is not available.
 
-- MCP: Structured tool calls, built-in signup (`generateKeypair` → `agenticSignup`), works with Claude Code, Cursor, Claude Desktop
+- MCP: Structured tool calls, built-in signup (`generateKeypair` → `agenticSignup`), works with Claude Code, Codex, Cursor, VS Code, Claude Desktop, Windsurf, and any MCP-compatible tool
 - CLI: Shell commands with `--json` output, for terminal workflows and automation scripts
 
 ## Pages
@@ -50,23 +50,23 @@ Full catalog of 60+ tools available in the Helius MCP server organized by catego
 https://www.helius.dev/docs/agents/mcp/tools.md
 
 ### Skills Overview
-Expert instruction sets that teach Claude how to build on Solana using Helius MCP tools. Skills provide routing logic, correct SDK patterns, deep reference files, and rules that prevent common mistakes. Four skills available: Build (general Solana dev), Phantom (frontend dApps), DFlow (trading apps), SVM (protocol internals).
+Model-agnostic instruction sets that teach AI assistants how to build on Solana using Helius. Skills provide routing logic, correct SDK patterns, deep reference files, and rules that prevent common mistakes. Each skill ships with pre-built system prompt variants for OpenAI API, Claude API, Codex CLI, Cursor, and ChatGPT. Four skills available: Build (general Solana dev), Phantom (frontend dApps), DFlow (trading apps), SVM (protocol internals).
 https://www.helius.dev/docs/agents/skills/overview.md
 
 ### Build Skill
-Core Helius skill for Claude Code. Makes Claude an expert Solana developer with routing to the right MCP tools and reference files for DAS API, Sender, WebSockets, LaserStream, Webhooks, Wallet API, Enhanced Transactions, onboarding, and Solana knowledge. Requires `helius-mcp`. Skill name: `/helius:build` (plugin) or standalone install via `install.sh`.
+Core Helius skill. Makes your AI assistant an expert Solana developer with routing to the right MCP tools and reference files for DAS API, Sender, WebSockets, LaserStream, Webhooks, Wallet API, Enhanced Transactions, onboarding, and Solana knowledge. Requires `helius-mcp`. Claude Code: `/helius:build` (plugin) or standalone. Codex: `$helius`. API/Cursor: use `prompts/openai.developer.md`, `claude.system.md`, or `full.md`.
 https://www.helius.dev/docs/agents/skills/build.md
 
 ### Phantom Skill
-Frontend dApp skill combining Phantom Connect SDK (React, React Native, browser) with Helius infrastructure. Covers wallet connection, transaction signing, token gating, NFT minting, crypto payments, portfolio display, real-time updates, and secure frontend architecture. Requires `helius-mcp`. Skill name: `/helius:phantom` (plugin) or standalone install via `install.sh`.
+Frontend dApp skill combining Phantom Connect SDK (React, React Native, browser) with Helius infrastructure. Covers wallet connection, transaction signing, token gating, NFT minting, crypto payments, portfolio display, real-time updates, and secure frontend architecture. Requires `helius-mcp`. Claude Code: `/helius:phantom`. Codex: `$helius-phantom`. API/Cursor: use pre-built system prompt variants.
 https://www.helius.dev/docs/agents/skills/phantom.md
 
 ### DFlow Trading Skill
-Trading skill combining DFlow APIs (spot swaps, prediction markets, real-time streaming, Proof KYC) with Helius infrastructure (Sender, priority fees, DAS, WebSockets, LaserStream, Wallet API). Requires `helius-mcp` + DFlow MCP. Skill name: `/helius:dflow` (plugin) or standalone.
+Trading skill combining DFlow APIs (spot swaps, prediction markets, real-time streaming, Proof KYC) with Helius infrastructure (Sender, priority fees, DAS, WebSockets, LaserStream, Wallet API). Requires `helius-mcp` + DFlow MCP. Claude Code: `/helius:dflow`. Codex: `$helius-dflow`. API/Cursor: use pre-built system prompt variants.
 https://www.helius.dev/docs/agents/skills/dflow.md
 
 ### SVM Skill
-Solana protocol expert skill. Explains SVM execution engine, account model, consensus (PoH, Tower BFT, Turbine), transactions and fee markets, validator economics, data layer, program development, and token extensions. Uses Helius blog, SIMDs, and Agave/Firedancer source code via MCP tools. No API key required. Skill name: `/helius:svm` (plugin) or standalone.
+Solana protocol expert skill. Explains SVM execution engine, account model, consensus (PoH, Tower BFT, Turbine), transactions and fee markets, validator economics, data layer, program development, and token extensions. Uses Helius blog, SIMDs, and Agave/Firedancer source code via MCP tools. No API key required. Claude Code: `/helius:svm`. Codex: `$svm`. API/Cursor: use pre-built system prompt variants.
 https://www.helius.dev/docs/agents/skills/svm.md
 
 ### Claude Code Plugin

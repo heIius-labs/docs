@@ -4,17 +4,17 @@ sidebarTitle: "Phantom"
 description: "Build frontend Solana applications with Phantom Connect SDK and Helius infrastructure. Covers React, React Native, and browser SDK integration, transaction signing, token gating, NFT minting, payments, and secure frontend architecture."
 ---
 
-The **Phantom** skill makes Claude an expert at building frontend Solana applications. It combines [Phantom Connect SDK](https://phantom.com) — React, React Native, and vanilla JS wallet integration — with Helius infrastructure for transaction submission, fee optimization, asset queries, and real-time updates.
+The **Phantom** skill makes your AI assistant an expert at building frontend Solana applications. It combines [Phantom Connect SDK](https://phantom.com) — React, React Native, and vanilla JS wallet integration — with Helius infrastructure for transaction submission, fee optimization, asset queries, and real-time updates.
 
-When installed, Claude automatically reads the right reference files and calls the right [MCP tools](/agents/mcp) based on what you ask — no manual tool selection needed.
+When installed, the AI automatically reads the right reference files and calls the right [MCP tools](/agents/mcp) based on what you ask — no manual tool selection needed.
 
 <Info>
-**Skill name:** `/helius:phantom` (via [Claude Code plugin](/agents/claude-code-plugin)) or auto-invoked as an Agent Skill (standalone installation).
+**Claude Code:** `/helius:phantom` (via [plugin](/agents/claude-code-plugin)) or auto-invoked (standalone). **Codex:** `$helius-phantom` (auto-discovered from `.agents/skills/`). **API / Cursor / ChatGPT:** Use the pre-built [system prompt variants](/agents/skills/overview#using-skills-across-platforms).
 </Info>
 
 ## What It Covers
 
-The Phantom skill routes Claude across both Phantom SDKs and Helius tools:
+The Phantom skill routes the AI across both Phantom SDKs and Helius tools:
 
 | Domain | Reference Files | MCP Tools Used |
 |--------|-----------------|----------------|
@@ -100,7 +100,7 @@ If you want the Phantom skill without the full plugin, install it directly:
 
 ## Example Prompts
 
-Once installed, ask Claude in plain English:
+Once installed, ask in plain English:
 
 - "Build a swap UI with Phantom wallet"
 - "Build a portfolio viewer that shows tokens after connecting Phantom"
@@ -109,13 +109,14 @@ Once installed, ask Claude in plain English:
 - "Add token gating to my React app using Phantom"
 - "Build an NFT minting page with Phantom and Metaplex Core"
 
-Claude picks the right tools and reads the right reference files automatically.
+The AI picks the right tools and reads the right reference files automatically.
 
 ## What's Included
 
 The skill installs two components:
 
-- **`SKILL.md`** — Routing logic, rules, and expert context that guide Claude's behavior
+- **`SKILL.md`** — Routing logic, rules, and expert context that guide the AI's behavior
+- **`prompts/`** — Pre-built system prompt variants (`openai.developer.md`, `claude.system.md`, `full.md`) — see [platform setup](/agents/skills/overview#using-skills-across-platforms)
 - **`references/`** — 16 deep documentation files:
   - `react-sdk.md` — Phantom React SDK (`@phantom/react-sdk`)
   - `browser-sdk.md` — Phantom Browser SDK (`@phantom/browser-sdk`)

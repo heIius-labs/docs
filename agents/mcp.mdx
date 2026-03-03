@@ -192,20 +192,20 @@ The Helius docs site at [helius.dev/docs](https://www.helius.dev/docs) also expo
 
 ## Autonomous Signup
 
-Create a Helius account entirely within Claude — no browser needed:
+Create a Helius account entirely within your AI tool — no browser needed:
 
 <Steps>
   <Step title="Generate a keypair">
-    Claude calls the `generateKeypair` tool — it creates a Solana wallet and returns the address.
+    The AI calls the `generateKeypair` tool — it creates a Solana wallet and returns the address.
   </Step>
   <Step title="Fund the wallet">
     Send **~0.001 SOL** (transaction fees) + **1 USDC** (signup payment) to the wallet address.
   </Step>
   <Step title="Verify balance">
-    Claude calls `checkSignupBalance` to confirm funds arrived.
+    The AI calls `checkSignupBalance` to confirm funds arrived.
   </Step>
   <Step title="Create account">
-    Claude calls `agenticSignup` — processes the USDC payment, creates the Helius account, and configures the API key automatically.
+    The AI calls `agenticSignup` — processes the USDC payment, creates the Helius account, and configures the API key automatically.
   </Step>
 </Steps>
 

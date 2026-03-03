@@ -1,15 +1,15 @@
 ---
 title: "SVM Skill"
 sidebarTitle: "SVM"
-description: "Solana protocol expert skill for Claude Code. Covers the SVM execution engine, account model, consensus, transactions, validator economics, data layer, development tooling, and token extensions."
+description: "Solana protocol expert skill. Covers the SVM execution engine, account model, consensus, transactions, validator economics, data layer, development tooling, and token extensions. Works with Claude Code, Codex, OpenAI API, Cursor, and more."
 ---
 
-The **SVM** skill makes Claude a Solana protocol expert. It uses Helius MCP tools to fetch live content from the Helius blog, Solana docs, SIMDs, and validator source code (Agave and Firedancer). It then synthesizes deep, accurate explanations of Solana's architecture and internals.
+The **SVM** skill makes your AI assistant a Solana protocol expert. It uses Helius MCP tools to fetch live content from the Helius blog, Solana docs, SIMDs, and validator source code (Agave and Firedancer). It then synthesizes deep, accurate explanations of Solana's architecture and internals.
 
 This skill is for understanding _how Solana works_, not for building with Helius APIs (that's the [Build skill](/agents/skills/build)).
 
 <Info>
-**Skill name:** `/helius:svm` (via [Claude Code plugin](/agents/claude-code-plugin)) or auto-invoked as an Agent Skill (standalone installation).
+**Claude Code:** `/helius:svm` (via [plugin](/agents/claude-code-plugin)) or auto-invoked (standalone). **Codex:** `$svm` (auto-discovered from `.agents/skills/`). **API / Cursor / ChatGPT:** Use the pre-built [system prompt variants](/agents/skills/overview#using-skills-across-platforms).
 </Info>
 
 ## What It Covers
@@ -81,6 +81,7 @@ claude mcp add helius npx helius-mcp@latest
 ## What's Included
 
 - **`SKILL.md`** — Routing logic and rules for protocol questions
+- **`prompts/`** — Pre-built system prompt variants (`openai.developer.md`, `claude.system.md`, `full.md`) — see [platform setup](/agents/skills/overview#using-skills-across-platforms)
 - **`references/`** — Deep topic guides that map questions to the best blog posts, SIMDs, and source paths:
   - `compilation.md` — LLVM, sBPF, bytecode generation
   - `programs.md` — BPF loaders, deploy lifecycle

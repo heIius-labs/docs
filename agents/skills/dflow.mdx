@@ -4,15 +4,15 @@ sidebarTitle: "DFlow"
 description: "Combines DFlow trading APIs with Helius infrastructure. Covers spot swaps, prediction markets, real-time market streaming, Proof KYC, and transaction submission."
 ---
 
-The **DFlow** skill makes Claude an expert at building Solana trading applications. It combines [DFlow's](https://pond.dflow.net) trading APIs — spot swaps, prediction markets, real-time streaming, and Proof KYC — with Helius infrastructure for transaction submission, fee optimization, asset queries, and on-chain monitoring.
+The **DFlow** skill makes your AI assistant an expert at building Solana trading applications. It combines [DFlow's](https://pond.dflow.net) trading APIs — spot swaps, prediction markets, real-time streaming, and Proof KYC — with Helius infrastructure for transaction submission, fee optimization, asset queries, and on-chain monitoring.
 
 <Info>
-**Skill name:** `/helius:dflow` (via [Claude Code plugin](/agents/claude-code-plugin)) or auto-invoked as an Agent Skill (standalone installation).
+**Claude Code:** `/helius:dflow` (via [plugin](/agents/claude-code-plugin)) or auto-invoked (standalone). **Codex:** `$helius-dflow` (auto-discovered from `.agents/skills/`). **API / Cursor / ChatGPT:** Use the pre-built [system prompt variants](/agents/skills/overview#using-skills-across-platforms).
 </Info>
 
 ## What It Covers
 
-The DFlow skill routes Claude across both DFlow and Helius tools:
+The DFlow skill routes the AI across both DFlow and Helius tools:
 
 | Domain | APIs Used | MCP Tools |
 |--------|-----------|-----------|
@@ -86,7 +86,7 @@ If you install via the [Claude Code plugin](/agents/claude-code-plugin), both MC
 
 ## Example Prompts
 
-Once installed, ask Claude in plain English:
+Once installed, ask in plain English:
 
 - "Build a swap interface using DFlow and Helius Sender"
 - "Create a prediction market trading UI"
@@ -97,7 +97,7 @@ Once installed, ask Claude in plain English:
 
 ## Composite Workflows
 
-The DFlow skill excels at tasks that span multiple APIs. Here are common patterns Claude handles automatically:
+The DFlow skill excels at tasks that span multiple APIs. Here are common patterns the AI handles automatically:
 
 ### Swap / Trading App
 DFlow Trading API for quotes and routing, Helius Sender for transaction submission, DAS API for token lists, Priority Fee API for optimal fees.
@@ -114,6 +114,7 @@ Wallet API for holdings, DAS API for token metadata, DFlow WebSockets for live p
 ## What's Included
 
 - **`SKILL.md`** — Routing logic, rules, and expert context for trading applications
+- **`prompts/`** — Pre-built system prompt variants (`openai.developer.md`, `claude.system.md`, `full.md`) — see [platform setup](/agents/skills/overview#using-skills-across-platforms)
 - **`references/`** — Deep documentation files:
   - `dflow-spot-trading.md` — Imperative and declarative swap flows
   - `dflow-prediction-markets.md` — Prediction market order lifecycle
