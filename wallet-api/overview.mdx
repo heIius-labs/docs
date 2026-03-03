@@ -87,7 +87,7 @@ The Wallet API is a high-level abstraction over raw Solana data. All `amount` fi
 
 Where exact arithmetic is required, some endpoints also expose `amountRaw`: the same value as a raw integer serialized as a string to avoid floating-point precision loss. The conversion formula is:
 
-`amount = parseInt(amountRaw) / 10^decimals`
+`amount = parseInt(amountRaw) / 10**decimals`
 
 | Endpoint | Human-readable `amount` | Raw `amountRaw` string |
 |----------|------------------------|------------------------|
