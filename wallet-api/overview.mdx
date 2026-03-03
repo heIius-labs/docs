@@ -77,6 +77,27 @@ The Wallet API provides:
 - **Identity Data**: Names and categories for known wallets (exchanges, protocols, etc.)
 - **Funding Analysis**: Original funding source and amount for wallet attribution
 
+## Amounts and Units
+
+The Wallet API is a high-level abstraction over raw Solana data. All `amount` fields in responses are **human-readable** — already divided by the token's `decimals` — so you can display them directly without any conversion.
+
+<Note>
+**No lamport conversion needed.** Raw Solana RPC calls return values in lamports (the smallest unit, 10⁻⁹ SOL). The Wallet API does not — `"amount": 1.5` means 1.5 SOL, not 1.5 lamports.
+</Note>
+
+Where exact arithmetic is required, some endpoints also expose `amountRaw`: the same value as a raw integer serialized as a string to avoid floating-point precision loss. The conversion formula is:
+
+`amount = parseInt(amountRaw) / 10^decimals`
+
+| Endpoint | Human-readable `amount` | Raw `amountRaw` string |
+|----------|------------------------|------------------------|
+| **Balances** | `balance` field | Not available |
+| **Funded-by** | `amount` field | `amountRaw` field |
+| **Transfers** | `amount` field | `amountRaw` field |
+| **History** (`balanceChanges`) | `amount` field | Not available |
+
+Use `amount` for display. Use `amountRaw` when passing values to on-chain instructions or other systems that require exact integer arithmetic.
+
 ## Use Cases
 
 The Wallet API is ideal for:
