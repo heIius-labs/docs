@@ -167,6 +167,27 @@ The Helius docs site at [helius.dev/docs](https://www.helius.dev/docs) also expo
     }
     ```
   </Tab>
+  <Tab title="Codex">
+    Run the following command:
+
+    ```bash
+    codex mcp add helius -- npx helius-mcp@latest
+    ```
+
+    Or add to your `~/.codex/config.toml` (or `.codex/config.toml` for project-scoped):
+
+    ```toml
+    [mcp_servers.helius]
+    command = "npx"
+    args = ["helius-mcp@latest"]
+    ```
+
+    Verify with:
+
+    ```bash
+    codex mcp list
+    ```
+  </Tab>
 </Tabs>
 
 ## Autonomous Signup
