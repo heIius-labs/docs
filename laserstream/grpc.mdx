@@ -101,7 +101,7 @@ Interested in trying LaserStream? [Request a free trial](https://www.helius.dev/
     async function main() {
       const subscriptionRequest: SubscribeRequest = {
         transactions: {
-          client: {
+          "token-filter": { // user-defined label for this filter
             accountInclude: ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
             accountExclude: [],
             accountRequired: [],
@@ -409,7 +409,7 @@ Next, you'll need to specify the filters for the data you want to subscribe to, 
     async function main() {
         const subscriptionRequest: SubscribeRequest = {
             accounts: {
-                accountSubscribe: {
+                "usdc-account": { // user-defined label for this filter
                     account: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"], // USDC mint account
                     owner: [],
                     filters: []
@@ -447,7 +447,7 @@ Next, you'll need to specify the filters for the data you want to subscribe to, 
     async function main() {
         const subscriptionRequest: SubscribeRequest = {
             transactions: {
-                client: {
+                "token-filter": { // user-defined label for this filter
                     accountInclude: ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
                     accountExclude: [],
                     accountRequired: [],

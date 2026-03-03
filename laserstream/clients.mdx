@@ -55,7 +55,7 @@ async function streamTransactions() {
 
   const request: SubscribeRequest = {
     transactions: {
-      client: {
+      "jupiter-filter": { // user-defined label for this filter
         accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'], // Jupiter Program
         accountExclude: [],
         accountRequired: [],
