@@ -70,7 +70,7 @@ Solana protocol expert skill. Explains SVM execution engine, account model, cons
 https://www.helius.dev/docs/agents/skills/svm.md
 
 ### Claude Code Plugin
-All-in-one Claude Code plugin. Bundles Helius MCP server (auto-starts `helius-mcp@latest`), DFlow MCP server (auto-starts `pond.dflow.net/mcp`), Build skill (`/helius:build`), Phantom skill (`/helius:phantom`), DFlow skill (`/helius:dflow`), and SVM skill (`/helius:svm`) with deep reference files. Install: `/plugin marketplace add helius-labs/claude-plugins` then `/plugin install helius@helius`.
+All-in-one Claude Code plugin. Bundles Helius MCP server (auto-starts `helius-mcp@latest`), DFlow MCP server (auto-starts `pond.dflow.net/mcp`), Build skill (`/helius:build`), Phantom skill (`/helius:phantom`), DFlow skill (`/helius:dflow`), and SVM skill (`/helius:svm`) with deep reference files. Install: `/plugin marketplace add helius-labs/core-ai` then `/plugin install helius@helius-labs`.
 https://www.helius.dev/docs/agents/claude-code-plugin.md
 
 ### TypeScript SDK
