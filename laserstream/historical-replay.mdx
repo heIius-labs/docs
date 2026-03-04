@@ -98,37 +98,6 @@ Interested in trying LaserStream? [Request a free trial](https://www.helius.dev/
     );
     ```
   </Tab>
-  <Tab title="WebSocket (Soon)">
-    ```javascript
-    const ws = new WebSocket('wss://laserstream-mainnet-ewr.helius-rpc.com/ws');
-
-    const subscribeMessage = {
-      jsonrpc: '2.0',
-      id: 1,
-      method: 'transactionSubscribe',
-      params: {
-        transactions: {
-          client: {
-            accountInclude: ['6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'],
-            vote: false,
-            failed: false
-          }
-        },
-        commitment: 'confirmed',
-        fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
-      }
-    };
-
-    ws.onopen = () => {
-      ws.send(JSON.stringify(subscribeMessage));
-    };
-
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      console.log('Received data:', data);
-    };
-    ```
-  </Tab>
 </Tabs>
 
 ## Configuration Options
