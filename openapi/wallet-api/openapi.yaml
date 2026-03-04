@@ -395,6 +395,18 @@ components:
                     description: Additional classification tags
                     example:
                         - Centralized Exchange
+                domainNames:
+                    type: array
+                    items:
+                        type: string
+                    description: >-
+                        All on-chain domain names owned by this address, including SNS (.sol)
+                        and ANS custom TLDs (.bonk, .wen, etc.). The favorite .sol domain is
+                        first if set; remaining domains are sorted alphabetically. Omitted if
+                        the wallet owns no domains.
+                    example:
+                        - toly.sol
+                        - kash.superteam
             required:
                 - address
                 - type
