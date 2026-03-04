@@ -491,9 +491,9 @@
                       "api-reference/das/getassetsbygroup",
                       "api-reference/das/getassetsbyowner",
                       "api-reference/das/getnfteditions",
+                      "api-reference/das/getsignaturesforasset",
                       "api-reference/das/gettokenaccounts",
-                      "api-reference/das/searchassets",
-                      "api-reference/das/getsignaturesforasset"
+                      "api-reference/das/searchassets"
                     ]
                   },
                   {
@@ -1120,9 +1120,9 @@
                       "zh/api-reference/das/getassetsbygroup",
                       "zh/api-reference/das/getassetsbyowner",
                       "zh/api-reference/das/getnfteditions",
+                      "zh/api-reference/das/getsignaturesforasset",
                       "zh/api-reference/das/gettokenaccounts",
-                      "zh/api-reference/das/searchassets",
-                      "zh/api-reference/das/getsignaturesforasset"
+                      "zh/api-reference/das/searchassets"
                     ]
                   },
                   {
