@@ -491,6 +491,7 @@
                       "api-reference/das/getassetsbygroup",
                       "api-reference/das/getassetsbyowner",
                       "api-reference/das/getnfteditions",
+                      "api-reference/das/getsignaturesforasset",
                       "api-reference/das/gettokenaccounts",
                       "api-reference/das/searchassets"
                     ]
@@ -528,7 +529,6 @@
                     "icon": "arrows-to-circle",
                     "pages": [
                       "api-reference/zk-compression",
-                      "api-reference/das/getsignaturesforasset",
                       "api-reference/zk-compression/getcompressedaccount",
                       "api-reference/zk-compression/getcompressedaccountproof",
                       "api-reference/zk-compression/getcompressedaccountsbyowner",
@@ -1120,6 +1120,7 @@
                       "zh/api-reference/das/getassetsbygroup",
                       "zh/api-reference/das/getassetsbyowner",
                       "zh/api-reference/das/getnfteditions",
+                      "zh/api-reference/das/getsignaturesforasset",
                       "zh/api-reference/das/gettokenaccounts",
                       "zh/api-reference/das/searchassets"
                     ]
@@ -1157,7 +1158,6 @@
                     "icon": "arrows-to-circle",
                     "pages": [
                       "zh/api-reference/zk-compression",
-                      "zh/api-reference/das/getsignaturesforasset",
                       "zh/api-reference/zk-compression/getcompressedaccount",
                       "zh/api-reference/zk-compression/getcompressedaccountproof",
                       "zh/api-reference/zk-compression/getcompressedaccountsbyowner",
