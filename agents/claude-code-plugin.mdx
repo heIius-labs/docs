@@ -1,0 +1,136 @@
+---
+title: "Claude Code Plugin"
+sidebarTitle: "Claude Code Plugin"
+description: "One install gives you live blockchain tools and expert Solana coding patterns inside Claude Code. Bundles the Helius MCP server, DFlow MCP server, and expert skills."
+---
+
+The Helius plugin for [Claude Code](https://claude.com/claude-code) bundles everything you need to build on Solana in one install — MCP servers for live blockchain access, expert skills that guide Claude's behavior, and deep reference files for every Helius product.
+
+<CardGroup cols={3}>
+  <Card title="Helius MCP Server" icon="plug">
+    Auto-starts `helius-mcp` — 60+ tools for querying the blockchain, sending transactions, managing webhooks, and more
+  </Card>
+  <Card title="DFlow MCP Server" icon="chart-line">
+    Auto-starts the DFlow MCP — tools for trading API details, response schemas, and code examples
+  </Card>
+  <Card title="Expert Skills" icon="brain">
+    All skills, in one place, making Claude a Solana expert running on Solana's fastest infrastructure provider
+  </Card>
+</CardGroup>
+
+## Install
+
+### From the Marketplace
+
+```
+/plugin marketplace add helius-labs/core-ai
+/plugin install helius@helius-labs
+```
+
+### Local Testing
+
+```bash
+git clone https://github.com/helius-labs/core-ai.git
+claude --plugin-dir ./core-ai/helius-plugin
+```
+
+## What's Included
+
+### MCP Servers
+
+The plugin auto-starts two MCP servers when Claude Code launches:
+
+| Server | Transport | What It Provides |
+|--------|-----------|-----------------|
+| **Helius** (`helius-mcp@latest`) | stdio | 60+ tools: DAS API, RPC, webhooks, streaming, wallet analysis, onboarding, Solana knowledge, docs |
+| **DFlow** (`pond.dflow.net/mcp`) | HTTP | Trading API details, response schemas, code examples for DFlow integrations |
+
+See [Helius MCP](/agents/mcp) for the full tool catalog.
+
+### Skills
+
+| Skill | Invoke | What It Does |
+|-------|--------|-------------|
+| [Build](/agents/skills/build) | `/helius:build` | Makes Claude an expert Solana developer. Routes to the right tools and reference files for DAS, Sender, WebSockets, LaserStream, Webhooks, Wallet API, and more. |
+| [Phantom](/agents/skills/phantom) | `/helius:phantom` | Makes Claude an expert at building frontend dApps. Covers Phantom Connect SDK (React, React Native, browser), token gating, NFT minting, payments, and secure frontend architecture. |
+| [DFlow](/agents/skills/dflow) | `/helius:dflow` | Makes Claude an expert at building trading apps. Combines DFlow APIs (spot swaps, prediction markets, streaming, KYC) with Helius infrastructure. |
+| [SVM](/agents/skills/svm) | `/helius:svm` | Solana protocol expert. Explains architecture, consensus, execution engine, account model, and validator economics using live sources. |
+
+### Reference Files
+
+Deep documentation bundled with each skill that Claude reads before writing code — covering DAS API, Sender, Priority Fees, Webhooks, WebSockets, LaserStream, Wallet API, Enhanced Transactions, Onboarding, Phantom Connect SDK (React, React Native, browser), token gating, NFT minting, payments, frontend security, DFlow spot trading, prediction markets, WebSocket streaming, Proof KYC, and integration patterns.
+
+## API Key Setup
+
+The plugin auto-starts the MCP server, but you still need a Helius API key. On first use, Claude guides you through one of these paths:
+
+<Tabs>
+  <Tab title="Existing Key">
+    If you already have a key from [dashboard.helius.dev](https://dashboard.helius.dev), use the `setHeliusApiKey` MCP tool:
+
+    Just tell Claude: "Set my Helius API key to `YOUR_API_KEY`"
+  </Tab>
+  <Tab title="Autonomous Signup">
+    Create a new account entirely within Claude Code — no browser needed:
+
+    1. Claude calls `generateKeypair` — creates a Solana wallet
+    2. You fund the wallet with **~0.001 SOL** + **1 USDC**
+    3. Claude calls `checkSignupBalance` to verify
+    4. Claude calls `agenticSignup` — API key is configured automatically
+  </Tab>
+  <Tab title="CLI">
+    Use the [Helius CLI](/agents/cli) from the terminal:
+
+    ```bash
+    npx helius-cli@latest keygen     # Generate keypair
+    # Fund wallet with ~0.001 SOL + 1 USDC
+    npx helius-cli@latest signup      # Create account
+    ```
+  </Tab>
+</Tabs>
+
+**DFlow API key:** REST dev endpoints work without a key (rate-limited). For production or WebSocket access, get a key from [pond.dflow.net/build/api-key](https://pond.dflow.net/build/api-key).
+
+## Usage
+
+Once installed, ask questions in plain English. Claude picks the right tools and reads the right reference files automatically:
+
+- "Build a swap interface using DFlow and Helius Sender"
+- "What NFTs does this wallet own?"
+- "Set up webhooks to monitor my wallet for incoming transfers"
+- "Parse this transaction: `5abc...`"
+- "Build a portfolio viewer that shows tokens after connecting Phantom"
+- "Send 1 SOL to `Gh9ZwEm...`"
+- "Create a prediction market trading UI"
+
+## Plugin Structure
+
+The plugin contains three top-level files and a `skills/` directory:
+
+| Path | Purpose |
+|------|---------|
+| `.claude-plugin/plugin.json` | Plugin manifest (name: `"helius"`, v1.0.0) |
+| `.mcp.json` | Auto-start config for Helius + DFlow MCP servers |
+| `skills/build/` | `/helius:build` — `SKILL.md` + 9 Helius product reference files |
+| `skills/phantom/` | `/helius:phantom` — `SKILL.md` + 16 reference files (Phantom + Helius) |
+| `skills/dflow/` | `/helius:dflow` — `SKILL.md` + 12 reference files (DFlow + Helius) |
+| `skills/svm/` | `/helius:svm` — `SKILL.md` + 10 architecture reference files |
+
+Browse the full source on [GitHub](https://github.com/helius-labs/core-ai/tree/main/helius-plugin).
+
+## Learn More
+
+<CardGroup cols={2}>
+  <Card title="Helius MCP" icon="plug" href="/agents/mcp">
+    Full tool catalog and standalone MCP setup
+  </Card>
+  <Card title="Build Skill" icon="hammer" href="/agents/skills/build">
+    Core Solana development skill details
+  </Card>
+  <Card title="DFlow Skill" icon="chart-line" href="/agents/skills/dflow">
+    Trading skill details and composite workflows
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/helius-labs/core-ai">
+    Source code and issue tracking
+  </Card>
+</CardGroup>

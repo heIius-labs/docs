@@ -34,7 +34,7 @@ npm install -g helius-cli
 helius keygen
 ```
 
-Output: Creates keypair at `~/.helius-cli/keypair.json`
+Output: Creates keypair at `~/.helius/keypair.json`
 
 Returns: Wallet address to fund
 
@@ -231,8 +231,13 @@ Official SDKs that wrap all Helius APIs with type-safe methods and built-in erro
 AI agent documentation, including programmatic signup, API guidance, MCP skills, and SDK usage.
 - Agents Index: https://www.helius.dev/docs/agents/llms.txt
 - Agents Overview: https://www.helius.dev/docs/agents/overview.md
-- Helius CLI (Agent Signup): https://www.helius.dev/docs/agents/cli.md
+- Helius CLI: https://www.helius.dev/docs/agents/cli.md
 - Helius MCP: https://www.helius.dev/docs/agents/mcp.md
+- Build Skill: https://www.helius.dev/docs/agents/skills/build.md
+- Phantom Skill: https://www.helius.dev/docs/agents/skills/phantom.md
+- DFlow Trading Skill: https://www.helius.dev/docs/agents/skills/dflow.md
+- SVM Skill: https://www.helius.dev/docs/agents/skills/svm.md
+- Claude Code Plugin: https://www.helius.dev/docs/agents/claude-code-plugin.md
 - TypeScript SDK for Agents: https://www.helius.dev/docs/agents/typescript-sdk.md
 - Rust SDK for Agents: https://www.helius.dev/docs/agents/rust-sdk.md
 

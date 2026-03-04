@@ -630,10 +630,47 @@
                 "group": "For Agents",
                 "pages": [
                   "agents/overview",
-                  "agents/cli",
-                  "agents/mcp",
-                  "agents/typescript-sdk",
-                  "agents/rust-sdk"
+                  {
+                    "group": "Helius CLI",
+                    "pages": [
+                      "agents/cli",
+                      "agents/cli/commands"
+                    ]
+                  },
+                  {
+                    "group": "Helius MCP",
+                    "pages": [
+                      "agents/mcp",
+                      "agents/mcp/tools"
+                    ]
+                  },
+                  {
+                    "group": "Skills",
+                    "pages": [
+                      "agents/skills/overview",
+                      "agents/skills/build",
+                      "agents/skills/phantom",
+                      "agents/skills/dflow",
+                      "agents/skills/svm"
+                    ]
+                  },
+                  "agents/claude-code-plugin",
+                  {
+                    "group": "TypeScript SDK",
+                    "pages": [
+                      "agents/typescript-sdk",
+                      "agents/typescript-sdk/best-practices",
+                      "agents/typescript-sdk/api-reference"
+                    ]
+                  },
+                  {
+                    "group": "Rust SDK",
+                    "pages": [
+                      "agents/rust-sdk",
+                      "agents/rust-sdk/best-practices",
+                      "agents/rust-sdk/api-reference"
+                    ]
+                  }
                 ]
               }
             ]
@@ -1259,10 +1296,47 @@
                 "group": "代理专用",
                 "pages": [
                   "zh/agents/overview",
-                  "zh/agents/cli",
-                  "zh/agents/mcp",
-                  "zh/agents/typescript-sdk",
-                  "zh/agents/rust-sdk"
+                  {
+                    "group": "Helius CLI",
+                    "pages": [
+                      "zh/agents/cli",
+                      "zh/agents/cli/commands"
+                    ]
+                  },
+                  {
+                    "group": "Helius MCP",
+                    "pages": [
+                      "zh/agents/mcp",
+                      "zh/agents/mcp/tools"
+                    ]
+                  },
+                  {
+                    "group": "Skills",
+                    "pages": [
+                      "zh/agents/skills/overview",
+                      "zh/agents/skills/build",
+                      "zh/agents/skills/phantom",
+                      "zh/agents/skills/dflow",
+                      "zh/agents/skills/svm"
+                    ]
+                  },
+                  "zh/agents/claude-code-plugin",
+                  {
+                    "group": "TypeScript SDK",
+                    "pages": [
+                      "zh/agents/typescript-sdk",
+                      "zh/agents/typescript-sdk/best-practices",
+                      "zh/agents/typescript-sdk/api-reference"
+                    ]
+                  },
+                  {
+                    "group": "Rust SDK",
+                    "pages": [
+                      "zh/agents/rust-sdk",
+                      "zh/agents/rust-sdk/best-practices",
+                      "zh/agents/rust-sdk/api-reference"
+                    ]
+                  }
                 ]
               }
             ]
