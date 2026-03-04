@@ -45,7 +45,7 @@ function sendRequest(ws) {
         params: [
             "SysvarC1ock11111111111111111111111111111111", // pubkey of account we want to subscribe to
             {
-                encoding: "jsonParsed", // base58, base64, base65+zstd, jsonParsed
+                encoding: "jsonParsed", // base58, base64, base64+zstd, jsonParsed
                 commitment: "confirmed", // defaults to finalized if unset
             }
         ]
@@ -94,27 +94,24 @@ ws.on('close', function close() {
 ### Example Notification
 
 <CodeGroup>
-```bash
+```json
 {
-    'jsonrpc': '2.0', 
-    'method': 'accountNotification', 
-    'params': 
-        {
-          'subscription': 237508762798666, 
-          'result': 
-           {
-            'context': {'slot': 235781083}, 
-            'value': 
-             {
-             'lamports': 1169280, 
-             'data': 'BvEhEb6hixL3QPn41gHcyi2CDGKt381jbNKFFCQr6XDTzCTXCuSUG9D', 
-             'owner': 'Sysvar1111111111111111111111111111111111111', 
-             'executable': False, 
-             'rentEpoch': 361, 
-             'space': 40
-             }
-           }
+    "jsonrpc": "2.0",
+    "method": "accountNotification",
+    "params": {
+        "subscription": 237508762798666,
+        "result": {
+            "context": {"slot": 235781083},
+            "value": {
+                "lamports": 1169280,
+                "data": "BvEhEb6hixL3QPn41gHcyi2CDGKt381jbNKFFCQr6XDTzCTXCuSUG9D",
+                "owner": "Sysvar1111111111111111111111111111111111111",
+                "executable": false,
+                "rentEpoch": 361,
+                "space": 40
+            }
         }
+    }
 }
 ```
 </CodeGroup>

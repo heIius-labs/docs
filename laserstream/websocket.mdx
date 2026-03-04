@@ -161,7 +161,7 @@ The transactionSubscribe websocket method enables real-time transaction events. 
 `accountRequired`: Transactions must involve these specified accounts to be included in updates. This means that all of the accounts must be included in the transaction updates (e.g., Account 1 AND Account 2).
 
 <Tip>
-You can include up to 50,000 addresses in the accountsInclude, accountExclude and accountRequired arrays.
+You can include up to 50,000 addresses in the `accountInclude`, `accountExclude` and `accountRequired` arrays.
 </Tip>
 
 #### **TransactionSubscribeOptions (Optional)**
@@ -284,7 +284,7 @@ Based on the subscription options, the transaction notification will be sent at 
 const WebSocket = require('ws');
 
 // Create a WebSocket connection
-const ws = new WebSocket('laserstream-ws-url');
+const ws = new WebSocket('wss://<YOUR_ENDPOINT>/?api-key=<YOUR_API_KEY>');
 
 // Function to send a request to the WebSocket server
 function sendRequest(ws) {
@@ -390,27 +390,24 @@ Solana's Websockets supports a method that allows you to subscribe to an account
 
 <summary>Example Notification</summary>
 
-```bash
+```json
 {
-    'jsonrpc': '2.0', 
-    'method': 'accountNotification', 
-    'params': 
-        {
-          'subscription': 237508762798666, 
-          'result': 
-           {
-            'context': {'slot': 235781083}, 
-            'value': 
-             {
-             'lamports': 1169280, 
-             'data': 'BvEhEb6hixL3QPn41gHcyi2CDGKt381jbNKFFCQr6XDTzCTXCuSUG9D', 
-             'owner': 'Sysvar1111111111111111111111111111111111111', 
-             'executable': False, 
-             'rentEpoch': 361, 
-             'space': 40
-             }
-           }
+    "jsonrpc": "2.0",
+    "method": "accountNotification",
+    "params": {
+        "subscription": 237508762798666,
+        "result": {
+            "context": {"slot": 235781083},
+            "value": {
+                "lamports": 1169280,
+                "data": "BvEhEb6hixL3QPn41gHcyi2CDGKt381jbNKFFCQr6XDTzCTXCuSUG9D",
+                "owner": "Sysvar1111111111111111111111111111111111111",
+                "executable": false,
+                "rentEpoch": 361,
+                "space": 40
+            }
         }
+    }
 }
 ```
 
@@ -427,7 +424,7 @@ This happens at a frequent interval for this specific account as the `slot` and 
 
 ```javascript
 // Create a WebSocket connection
-const ws = new WebSocket('laserstream-ws-url');
+const ws = new WebSocket('wss://<YOUR_ENDPOINT>/?api-key=<YOUR_API_KEY>');
 
 // Function to send a request to the WebSocket server
 function sendRequest(ws) {
@@ -438,7 +435,7 @@ function sendRequest(ws) {
         params: [
             "SysvarC1ock11111111111111111111111111111111", // pubkey of account we want to subscribe to
             {
-                encoding: "jsonParsed", // base58, base64, base65+zstd, jsonParsed
+                encoding: "jsonParsed", // base58, base64, base64+zstd, jsonParsed
                 commitment: "confirmed", // defaults to finalized if unset
             }
         ]
@@ -489,4 +486,4 @@ ws.on('close', function close() {
 
 ### Disclaimer: Atlas Enhanced WebSockets
 
-Atlas Enhanced WebSockets will be **powered by LaserStream under the hood**. This means you can continue using the same Atlas endpoints, and you'll still have access to LaserStream's advanced capabilities—such as **`fromSlot`** replay—without needing to migrate. If you're already on Atlas, **no changes** are required; if you prefer the dedicated LaserStream endpoints, you can use those as well.
+Atlas Enhanced WebSockets are **powered by LaserStream under the hood**. You can continue using the same Atlas endpoints and still have access to LaserStream's advanced capabilities—such as **`fromSlot`** replay—without needing to migrate. If you're already on Atlas, **no changes** are required; if you prefer the dedicated LaserStream endpoints, you can use those as well.
