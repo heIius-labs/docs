@@ -1,0 +1,14 @@
+---
+title: 获取钱包身份
+og:title: 获取钱包身份 - Helius Wallet API
+sidebarTitle: identity
+description: 解析 Solana 钱包的链上身份信息，包括域名和社交档案。
+og:description: 解析 Solana 钱包的链上身份信息，包括域名和社交档案
+openapi: /zh/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/identity
+---
+
+## 请求参数
+
+<ParamField body="wallet" type="string" required>
+  Solana 钱包地址（base58 编码）
+</ParamField>

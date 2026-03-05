@@ -3,7 +3,31 @@ title: getBlockProduction
 og:title: getBlockProduction Solana RPC 方法
 sidebarTitle: getBlockProduction
 description: 返回当前或前一个纪元的最近区块生产信息。
-og:description: 获取免费的 RPC 并探索 getBlockProduction RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 查看当前或上一个epoch中，按验证器排列的Solana区块生产统计数据
 openapi: /zh/openapi/rpc-http/getBlockProduction.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的commitment级别。
+  - `processed`
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="identity" type="string">
+  可选的验证器身份公钥（base-58编码）以筛选特定验证器的结果。
+</ParamField>
+
+<ParamField body="range" type="object">
+  可选的槽位范围边界，以限制区块生产统计的时间段。
+</ParamField>
+
+<ParamField body="range.firstSlot" type="number">
+  开始分析区块生产统计数据的起始槽号（包含）。
+</ParamField>
+
+<ParamField body="range.lastSlot" type="number">
+  分析区块生产统计数据的结束槽号（包含）。如果省略，将使用当前槽位。
+</ParamField>

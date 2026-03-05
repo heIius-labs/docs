@@ -32,65 +32,7 @@ Solana 的 WebSockets 支持一种方法，可以让您订阅一个账户，并�
 
 <CodeGroup>
 
-```javascript
-const WebSocket = require('ws');
-
-// Create a WebSocket connection
-const ws = new WebSocket('wss://mainnet.helius-rpc.com?api-key=<API_KEY>');
-
-// Function to send a request to the WebSocket server
-function sendRequest(ws) {
-    const request = {
-        jsonrpc: "2.0",
-        id: 420,
-        method: "accountSubscribe",
-        params: [
-            "SysvarC1ock11111111111111111111111111111111", // pubkey of account we want to subscribe to
-            {
-                encoding: "jsonParsed", // base58, base64, base65+zstd, jsonParsed
-                commitment: "confirmed", // defaults to finalized if unset
-            }
-        ]
-    };
-    ws.send(JSON.stringify(request));
-}
-
-// Function to send a ping to the WebSocket server
-function startPing(ws) {
-    setInterval(() => {
-        if (ws.readyState === WebSocket.OPEN) {
-            ws.ping();
-            console.log('Ping sent');
-        }
-    }, 30000); // Ping every 30 seconds
-}
-
-// Define WebSocket event handlers
-
-ws.on('open', function open() {
-    console.log('WebSocket is open');
-    sendRequest(ws);  // Send a request once the WebSocket is open
-    startPing(ws);    // Start sending pings
-});
-
-ws.on('message', function incoming(data) {
-    const messageStr = data.toString('utf8');
-    try {
-        const messageObj = JSON.parse(messageStr);
-        console.log('Received:', messageObj);
-    } catch (e) {
-        console.error('Failed to parse JSON:', e);
-    }
-});
-
-ws.on('error', function error(err) {
-    console.error('WebSocket error:', err);
-});
-
-ws.on('close', function close() {
-    console.log('WebSocket is closed');
-});
-```
+代码占位符_c1603dabd75a76d1_结束
 
 </CodeGroup>
 
@@ -98,28 +40,6 @@ ws.on('close', function close() {
 
 <CodeGroup>
 
-```bash
-{
-    'jsonrpc': '2.0', 
-    'method': 'accountNotification', 
-    'params': 
-        {
-          'subscription': 237508762798666, 
-          'result': 
-           {
-            'context': {'slot': 235781083}, 
-            'value': 
-             {
-             'lamports': 1169280, 
-             'data': 'BvEhEb6hixL3QPn41gHcyi2CDGKt381jbNKFFCQr6XDTzCTXCuSUG9D', 
-             'owner': 'Sysvar1111111111111111111111111111111111111', 
-             'executable': False, 
-             'rentEpoch': 361, 
-             'space': 40
-             }
-           }
-        }
-}
-```
+代码占位符_45c2c6b1df69ed17_结束
 
 </CodeGroup>

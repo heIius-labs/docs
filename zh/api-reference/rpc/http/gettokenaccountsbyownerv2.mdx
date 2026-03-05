@@ -4,42 +4,41 @@ og:title: getTokenAccountsByOwnerV2 Solana RPC 方法
 sidebarTitle: getTokenAccountsByOwnerV2
 description: getTokenAccountsByOwner 的增强版本，具有附加功能，包括基于游标的分页和 changedSinceSlot
   支持，以便高效检索由特定钱包地址拥有的 SPL 代币账户。
-og:description: 获取免费 RPC 并探索具有分页支持的 getTokenAccountsByOwnerV2 RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 增强的代币账户查询，具有Solana钱包SPL代币的游标分页和增量更新功能
 openapi: /zh/openapi/rpc-http/getTokenAccountsByOwnerV2.yaml POST /
 ---
 
 ## 概述
 
-`getTokenAccountsByOwnerV2` 是标准 `getTokenAccountsByOwner` 方法的增强版本，专为高效查询代币组合和处理持有大量代币的钱包而设计。此方法引入了基于游标的分页和增量更新功能。
+`getTokenAccountsByOwnerV2` 是标准 `getTokenAccountsByOwner` 方法的增强版，专为高效查询代币投资组合和处理代币持有量庞大的钱包而设计。该方法引入了基于游标的分页和增量更新功能。
 
 <Info>
-**V2 的新特性：**
-- **基于游标的分页**：配置每次请求从 1 到 10,000 个代币账户的限制
+**V2中的新功能：**
+- **基于游标的分页**：可以配置每个请求从1到10,000个代币账户的限制
 - **增量更新**：使用 `changedSinceSlot` 仅获取最近修改的代币账户
-- **组合可扩展性**：高效处理包含数千个代币账户的钱包
-- **向后兼容性**：支持所有现有的 `getTokenAccountsByOwner` 参数和筛选器
+- **投资组合可扩展性**：高效处理具有数千个代币账户的钱包
+- **向后兼容性**：支持所有现有 `getTokenAccountsByOwner` 参数和过滤器
 </Info>
 
 <Warning>
-**筛选器要求**：您必须在查询中提供 `mint`（特定代币）或 `programId`（SPL 代币或 Token-2022 程序）。不支持为所有者查询全部代币类型而不使用过滤器。
+**过滤器要求**：在查询中必须提供 `mint` （特定代币）或 `programId` （SPL代币或Token-2022程序）。不支持查询没有过滤器的所有代币类型。
 </Warning>
 
 ## 主要优势
 
 <CardGroup cols={2}>
-  <Card title="大型组合" icon="wallet">
-    无超时或内存问题地处理包含数千个代币账户的钱包
+  <Card title="大型投资组合" icon="wallet">
+    处理具有数千个代币账户的钱包，不会出现超时或内存问题
   </Card>
   <Card title="实时跟踪" icon="chart-line">
-    使用 `changedSinceSlot` 进行增量更新，实时监控组合变化
-  </Card> 
+    使用 `changedSinceSlot` 进行增量更新，实现投资组合的实时监控
+  </Card>
 </CardGroup>
 
 ## 分页最佳实践
 
 <Warning>
-**重要分页行为**：只有在**未返回任何代币账户**时才表示分页结束。由于筛选，API 返回的账户数可能少于您的限制 - 始终继续分页，直到 `paginationKey` 是 `null`。
+**重要的分页行为**：分页结束仅在**返回的代币账户为零**时才指示。由于过滤，API可能返回的账户数少于您的限制 - 始终继续分页，直到 `paginationKey` 为 `null`。
 </Warning>
 
 ### 基本组合查询
@@ -104,7 +103,7 @@ const portfolioUpdates = await fetch(`https://mainnet.helius-rpc.com/?api-key=${
 ## 代币程序支持
 
 <Tip>
-**Token-2022 支持**：使用 `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb` 作为 `programId` 查询具有扩展功能的 Token-2022 账户，例如转账费用、利息代币等。
+**Token-2022支持**：使用 `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb` 作为 `programId` 查询具有扩展功能（例如转账费用、计息代币等）的Token-2022账户。
 </Tip>
 
 ```typescript
@@ -156,3 +155,60 @@ const token2022Response = await fetch(`https://mainnet.helius-rpc.com/?api-key=$
     用于程序账户查询的 V2 方法
   </Card>
 </CardGroup>
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  要查询代币持有情况的账户所有者的Solana钱包地址（pubkey），作为base-58编码的字符串。
+</ParamField>
+
+<ParamField body="mint" type="string">
+  特定 Solana 代币铸造地址，用于仅检索特定代币或 NFT 的账户。
+</ParamField>
+
+<ParamField body="programId" type="string">
+  创建代币账户的特定 Solana 代币程序 ID（通常是 SPL Token 程序）。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求账户数据的一个片段。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  返回的字节数。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  账户数据的编码格式。
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>
+
+<ParamField body="limit" type="number">
+  每个请求返回的最多代币账户数（1-10,000）。
+</ParamField>
+
+<ParamField body="paginationKey" type="string">
+  用于获取后续页面的 Base-58 编码分页光标。使用上一个响应中的 paginationKey。
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  仅返回在此槽位号及之后修改的代币账户。对于增量投资组合更新很有用。
+</ParamField>

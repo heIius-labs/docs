@@ -3,8 +3,7 @@ title: sendTransaction
 og:title: sendTransaction Solana RPC 方法
 sidebarTitle: sendTransaction
 description: 将签名的交易提交到集群进行处理。
-og:description: 获取免费的 RPC 并探索 sendTransaction RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana
-  主网和 Devnet 的浏览器内测试。
+og:description: 提交一个已签名的Solana交易到集群进行处理
 openapi: /zh/openapi/rpc-http/sendTransaction.yaml POST /
 ---
 
@@ -22,3 +21,34 @@ openapi: /zh/openapi/rpc-http/sendTransaction.yaml POST /
 1. 根据预检承诺指定的银行槽位模拟交易。如果失败，将返回错误。如果需要，可以禁用预检。建议指定相同的承诺和预检承诺以避免混淆行为。
 
 返回的签名是交易中的第一个签名，用于标识交易（交易 ID）。此标识符可以在提交前轻松从交易数据中提取。
+
+## 请求参数
+
+<ParamField body="transaction" type="string" required>
+  完全签名的Solana交易，编码为base-58字符串以供区块链提交。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  用于Solana交易负载的数据编码格式。
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="skipPreflight" type="boolean">
+  如果为true，则绕过Solana的预检交易验证以加快提交速度。
+</ParamField>
+
+<ParamField body="preflightCommitment" type="string">
+  Solana网络承诺级别，用于交易验证检查。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="maxRetries" type="number">
+  Solana交易提交失败的最大自动重试次数。
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  交易处理所需的最低Solana区块链插槽。
+</ParamField>

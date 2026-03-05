@@ -1,6 +1,47 @@
 ---
 title: 更新 Webhook
+og:title: 更新 Webhook - Helius Webhooks
 sidebarTitle: 更新 Webhook
 description: 更新现有的webhook配置，包括交易类型、监控地址、认证头和终端URL
+og:description: 更新现有 webhook 的配置，包括地址、事件类型和端点 URL
 openapi: /zh/openapi/webhooks.yaml PUT /v0/webhooks/{webhookID}
 ---
+
+## 请求参数
+
+<ParamField body="webhookID" type="string" required>
+  webhook ID —— 唯一标识 webhook 的 UUIDv4。
+</ParamField>
+
+<ParamField body="webhookURL" type="string">
+  
+</ParamField>
+
+<ParamField body="transactionTypes" type="array">
+  
+</ParamField>
+
+<ParamField body="accountAddresses" type="array">
+  
+</ParamField>
+
+<ParamField body="webhookType" type="string">
+  - `enhanced`
+  - `raw`
+  - `discord`
+  - `enhancedDevnet`
+  - `rawDevnet`
+  - `discordDevnet`
+</ParamField>
+
+<ParamField body="authHeader" type="string">
+  
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  
+</ParamField>
+
+<ParamField body="txnStatus" type="string">
+  
+</ParamField>

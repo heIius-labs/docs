@@ -1,0 +1,118 @@
+---
+title: SVM 技能
+sidebarTitle: SVM
+description: Solana 协议专家技能。涵盖 SVM 执行引擎、账户模型、共识、交易、验证器经济学、数据层、开发工具和代币扩展。支持 Claude
+  Code、Codex、OpenAI API、Cursor 等。
+---
+
+**SVM** 技能使您的 AI 助手成为 Solana 协议专家。它使用 Helius MCP 工具从 Helius 博客、Solana 文档、SIMD 和验证器源代码（Agave 和 Firedancer）中获取实时内容，然后综合 Solana 架构和内部结构的深入、准确解释。
+
+此技能用于了解 _Solana 的工作原理_，而不是用于使用 Helius API（这是 [构建技能](/zh/agents/skills/build)）。
+
+<Info>
+**Claude Code:** `/helius:svm` （通过 [插件](/zh/agents/claude-code-plugin)）或自动调用（独立）。**Codex:** `$svm` （通过 `.agents/skills/` 自动发现）。**API / Cursor / ChatGPT:** 使用预构建的[系统提示变体](/zh/agents/skills/overview#using-skills-across-platforms)。
+</Info>
+
+## 包含内容
+
+| 领域 | 主题 | 使用的 MCP 工具 |
+|--------|--------|----------------|
+| **编译管道** | Rust/C/Zig → LLVM IR → sBPF字节码，eBPF起源 | `fetchHeliusBlog`, `readSolanaSourceFile` |
+| **程序部署** | BPF加载器版本，部署/升级生命周期，ELF格式 | `fetchHeliusBlog`, `readSolanaSourceFile` |
+| **执行引擎** | JIT编译，内存区域，计算单元，sBPF指令集架构 | `fetchHeliusBlog`, `readSolanaSourceFile` |
+| **账户模型** | 所有权，租金，PDA，CPI，系统调用，承诺等级 | `fetchHeliusBlog`, `searchSolanaDocs` |
+| **交易与费用** | Sealevel并行性，本地费用市场，TPU管道，MEV，SWQoS | `fetchHeliusBlog`, `getSIMD` |
+| **共识** | 历史证明，Tower BFT，Turbine，Gulf Stream，QUIC，Firedancer，Alpenglow | `fetchHeliusBlog`, `getSIMD`, `readSolanaSourceFile` |
+| **验证器经济学** | 奖励，通货膨胀，惩罚提案，去中心化，SIMD | `fetchHeliusBlog`, `getSIMD` |
+| **数据层** | RPC节点，Geyser插件，分片，状态压缩，ZK压缩 | `fetchHeliusBlog`, `readSolanaSourceFile` |
+| **程序开发** | Anchor, Steel, Pinocchio, Gill, 计算优化, sBPF程序集 | `fetchHeliusBlog`, `searchSolanaDocs` |
+| **代币扩展与 DeFi** | Token-2022, LSTs, 稳定币, RWAs | `fetchHeliusBlog`, `searchSolanaDocs` |
+
+## 先决条件
+
+SVM技能需要[Helius MCP服务器](/zh/agents/mcp)用于其知识工具（`fetchHeliusBlog`, `searchSolanaDocs`, `getSIMD`, `readSolanaSourceFile`）。
+
+```bash
+claude mcp add helius npx helius-mcp@latest
+```
+
+<Note>
+**无需API密钥。** 所有知识工具从公共来源获取（Helius博客，GitHub，Solana文档）。你只需安装MCP服务器—无需Helius账户。
+</Note>
+
+## 独立安装
+
+<Steps>
+  <Step title="克隆仓库">
+
+    ```bash
+    git clone https://github.com/helius-labs/core-ai.git
+    cd core-ai/helius-skills/svm
+    ```
+
+  </Step>
+  <Step title="运行安装脚本">
+
+    ```bash
+    ./install.sh
+    ```
+
+    安装到`~/.claude/skills/svm/`。
+
+    **选项：**
+    - `./install.sh --project` — 安装到当前项目
+    - `./install.sh --path /custom/path` — 安装到自定义目录
+  </Step>
+  <Step title="安装Helius MCP服务器">
+
+    ```bash
+    claude mcp add helius npx helius-mcp@latest
+    ```
+
+  </Step>
+</Steps>
+
+## 示例提示
+
+- “Solana的并行执行模型如何工作？”
+- “解释历史证明与传统BFT的区别”
+- “什么是sBPF指令集，JIT编译如何工作？”
+- “程序派生地址（PDAs）如何在底层工作？”
+- “什么是Firedancer，与Agave验证者有何不同？”
+- “解释Solana的本地费用市场和优先费用”
+- “什么是保密转账？”
+- “什么是Alpenglow，它解决了哪些问题？”
+- “给我看看Solana处理交易的源代码”
+
+## 包含内容
+
+- **`SKILL.md`** — 协议问题的路由逻辑和规则
+- **`prompts/`** — 预建的系统提示变体（`openai.developer.md`, `claude.system.md`, `full.md`）— 参见[平台设置](/zh/agents/skills/overview#using-skills-across-platforms)
+- **`references/`** — 深度主题指南，将问题映射到最佳博客文章、SIMD和源路径：
+  - `compilation.md` — LLVM, sBPF, 字节码生成
+  - `programs.md` — BPF加载器，部署生命周期
+  - `execution.md` — JIT，内存，计算单元
+  - `accounts.md` — 账户模型，PDAs，CPIs
+  - `transactions.md` — Sealevel，费用，TPU管道
+  - `consensus.md` — PoH, Tower BFT, Turbine, Firedancer
+  - `validators.md` — 经济学，通胀，惩罚
+  - `data.md` — RPC, Geyser, shreds, 压缩
+  - `development.md` — 框架，优化
+  - `tokens.md` — Token-2022, LSTs, 稳定币, RWAs
+
+## 了解更多
+
+<CardGroup cols={2}>
+  <Card title="构建技能" icon="hammer" href="/zh/agents/skills/build">
+    用于使用Helius APIs构建（不是协议内部）
+  </Card>
+  <Card title="Helius博客" icon="newspaper" href="https://www.helius.dev/blog">
+    关于Solana架构的深度技术内容
+  </Card>
+  <Card title="Solana SIMDs" icon="file-lines" href="https://github.com/solana-foundation/solana-improvement-documents">
+    Solana改进文档
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/helius-labs/core-ai">
+    源代码和问题跟踪
+  </Card>
+</CardGroup>

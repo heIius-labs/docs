@@ -1,5 +1,67 @@
 ---
 title: getAssetsByAuthority
+og:title: getAssetsByAuthority - Helius DAS API
 description: 检索由特定授权地址控制的所有 Solana NFT、压缩 NFT 和代币，并支持分页功能
+og:description: 检索由特定权威地址控制的所有 Solana NFT、压缩 NFT 和代币
 openapi: /zh/openapi/das-api/getAssetsByAuthority.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="authorityAddress" type="string" required>
+  要检索其资产的所有者地址。
+</ParamField>
+
+<ParamField body="page" type="number">
+  要返回的结果页。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  要返回的最大资产数量。
+</ParamField>
+
+<ParamField body="sortBy" type="object">
+  响应的排序选项。
+</ParamField>
+
+<ParamField body="sortBy.sortBy" type="string">
+  检索到的资产将根据此标准进行排序。
+  - `created`
+  - `recent_action`
+  - `updated`
+  - `none`
+</ParamField>
+
+<ParamField body="sortBy.sortDirection" type="string">
+  检索到的资产将根据此方向进行排序。
+  - `asc`
+  - `desc`
+</ParamField>
+
+<ParamField body="before" type="string">
+  用于向后分页浏览资产的游标。
+</ParamField>
+
+<ParamField body="after" type="string">
+  用于向前分页浏览资产的游标。
+</ParamField>
+
+<ParamField body="options" type="object">
+  响应的显示选项。
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  显示未验证集合的分组信息，而不是跳过它们。
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  显示集合的元数据。
+</ParamField>
+
+<ParamField body="options.showGrandTotal" type="boolean" default="false">
+  显示与查询匹配的资产总数。这会使请求变慢。
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  显示链上刻录资产的刻录详情。
+</ParamField>

@@ -1,7 +1,9 @@
 ---
 title: LaserStream 历史重播：补充缺失数据
+og:title: LaserStream 历史重放 - Helius
 sidebarTitle: 历史重播
 description: 通过 LaserStream 的历史重播功能，从断线中恢复并补充缺失的 Solana 区块链数据。再也不会错过任何交易。
+og:description: 利用 LaserStream 的历史重放功能，从断开连接中恢复并补充缺失的 Solana 数据
 ---
 
 <Info>
@@ -66,7 +68,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
     const subscriptionRequest: SubscribeRequest = {
       transactions: {
-        client: {
+        "token-filter": { // user-defined label for this filter
           accountInclude: ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
           vote: false,
           failed: false
@@ -98,56 +100,23 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
     ```
 
   </Tab>
-  <Tab title="WebSocket (即将推出)">
-
-    ```javascript
-    const ws = new WebSocket('wss://laserstream-mainnet-ewr.helius-rpc.com/ws');
-
-    const subscribeMessage = {
-      jsonrpc: '2.0',
-      id: 1,
-      method: 'transactionSubscribe',
-      params: {
-        transactions: {
-          client: {
-            accountInclude: ['6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P'],
-            vote: false,
-            failed: false
-          }
-        },
-        commitment: 'confirmed',
-        fromSlot: '224339000' // Start replay from this slot (must be within last ~216,000 slots)
-      }
-    };
-
-    ws.onopen = () => {
-      ws.send(JSON.stringify(subscribeMessage));
-    };
-
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      console.log('Received data:', data);
-    };
-    ```
-
-  </Tab>
 </Tabs>
 
 ## 配置选项
 
 <ParamField path="fromSlot" type="string" required>
-  开始重放的插槽号。必须在重放窗口内（当前插槽的最近~216,000个插槽内）。
+  要开始重放的插槽编号。必须在重放窗口内（当前插槽的最后约216,000个插槽）。
   
   **示例**: `"224339000"`
   
-  **重要**: 插槽必须足够新，才能在24小时的重放窗口内。
+  **重要**: 插槽必须足够最近，以落入24小时重放窗口内。
 </ParamField>
 
 ## 使用案例
 
 <AccordionGroup>
-  <Accordion title="短暂断线后的重连">
-    当应用在短暂断线（低于24小时）后重新连接时，可以使用历史重放以确保没有数据丢失:
+  <Accordion title="短暂断开连接后的重新连接">
+    当您的应用程序在短暂断开连接（少于24小时）后重新连接时，可以使用历史重放来确保不会丢失数据：
 
     ```typescript
     // Store the last processed slot
@@ -179,8 +148,8 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
   </Accordion>
   
-  <Accordion title="最近上下文的引导">
-    从最后几分钟的最近上下文开始应用:
+  <Accordion title="使用最近上下文启动">
+    从最近几分钟的上下文启动您的应用程序：
 
     ```typescript
     // Get a slot from 10 minutes ago (within the 24-hour window)
@@ -196,7 +165,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
   </Accordion>
 
   <Accordion title="使用最近数据进行测试">
-    使用最近的历史数据进行测试（限最近24小时内）：
+    使用最近的历史数据进行测试（限于最近24小时）：
 
     ```typescript
     // Test with data from the last 5 minutes
@@ -228,7 +197,7 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
 
 <CardGroup cols={2}>
   <Card title="LaserStream gRPC" icon="bolt" href="/zh/laserstream/grpc">
-    了解有关 gRPC 流功能和特性的更多信息
+    了解 gRPC 流媒体功能和特性
   </Card>
   <Card title="LaserStream 免费试用" icon="right-arrow" href="https://www.helius.dev/laserstream-contact">
     在升级订阅之前免费试用 LaserStream
@@ -237,6 +206,6 @@ description: 通过 LaserStream 的历史重播功能，从断线中恢复并补
     查看完整的 SDK 文档
   </Card>
   <Card title="联系支持" icon="headset" href="/zh/support">
-    获取实施帮助
+    获取实施方面的帮助
   </Card>
 </CardGroup>

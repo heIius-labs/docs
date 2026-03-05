@@ -3,6 +3,23 @@ title: getBalance
 og:title: getBalance Solana RPC 方法
 sidebarTitle: getBalance
 description: 返回提供的公钥账户的 lamport 余额。
-og:description: 获取免费 RPC 并探索 getBalance 方法。包括请求参数、响应示例、代码片段，以及针对 Mainnet 和 Devnet 的浏览器内测试。
+og:description: 查询任何 Solana 钱包或账户地址的 SOL 余量（以 lamports 为单位）
 openapi: /zh/openapi/rpc-http/getBalance.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  要查询的账户的 Pubkey（base-58 编码字符串）。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `processed`
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>

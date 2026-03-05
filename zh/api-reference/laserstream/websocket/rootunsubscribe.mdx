@@ -1,14 +1,16 @@
 ---
 title: rootUnsubscribe
+og:title: rootUnsubscribe - Helius LaserStream WebSocket
 description: 取消订阅根通知。
+og:description: 取消现有的 LaserStream Solana 根订阅
 ---
 
 ## 端点
 
 主网和开发网都可以使用 Websockets，以下是对应的 URL：
 
-- **Mainnet** `wss://laserstream-mainnet.helius-rpc.com/?api-key=<api-key>`
-- **Devnet** `wss://laserstream-devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
 
 <Note>Websockets 有一个 10 分钟的不活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 

@@ -1,5 +1,33 @@
 ---
 title: getAssetBatch
+og:title: getAssetBatch - Helius DAS API
 description: 在一个高效的批量请求中检索最多 1,000 个 Solana NFT、压缩 NFT 或代币的详细信息
+og:description: 批量获取高达 1,000 个 Solana NFT、压缩 NFT 或代币的详细信息
 openapi: /zh/openapi/das-api/getAssetBatch.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="ids" type="array" required>
+  
+</ParamField>
+
+<ParamField body="options" type="object">
+  响应的显示选项。
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  显示未验证集合的分组信息，而不是跳过它们。
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  显示集合的元数据。
+</ParamField>
+
+<ParamField body="options.showFungible" type="boolean" default="false">
+  显示持有者持有的可替代代币。
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  显示链上记载资产的详细信息。
+</ParamField>

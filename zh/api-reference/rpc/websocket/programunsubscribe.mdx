@@ -1,18 +1,17 @@
 ---
 title: programUnsubscribe
-og:title: programUnsubscribe Solana RPC 方法
+og:title: programUnsubscribe Solana WebSocket 方法
 sidebarTitle: programUnsubscribe
 description: 取消订阅程序拥有的账户变更通知。
-og:description: 获取免费的 RPC 并探索 programUnsubscribe RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 取消现有 Solana 程序账户变更订阅
 ---
 
 ## 端点
 
 主网和 devnet 上可用的 Websockets URL 如下：
 
-- **主网** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
-- **开发网** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
 
 <Note>Websockets 有一个 10 分钟的不活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 

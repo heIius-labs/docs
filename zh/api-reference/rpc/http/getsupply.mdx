@@ -3,6 +3,19 @@ title: getSupply
 og:title: getSupply Solana RPC 方法
 sidebarTitle: getSupply
 description: 返回当前供应的信息。
-og:description: 获取免费的 RPC 并探索 getSupply RPC 方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 获取 Solana 上总的、流通和非流通的 SOL 供应量
 openapi: /zh/openapi/rpc-http/getSupply.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="excludeNonCirculatingAccountsList" type="boolean">
+  是否排除非流通 SOL 储备账户的详细列表，以加快响应。
+</ParamField>

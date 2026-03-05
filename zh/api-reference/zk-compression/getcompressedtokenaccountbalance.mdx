@@ -1,9 +1,18 @@
 ---
 title: getCompressedTokenAccountBalance
-og:title: getCompressedTokenAccountBalance Solana RPC 方法
+og:title: getCompressedTokenAccountBalance - Helius ZK 压缩
 sidebarTitle: getCompressedTokenAccountBalance
 description: 返回给定代币账户的余额。
-og:description: 获取免费 RPC 并探索 getCompressedTokenAccountBalance RPC
-  方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 获取特定 Solana 压缩代币账户的代币余额
 openapi: /zh/openapi/zk-compression/getCompressedTokenAccountBalance.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" default="111111131h1vYVSYuKP6AhS86fbRdMw9XHiZAvAaj">
+  以 base58 字符串表示的 Solana 公钥。
+</ParamField>
+
+<ParamField body="hash" type="string">
+  以 base58 字符串表示的32字节哈希。
+</ParamField>

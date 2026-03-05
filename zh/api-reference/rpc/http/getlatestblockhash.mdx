@@ -3,7 +3,19 @@ title: getLatestBlockhash
 og:title: getLatestBlockhash Solana RPC 方法
 sidebarTitle: getLatestBlockhash
 description: 返回最新的区块哈希。
-og:description: 获取免费的 RPC 并探索 getLatestBlockhash RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 获取用于构建Solana交易的最新区块哈希
 openapi: /zh/openapi/rpc-http/getLatestBlockhash.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的确认级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小slot。
+</ParamField>

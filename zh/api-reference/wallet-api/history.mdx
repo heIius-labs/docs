@@ -1,0 +1,76 @@
+---
+title: 获取钱包历史记录
+og:title: 获取钱包历史记录 - Helius Wallet API
+sidebarTitle: 历史
+description: 通过分页检索Solana钱包的完整交易历史。
+og:description: 通过分页获取Solana钱包的完整交易历史
+openapi: /zh/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/history
+---
+
+## 请求参数
+
+<ParamField body="wallet" type="string" required>
+  Solana钱包地址（base58编码）
+</ParamField>
+
+<ParamField body="limit" type="number" default="100">
+  每次请求的最大交易数量
+</ParamField>
+
+<ParamField body="before" type="string">
+  获取此签名之前的交易（使用上一响应中的`pagination.nextCursor`）
+</ParamField>
+
+<ParamField body="after" type="string">
+  获取此签名之后的交易（用于升序分页）
+</ParamField>
+
+<ParamField body="type" type="string">
+  按交易类型过滤。可用类型：SWAP, TRANSFER, NFT_SALE, NFT_BID, NFT_LISTING,
+NFT_MINT, NFT_CANCEL_LISTING, TOKEN_MINT, BURN, COMPRESSED_NFT_MINT, COMPRESSED_NFT_TRANSFER,
+COMPRESSED_NFT_BURN, CREATE_STORE, WHITELIST_CREATOR, ADD_TO_WHITELIST, REMOVE_FROM_WHITELIST,
+AUCTION_MANAGER_CLAIM_BID, EMPTY_PAYMENT_ACCOUNT, UPDATE_PRIMARY_SALE_METADATA, ADD_TOKEN_TO_VAULT,
+ACTIVATE_VAULT, INIT_VAULT, INIT_BANK, INIT_STAKE, MERGE_STAKE, SPLIT_STAKE, CREATE_AUCTION_MANAGER,
+START_AUCTION, CREATE_AUCTION_MANAGER_V2, UPDATE_EXTERNAL_PRICE_ACCOUNT, EXECUTE_TRANSACTION
+  - `SWAP`
+  - `TRANSFER`
+  - `NFT_SALE`
+  - `NFT_BID`
+  - `NFT_LISTING`
+  - `NFT_MINT`
+  - `NFT_CANCEL_LISTING`
+  - `TOKEN_MINT`
+  - `BURN`
+  - `COMPRESSED_NFT_MINT`
+  - `COMPRESSED_NFT_TRANSFER`
+  - `COMPRESSED_NFT_BURN`
+  - `CREATE_STORE`
+  - `WHITELIST_CREATOR`
+  - `ADD_TO_WHITELIST`
+  - `REMOVE_FROM_WHITELIST`
+  - `AUCTION_MANAGER_CLAIM_BID`
+  - `EMPTY_PAYMENT_ACCOUNT`
+  - `UPDATE_PRIMARY_SALE_METADATA`
+  - `ADD_TOKEN_TO_VAULT`
+  - `ACTIVATE_VAULT`
+  - `INIT_VAULT`
+  - `INIT_BANK`
+  - `INIT_STAKE`
+  - `MERGE_STAKE`
+  - `SPLIT_STAKE`
+  - `CREATE_AUCTION_MANAGER`
+  - `START_AUCTION`
+  - `CREATE_AUCTION_MANAGER_V2`
+  - `UPDATE_EXTERNAL_PRICE_ACCOUNT`
+  - `EXECUTE_TRANSACTION`
+</ParamField>
+
+<ParamField body="tokenAccounts" type="string" default="balanceChanged">
+  过滤涉及钱包拥有的代币账户的交易。
+- `balanceChanged`（推荐）：包括更改代币余额的交易，过滤垃圾信息
+- `none`：仅直接引用钱包的交易
+- `all`：所有涉及代币账户的交易（可能包含垃圾信息）
+  - `none`
+  - `balanceChanged`
+  - `all`
+</ParamField>

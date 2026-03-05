@@ -3,11 +3,51 @@ title: getAccountInfo
 og:title: getAccountInfo Solana RPC 方法
 sidebarTitle: getAccountInfo
 description: 返回与提供的公钥账户相关的所有信息。
-og:description: 获取一个免费的 RPC 并探索 getAccountInfo 方法。包括请求参数、响应示例、代码片段以及针对 Mainnet 和
-  Devnet 的浏览器内测试。
+og:description: 检索 Solana 地址的所有帐户数据，包括其 lamports、所有者、可执行状态和租用 epoch
 openapi: /zh/openapi/rpc-http/getAccountInfo.yaml POST /
 ---
 
 <Info>
-**新功能**：`getAccountInfo` 现在支持 `changedSinceSlot` 参数进行增量更新。指定该参数时，方法仅返回在给定槽位号或之后已修改的账户。对于存在但自指定槽位起未更改的账户，响应将包含 `status: "unchanged"`。
+**新功能**：`getAccountInfo` 现在支持 `changedSinceSlot` 参数用于增量更新。当指定时，该方法仅返回在指定槽位或之后修改过的帐户。对于存在但自指定槽位以来未更改的帐户，响应将包含 `status: "unchanged"`。
 </Info>
+
+## 请求参数
+
+<ParamField body="pubkey" type="string" required>
+  要查询的帐户的公钥，作为 base-58 编码字符串。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  查询的承诺级别。
+  - `finalized`
+  - `confirmed`
+  - `processed`
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  帐户数据的编码格式。
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求帐户数据的切片。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  要返回的字节数。
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  仅当帐户在此槽位号或之后被修改时才返回。如果帐户存在但自指定槽位以来未更改，响应将包含状态为 "unchanged"。
+</ParamField>

@@ -1,14 +1,16 @@
 ---
 title: programUnsubscribe
+og:title: programUnsubscribe - Helius LaserStream WebSocket
 description: 取消订阅程序拥有的账户变更通知。
+og:description: 取消在 LaserStream 上现有的 Solana 程序账户订阅
 ---
 
 ## 端点
 
 主网和开发网提供 Websockets，使用以下 URL：
 
-- **主网** `wss://laserstream-mainnet.helius-rpc.com/?api-key=<api-key>`
-- **开发网** `wss://laserstream-devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
 
 <Note>Websockets 有一个 10 分钟的不活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 

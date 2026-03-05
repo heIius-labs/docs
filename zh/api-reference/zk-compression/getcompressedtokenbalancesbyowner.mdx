@@ -1,9 +1,26 @@
 ---
 title: getCompressedTokenBalancesByOwner
-og:title: getCompressedTokenBalancesByOwner Solana RPC 方法
+og:title: getCompressedTokenBalancesByOwner - Helius ZK Compression
 sidebarTitle: getCompressedTokenBalancesByOwner
 description: 返回给定所有者的代币余额。
-og:description: 获取免费 RPC 并探索 getCompressedTokenBalancesByOwner RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 获取 Solana 上指定所有者的所有压缩代币余额
 openapi: /zh/openapi/zk-compression/getCompressedTokenBalancesByOwner.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="cursor" type="string" default="3J98t1WpEZ73CNm">
+  一个 base 58 编码的字符串。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="mint" type="string" default="11111113pNDtm61yGF8j2ycAwLEPsuWQXobye5qDR">
+  以 base58 字符串表示的 Solana 公钥。
+</ParamField>
+
+<ParamField body="owner" type="string" required default="11111113pNDtm61yGF8j2ycAwLEPsuWQXobye5qDR">
+  以 base58 字符串表示的 Solana 公钥。
+</ParamField>

@@ -3,7 +3,19 @@ title: getSlotLeader
 og:title: getSlotLeader Solana RPC 方法
 sidebarTitle: getSlotLeader
 description: 返回当前的插槽领导者。
-og:description: 获取免费 RPC 并探索 getSlotLeader RPC 方法。包括请求参数、响应示例、代码片段，以及在 Solana
-  主网和 Devnet 上的浏览器内测试。
+og:description: 识别当前为槽位领导者的Solana验证者
 openapi: /zh/openapi/rpc-http/getSlotLeader.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>

@@ -3,7 +3,20 @@ title: getLargestAccounts
 og:title: getLargestAccounts Solana RPC 方法
 sidebarTitle: getLargestAccounts
 description: 返回 lamport 余额最大的 20 个账户（结果可能会缓存长达两个小时）。
-og:description: 获取免费的 RPC 并探索 getLargestAccounts RPC 方法。包括请求参数、响应示例、代码片段，以及
-  Solana Mainnet 和 Devnet 的浏览器内测试。
+og:description: 查找 SOL 余额排名前 20 的 Solana 帐户，可以按流通或非流通供应进行筛选。
 openapi: /zh/openapi/rpc-http/getLargestAccounts.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="filter" type="string">
+  按帐户类型筛选结果——所有流通中的 SOL 帐户或仅特别非流通储备帐户。
+  - `circulating`
+  - `nonCirculating`
+</ParamField>

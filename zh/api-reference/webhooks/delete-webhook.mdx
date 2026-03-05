@@ -1,6 +1,14 @@
 ---
 title: 删除 Webhook
+og:title: 删除 Webhook - Helius Webhooks
 sidebarTitle: 删除 Webhook
 description: 通过 ID 永久删除 Webhook，以停止接收为配置的 Solana 区块链事件提供的实时通知
+og:description: 通过 ID 删除 webhook 以停止接收 Solana 事件通知
 openapi: /zh/openapi/webhooks.yaml DELETE /v0/webhooks/{webhookID}
 ---
+
+## 请求参数
+
+<ParamField body="webhookID" type="string" required>
+  Webhook ID — 唯一标识该 webhook 的 UUIDv4。
+</ParamField>

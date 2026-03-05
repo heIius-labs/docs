@@ -1,6 +1,32 @@
 ---
 title: sendTransaction (Sender)
+og:title: sendTransaction - Helius Sender API
 sidebarTitle: sendTransaction
 description: 超低延迟交易提交，具有到验证者和 Jito 基础架构的双路由。
+og:description: 超低延迟 Solana 交易提交，通过双重路由到验证器和 Jito
 openapi: /zh/openapi/sender-api/sendTransaction.yaml POST /fast
 ---
+
+## 请求参数
+
+<ParamField body="swqos_only" type="boolean" default="false">
+  当为 true 时，仅通过 SWQOS 基础设施路由，但有较低的最低小费要求。
+</ParamField>
+
+<ParamField body="transaction" type="string" required>
+  以 base64 编码的交易。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  用于 Solana 交易负载的数据编码格式。
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="skipPreflight" type="boolean" required>
+  当为 true 时，绕过 Solana 的预检交易验证以更快速的提交。对于 Sender 必须设置为 true。
+</ParamField>
+
+<ParamField body="maxRetries" type="number">
+  最大自动重试次数。应设置为 0。
+</ParamField>

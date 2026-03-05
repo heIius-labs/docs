@@ -1,6 +1,8 @@
 ---
 title: getAsset
+og:title: getAsset - Helius DAS API
 description: 检索单个Solana NFT、压缩NFT或代币的详细信息，包括元数据、所有权、价格数据和链上属性
+og:description: 检索单个 Solana NFT、压缩 NFT 或代币的详细信息，包括元数据和所有权数据
 openapi: /zh/openapi/das-api/getAsset.yaml POST /
 ---
 
@@ -10,4 +12,30 @@ openapi: /zh/openapi/das-api/getAsset.yaml POST /
 getAsset返回的价格数据是缓存的，可能不是最新的。价格信息有600秒的缓存，这意味着数据可能有最多600秒的延迟。
 </Warning>
 
-对于24小时交易量排名前1万的代币，价格数据可在响应的`token_info.price_info`部分找到。对于需要实时定价的应用程序，建议实施额外的验证。
+价格数据可用于24小时交易量排名前1万的代币，可以在响应的`token_info.price_info`部分找到。对于需要实时定价的应用程序，请考虑实施额外的验证。
+
+## 请求参数
+
+<ParamField body="id" type="string">
+  要检索的 Solana NFT 或数字资产的唯一标识符。通常是 NFT 或代币的铸造地址。
+</ParamField>
+
+<ParamField body="options" type="object">
+  资产数据响应的显示和格式选项。
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  显示未验证集合的分组信息，而不是跳过它们。
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  显示集合的元数据。
+</ParamField>
+
+<ParamField body="options.showFungible" type="boolean" default="false">
+  显示所有者持有的可替代代币。
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  显示链上资产铭刻的详细信息。
+</ParamField>

@@ -3,7 +3,51 @@ title: getTokenAccountsByDelegate
 og:title: getTokenAccountsByDelegate Solana RPC 方法
 sidebarTitle: getTokenAccountsByDelegate
 description: 返回所有由批准的委托管理的 SPL Token 账户。
-og:description: 获取免费的 RPC 并探索 getTokenAccountsByDelegate RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 查找在Solana区块链上为给定委托地址批准的所有SPL代币账户
 openapi: /zh/openapi/rpc-http/getTokenAccountsByDelegate.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  已授权管理代币账户的委托的Solana地址（公钥）。
+</ParamField>
+
+<ParamField body="mint" type="string">
+  特定代币铸造地址，以根据特定代币类型筛选委托账户。
+</ParamField>
+
+<ParamField body="programId" type="string">
+  特定代币程序ID（通常为SPL代币程序）以筛选委托账户。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求账户数据的一个片段。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  要返回的字节数。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  账户数据的编码格式。
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>

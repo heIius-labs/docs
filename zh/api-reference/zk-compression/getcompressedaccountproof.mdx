@@ -1,9 +1,14 @@
 ---
 title: getCompressedAccountProof
-og:title: getCompressedAccountProof Solana RPC 方法
+og:title: getCompressedAccountProof - Helius ZK 压缩
 sidebarTitle: getCompressedAccountProof
 description: 返回压缩程序用于验证账户有效性的证明。
-og:description: 获取免费 RPC 并探索 getCompressedAccountProof RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 获取单个 Solana 压缩账户的有效性证明
 openapi: /zh/openapi/zk-compression/getCompressedAccountProof.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="hash" type="string" required>
+  一个以 base58 字符串表示的32字节密码学哈希，唯一标识一个 Solana 压缩账户。
+</ParamField>

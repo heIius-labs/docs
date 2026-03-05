@@ -1,5 +1,164 @@
 ---
 title: searchAssets
+og:title: searchAssets - Helius DAS API
 description: 使用灵活的标准搜索和筛选Solana的NFT、压缩NFT和代币，包括所有权、创作者、集合和自定义属性
+og:description: 按所有权、创建者、集合和属性搜索和筛选 Solana NFT、压缩 NFT 和代币
 openapi: /zh/openapi/das-api/searchAssets.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="ownerAddress" type="string" required>
+  检索 Solana 钱包地址以获取拥有的数字资产以筛选搜索结果。
+</ParamField>
+
+<ParamField body="tokenType" type="string" required>
+  筛选特定的 Solana 代币类型，包括压缩 NFT（cNFTs）、常规 NFT、可编程 NFT（pNFTs）或可替代 SPL 代币，以进行有针对性的资产发现。
+  - `fungible`
+  - `nonFungible`
+  - `regularNft`
+  - `compressedNft`
+  - `all`
+</ParamField>
+
+<ParamField body="page" type="number">
+  返回结果的页码。
+</ParamField>
+
+<ParamField body="authorityAddress" type="string">
+  基于程序权限筛选 Solana 数字资产的授权地址标准，有助于找到由特定协议或更新授权控制的资产。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  要返回的最大资产数量。
+</ParamField>
+
+<ParamField body="sortBy" type="object">
+  响应的排序选项。
+</ParamField>
+
+<ParamField body="sortBy.sortBy" type="string">
+  根据哪些标准对资产进行排序。
+  - `created`
+  - `recent_action`
+  - `updated`
+  - `none`
+</ParamField>
+
+<ParamField body="sortBy.sortDirection" type="string">
+  排序方向。
+  - `asc`
+  - `desc`
+</ParamField>
+
+<ParamField body="compressed" type="boolean">
+  筛选使用状态压缩技术的 Solana 压缩 NFT（cNFTs），以降低存储成本和提高可扩展性。
+</ParamField>
+
+<ParamField body="compressible" type="boolean">
+  筛选符合压缩条件但尚未被压缩为状态压缩格式的 Solana 资产。
+</ParamField>
+
+<ParamField body="delegate" type="number">
+  资产搜索的委托标准。
+</ParamField>
+
+<ParamField body="creatorAddress" type="string">
+  查找特定艺术家、项目或创作者创建的 Solana NFT 的创作者钱包地址标准，以进行归属和版税跟踪。
+</ParamField>
+
+<ParamField body="creatorVerified" type="boolean">
+  创作者是否已验证。
+</ParamField>
+
+<ParamField body="grouping" type="array">
+  用于通过集合成员资格过滤Solana NFT的集合分组数组
+(例如 ["collection", "<collectionKey>"]) 以查找相关资产。
+</ParamField>
+
+<ParamField body="tree" type="string">
+  用于通过其集合树过滤压缩NFT (cNFT) 的Merkle树地址。
+此参数是特定于Helius的，不属于官方DAS规范。
+</ParamField>
+
+<ParamField body="supply" type="number">
+  资产搜索的供应条件。
+</ParamField>
+
+<ParamField body="supplyMint" type="string">
+  资产搜索的供应铸造条件。
+</ParamField>
+
+<ParamField body="frozen" type="boolean">
+  资产是否被冻结。
+</ParamField>
+
+<ParamField body="burnt" type="boolean">
+  资产是否被销毁。
+</ParamField>
+
+<ParamField body="interface" type="string">
+  Solana 代币标准接口类型，用于过滤特定NFT实现，包括可编程NFT、旧版NFT和可替代代币。
+  - `V1_NFT`
+  - `V1_PRINT`
+  - `LEGACY_NFT`
+  - `V2_NFT`
+  - `FungibleAsset`
+  - `FungibleToken`
+  - `Custom`
+  - `Identity`
+  - `Executable`
+  - `ProgrammableNFT`
+</ParamField>
+
+<ParamField body="royaltyTargetType" type="string">
+  版税目标类型标准。
+</ParamField>
+
+<ParamField body="royaltyTarget" type="number">
+  版税目标标准。
+</ParamField>
+
+<ParamField body="royaltyAmount" type="number">
+  版税金额标准。
+</ParamField>
+
+<ParamField body="ownerType" type="number">
+  所有权模型标准。
+</ParamField>
+
+<ParamField body="before" type="string">
+  用于向后分页的游标。
+</ParamField>
+
+<ParamField body="after" type="string">
+  用于向前分页的游标。
+</ParamField>
+
+<ParamField body="options" type="object">
+  自定义Solana资产搜索响应的高级显示选项。
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  显示未验证的集合而不是跳过它们。
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  显示集合的元数据。
+</ParamField>
+
+<ParamField body="options.showGrandTotal" type="boolean" default="false">
+  显示匹配资产的总数（请求较慢）。
+</ParamField>
+
+<ParamField body="options.showNativeBalance" type="boolean" default="false">
+  显示所有者的本机（SOL）余额。
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  显示铭文详情。
+</ParamField>
+
+<ParamField body="options.showZeroBalance" type="boolean" default="false">
+  显示余额为零的资产。
+</ParamField>

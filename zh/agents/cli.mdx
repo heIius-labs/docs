@@ -1,149 +1,261 @@
 ---
 title: Helius CLI
 sidebarTitle: Helius CLI
-description: 了解代理如何以编程方式注册Helius账户、创建项目和生成API密钥。
+description: 功能齐全的Helius命令行界面。95多个命令用于账户管理、区块链查询、交易发送、webhooks、流媒体、质押等。专为代理和自动化设计。
 ---
+[Helius CLI](https://www.npmjs.com/package/helius-cli) 是Helius平台的全功能命令行界面。它提供95多个命令用于账户管理、区块链数据查询、交易发送、webhooks、实时流媒体、质押、ZK压缩等，每个命令都有机器可读的JSON输出。
 
-Helius使用API密钥来验证请求。每个API请求必须包含您的API密钥以验证您的身份和权限。
+<Tip>
+**使用MCP兼容的AI工具？** [Helius MCP服务器](/zh/agents/mcp) 是AI代理与Helius交互的推荐方式 —— 它提供60多个包含结构化输入/输出的工具，包括内置账户注册功能。当MCP不可用时，请将CLI用于shell脚本、CI/CD管道。
+</Tip>
 
-代理可使用[Helius CLI](https://github.com/helius-labs/helius-cli)以编程方式注册Helius账户、创建项目和生成API密钥。
-
-本文解释了安装Helius CLI、设置您的第一个账户以及登录现有账户的基础知识。
-
-## 代理入门
-
-以下是代理以编程方式创建Helius账户的基本说明。
-
-有关完整的工作流程、命令、退出代码等，请参考[Helius CLI代理文件](https://dashboard.helius.dev/agents.md)。
-
-### 安装Helius CLI
-
-<CodeGroup>
+## 安装
 
 ```bash
 npm install -g helius-cli
 ```
 
-</CodeGroup>
+## 快速开始 — 已有用户
 
-有关更多信息，请参阅[GitHub上的Helius CLI仓库](https://github.com/helius-labs/helius-cli)。
-
-### 生成密钥对
-
-<CodeGroup>
+如果你已经有Helius API密钥，只需设置并开始：
 
 ```bash
-helius keygen
+helius config set-api-key YOUR_API_KEY
 ```
 
-</CodeGroup>
+从[dashboard.helius.dev](https://dashboard.helius.dev)获取你的密钥。就是这样 —— 跳过下面的注册步骤。
 
-这将在`~/.helius-cli/keypair.json`创建密钥对并返回钱包地址进行资金。
+## 快速开始 — 新用户
 
-### 为生成的钱包提供资金（手动）
+<Steps>
+  <Step title="生成密钥对">
 
-发送1个[USDC on Solana](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v)和0.001 SOL到第2步提供的钱包地址。
+    ```bash
+    helius keygen
+    ```
 
-### 注册并获取API密钥
+    输出：
 
-一旦您的代理钱包获得资金，它可以注册账户并创建API密钥：
+    ```
+    ✓ Keypair generated
+    Path: ~/.helius/keypair.json
+    Address: 7xKp...3nQm
 
-<CodeGroup>
+    To use this wallet, fund it with:
+      • ~0.001 SOL for transaction fees
+      • 1 USDC for Helius signup
+    ```
 
-```bash
-helius signup --json
-```
+  </Step>
+  <Step title="为钱包充值">
+    将资金发送到上一步的钱包地址：
 
-</CodeGroup>
+    | 资产 | 金额 | 用途 |
+    |-------|--------|---------|
+    | SOL | ~0.001 | 交易费用 + 租金 |
+    | [USDC](https://orbmarkets.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) | 1+ | 计划付款（见下文定价） |
+  </Step>
+  <Step title="创建账户">
+
+    ```bash
+    helius signup
+    ```
+
+    这将检查余额、发送USDC付款，并创建你的Helius账户和项目。
+  </Step>
+  <Step title="获取你的API密钥和端点">
+
+    ```bash
+    helius projects
+    helius apikeys <project-id>
+    helius rpc <project-id>
+    ```
+
+  </Step>
+</Steps>
 
 <Warning>
-您的 API 密钥是敏感信息，可用于访问您的 Helius 账户。切勿在客户端代码、公共库或浏览器可访问的区域中暴露它。
+你的API密钥是敏感信息，授予对你Helius账户的访问权限。切勿在客户端代码、公共仓库或浏览器可访问区域中暴露它。
 </Warning>
 
-### 使用您的 API 密钥
+## 计划与定价
 
-创建项目后，您将收到如下响应：
+您可以直接通过 CLI 购买任何 Helius 共享计划。在注册时传递 `--plan`，或稍后使用 `helius upgrade`：
 
-<CodeGroup>
+| 计划 | 价格 | 点数 | `--plan` 值 |
+|------|-------|---------|----------------|
+| Agent (基础) | $1 一次性 | 1,000,000 | `basic` |
+| Developer | 每月 $49 | 10,000,000 | `developer` |
+| Business | 每月 $499 | 100,000,000 | `business` |
+| Professional | 每月 $999 | 200,000,000 | `professional` |
+
+<Note>
+**Agent** 计划 (`basic`) 是默认选项。它花费 $1（以 USDC 支付）以防止滥用，并为您提供 1,000,000 点数。要获得更高的速率限制和更多点数，请注册付费计划或稍后升级。
+</Note>
+
+### 使用特定计划注册
+
+```bash
+# Default: Agent plan ($1)
+helius signup
+
+# Developer plan ($49/mo)
+helius signup --plan developer --email you@example.com --first-name Jane --last-name Doe
+
+# Yearly billing (paid plans only)
+helius signup --plan business --period yearly --email you@example.com --first-name Jane --last-name Doe
+```
+
+### 升级现有账户
+
+```bash
+helius upgrade --plan developer --email you@example.com --first-name Jane --last-name Doe
+```
+
+### 支付续订费用
+
+当订阅续订到期（每月或每年）时，Helius 会创建一个 **支付意图**——带有唯一 ID、金额和过期的待定付款。您将通过电子邮件或[仪表板](https://dashboard.helius.dev)收到支付意图 ID。
+
+```bash
+helius pay <payment-intent-id>
+```
+
+该命令获取意图详情，显示金额和过期时间，询问确认，然后从您的密钥对钱包发送 USDC 付款。
+
+## 命令参考
+
+CLI 提供了 95 个以上的命令，涵盖 14 个类别。每个命令都支持 `--json` 用于机器可读输出，以及 `--api-key <key>` / `--network <net>` 全局覆盖。
+
+<Card title="完整命令参考" icon="terminal" href="/zh/agents/cli/commands">
+  所有 95 个以上的命令——账户管理、区块链查询、DAS API、钱包、webhooks、交易发送、WebSockets、staking、ZK 压缩等
+</Card>
+
+## JSON 输出模式
+
+将 `--json` 添加到任何命令以获得机器可读输出：
+
+```bash
+helius projects --json
+helius balance Gh9ZwEm... --json
+helius asset owner 86xCnPe... --json
+```
+
+示例：
 
 ```json
 {
-  "status": "SUCCESS",
-  "wallet": "YourWalletAddress...",
-  "projectId": "project-uuid",
-  "projectName": "Project Name",
-  "apiKey": "your-api-key-here",
-  "endpoints": {
-    "mainnet": "https://mainnet.helius-rpc.com/?api-key=your-api-key-here",
-    "devnet": "https://devnet.helius-rpc.com/?api-key=your-api-key-here"
-  },
-  "credits": 1000000,
-  "transaction": "transaction-signature"
+  "projects": [
+    {
+      "id": "67b9d260-726b-4ba3-8bb0-dbbf794641bf",
+      "name": "My Project",
+      "plan": "free"
+    }
+  ]
 }
 ```
 
-</CodeGroup>
+## 退出代码
 
-要提取您的 API 密钥，请使用 `response.apiKey`。
+代理应检查退出代码以实现可靠自动化：
 
-要提取 RPC URL [endpoints](/zh/api-reference/endpoints)，请使用 `response.endpoints.mainnet` 或 `response.endpoints.devnet`
+| 代码 | 含义 |
+|------|---------|
+| 0 | 成功 |
+| 1 | 通用错误 |
+| 10 | 未登录 |
+| 11 | 没有找到密钥对 |
+| 20 | SOL 不足 |
+| 21 | USDC 不足 |
+| 30 | 找不到项目 |
+| 31 | 项目未找到 |
+| 40 | API 错误 |
 
-就是这样！
+## 配置
 
-您的代理现在拥有一个 Helius API 密钥，可以在所有请求中用作查询参数。
+配置存储在 `~/.helius/`：
 
-## 使用现有钱包登录
-
-如果您已经有一个有资金的 Helius 帐户钱包，请使用：
-
-<CodeGroup>
-
-```bash
-helius login --keypair /path/to/keypair.json --json
+```
+~/.helius/
+├── config.json    # JWT token, API key, network, default project
+└── keypair.json   # Solana keypair (if generated with keygen)
 ```
 
-</CodeGroup>
-
-然后使用以下命令检索 API 密钥：
-
-<CodeGroup>
+用以下方式管理配置：
 
 ```bash
-helius apikeys --json
+helius config show              # View current config
+helius config set-api-key <key> # Set API key
+helius config set-network devnet # Switch to devnet
+helius config set-project <id>  # Set default project
+helius config clear             # Reset everything
 ```
 
-</CodeGroup>
+### API 密钥解析顺序
 
-## 速率限制和积分
+API 密钥按以下顺序解析：
 
-- 注册时获得 1,000,000 积分
-- 使用 `helius usage --json` 监控剩余积分
-- [速率限制](/zh/billing/rate-limits)因计划不同而异
+1. `--api-key <key>` 标志（每命令覆盖）
+2. `HELIUS_API_KEY` 环境变量
+3. `~/.helius/config.json`（通过 `helius config set-api-key` 设置）
+
+## 全局选项
+
+所有命令接受这些标志：
+
+| 标志 | 描述 |
+|------|-------------|
+| `--api-key <key>` | 覆盖已配置的 API 密钥 |
+| `--network <net>` | 覆盖网络 (`mainnet` 或 `devnet`) |
+| `--json` | 以 JSON 格式输出 |
+| `-k, --keypair <path>` | 密钥对文件路径（需要签名的命令）|
+
+## 全代理工作流程
+
+```bash
+# Step 1: Generate keypair
+helius keygen
+
+# Step 2: Fund wallet externally
+# Send ~0.001 SOL + 1 USDC to the address
+
+# Step 3: Create account
+helius signup
+
+# Step 4: Get API keys
+helius projects
+helius apikeys <project-id>
+
+# Step 5: Get RPC endpoints
+helius rpc <project-id>
+
+# Step 6: Start querying
+helius balance <address>
+helius asset owner <wallet-address>
+helius tx history <address> --limit 10
+```
 
 ## 下一步
 
 <CardGroup cols={2}>
-  <Card title="代理概览" icon="robot" href="/zh/agents/overview">
-    提供 API 指南、工作流程和代理错误处理
+  <Card title="代理概述" icon="robot" href="/zh/agents/overview">
+    代理的 API 指南、工作流程和错误处理
   </Card>
-  <Card title="API 参考" icon="book" href="/zh/api-reference">
-    探索所有可用的端点和方法
+  <Card title="Helius MCP" icon="plug" href="/zh/agents/mcp">
+    将 AI 工具直接连接到 Helius API
   </Card>
   <Card title="查看计划" icon="credit-card" href="/zh/billing/plans">
     了解 Helius 计划和升级选项
   </Card>
   <Card title="仪表板" icon="chart-line" href="https://dashboard.helius.dev">
-    监控您的 API 使用情况并管理密钥
+    监控您的 API 使用情况和管理密钥
   </Card>
 </CardGroup>
 
 ## 支持
 
-需要 Helius CLI 帮助或有关于 API 密钥的问题？
-
 <CardGroup cols={2}>
   <Card title="Discord 社区" icon="discord" href="https://discord.com/invite/6GXdee3gBj">
-    加入我们的 Discord，获得实时帮助和社区支持
+    加入我们的 Discord 以获取实时帮助和社区支持
   </Card>
   <Card title="电子邮件支持" icon="envelope" href="mailto:support@helius.xyz">
     直接联系我们的支持团队

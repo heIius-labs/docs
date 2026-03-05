@@ -3,7 +3,30 @@ title: getTransaction
 og:title: getTransaction Solana RPC 方法
 sidebarTitle: getTransaction
 description: 返回已确认交易的交易详情。
-og:description: 获取免费 RPC 并探索 getTransaction RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana
-  主网和 Devnet 的浏览器内测试。
+og:description: 获取完整的交易详情，包括指令、日志和余额，用于Solana交易
 openapi: /zh/openapi/rpc-http/getTransaction.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="transaction" type="string" required>
+  Solana交易签名，作为base-58编码字符串用于查找。
+</ParamField>
+
+<ParamField body="transaction" type="string" required>
+  返回的Solana交易数据的编码格式。
+  - `json`
+  - `jsonParsed`
+  - `base64`
+  - `base58`
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  用于交易最终性验证的区块链承诺级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="maxSupportedTransactionVersion" type="number">
+  响应中返回的最大Solana交易版本（用于版本化交易支持）。
+</ParamField>

@@ -3,11 +3,59 @@ title: getProgramAccounts
 og:title: getProgramAccounts Solana RPC 方法
 sidebarTitle: getProgramAccounts
 description: 返回由提供的程序公钥拥有的所有账户。
-og:description: 获取免费 RPC 并探索 getProgramAccounts RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 查询属于特定程序的所有 Solana 账户，支持可选的数据过滤
 openapi: /zh/openapi/rpc-http/getProgramAccounts.yaml POST /
 ---
 
 <Info>
-**新功能**: `getProgramAccounts` 现在支持 `changedSinceSlot` 参数进行增量更新。指定后，该方法仅返回在给定槽位编号或之后修改过的账户。非常适合实时索引和数据同步工作流。
+**新功能**: `getProgramAccounts` 现在支持参数 `changedSinceSlot`，用于增量更新。指定后，该方法仅返回在给定插槽号时或之后已修改的账户。这非常适合实时索引和数据同步工作流。
 </Info>
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  所查询账户的 Solana 程序公共密钥（地址），为 base-58 编码字符串。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺等级。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小插槽。
+</ParamField>
+
+<ParamField body="withContext" type="boolean">
+  将结果包装在一个 RpcResponse JSON 对象中。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  返回的账户数据的编码格式。
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求账户数据的一个切片。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  要返回的字节数。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  仅返回在此插槽号时或之后已修改的账户。适用于增量更新。
+</ParamField>
+
+<ParamField body="filters" type="array">
+  强大的过滤系统，可以高效查询特定的 Solana 账户数据模式。
+</ParamField>

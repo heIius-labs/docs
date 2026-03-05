@@ -1,5 +1,13 @@
 ---
 title: getAssetProof
+og:title: getAssetProof - Helius DAS API
 description: 检索用于验证和链上操作（如转移和销毁）所需的压缩 Solana NFT 的 Merkle 证明
+og:description: 获取链上验证和转移所需的压缩 Solana NFT 的 Merkle 证明
 openapi: /zh/openapi/das-api/getAssetProof.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="id" type="string" required>
+  要检索 merkle 证明的压缩 Solana NFT 的唯一标识符（mint 地址）。
+</ParamField>

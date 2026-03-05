@@ -1,5 +1,29 @@
 ---
 title: getSignaturesForAsset
+og:title: getSignaturesForAsset - Helius DAS API
 description: 检索 Solana NFT 或压缩 NFT 的所有历史交易签名，包括转账、销售和状态变化，并支持分页
+og:description: 获取 Solana NFT 或压缩 NFT 的所有历史交易签名
 openapi: /zh/openapi/das-api/getSignaturesForAsset.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="id" type="string" required>
+  要检索交易历史记录的 Solana 数字资产的唯一标识符（铸造地址）。
+</ParamField>
+
+<ParamField body="page" type="number" required>
+  用于分页浏览 Solana 资产交易历史的页码。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  每个请求返回的 Solana 交易签名的最大数量。
+</ParamField>
+
+<ParamField body="before" type="string">
+  用于向后分页浏览签名的光标。
+</ParamField>
+
+<ParamField body="after" type="string">
+  用于向前分页浏览签名的光标。
+</ParamField>
