@@ -1,9 +1,18 @@
 ---
 title: getMultipleCompressedAccounts
-og:title: getMultipleCompressedAccounts Solana RPC 方法
+og:title: getMultipleCompressedAccounts - Helius ZK Compression
 sidebarTitle: getMultipleCompressedAccounts
 description: 返回具有给定地址或哈希的多个压缩账户。
-og:description: 获取免费 RPC 并探索 getMultipleCompressedAccounts RPC
-  方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 通过地址或哈希批量获取多个压缩的 Solana 账户
 openapi: /zh/openapi/zk-compression/getMultipleCompressedAccounts.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="addresses" type="array">
+  要检索的压缩账户的 Solana 公钥数组
+</ParamField>
+
+<ParamField body="hashes" type="array">
+  标识要检索的压缩 Solana 账户的数据哈希数组
+</ParamField>

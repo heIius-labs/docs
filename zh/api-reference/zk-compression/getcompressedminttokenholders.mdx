@@ -1,9 +1,22 @@
 ---
 title: getCompressedMintTokenHolders
-og:title: getCompressedMintTokenHolders Solana RPC 方法
+og:title: getCompressedMintTokenHolders - Helius ZK Compression
 sidebarTitle: getCompressedMintTokenHolders
 description: 返回给定铸币的所有者余额，按降序排列。
-og:description: 获取免费的 RPC 并探索 getCompressedMintTokenHolders RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 列出按余额降序排序的压缩铸币的代币持有者
 openapi: /zh/openapi/zk-compression/getCompressedMintTokenHolders.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="cursor" type="string" default="3J98t1WpEZ73CNm">
+  一个 base 58 编码的字符串。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="mint" type="string" required default="111111152P2r5yt6odmBLPsFCLBrFisJ3aS7LqLAT">
+  一个以 base58 字符串表示的 Solana 公钥。
+</ParamField>

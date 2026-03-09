@@ -1,9 +1,18 @@
 ---
 title: getMultipleNewAddressProofsV2
-og:title: getMultipleNewAddressProofsV2 Solana RPC 方法
+og:title: getMultipleNewAddressProofsV2 - Helius ZK Compression
 sidebarTitle: getMultipleNewAddressProofsV2
 description: 返回新地址尚未被占用且可以创建的证明。
-og:description: 获取免费 RPC 并探索 getMultipleNewAddressProofsV2 RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 批量获取地址唯一性证明，用于在 Solana 上创建新的压缩账户
 openapi: /zh/openapi/zk-compression/getMultipleNewAddressProofsV2.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required default="11111118F5rixNBnFLmioWZSYzjjFuAL5dyoDVzhD">
+  以 base58 字符串表示的 Solana 公钥。
+</ParamField>
+
+<ParamField body="tree" type="string" required default="11111118F5rixNBnFLmioWZSYzjjFuAL5dyoDVzhD">
+  以 base58 字符串表示的 Solana 公钥。
+</ParamField>

@@ -1,9 +1,18 @@
 ---
 title: getCompressedBalance
-og:title: getCompressedBalance Solana RPC 方法
+og:title: getCompressedBalance - Helius ZK Compression
 sidebarTitle: getCompressedBalance
 description: 返回具有给定地址或哈希的压缩账户的余额。
-og:description: 获取免费 RPC 并探索 getCompressedBalance RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 通过地址或哈希获取压缩账户的SOL余额
 openapi: /zh/openapi/zk-compression/getCompressedBalance.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" default="11111112cMQwSC9qirWGjZM6gLGwW69X22mqwLLGP">
+  以base58字符串表示的Solana公钥。
+</ParamField>
+
+<ParamField body="hash" type="string">
+  以base58字符串表示的32字节哈希。
+</ParamField>

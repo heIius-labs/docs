@@ -3,7 +3,61 @@ title: simulateTransaction
 og:title: simulateTransaction Solana RPC 方法
 sidebarTitle: simulateTransaction
 description: 模拟发送交易。
-og:description: 获取免费的 RPC 并探索 simulateTransaction RPC 方法。包括请求参数、响应示例、代码片段，以及
-  Solana 主网和 Devnet 的浏览器内测试。
+og:description: 模拟 Solana 交易以预览结果和日志，而无需将其提交到网络
 openapi: /zh/openapi/rpc-http/simulateTransaction.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="transaction" type="string" required>
+  已签名的交易，作为编码字符串（base58 或 base64）。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  用于交易数据的编码。
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="skipPreflight" type="boolean">
+  跳过预检交易检查。
+</ParamField>
+
+<ParamField body="preflightCommitment" type="string">
+  用于预检的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="sigVerify" type="boolean">
+  如果为 true，验证交易签名。
+</ParamField>
+
+<ParamField body="replaceRecentBlockhash" type="boolean">
+  如果为 true，则用最新的 blockhash 替换交易的最近 blockhash。
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  执行预检交易检查的最低 slot。
+</ParamField>
+
+<ParamField body="innerInstructions" type="boolean">
+  如果为 true，则在响应中包含内部指令。
+</ParamField>
+
+<ParamField body="accounts" type="object">
+  
+</ParamField>
+
+<ParamField body="accounts.addresses" type="array">
+  要返回的账户数组，作为 base-58 编码字符串。
+</ParamField>
+
+<ParamField body="accounts.encoding" type="string">
+  返回账户数据的编码格式。
+  - `base64`
+  - `base58`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>

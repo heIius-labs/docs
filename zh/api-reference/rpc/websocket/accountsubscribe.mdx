@@ -1,10 +1,9 @@
 ---
 title: accountSubscribe
-og:title: accountSubscribe Solana RPC 方法
+og:title: accountSubscribe Solana WebSocket 方法
 sidebarTitle: accountSubscribe
 description: 订阅一个账户，以便在给定账户公钥的 lamports 或数据发生变化时接收通知。
-og:description: 获取免费的 RPC 并探索 accountSubscribe RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 中的浏览器测试。
+og:description: 订阅实时通知，当 Solana 帐户的数据或余额发生变化时通知
 ---
 
 ## 端点
@@ -31,12 +30,11 @@ og:description: 获取免费的 RPC 并探索 accountSubscribe RPC 方法。包�
         </ParamField>
 
         <ParamField body="encoding" type="string">
-            账户数据的编码格式。可以是 `base58`, `base64`, `base64+zstd`, 或者 `jsonParsed`。
+            帐户数据的编码格式。可以是 `base58`, `base64`, `base64+zstd`, 或 `jsonParsed`。
 
-
-            - `base58` 是慢的
-            - `jsonParsed` 编码尝试使用特定程序的状态解析器来返回更易读且更明确的账户状态数据
-            - 如果请求了 `jsonParsed` 但找不到解析器，该字段会回退到二进制编码，可以通过数据字段为字符串类型检测到。
+            - `base58` 较慢
+            - `jsonParsed` 编码尝试使用特定程序状态解析器来返回更具可读性和更明确的帐户状态数据
+            - 如果请求 `jsonParsed` 但找不到解析器，字段会回退为二进制编码，可通过数据字段类型为字符串检测。
         </ParamField>
 
         <ParamField body="commitment" type="string">

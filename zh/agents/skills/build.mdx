@@ -1,0 +1,129 @@
+---
+title: 构建技能
+sidebarTitle: 构建
+description: 核心的Helius技能。使您的AI助手成为Solana开发专家，通过路由到每个Helius产品的正确工具和参考文件来实现。可与Claude
+  Code、Codex、OpenAI API、Cursor等一起使用。
+---
+
+**构建**技能使您的AI助手成为Solana开发专家。它提供路由逻辑、正确的SDK模式、每个Helius产品的深度参考文件，以及防止常见错误（如硬编码费用、错误端点或缺少发送者提示）的规则。
+
+安装后，AI会自动读取正确的参考文件，并根据您的请求调用正确的[MCP工具](/zh/agents/mcp)——无需手动选择工具。
+
+<Info>
+**Claude Code:** `/helius:build`（通过[插件](/zh/agents/claude-code-plugin)）或自动调用（独立运行）。**Codex:** `$helius`（从`.agents/skills/`自动发现）。**API / Cursor / ChatGPT:** 使用预构建的[系统提示变体](/zh/agents/skills/overview#using-skills-across-platforms)。
+</Info>
+
+## 涵盖的内容
+
+构建技能将AI路由到每项任务的正确Helius工具和文档：
+
+| 领域 | Helius产品 | 使用的MCP工具 |
+|--------|----------------|----------------|
+| **交易发送** | 发送者，优先费用API | `getPriorityFeeEstimate`, `getSenderInfo`, `transferSol`, `transferToken` |
+| **资产和NFT查询** | DAS API | `getAssetsByOwner`, `getAsset`, `searchAssets`, `getAssetsByGroup`, `getAssetProof` |
+| **实时流** | 增强WebSockets, LaserStream | `transactionSubscribe`, `accountSubscribe`, `laserstreamSubscribe` |
+| **事件管道** | Webhooks | `createWebhook`, `getAllWebhooks`, `updateWebhook`, `deleteWebhook` |
+| **钱包分析** | 钱包API | `getWalletIdentity`, `getWalletBalances`, `getWalletHistory`, `getWalletTransfers` |
+| **交易历史** | 增强交易 | `parseTransactions` |
+| **入门** | CLI, 授权 | `generateKeypair`, `agenticSignup`, `setHeliusApiKey` |
+| **Solana知识** | SIMD, 源代码, 博客 | `getSIMD`, `readSolanaSourceFile`, `fetchHeliusBlog` |
+
+## 前提条件
+
+Build 技能需要 [Helius MCP 服务器](/zh/agents/mcp)（或在代理框架中配置的等效工具）。
+
+如果通过 [Claude Code 插件](/zh/agents/claude-code-plugin) 安装，MCP 服务器会自动启动。对于独立安装，请手动添加：
+
+```bash
+claude mcp add helius npx helius-mcp@latest
+```
+
+## 独立安装
+
+如果只需要 Build 技能而不需要完整插件，可以直接安装：
+
+<Steps>
+  <Step title="克隆存储库">
+
+    ```bash
+    git clone https://github.com/helius-labs/core-ai.git
+    cd core-ai/helius-skills/helius
+    ```
+
+  </Step>
+  <Step title="运行安装脚本">
+
+    ```bash
+    ./install.sh
+    ```
+
+    这将技能及其参考文件安装到 `~/.claude/skills/helius/`。
+
+    **选项：**
+    - `./install.sh --project` — 安装到当前项目 (`.claude/skills/helius/`)
+    - `./install.sh --path /custom/path` — 安装到自定义目录
+  </Step>
+  <Step title="安装 Helius MCP 服务器">
+
+    ```bash
+    claude mcp add helius npx helius-mcp@latest
+    ```
+
+  </Step>
+  <Step title="设置您的 API 密钥">
+
+    ```bash
+    export HELIUS_API_KEY=YOUR_API_KEY
+    ```
+
+    或在 Claude Code 中使用 `setHeliusApiKey` MCP 工具。如果需要新账户，请参阅 [Helius CLI](/zh/agents/cli) 或通过 [MCP tools](/zh/agents/mcp) 使用自主注册流程。
+  </Step>
+</Steps>
+
+## 示例提示
+
+安装后，可以用简单英语询问：
+
+- "谁资助了钱包 `7jfe92...`？"
+- "这个钱包拥有哪些 NFT？"
+- "创建一个税务报告 CLI，以便获取我的钱包活动并以 CSV 文件查看"
+- "设置一个 webhook，以监控我的钱包接收的转账"
+- "解析此交易：`5abc...`"
+- "创建一个实时更新的投资组合追踪器"
+- "发送 1 SOL 到 `Gh9ZwEm...`"
+
+AI 会自动选择合适的工具并读取正确的参考文件。
+
+## 包含内容
+
+该技能安装两个组件：
+
+- **`SKILL.md`** — 路由逻辑、规则和专家上下文，指导 AI 的行为
+- **`prompts/`** — 预设的系统提示变体 (`openai.developer.md`, `claude.system.md`, `full.md`) — 请参阅 [平台设置](/zh/agents/skills/overview#using-skills-across-platforms)
+- **`references/`** — 每个 Helius 产品的深度文档文件：
+  - `das.md` — 数字资产标准 API
+  - `sender.md` — 交易发送服务
+  - `priority-fees.md` — 费用估算策略
+  - `webhooks.md` — 事件监控
+  - `websockets.md` — WebSocket 订阅
+  - `laserstream.md` — gRPC 流式传输
+  - `wallet-api.md` — 钱包分析和身份识别
+  - `enhanced-transactions.md` — 交易历史和解析
+  - `onboarding.md` — 账户设置和注册流程
+
+## 了解更多
+
+<CardGroup cols={2}>
+  <Card title="Helius MCP" icon="plug" href="/zh/agents/mcp">
+    支持此技能工具的MCP服务器
+  </Card>
+  <Card title="Claude Code Plugin" icon="puzzle-piece" href="/zh/agents/claude-code-plugin">
+    一键安装MCP和技能
+  </Card>
+  <Card title="DFlow Trading Skill" icon="chart-line" href="/zh/agents/skills/dflow">
+    在Helius上添加DFlow交易API
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/helius-labs/core-ai">
+    源代码和问题跟踪
+  </Card>
+</CardGroup>

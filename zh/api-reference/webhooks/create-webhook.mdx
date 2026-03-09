@@ -1,6 +1,43 @@
 ---
 title: 创建 Webhook
+og:title: 创建 Webhook - Helius Webhooks
 sidebarTitle: 创建 Webhook
 description: 创建一个新的webhook，以通过自定义过滤接收Solana交易、账户变动和区块链事件的实时通知
+og:description: 创建一个 webhook 以接收 Solana 交易和账户变更的实时通知
 openapi: /zh/openapi/webhooks.yaml POST /v0/webhooks
 ---
+
+## 请求参数
+
+<ParamField body="webhookURL" type="string">
+  
+</ParamField>
+
+<ParamField body="transactionTypes" type="array">
+  
+</ParamField>
+
+<ParamField body="accountAddresses" type="array">
+  
+</ParamField>
+
+<ParamField body="webhookType" type="string">
+  - `enhanced`
+  - `raw`
+  - `discord`
+  - `enhancedDevnet`
+  - `rawDevnet`
+  - `discordDevnet`
+</ParamField>
+
+<ParamField body="authHeader" type="string">
+  
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  
+</ParamField>
+
+<ParamField body="txnStatus" type="string">
+  
+</ParamField>

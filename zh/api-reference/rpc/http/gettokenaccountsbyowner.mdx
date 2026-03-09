@@ -3,11 +3,59 @@ title: getTokenAccountsByOwner
 og:title: getTokenAccountsByOwner Solana RPC 方法
 sidebarTitle: getTokenAccountsByOwner
 description: 返回所有由代币持有者拥有的 SPL 代币账户。
-og:description: 获取免费 RPC 并探索 getTokenAccountsByOwner RPC 方法。包括请求参数、响应示例、代码片段，以及
-  Solana 主网和 Devnet 的浏览器内测试。
+og:description: 列出由给定 Solana 钱包拥有的所有 SPL token 账户，可按 mint 或程序过滤
 openapi: /zh/openapi/rpc-http/getTokenAccountsByOwner.yaml POST /
 ---
 
 <Info>
-**新功能**: `getTokenAccountsByOwner` 现在支持 `changedSinceSlot` 参数用于增量更新。当指定时，该方法仅返回在给定槽号或之后修改的代币账户。这对于跟踪代币余额变化和投资组合更新非常理想。
+**新功能**：`getTokenAccountsByOwner` 现在支持 `changedSinceSlot` 参数用于增量更新。指定时，该方法仅返回在给定 slot 编号或之后修改过的 token 账户。这对于跟踪 token 余额变化和投资组合更新非常理想。
 </Info>
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  查询 token 持有情况的账户所有者的 Solana 钱包地址（pubkey），为 base-58 编码字符串。
+</ParamField>
+
+<ParamField body="mint" type="string">
+  特定的 Solana token mint 地址，仅检索特定 token 或 NFT 的账户。
+</ParamField>
+
+<ParamField body="programId" type="string">
+  创建 token 账户的特定 Solana token 程序 ID（通常为 SPL Token 程序）。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小 slot。
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求账户数据的一部分。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  要返回的字节数。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  账户数据的编码格式。
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+  - `jsonParsed`
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  仅返回在此 slot 编号或之后修改过的账户。用于增量更新非常有用。
+</ParamField>

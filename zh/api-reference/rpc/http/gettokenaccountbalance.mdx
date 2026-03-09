@@ -3,7 +3,19 @@ title: getTokenAccountBalance
 og:title: getTokenAccountBalance Solana RPC 方法
 sidebarTitle: getTokenAccountBalance
 description: 返回 SPL Token 账户的代币余额。
-og:description: 获取免费 RPC 并探索 getTokenAccountBalance RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 查询特定 Solana 代币账户的 SPL 代币余额和小数位
 openapi: /zh/openapi/rpc-http/getTokenAccountBalance.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  需要查询余额信息的 Solana SPL 代币账户地址，作为 base-58 编码字符串。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

@@ -1,0 +1,162 @@
+---
+title: MCP 工具目录
+sidebarTitle: 工具目录
+description: Helius MCP 服务器中提供的60多个工具的完整目录，包括入职、DAS
+  API、RPC、转账、webhooks、WebSockets、LaserStream、钱包分析、计费、Solana 知识和文档。
+---
+
+Helius MCP 服务器提供14个类别中的60多个工具。工具是根据您的自然语言请求自动选择的。
+
+## 入职
+
+设置您的 Helius 账户，配置 API 密钥，并从您的 AI 工具中检查账户状态。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getStarted` | 检查设置状态并获取推荐的下一步操作 |
+| `setHeliusApiKey` | 配置您的 API 密钥 |
+| `generateKeypair` | 创建一个 Solana 钱包以进行注册 |
+| `checkSignupBalance` | 验证钱包中是否有足够的 SOL + USDC |
+| `agenticSignup` | 支付 USDC 并创建 Helius 账户（需要 `email`, `firstName`, `lastName`） |
+| `getAccountStatus` | 检查账户状态和额度 |
+
+## DAS API（数字资产标准）
+
+使用数字资产标准查询 NFT、压缩 NFT、可替代代币、Merkle 证明和代币账户。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getAsset` | 通过 mint 地址获取单个资产 |
+| `getAssetsByOwner` | 获取钱包所拥有的所有资产 |
+| `getAssetsByGroup` | 通过集合获取资产 |
+| `searchAssets` | 灵活的多标准资产搜索 |
+| `getAssetProof` | 获取压缩 NFT 的 Merkle 证明 |
+| `getAssetProofBatch` | 批量 Merkle 证明 |
+| `getSignaturesForAsset` | 资产的交易历史 |
+| `getNftEditions` | 获取印刷版 |
+| `getTokenAccounts` | 获取某所有者的代币账户 |
+
+## RPC & 网络
+
+通过 Solana RPC 查询余额、代币持有量、账户数据、程序账户、区块和网络状态。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getBalance` | 获取地址的 SOL 余额 |
+| `getTokenBalances` | 获取地址的代币余额 |
+| `getTokenHolders` | 获取代币的前几个持有者 |
+| `getAccountInfo` | 获取账户数据 |
+| `getProgramAccounts` | 获取由程序拥有的账户 |
+| `getBlock` | 通过槽号获取区块详情 |
+| `getNetworkStatus` | 获取 Solana 网络状态 |
+
+## 交易
+
+将交易解析为可读格式，并获取任何地址的增强交易历史。
+
+| 工具 | 描述 |
+|------|-------------|
+| `parseTransactions` | 将交易解析为可读格式 |
+| `getTransactionHistory` | 获取地址的增强交易历史 |
+
+## 转账
+
+直接从您的 AI 工具发送 SOL 和 SPL 代币，支持完全余额清空。
+
+| 工具 | 描述 |
+|------|-------------|
+| `transferSol` | 发送 SOL 到另一个钱包（支持 `sendMax` 清空全部余额） |
+| `transferToken` | 发送 SPL 代币如 USDC、BONK 等（支持 `sendMax` 和 ATA 关闭） |
+
+## 优先费
+
+获取最佳优先费用估算以最大化交易达成率。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getPriorityFeeEstimate` | 获取交易的最佳优先费用 |
+
+## Webhooks
+
+创建、更新、列出和删除实时 HTTP webhooks 以监控链上事件。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getAllWebhooks` | 列出所有 webhooks |
+| `getWebhookByID` | 获取特定的 webhook |
+| `createWebhook` | 创建新的 webhook |
+| `updateWebhook` | 更新现有的 webhook |
+| `deleteWebhook` | 删除一个 webhook |
+
+## 增强型 WebSockets
+
+通过增强型 WebSockets 订阅实时交易事件和账户变化。
+
+| 工具 | 描述 |
+|------|-------------|
+| `transactionSubscribe` | 订阅交易事件 |
+| `accountSubscribe` | 订阅账户变化 |
+| `getEnhancedWebSocketInfo` | 获取 WebSocket 连接详情 |
+
+## LaserStream gRPC
+
+订阅低延迟 gRPC 数据流以获取实时区块链数据。
+
+| 工具 | 描述 |
+|------|-------------|
+| `laserstreamSubscribe` | 订阅 gRPC 数据流 |
+| `getLaserstreamInfo` | 获取 LaserStream 连接详情 |
+
+## 钱包
+
+查找钱包身份，获取投资组合余额，查看交易和转账历史，并追踪资金来源。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getWalletIdentity` | 查找谁拥有钱包（交易所、协议、KOLs） |
+| `batchWalletIdentity` | 批量身份查找（最多100个地址） |
+| `getWalletBalances` | 获取钱包投资组合和代币余额 |
+| `getWalletHistory` | 获取钱包交易历史 |
+| `getWalletTransfers` | 获取钱包转账历史 |
+| `getWalletFundedBy` | 追踪钱包资金来源 |
+
+## 计划与计费
+
+检查您当前的计划，比较可用计划，预览升级成本，并管理付款。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getHeliusPlanInfo` | 获取您当前的计划详情 |
+| `compareHeliusPlans` | 比较可用计划 |
+| `previewUpgrade` | 预览升级成本 |
+| `upgradePlan` | 升级您的计划（需要 `email`, `firstName`, `lastName`） |
+| `payRenewal` | 支付计划续费 |
+
+## Solana 知识库
+
+阅读 SIMD 提案，浏览 Solana 源代码，搜索文档，并获取 Helius 博客文章。
+
+| 工具 | 描述 |
+|------|-------------|
+| `getSIMD` | 阅读特定 SIMD 提案 |
+| `listSIMDs` | 列出所有 SIMD 提案 |
+| `readSolanaSourceFile` | 阅读 Solana 源代码（Agave, Firedancer）|
+| `searchSolanaDocs` | 搜索 Solana 文档 |
+| `fetchHeliusBlog` | 获取一篇 Helius 博客文章 |
+
+## 文档和指南
+
+搜索Helius文档，获取信用和速率限制信息，解决错误，并获取特定产品的指南。
+
+| 工具 | 描述 |
+|------|-------------|
+| `lookupHeliusDocs` | 搜索Helius文档 |
+| `listHeliusDocTopics` | 列出可用的文档主题 |
+| `getHeliusCreditsInfo` | 获取信用成本信息 |
+| `getRateLimitInfo` | 获取速率限制详细信息 |
+| `troubleshootError` | 诊断错误代码 |
+| `getSenderInfo` | 获取Sender文档 |
+| `getWebhookGuide` | 获取Webhook设置指南 |
+| `getLatencyComparison` | 比较不同产品的延迟 |
+| `getPumpFunGuide` | 获取pump.fun集成指南 |
+| `recommendStack` | 获取您用例的推荐Helius堆栈 |

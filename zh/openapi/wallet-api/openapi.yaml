@@ -1,0 +1,780 @@
+openapi: 3.0.3
+info:
+  title: Wallet API
+  description: |
+    一个高性能的REST API，用于查询Solana钱包数据，包括余额、交易记录、转账和身份信息。
+
+    ## 认证
+
+    所有请求都需要通过以下方式传递API密钥：
+    - 查询参数：`?api-key=YOUR_API_KEY`
+    - 头：`X-Api-Key: YOUR_API_KEY`
+  version: 1.0.0
+  contact:
+    name: API支持
+    url: https://helius.dev
+servers:
+  - url: https://api.helius.xyz
+    description: 生产服务器
+security:
+  - ApiKeyQuery: []
+  - ApiKeyHeader: []
+tags:
+  - name: Identity
+    description: 查找钱包身份和已知地址
+  - name: Balances
+    description: 查询代币和NFT余额
+  - name: History
+    description: 交易历史和余额变动
+  - name: Transfers
+    description: 代币转账活动
+  - name: Funding
+    description: 钱包资金信息
+paths:
+  /v1/wallet/{wallet}/identity:
+    get:
+      tags:
+        - Identity
+      summary: 获取钱包身份
+      description: 检索已知钱包地址的身份信息（即交易所、协议等）
+      operationId: getWalletIdentity
+      parameters:
+        - $ref: '#/components/parameters/WalletAddress'
+      responses:
+        '200':
+          description: 已找到身份信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Identity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: 此地址无可用身份信息
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/wallet/batch-identity:
+    post:
+      tags:
+        - Identity
+      summary: 批量身份查找
+      description: 在单个请求中检索多个钱包地址的身份信息
+      operationId: batchIdentityLookup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - addresses
+              properties:
+                addresses:
+                  type: array
+                  items:
+                    type: string
+                  minItems: 1
+                  maxItems: 100
+                  description: 要查找的Solana钱包地址数组
+                  example:
+                    - HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+                    - 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+      responses:
+        '200':
+          description: 请求地址的身份信息
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Identity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/wallet/{wallet}/balances:
+    get:
+      tags:
+        - Balances
+      summary: 获取钱包余额
+      description: |
+        检索钱包的代币和NFT余额。**分页是手动的** - API每个请求最多返回100个代币。
+
+        结果按美元价值降序排序。有定价数据的代币优先显示，然后是没有价格的代币。
+
+        **分页：**使用`page`参数获取更多页面。响应包括`pagination.hasMore`，指示是否有更多结果。每个请求进行一次API调用，成本为100积分。
+      operationId: getWalletBalances
+      parameters:
+        - $ref: '#/components/parameters/WalletAddress'
+        - name: page
+          in: query
+          description: 分页的页码（从1开始）
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          example: 1
+        - name: limit
+          in: query
+          description: 每页的最大代币数量
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 100
+          example: 100
+        - name: showZeroBalance
+          in: query
+          description: 包含零余额的代币
+          schema:
+            type: boolean
+            default: false
+        - name: showNative
+          in: query
+          description: 在结果中包含本地SOL
+          schema:
+            type: boolean
+            default: true
+        - name: showNfts
+          in: query
+          description: 在结果中包含NFT（最多100个，仅限第一页）
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: 成功检索到钱包余额
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalancesResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/wallet/{wallet}/history:
+    get:
+      tags:
+        - History
+      summary: 获取交易历史
+      description: |
+        使用增强交易API检索钱包的交易历史。
+        返回可读的、已解析的交易，并显示每笔交易的余额变动。
+        **分页是手动的** - API每次请求最多返回100笔交易。
+
+        按时间逆序返回交易（最新的在前）。
+
+        **关联代币账户 (ATAs):** `tokenAccounts`参数控制是否包含涉及钱包拥有的代币账户的交易：
+        - `balanceChanged`（推荐）：包含更改了代币账户余额的交易，过滤垃圾信息
+        - `none`: 仅直接钱包交互
+        - `all`: 包括垃圾信息在内的所有代币账户交易
+
+        **分页：** 使用`before`参数和`pagination.nextCursor`获取下一页。
+        响应包含`pagination.hasMore`，指示是否有更多结果可用。
+        每次请求进行一次API调用，花费100个积分。
+      operationId: getWalletHistory
+      parameters:
+        - $ref: '#/components/parameters/WalletAddress'
+        - name: limit
+          in: query
+          description: 每个请求的最大交易数量
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 100
+          example: 100
+        - name: before
+          in: query
+          description: 获取此签名之前的交易（使用之前响应的`pagination.nextCursor`）
+          schema:
+            type: string
+          example: '5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE'
+        - name: after
+          in: query
+          description: 获取此签名之后的交易（用于升序分页）
+          schema:
+            type: string
+          example: '5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE'
+        - name: type
+          in: query
+          description: |
+            按交易类型过滤。可用类型：SWAP, TRANSFER, NFT_SALE, NFT_BID, NFT_LISTING, NFT_MINT, NFT_CANCEL_LISTING, TOKEN_MINT, BURN, COMPRESSED_NFT_MINT, COMPRESSED_NFT_TRANSFER, COMPRESSED_NFT_BURN, CREATE_STORE, WHITELIST_CREATOR, ADD_TO_WHITELIST, REMOVE_FROM_WHITELIST, AUCTION_MANAGER_CLAIM_BID, EMPTY_PAYMENT_ACCOUNT, UPDATE_PRIMARY_SALE_METADATA, ADD_TOKEN_TO_VAULT, ACTIVATE_VAULT, INIT_VAULT, INIT_BANK, INIT_STAKE, MERGE_STAKE, SPLIT_STAKE, CREATE_AUCTION_MANAGER, START_AUCTION, CREATE_AUCTION_MANAGER_V2, UPDATE_EXTERNAL_PRICE_ACCOUNT, EXECUTE_TRANSACTION
+          schema:
+            type: string
+            enum:
+              - SWAP
+              - TRANSFER
+              - NFT_SALE
+              - NFT_BID
+              - NFT_LISTING
+              - NFT_MINT
+              - 取消NFT列表
+              - 代币发行
+              - 销毁
+              - 压缩NFT铸造
+              - 压缩NFT转移
+              - 压缩NFT销毁
+              - 创建商店
+              - 白名单创建者
+              - 添加至白名单
+              - 从白名单移除
+              - 拍卖经理认领出价
+              - 清空付款账户
+              - 更新主要销售元数据
+              - 添加代币到保险库
+              - 激活保险库
+              - 初始化保险库
+              - 初始化银行
+              - 初始化抵押
+              - 合并抵押
+              - 拆分抵押
+              - 创建拍卖经理
+              - 开始拍卖
+              - 创建拍卖经理V2
+              - 更新外部价格账户
+              - 执行交易
+          example: SWAP
+        - name: tokenAccounts
+          in: query
+          description: |
+            过滤涉及钱包拥有的代币账户的交易。
+            - `balanceChanged`（推荐）：包含更改代币余额的交易，过滤垃圾信息
+            - `none`：仅直接引用钱包的交易
+            - `all`：包括代币账户的所有交易（可能包含垃圾信息）
+          schema:
+            type: string
+            enum:
+              - none
+              - balanceChanged
+              - all
+            default: balanceChanged
+          example: balanceChanged
+      responses:
+        '200':
+          description: 交易历史检索成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/wallet/{wallet}/transfers:
+    get:
+      tags:
+        - Transfers
+      summary: 获取代币转账
+      description: |
+        检索钱包的所有代币转账活动，包括发件人/收件人信息。
+        按照时间倒序返回转账记录（最新的在前）。
+      operationId: getWalletTransfers
+      parameters:
+        - $ref: '#/components/parameters/WalletAddress'
+        - name: limit
+          in: query
+          description: 返回的转账记录最大数量
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          description: 从上一个响应中的分页游标
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功检索到转账历史
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransfersResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/wallet/{wallet}/funded-by:
+    get:
+      tags:
+        - Funding
+      summary: 获取钱包资金来源
+      description: |-
+        通过分析钱包的第一个接收的SOL转账来发现其原始资金来源。有助于识别钱包是由交易所、其他钱包等资助的。
+      operationId: getWalletFundingSource
+      parameters:
+        - $ref: '#/components/parameters/WalletAddress'
+      responses:
+        '200':
+          description: 资金来源已识别
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FundingSource'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: 未找到资金交易
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    ApiKeyQuery:
+      type: apiKey
+      in: query
+      name: api-key
+      description: 作为查询参数传递的API密钥
+    ApiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: 在请求头中传递的API密钥
+  parameters:
+    WalletAddress:
+      name: wallet
+      in: path
+      required: true
+      description: Solana 钱包地址（base58 编码）
+      schema:
+        type: string
+        pattern: '^[1-9A-HJ-NP-Za-km-z]{32,44}$'
+      example: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+  schemas:
+    Identity:
+      type: object
+      properties:
+        address:
+          type: string
+          description: Solana 钱包地址
+          example: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+        type:
+          type: string
+          description: 实体类型
+          example: exchange
+        name:
+          type: string
+          description: 显示名称
+          example: Binance 1
+        category:
+          type: string
+          description: 类别分类
+          example: Centralized Exchange
+        tags:
+          type: array
+          items:
+            type: string
+          description: 附加分类标签
+          example:
+            - Centralized Exchange
+        domainNames:
+          type: array
+          items:
+            type: string
+          description: >-
+            此地址拥有的所有链上域名，包括SNS (.sol)和ANS自定义TLD (.bonk, .wen等)。如果设置了最喜欢的.sol域名，则优先显示；其余域名按字母顺序排列。如果钱包没有域名，则省略。
+          example:
+            - toly.sol
+            - kash.superteam
+      required:
+        - address
+        - type
+        - name
+        - category
+        - tags
+    TokenBalance:
+      type: object
+      properties:
+        mint:
+          type: string
+          description: Token 铸造地址
+          example: So11111111111111111111111111111111111111112
+        symbol:
+          type: string
+          nullable: true
+          description: Token 符号
+          example: SOL
+        name:
+          type: string
+          nullable: true
+          description: Token 名称
+          example: Solana
+        balance:
+          type: number
+          description: Token 余额（调整小数位后）
+          example: 1.5
+        decimals:
+          type: integer
+          description: 小数位数
+          example: 9
+        pricePerToken:
+          type: number
+          nullable: true
+          description: 每个Token的美元价格
+          example: 145.32
+        usdValue:
+          type: number
+          nullable: true
+          description: 持有资产的美元总价值
+          example: 217.98
+        logoUri:
+          type: string
+          nullable: true
+          description: 代币徽标图像的URL
+          example: https://example.com/sol-logo.png
+        tokenProgram:
+          type: string
+          enum:
+            - spl-token
+            - token-2022
+          description: 代币程序类型（spl-token用于传统，token-2022用于新标准）
+          example: spl-token
+      required:
+        - mint
+        - balance
+        - decimals
+        - tokenProgram
+    Nft:
+      type: object
+      properties:
+        mint:
+          type: string
+          description: NFT铸造地址
+          example: 7Xq8wXyXVqfBPPqVJjPDwG9zN5wCVxBYZ6z7vPYBzr6F
+        name:
+          type: string
+          nullable: true
+          description: NFT名称
+          example: Degen Ape
+        imageUri:
+          type: string
+          nullable: true
+          description: NFT图像URI
+          example: https://example.com/nft.png
+        collectionName:
+          type: string
+          nullable: true
+          description: 收藏名称
+          example: Degen Ape Academy
+        collectionAddress:
+          type: string
+          nullable: true
+          description: 集合地址
+          example: DegN1dXmU2uYa4n7U9qTh7YNYpK4u8L9qXx7XqYqJfGH
+        compressed:
+          type: boolean
+          description: 是否为压缩NFT
+          example: false
+      required:
+        - mint
+        - compressed
+    BalancesResponse:
+      type: object
+      properties:
+        balances:
+          type: array
+          items:
+            $ref: '#/components/schemas/TokenBalance'
+          description: |
+            当前页面的代币余额数组，包括本机SOL。
+            当showNative=true时，SOL作为第一个元素出现，铸币地址为So11111111111111111111111111111111111111112。
+            其他代币按美元价值排序 (降序)。
+        nfts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Nft'
+          description: NFT持有数组（仅在showNfts=true时包含，最多100个，仅限第一页）
+        totalUsdValue:
+          type: number
+          description: 本页面余额的总美元价值（不是总投资组合价值）
+          example: 217.98
+        pagination:
+          type: object
+          description: 分页元数据。用户必须使用页面参数手动请求更多页面。
+          properties:
+            page:
+              type: integer
+              description: 当前页码
+              example: 1
+            limit:
+              type: integer
+              description: 每页项目数
+              example: 100
+            hasMore:
+              type: boolean
+              description: 如果有更多结果可用则为真。增加页面参数以获取下一页。
+              example: true
+          required:
+            - page
+            - limit
+            - hasMore
+      required:
+        - balances
+        - totalUsdValue
+        - pagination
+    BalanceChange:
+      type: object
+      properties:
+        mint:
+          type: string
+          description: 代币铸造地址（或原生代币为“SOL”）
+          example: So11111111111111111111111111111111111111112
+        amount:
+          type: number
+          description: 变动金额（增加为正，减少为负）
+          example: -0.05
+        decimals:
+          type: integer
+          description: 代币小数位数
+          example: 9
+      required:
+        - mint
+        - amount
+        - decimals
+    HistoryTransaction:
+      type: object
+      properties:
+        signature:
+          type: string
+          description: 交易签名
+          example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+        timestamp:
+          type: integer
+          nullable: true
+          description: Unix时间戳（秒）
+          example: 1704067200
+        slot:
+          type: integer
+          description: 槽号
+          example: 250000000
+        fee:
+          type: number
+          description: 交易费用（以SOL计）
+          example: 0.000005
+        feePayer:
+          type: string
+          description: 支付交易费用的地址
+          example: GQUtvPx89ZNCwmvQqFmH59bJcU8fW8siETpaxod7Aydz
+        error:
+          type: string
+          nullable: true
+          description: 如果交易失败，则显示错误消息
+          example: null
+        balanceChanges:
+          type: array
+          items:
+            $ref: '#/components/schemas/BalanceChange'
+          description: 此交易中的所有余额变动
+      required:
+        - signature
+        - slot
+        - fee
+        - feePayer
+        - balanceChanges
+    HistoryResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/HistoryTransaction'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+      required:
+        - data
+        - pagination
+    Transfer:
+      type: object
+      properties:
+        signature:
+          type: string
+          description: 交易签名
+          example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+        timestamp:
+          type: integer
+          description: Unix时间戳（以秒为单位）
+          example: 1704067200
+        direction:
+          type: string
+          enum:
+            - in
+            - out
+          description: 相对于钱包的转账方向
+          example: in
+        counterparty:
+          type: string
+          description: 转账中的另一方（如果为 'in'，则为发送方；如果为 'out'，则为接收方）
+          example: HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664
+        mint:
+          type: string
+          description: 代币铸造地址（SOL 的地址为 So11111111111111111111111111111111111111112）
+          example: So11111111111111111111111111111111111111112
+        symbol:
+          type: string
+          nullable: true
+          description: 已知的代币符号
+          example: SOL
+        amount:
+          type: number
+          description: 转账金额（人类可读，按小数位划分）
+          example: 1.5
+        amountRaw:
+          type: string
+          description: 以最小单位表示的原始转账金额（SOL 为 lamports，SPL 代币为原始代币金额）
+          example: '1500000000'
+        decimals:
+          type: integer
+          description: 代币小数位数
+          example: 9
+      required:
+        - signature
+        - timestamp
+        - direction
+        - counterparty
+        - mint
+        - amount
+        - amountRaw
+        - decimals
+    TransfersResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transfer'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+      required:
+        - data
+        - pagination
+    FundingSource:
+      type: object
+      properties:
+        funder:
+          type: string
+          description: 最初为此钱包提供资金的地址
+          example: 2ojv9BAiHUrvsm9gxDe7fJSzbNZSJcxZvf8dqmWGHG8S
+        funderName:
+          type: string
+          nullable: true
+          description: 如果是已知实体，提供资金者的名称
+          example: Coinbase 2
+        funderType:
+          type: string
+          nullable: true
+          description: 提供资金实体的类型
+          example: exchange
+        mint:
+          type: string
+          description: 代币铸造地址（对于SOL为So11111111111111111111111111111111111111112）
+          example: So11111111111111111111111111111111111111112
+        symbol:
+          type: string
+          description: 代币符号
+          example: SOL
+        amount:
+          type: number
+          description: 初始资金金额（可读，单位为SOL）
+          example: 0.05
+        amountRaw:
+          type: string
+          description: 最小单位的原始资金金额（SOL的lamports）
+          example: '50000000'
+        decimals:
+          type: integer
+          description: 代币小数位数
+          example: 9
+        signature:
+          type: string
+          description: 资金转移的交易签名
+          example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+        timestamp:
+          type: integer
+          description: 以秒为单位的Unix时间戳
+          example: 1704067200
+        date:
+          type: string
+          format: date-time
+          description: ISO 8601格式的人类可读UTC日期
+          example: '2024-01-01T00:00:00.000Z'
+        slot:
+          type: integer
+          description: 槽号
+          example: 250000000
+        explorerUrl:
+          type: string
+          description: 交易的Solana Explorer URL
+          example: https://orbmarkets.io/tx/5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+      required:
+        - funder
+        - mint
+        - symbol
+        - amount
+        - amountRaw
+        - decimals
+        - signature
+        - timestamp
+        - date
+        - slot
+        - explorerUrl
+    Pagination:
+      type: object
+      properties:
+        hasMore:
+          type: boolean
+          description: 是否有更多结果可用
+          example: true
+        nextCursor:
+          type: string
+          nullable: true
+          description: 用于获取下一页结果的游标
+          example: 5wHu1qwD7Jsj3xqWjdSEJmYr3Q5f5RjXqjqQJ7jqEj7jqEj7jqEj7jqEj7jqEj7jqE
+      required:
+        - hasMore
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: 错误信息
+          example: 无效的钱包地址
+        code:
+          type: integer
+          description: HTTP状态代码
+          example: 400
+        details:
+          type: string
+          description: 附加错误详情
+          example: "'invalid-address' 不是有效的 Solana 地址"
+      required:
+        - error
+        - code
+  responses:
+    BadRequest:
+      description: 无效的请求参数
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: 无效的钱包地址
+            code: 400
+            details: "'invalid-address'不是有效的Solana地址"
+    Unauthorized:
+      description: 缺少或无效的API密钥
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: 需要API密钥。通过?api-key=xxx或X-Api-Key头传递
+            code: 401

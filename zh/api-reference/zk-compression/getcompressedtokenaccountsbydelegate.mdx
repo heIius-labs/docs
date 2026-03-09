@@ -1,9 +1,26 @@
 ---
 title: getCompressedTokenAccountsByDelegate
-og:title: getCompressedTokenAccountsByDelegate Solana RPC 方法
+og:title: getCompressedTokenAccountsByDelegate - Helius ZK Compression
 sidebarTitle: getCompressedTokenAccountsByDelegate
 description: 返回部分或全部委托给指定代理的压缩代币账户。
-og:description: 获取免费 RPC 并探索 getCompressedTokenAccountsByDelegate RPC
-  方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 查找委托给特定 Solana 地址的压缩代币账户
 openapi: /zh/openapi/zk-compression/getCompressedTokenAccountsByDelegate.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="cursor" type="string" default="3J98t1WpEZ73CNm">
+  一个 base58 编码的字符串。
+</ParamField>
+
+<ParamField body="delegate" type="string" required default="11111116EPqoQskEM2Pddp8KTL9JdYEBZMGF3aq7V">
+  一个以 base58 字符串表示的 Solana 公钥。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="mint" type="string" default="11111116EPqoQskEM2Pddp8KTL9JdYEBZMGF3aq7V">
+  一个以 base58 字符串表示的 Solana 公钥。
+</ParamField>

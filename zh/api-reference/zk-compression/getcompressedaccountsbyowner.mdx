@@ -1,9 +1,38 @@
 ---
 title: getCompressedAccountsByOwner
-og:title: getCompressedAccountsByOwner Solana RPC 方法
+og:title: getCompressedAccountsByOwner - Helius ZK Compression
 sidebarTitle: getCompressedAccountsByOwner
 description: 返回所有者的压缩账户。
-og:description: 获取免费的 RPC 并探索 getCompressedAccountsByOwner RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana Mainnet 和 Devnet 上的浏览器内测试。
+og:description: 列出给定 Solana 地址拥有的所有压缩账户
 openapi: /zh/openapi/zk-compression/getCompressedAccountsByOwner.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="cursor" type="string">
+  作为 base58 字符串表示的 32 字节哈希值。
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number" required>
+  
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number" required>
+  
+</ParamField>
+
+<ParamField body="filters" type="array">
+  
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="owner" type="string" required default="11111114d3RrygbPdAtMuFnDmzsN8T5fYKVQ7FVr7">
+  作为 base58 字符串表示的 Solana 公钥。
+</ParamField>

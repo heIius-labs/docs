@@ -3,6 +3,16 @@ title: getSlotLeaders
 og:title: getSlotLeaders Solana RPC 方法
 sidebarTitle: getSlotLeaders
 description: 返回给定插槽范围的插槽领导者。
-og:description: 获取免费 RPC 并探索 getSlotLeaders RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和开发网的浏览器内测试。
+og:description: 获取即将到来的 Solana 插槽的计划槽领导者
 openapi: /zh/openapi/rpc-http/getSlotLeaders.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="slot" type="number" required>
+  开始检索验证器计划的 Solana 插槽编号。
+</ParamField>
+
+<ParamField body="slot" type="number" required>
+  要检索计划验证器身份的一系列连续插槽数量（1-5000）。
+</ParamField>

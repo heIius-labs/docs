@@ -1,9 +1,18 @@
 ---
 title: getValidityProof
-og:title: getValidityProof Solana RPC 方法
+og:title: getValidityProof - Helius ZK 压缩
 sidebarTitle: getValidityProof
 description: 返回一个单一的 ZK 证明，该证明由压缩程序用于验证给定账户的有效性以及新地址的创建可能性。
-og:description: 获取免费的 RPC 并探索 getValidityProof RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 生成 ZK 证明以验证压缩账户并验证 Solana 上的新地址
 openapi: /zh/openapi/zk-compression/getValidityProof.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="hashes" type="array">
+  Solana 压缩账户的加密哈希数组，用于验证
+</ParamField>
+
+<ParamField body="newAddressesWithTrees" type="array">
+  包含其关联 merkle 树的 Solana 账户地址数组，用于验证
+</ParamField>

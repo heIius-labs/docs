@@ -1,19 +1,19 @@
 ---
 title: signatureSubscribe
-og:title: signatureSubscribe Solana RPC 方法
+og:title: signatureSubscribe Solana WebSocket 方法
 sidebarTitle: signatureSubscribe
 description: 订阅以在具有给定签名的交易达到指定的承诺级别时接收通知。
-og:description: 获取免费的 RPC 并探索 signatureSubscribe RPC 方法。包括请求参数、响应示例、代码片段以及
-  Solana 主网和 Devnet 的浏览器内测试。
+og:description: 在 Solana 交易达到指定的承诺级别时获取通知
 ---
-这是对单个通知的订阅。一旦由RPC发送通知，服务器会自动取消订阅，`signatureNotification`。
+
+这是一个单一通知的订阅。一旦 RPC 发送通知，服务器会自动取消该订阅。
 
 ## 端点
 
 主网和开发网都可以通过以下 URL 使用 Websockets：
 
-- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
-- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet**
+- **Devnet**
 
 <Note>Websockets 有一个 10 分钟的非活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 
@@ -33,8 +33,19 @@ og:description: 获取免费的 RPC 并探索 signatureSubscribe RPC 方法。�
             交易签名必须是交易的第一个签名（有关详细信息，请参阅交易 ID）。
         </ParamField>
 
-<ParamField body="config" type="object">
-配置对象包含以下字段：
+        <ParamField body="config" type="object">
+            包含以下字段的配置对象：
+            
+            <ParamField body="commitment" type="string">
+                订阅的承诺级别。可以是
+            </ParamField>
+            
+            <ParamField body="enableReceivedNotification" type="boolean">
+                是否在接收到交易签名时发送通知。
+            </ParamField>
+        </ParamField>
+    </Expandable>
+</ParamField>
 
 <ParamField body="commitment" type="string">
 订阅的承诺级别。可以是`finalized`、`confirmed`或`processed`。
@@ -53,16 +64,16 @@ og:description: 获取免费的 RPC 并探索 signatureSubscribe RPC 方法。�
   订阅 ID（取消订阅时需要）
 </ResponseField>
 
-## 通知格式
+- - 相应的插槽。
+- - RpcSignatureResult的通知值，结果为：
+  - 当 时，签名被接收：字面量字符串，或
+  - 当签名被处理时：
+    - 如果交易在指定的承诺级别成功被处理，或
+    - 一个TransactionError，如果交易失败
 
 通知将是一个 RpcResponse JSON 对象，其值包含一个对象，其中包括：
 
-- `slot: <u64>` - 对应的插槽。
-- `value: <object|string>` - RpcSignatureResult的通知值，结果是：
-  - 当`enableReceivedNotification`是`true`并且接收到签名：字面字符串`"receivedSignature"`，或者
-  - 当签名被处理时：`err: <object|null>`：
-    - 如果事务在指定的承诺级别成功处理，`null`，或者
-    - 如果事务失败，则为TransactionError
+
 
 <RequestExample>
 
@@ -81,17 +92,11 @@ og:description: 获取免费的 RPC 并探索 signatureSubscribe RPC 方法。�
 }
 ```
 
-</RequestExample>
 
-<ResponseExample>
 
-```json Response
-{
-  "jsonrpc": "2.0",
-  "result": 0,
-  "id": 1
-}
-```
+
+
+
 
 ```json Notification (Processed Transaction)
 {
@@ -110,21 +115,3 @@ og:description: 获取免费的 RPC 并探索 signatureSubscribe RPC 方法。�
   }
 }
 ```
-
-```json Notification (Received Transaction)
-{
-  "jsonrpc": "2.0",
-  "method": "signatureNotification",
-  "params": {
-    "result": {
-      "context": {
-        "slot": 5207624
-      },
-      "value": "receivedSignature"
-    },
-    "subscription": 24006
-  }
-}
-```
-
-</ResponseExample>

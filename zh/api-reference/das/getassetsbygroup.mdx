@@ -1,5 +1,71 @@
 ---
 title: getAssetsByGroup
+og:title: getAssetsByGroup - Helius DAS API
 description: 检索特定集合或组中的所有 Solana NFT 和压缩 NFT，支持灵活的分组键和分页
+og:description: 检索特定集合或组中的所有 Solana NFT 和压缩 NFT
 openapi: /zh/openapi/das-api/getAssetsByGroup.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="groupKey" type="string" required>
+  搜索的 Solana 组分类类型（例如，'collection'，'community'，'creator'等）。
+</ParamField>
+
+<ParamField body="groupValue" type="string" required>
+  要检索所有匹配 NFT 的 Solana 集合地址或组标识符。
+</ParamField>
+
+<ParamField body="page" type="number">
+  用于在 Solana 集合结果中进行分页的页码。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  每次请求中从该集合返回的 Solana NFT 的最大数量。
+</ParamField>
+
+<ParamField body="sortBy" type="object">
+  响应的排序选项。
+</ParamField>
+
+<ParamField body="sortBy.sortBy" type="string">
+  检索到的 Solana 集合中的 NFT 将根据此标准进行排序。
+  - `created`
+  - `recent_action`
+  - `updated`
+  - `none`
+</ParamField>
+
+<ParamField body="sortBy.sortDirection" type="string">
+  检索到的 Solana 集合中的 NFT 将根据此方向进行排序。
+  - `asc`
+  - `desc`
+</ParamField>
+
+<ParamField body="before" type="string">
+  用于向后分页浏览资产的游标。
+</ParamField>
+
+<ParamField body="after" type="string">
+  用于向前分页浏览资产的游标。
+</ParamField>
+
+<ParamField body="options" type="object">
+  响应的显示选项。
+</ParamField>
+
+<ParamField body="options.showUnverifiedCollections" type="boolean" default="false">
+  显示未验证集合的分组信息，而不是跳过它们。
+</ParamField>
+
+<ParamField body="options.showCollectionMetadata" type="boolean" default="false">
+  显示集合的元数据。
+</ParamField>
+
+<ParamField body="options.showGrandTotal" type="boolean" default="false">
+  显示匹配查询的资产总数。这将使请求速度变慢。
+</ParamField>
+
+<ParamField body="options.showInscription" type="boolean" default="false">
+  显示集合中带有链上铭文的 Solana NFT 的铭文详细信息。
+</ParamField>

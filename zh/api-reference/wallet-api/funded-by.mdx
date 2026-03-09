@@ -1,0 +1,14 @@
+---
+title: 获取钱包资金
+og:title: 获取钱包资金 - Helius Wallet API
+sidebarTitle: funded-by
+description: 发现哪些地址为Solana钱包提供了初始SOL存款。
+og:description: 找出哪些地址为Solana钱包提供了初始SOL存款
+openapi: /zh/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/funded-by
+---
+
+## 请求参数
+
+<ParamField body="wallet" type="string" required>
+  Solana钱包地址（base58编码）
+</ParamField>

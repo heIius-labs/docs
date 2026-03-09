@@ -3,7 +3,26 @@ title: getInflationReward
 og:title: getInflationReward Solana RPC 方法
 sidebarTitle: getInflationReward
 description: 返回一个纪元中一组地址的通胀/质押奖励。
-og:description: 获取免费的 RPC 并探索 getInflationReward RPC 方法。包括请求参数、响应示例、代码片段，以及在
-  Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 计算特定纪元的Solana地址的质押奖励
 openapi: /zh/openapi/rpc-http/getInflationReward.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="array" required>
+  要检索质押奖励的Solana地址列表（验证者或委托者），以base-58编码字符串表示。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="epoch" type="number">
+  要检索奖励的特定Solana纪元编号。如果省略，将返回最近分配的奖励。
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>

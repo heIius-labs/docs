@@ -1,0 +1,137 @@
+---
+title: Claude代码插件
+sidebarTitle: Claude代码插件
+description: 一次安装为您提供实时区块链工具和Claude Code内的Solana专家编码模式。捆绑了Helius MCP服务器、DFlow MCP服务器和专家技能。
+---
+
+[Claude Code](https://claude.com/claude-code) 的Helius插件将构建Solana所需的一切捆绑在一次安装中——包括用于实时区块链访问的MCP服务器、指导Claude行为的专家技能以及每个Helius产品的深度参考文件。
+
+<CardGroup cols={3}>
+  <Card title="Helius MCP服务器" icon="plug">
+    自动启动`helius-mcp` — 60多个工具用于查询区块链、发送交易、管理Webhook等
+  </Card>
+  <Card title="DFlow MCP服务器" icon="chart-line">
+    自动启动DFlow MCP — 用于交易API细节、响应模式和代码示例的工具
+  </Card>
+  <Card title="专家技能" icon="brain">
+    所有技能集中在一个地方，使Claude成为在Solana最快基础设施提供商上运行的Solana专家
+  </Card>
+</CardGroup>
+
+## 安装
+
+### 从市场安装
+
+```
+/plugin marketplace add helius-labs/core-ai
+/plugin install helius@helius-labs
+```
+
+### 本地测试
+
+```bash
+git clone https://github.com/helius-labs/core-ai.git
+claude --plugin-dir ./core-ai/helius-plugin
+```
+
+## 包含内容
+
+### MCP 服务器
+
+插件在Claude Code启动时自动启动两个MCP服务器：
+
+| 服务器 | 传输方式 | 提供内容 |
+|--------|-----------|-----------|
+| **Helius** (`helius-mcp@latest`) | stdio | 60多个工具：DAS API、RPC、webhook、流、钱包分析、入门、Solana知识、文档 |
+| **DFlow** (`pond.dflow.net/mcp`) | HTTP | 交易API细节，响应模式，DFlow集成的代码示例 |
+
+查看[Helius MCP](/zh/agents/mcp)以获取完整工具目录。
+
+### 技能
+
+| 技能 | 调用 | 功能 |
+|-------|--------|------|
+| [Build](/zh/agents/skills/build) | `/helius:build` | 使Claude成为Solana开发专家。路由到DAS、Sender、WebSockets、LaserStream、Webhook、Wallet API等的正确工具和参考文件。 |
+| [Phantom](/zh/agents/skills/phantom) | `/helius:phantom` | 使Claude成为构建前端dApps的专家。涵盖Phantom Connect SDK（React、React Native、浏览器）、Token Gating、NFT铸造、支付和安全前端架构。 |
+| [DFlow](/zh/agents/skills/dflow) | `/helius:dflow` | 使Claude成为构建交易应用的专家。结合DFlow API（现货交换、预测市场、流、KYC）与Helius基础设施。 |
+| [SVM](/zh/agents/skills/svm) | `/helius:svm` | Solana协议专家。使用实时来源解释架构、共识、执行引擎、账户模型和验证者经济。 |
+
+### 参考文件
+
+深入文档与每个技能捆绑在一起，Claude 在编写代码前阅读这些文档 — 涵盖 DAS API、发送者、优先费用、Webhooks、WebSockets、LaserStream、钱包 API、增强交易、入职、Phantom Connect SDK（React、React Native、浏览器）、令牌 gating、NFT 铸造、支付、前端安全、DFlow 即期交易、预测市场、WebSocket 流、Proof KYC 和集成模式。
+
+## API 密钥设置
+
+插件自动启动 MCP 服务器，但您仍需要 Helius API 密钥。第一次使用时，Claude 会引导您完成以下路径之一：
+
+<Tabs>
+  <Tab title="现有密钥">
+    如果您已经从 [dashboard.helius.dev](https://dashboard.helius.dev) 拥有密钥，请使用 `setHeliusApiKey` MCP 工具：
+
+    只需告诉 Claude: "将我的 Helius API 密钥设置为 `YOUR_API_KEY`"
+  </Tab>
+  <Tab title="自主注册">
+    完全在 Claude Code 内创建一个新账户 — 无需浏览器：
+
+    1. Claude 调用 `generateKeypair` — 创建一个 Solana 钱包
+    2. 您为钱包提供**约 0.001 SOL** + **1 USDC**资金 
+    3. Claude 调用 `checkSignupBalance` 进行验证 
+    4. Claude 调用 `agenticSignup` — API 密钥自动配置 
+  </Tab>
+  <Tab title="CLI">
+    从终端使用 [Helius CLI](/zh/agents/cli)：
+
+    ```bash
+    npx helius-cli@latest keygen     # Generate keypair
+    # Fund wallet with ~0.001 SOL + 1 USDC
+    npx helius-cli@latest signup      # Create account
+    ```
+
+  </Tab>
+</Tabs>
+
+**DFlow API 密钥：** REST 开发端点无需密钥即可工作（有速率限制）。要进行生产或 WebSocket 访问，可从 [pond.dflow.net/build/api-key](https://pond.dflow.net/build/api-key) 获取密钥。
+
+## 使用
+
+安装后，用简单的英语提问。Claude 会自动选择正确的工具并阅读正确的参考文件：
+
+- "使用 DFlow 和 Helius Sender 构建交换界面"
+- "这个钱包拥有哪些 NFT？"
+- "设置 webhooks 以监控我的钱包中的传入转账"
+- "解析此交易：`5abc...`"
+- "构建一个在连接 Phantom 后显示代币的投资组合查看器"
+- "发送 1 SOL 到 `Gh9ZwEm...`"
+- "创建一个预测市场交易 UI"
+
+## 插件结构
+
+该插件包含三个顶级文件和一个 `skills/` 目录：
+
+| 路径 | 用途 |
+|------|---------|
+| `.claude-plugin/plugin.json` | 插件清单（名称：`"helius"`，v1.0.0） |
+| `.mcp.json` | Helius + DFlow MCP 服务器的自动启动配置 |
+| `skills/build/` | `/helius:build` — `SKILL.md` + 9 个 Helius 产品参考文件 |
+| `skills/phantom/` | `/helius:phantom` — `SKILL.md` + 16 个参考文件（Phantom + Helius） |
+| `skills/dflow/` | `/helius:dflow` — `SKILL.md` + 12 个参考文件（DFlow + Helius） |
+| `skills/svm/` | `/helius:svm` — `SKILL.md` + 10 个架构参考文件 |
+
+在 [GitHub](https://github.com/helius-labs/core-ai/tree/main/helius-plugin) 上查看完整源代码。
+
+## 了解更多
+
+<CardGroup cols={2}>
+  <Card title="Helius MCP" icon="plug" href="/zh/agents/mcp">
+    完整工具目录和独立 MCP 设置
+  </Card>
+  <Card title="Build Skill" icon="hammer" href="/zh/agents/skills/build">
+    核心 Solana 开发技能详细信息
+  </Card>
+  <Card title="DFlow Skill" icon="chart-line" href="/zh/agents/skills/dflow">
+    交易技能详细信息和组合工作流
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/helius-labs/core-ai">
+    源代码和问题跟踪
+  </Card>
+</CardGroup>

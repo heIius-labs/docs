@@ -1,10 +1,66 @@
 ---
 title: mintCompressedNft（已弃用）
+og:title: mintCompressedNft（已弃用）- Helius
 sidebarTitle: mintCompressedNft
-description: 用于在 Solana 上铸造压缩 NFT 的已弃用端点。对于新的实施，请改用 ZK Compression API。
+description: 已弃用的Solana压缩NFT铸造端点。对于新的实现，请使用ZK Compression。
+og:description: 已弃用的Solana压缩NFT铸造端点。请改用ZK Compression。
 openapi: /zh/openapi/mint-api/mintCompressedNft.yaml POST /
 ---
 
 <Warning>
 **已弃用**：此端点已弃用。对于新项目，请使用提供改进压缩技术和更低成本的 [ZK Compression API](/zh/zk-compression/introduction)。
 </Warning>
+
+## 请求参数
+
+<ParamField body="name" type="string" required>
+  要铸造的压缩Solana NFT的名称，显示在市场和钱包上。
+</ParamField>
+
+<ParamField body="symbol" type="string" required>
+  压缩Solana NFT集合的符号，通常是项目的短标识符。
+</ParamField>
+
+<ParamField body="description" type="string" required>
+  压缩NFT的详细描述，用于市场和索引器。
+</ParamField>
+
+<ParamField body="owner" type="string" required>
+  铸造完成后将接收并拥有压缩NFT的Solana钱包地址。
+</ParamField>
+
+<ParamField body="delegate" type="string">
+  可选的压缩NFT代理地址，具有使用权限。
+</ParamField>
+
+<ParamField body="collection" type="string">
+  集合地址，将此压缩NFT添加到Solana市场上的分组、发现和验证。
+</ParamField>
+
+<ParamField body="uri" type="string">
+  指向压缩NFT的链外JSON元数据的URI，通常托管在Arweave或IPFS上。
+</ParamField>
+
+<ParamField body="attributes" type="array">
+  定义压缩NFT特征的特征和属性数组。
+</ParamField>
+
+<ParamField body="imageUrl" type="string">
+  代表压缩NFT在市场上的图像直接URL。
+</ParamField>
+
+<ParamField body="externalUrl" type="string">
+  与压缩NFT或集合相关的可选网站URL。
+</ParamField>
+
+<ParamField body="sellerFeeBasisPoints" type="number">
+  Solana市场上次级销售中创作者收益的版税百分比，以基点表示（100 = 1%，1000 = 10%）。
+</ParamField>
+
+<ParamField body="creators" type="array">
+  贡献了压缩NFT并具有版税份额的创作者地址数组。
+</ParamField>
+
+<ParamField body="confirmTransaction" type="boolean">
+  如果为 true，API 将在链上确认后再进行响应。
+</ParamField>

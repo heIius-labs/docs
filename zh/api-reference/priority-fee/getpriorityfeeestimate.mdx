@@ -1,6 +1,59 @@
 ---
 title: getPriorityFeeEstimate
+og:title: getPriorityFeeEstimate - Helius Priority Fee API
 sidebarTitle: getPriorityFeeEstimate
 description: 获取Solana交易的推荐优先费用估算，根据最近的网络活动和账户锁定情况优化纳入和成本
+og:description: 根据最近的网络活动和账户锁定获取推荐的Solana优先费用估算
 openapi: /zh/openapi/priority-fee-api/getPriorityFeeEstimate.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="transaction" type="string">
+  用于估算最佳优先费用的Base58或Base64编码的Solana交易。
+API将分析此交易中的具体指令和账户，根据当前的网络状况和计算复杂性提供准确的费用估算。
+</ParamField>
+
+<ParamField body="accountKeys" type="array">
+  用于估算优先费用的Solana账户公钥数组（作为提供交易的替代方案）
+</ParamField>
+
+<ParamField body="options" type="object">
+  根据网络状况自定义Solana优先费用估算的高级选项
+</ParamField>
+
+<ParamField body="options.transactionEncoding" type="string">
+  提供的Solana交易的编码格式
+  - `Base58`
+  - `Base64`
+</ParamField>
+
+<ParamField body="options.priorityLevel" type="string">
+  基于当前Solana网络拥堵估算费用的特定优先级别
+  - `Min`
+  - `Low`
+  - `Medium`
+  - `High`
+  - `VeryHigh`
+  - `UnsafeMax`
+</ParamField>
+
+<ParamField body="options.includeAllPriorityFeeLevels" type="boolean">
+  如果为true，则返回从最小到最大优先级别的全面估算
+</ParamField>
+
+<ParamField body="options.lookbackSlots" type="number">
+  分析最近的Solana区块链槽数以进行准确的费用估算(1-150)
+</ParamField>
+
+<ParamField body="options.includeVote" type="boolean">
+  如果为true，则在费用计算中包括投票交易，以便进行更全面的分析
+</ParamField>
+
+<ParamField body="options.recommended" type="boolean">
+  如果为true，则根据当前的Solana网络状况返回推荐的最佳费用
+</ParamField>
+
+<ParamField body="options.evaluateEmptySlotAsZero" type="boolean">
+  如果为true，则在计算中将没有交易的槽视为零费用槽
+</ParamField>

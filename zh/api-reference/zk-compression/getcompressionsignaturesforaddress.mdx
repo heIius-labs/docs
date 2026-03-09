@@ -1,9 +1,22 @@
 ---
 title: getCompressionSignaturesForAddress
-og:title: getCompressionSignaturesForAddress Solana RPC 方法
+og:title: getCompressionSignaturesForAddress - Helius ZK Compression
 sidebarTitle: getCompressionSignaturesForAddress
 description: 返回使用给定地址关闭或打开压缩账户的交易签名。
-og:description: 获取免费 RPC 并探索 getCompressionSignaturesForAddress RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 通过地址获取打开或关闭压缩账户的交易签名
 openapi: /zh/openapi/zk-compression/getCompressionSignaturesForAddress.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required default="11111119T6fgHG3unjQB6vpWozhBdiXDbQovvFVeF">
+  表示为base58字符串的Solana公共密钥。
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>

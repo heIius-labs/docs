@@ -11,8 +11,8 @@ Sender 是一个专门用于超低延迟交易提交的服务。它通过同时�
 通过七个区域端点，典型的着陆时间为 ≤ 1.5 个槽位。
 </Accordion>
 
-<Accordion title="我可以获得比每秒 15 笔交易 (TPS) 更高的发送者 API 限制吗？">
-可以！虽然标准限制是每个地区 15 TPS，但您可以申请更高的限制。专业计划用户可以获得显著的速率限制升级，以支持高吞吐量的交易应用程序。[填写此表格](https://form.typeform.com/to/FuvpgSNt)以根据您的特定用例需求请求自定义速率限制。
+<Accordion title="我可以获得比每秒50笔交易（TPS）更高的发送者API限制吗？">
+可以！虽然标准限制是每个区域50 TPS，您可以通过[与我们的销售团队联系](https://www.helius.dev/contact)来请求更高的限制和自定义费率安排。
 </Accordion>
 
 <Accordion title="如何使用 Sender 设置小费和优先费用？">
@@ -20,7 +20,7 @@ Sender 是一个专门用于超低延迟交易提交的服务。它通过同时�
 
 **提示**：参与 Jito 拍卖至少需要 0.0002 SOL。提示使您能够访问 Jito 的 MEV 基础设施和基于拍卖的交易包含。
 
-**优先费用**: 使用`ComputeBudgetProgram.setComputeUnitPrice`在验证者队列中优先处理您的交易。使用[Priority Fee API](/zh/priority-fee-api)获取实时费用建议。
+**优先费用**：使用`ComputeBudgetProgram.setComputeUnitPrice`在验证器队列中提高交易的优先级。使用[优先费率API](/zh/priority-fee-api)获取实时费用建议。
 
 **为什么两者都需要**：小费使您能够访问 Jito 的 MEV 拍卖，而优先费用提高了您在验证器中的交易优先级——两者结合最大化了包含概率。
 

@@ -1,7 +1,9 @@
 ---
 title: LaserStream gRPC：高性能数据流
+og:title: LaserStream gRPC - Helius
 sidebarTitle: gRPC
 description: 流式传输实时Solana区块链数据。支持24小时历史重放和多区域的高度可配置的低延迟流服务。
+og:description: 通过高性能 gRPC 流式传输实时 Solana 数据。低延迟流具有 24 小时历史重播
 ---
 
 ## 概述
@@ -10,7 +12,7 @@ LaserStream的gRPC服务基于Yellowstone接口，并通过历史重放、多节
 
 LaserStream使用开源的gRPC协议，确保没有供应商锁定，并与现有的gRPC实现最大限度兼容。
 
-您可以直接使用 `@yellowstone-grpc` 进行连接，或者使用性能优化的 **[Helius LaserStream SDK](laserstream/clients)** 来获得额外的优势，包括更高的吞吐量、自动重连、订阅管理、错误处理等。
+您可以直接连接使用`@yellowstone-grpc`或使用性能优化的**[Helius LaserStream SDK](/zh/laserstream/clients)**以获得更高的吞吐量、自动重连、订阅管理、错误处理等附加功能。
 
 <Card title="LaserStream SDK比JavaScript Yellowstone客户端快40倍" icon="bolt" href="https://www.helius.dev/blog/laserstream-sdks">
   了解我们如何使用Rust Core与零拷贝NAPI绑定来最大化JavaScript SDK的性能
@@ -101,7 +103,7 @@ LaserStream 在全球多个地区提供。
     async function main() {
       const subscriptionRequest: SubscribeRequest = {
         transactions: {
-          client: {
+          "token-filter": { // user-defined label for this filter
             accountInclude: ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
             accountExclude: [],
             accountRequired: [],
@@ -422,7 +424,7 @@ const subscriptionRequest: SubscribeRequest = {
     async function main() {
         const subscriptionRequest: SubscribeRequest = {
             accounts: {
-                accountSubscribe: {
+                "usdc-account": { // user-defined label for this filter
                     account: ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"], // USDC mint account
                     owner: [],
                     filters: []
@@ -462,7 +464,7 @@ const subscriptionRequest: SubscribeRequest = {
     async function main() {
         const subscriptionRequest: SubscribeRequest = {
             transactions: {
-                client: {
+                "token-filter": { // user-defined label for this filter
                     accountInclude: ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'],
                     accountExclude: [],
                     accountRequired: [],
@@ -680,4 +682,8 @@ helius-laserstream-bandwidth --laserstream-url $LASERSTREAM_URL --api-key $API_K
 
 <Accordion title="Q: LaserStream支持消费者组吗？">
   **A:** 我们不实现消费者组。相反，LaserStream提供团队所需的相同结果：恢复、重放和多节点可靠性，而无需协调层（以及随之而来的延迟/开销）。我们认为对于大多数工作负载来说，消费者组是不必要的，并且它们增加了延迟和操作开销。例如，单个LaserStream gRPC连接可以发出高达10倍Solana的交易+账户数据，大多数客户端订阅一个小的、经过过滤的片段。在这种情况下使用消费者组会消耗性能余地并引入另一个故障点。
+</Accordion>
+
+<Accordion title="Q: 为什么我只收到 Pong 响应，没有账户或插槽数据？">
+  **A:** 在您的初始`SubscribeRequest`中包含`ping`字段会导致LaserStream静默忽略所有订阅过滤器——仅返回一个没有账户、交易或插槽数据的 Pong。要解决此问题，请从初始订阅请求中删除`ping`，而是在建立订阅后通过流的接收器单独发送ping。这可以保持连接活跃而不干扰您的过滤器。
 </Accordion>

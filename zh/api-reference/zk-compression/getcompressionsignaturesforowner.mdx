@@ -1,9 +1,22 @@
 ---
 title: getCompressionSignaturesForOwner
-og:title: getCompressionSignaturesForOwner Solana RPC 方法
+og:title: getCompressionSignaturesForOwner - Helius ZK Compression
 sidebarTitle: getCompressionSignaturesForOwner
 description: 返回已修改某个所有者的压缩账户的交易签名。
-og:description: 获取免费 RPC 并探索 getCompressionSignaturesForOwner RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 获取在 Solana 上修改任何属主的压缩账户的交易签名
 openapi: /zh/openapi/zk-compression/getCompressionSignaturesForOwner.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="cursor" type="string">
+  
+</ParamField>
+
+<ParamField body="limit" type="number">
+  
+</ParamField>
+
+<ParamField body="owner" type="string" required default="11111119rSGfPZLcyCGzY4uYEL1fkzJr6fke9qKxb">
+  一个以 base58 字符串表示的 Solana 公钥。
+</ParamField>

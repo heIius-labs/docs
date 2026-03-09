@@ -1,14 +1,16 @@
 ---
 title: slotSubscribe
+og:title: slotSubscribe - Helius LaserStream WebSocket
 description: 订阅以在验证器处理插槽时接收通知。
+og:description: 通过LaserStream订阅Solana实时槽处理通知
 ---
 
 ## 端点
 
 主网和开发网都可以通过以下 URL 使用 Websockets：
 
-- **Mainnet** `wss://laserstream-mainnet.helius-rpc.com/?api-key=<api-key>`
-- **Devnet** `wss://laserstream-devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
 
 <Note>Websockets 有一个 10 分钟的不活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 
@@ -38,9 +40,9 @@ description: 订阅以在验证器处理插槽时接收通知。
 
 通知将是一个包含以下字段的对象：
 
-- `parent: <u64>` - 父槽位
-- `root: <u64>` - 当前根槽位
-- `slot: <u64>` - 新设置的槽位值
+- `parent: <u64>` - 父槽
+- `root: <u64>` - 当前根槽
+- `slot: <u64>` - 新设置的槽值
 
 <RequestExample>
 

@@ -1,0 +1,57 @@
+---
+title: Wallet API (测试版)
+og:title: Wallet API - Helius
+sidebarTitle: 概览
+description: 用于查询Solana钱包数据的REST API端点，包括余额、交易历史记录、转账、身份和资金信息。
+og:description: 用REST API查询Solana钱包数据，包括余额、交易历史记录、转账、身份和资金信息
+---
+
+<Note>
+**测试版**: Wallet API目前处于测试阶段。API和响应格式可能会更改。
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="身份" href="/zh/api-reference/wallet-api/identity">
+    获取已知地址的钱包身份信息
+  </Card>
+  <Card title="余额" href="/zh/api-reference/wallet-api/balances">
+    获取所有代币和NFT余额及其美元价值
+  </Card>
+  <Card title="历史" href="/zh/api-reference/wallet-api/history">
+    获取带有余额变化的交易历史
+  </Card>
+  <Card title="转账" href="/zh/api-reference/wallet-api/transfers">
+    获取所有代币转账活动并包含发送/接收者信息
+  </Card>
+  <Card title="资助来源" href="/zh/api-reference/wallet-api/funded-by">
+    发现钱包的原始资金来源
+  </Card>
+</CardGroup>
+
+## 身份验证
+
+所有Wallet API请求均需要通过API密钥进行身份验证：
+
+```bash
+# Query parameter
+GET https://api.helius.xyz/v1/wallet/{wallet}/balances?api-key=YOUR_API_KEY
+
+# Header (recommended)
+GET https://api.helius.xyz/v1/wallet/{wallet}/balances
+X-Api-Key: YOUR_API_KEY
+```
+
+## 基础URL
+
+```
+https://api.helius.xyz
+```
+
+## 快速参考
+
+- `GET /v1/wallet/{wallet}/identity` - 获取钱包身份信息
+- `POST /v1/wallet/batch-identity` - 批量身份查找（最多100个地址）
+- `GET /v1/wallet/{wallet}/balances` - 获取所有代币和NFT余额
+- `GET /v1/wallet/{wallet}/history` - 获取带有余额变化的交易历史
+- `GET /v1/wallet/{wallet}/transfers` - 获取所有代币转账活动
+- `GET /v1/wallet/{wallet}/funded-by` - 查找原始资金来源

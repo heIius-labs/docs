@@ -835,7 +835,7 @@
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "薄片传输",
+                    "group": "Shred Delivery",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -904,7 +904,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius Sender（交易者专用）",
+                    "group": "Helius Sender (适用于交易者)",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -1225,7 +1225,7 @@
                 ]
               },
               {
-                "group": "数据流 API",
+                "group": "数据流 APIs",
                 "pages": [
                   {
                     "group": "LaserStream gRPC",
@@ -1251,7 +1251,7 @@
                 ]
               },
               {
-                "group": "事件监听 API",
+                "group": "事件监听 APIs",
                 "pages": [
                   {
                     "group": "Webhooks",
@@ -1268,7 +1268,7 @@
                 ]
               },
               {
-                "group": "废弃 API",
+                "group": "弃用的 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1278,7 +1278,7 @@
                     ]
                   },
                   {
-                    "group": "铸造",
+                    "group": "Mint",
                     "icon": "ban",
                     "pages": [
                       "zh/api-reference/mint/mintcompressednft"
@@ -1293,7 +1293,7 @@
             "icon": "robot",
             "groups": [
               {
-                "group": "代理专用",
+                "group": "对于代理",
                 "pages": [
                   "zh/agents/overview",
                   {
@@ -1311,7 +1311,7 @@
                     ]
                   },
                   {
-                    "group": "Skills",
+                    "group": "技能",
                     "pages": [
                       "zh/agents/skills/overview",
                       "zh/agents/skills/build",
@@ -1352,7 +1352,7 @@
                 ]
               },
               {
-                "group": "帐户和计费",
+                "group": "账户和计费",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"

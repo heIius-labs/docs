@@ -1,7 +1,9 @@
 ---
 title: LaserStream 客户端
+og:title: LaserStream 客户端 - Helius
 sidebarTitle: 客户端
-description: 高性能 SDK，用于 gRPC 流媒体，具有自动重播和零数据丢失功能
+description: 高性能 SDK，用于 gRPC 流式传输，具有自动重播和零数据丢失功能
+og:description: 高性能 SDK，用于 LaserStream 的 gRPC 流式传输，具有自动重播和零数据丢失功能
 ---
 
 ## 断开连接时自动重播
@@ -55,7 +57,7 @@ async function streamTransactions() {
 
   const request: SubscribeRequest = {
     transactions: {
-      client: {
+      "jupiter-filter": { // user-defined label for this filter
         accountInclude: ['JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4'], // Jupiter Program
         accountExclude: [],
         accountRequired: [],

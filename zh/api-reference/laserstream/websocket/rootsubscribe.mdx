@@ -1,14 +1,16 @@
 ---
 title: rootSubscribe
+og:title: rootSubscribe - Helius LaserStream WebSocket
 description: 订阅以在验证器设置新根时接收通知。
+og:description: 通过LaserStream订阅Solana主验证器设置新root时的通知
 ---
 
 ## 端点
 
 主网和开发网提供 Websockets，使用以下 URL：
 
-- **Mainnet** `wss://laserstream-mainnet.helius-rpc.com/?api-key=<api-key>`
-- **Devnet** `wss://laserstream-devnet.helius-rpc.com/?api-key=<api-key>`
+- **Mainnet** `wss://mainnet.helius-rpc.com/?api-key=<api-key>`
+- **Devnet** `wss://devnet.helius-rpc.com/?api-key=<api-key>`
 
 <Note>Websockets 有一个 10 分钟的不活动计时器；强烈建议实施健康检查并每分钟发送 ping 以保持 websocket 连接活跃。</Note>
 

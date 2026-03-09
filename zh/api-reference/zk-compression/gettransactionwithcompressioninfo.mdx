@@ -1,9 +1,14 @@
 ---
 title: getTransactionWithCompressionInfo
-og:title: getTransactionWithCompressionInfo Solana RPC 方法
+og:title: getTransactionWithCompressionInfo - Helius ZK Compression
 sidebarTitle: getTransactionWithCompressionInfo
 description: 返回具有给定签名的交易的数据以及解析的压缩信息。
-og:description: 获取免费的 RPC 并探索 getTransactionWithCompressionInfo RPC
-  方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 获取完整交易数据，并解析给定签名的Solana压缩详情
 openapi: /zh/openapi/zk-compression/getTransactionWithCompressionInfo.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="signature" type="string" required default="5J8H5sTvEhnGcB4R8K1n7mfoiWUD9RzPVGES7e3WxC7c">
+  Solana交易签名。
+</ParamField>

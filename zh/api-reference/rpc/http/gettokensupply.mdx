@@ -3,7 +3,19 @@ title: getTokenSupply
 og:title: getTokenSupply Solana RPC 方法
 sidebarTitle: getTokenSupply
 description: 返回 SPL 代币类型的总供应量。
-og:description: 获取免费 RPC 并探索 getTokenSupply RPC 方法。包括请求参数、响应示例、代码片段，以及在 Solana
-  主网和 Devnet 上的浏览器内测试。
+og:description: 获取Solana上任何SPL代币的总供应量和小数位数
 openapi: /zh/openapi/rpc-http/getTokenSupply.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  要检索供应指标的Solana代币铸造地址（SPL代币的唯一标识符）。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

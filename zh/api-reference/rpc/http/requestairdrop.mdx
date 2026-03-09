@@ -3,6 +3,23 @@ title: requestAirdrop
 og:title: requestAirdrop Solana RPC 方法
 sidebarTitle: requestAirdrop
 description: 请求向一个公钥发放 lamports 空投。
-og:description: 获取免费的 RPC 并探索 requestAirdrop RPC 方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和开发网中的浏览器测试。
+og:description: 请求一个 devnet SOL 空投到指定的 Solana 账户进行测试
 openapi: /zh/openapi/rpc-http/requestAirdrop.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  Solana 钱包地址（公钥），用于接收测试 SOL 代币的空投。
+</ParamField>
+
+<ParamField body="value" type="number" required>
+  空投的 SOL 数量，以 lamports 计算（1 SOL = 1,000,000,000 lamports），用于测试。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

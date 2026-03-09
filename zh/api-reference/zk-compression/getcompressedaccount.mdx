@@ -1,9 +1,18 @@
 ---
 title: getCompressedAccount
-og:title: getCompressedAccount Solana RPC 方法
+og:title: getCompressedAccount - Helius ZK Compression
 sidebarTitle: getCompressedAccount
 description: 返回具有给定地址或哈希的压缩账户。
-og:description: 获取免费 RPC 并探索 getCompressedAccount RPC 方法。包括请求参数、响应示例、代码片段，以及
-  Solana 主网和 Devnet 的浏览器内测试。
+og:description: 通过地址或哈希检索压缩的 Solana 帐户
 openapi: /zh/openapi/zk-compression/getCompressedAccount.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="string" default="11111112D1oxKts8YPdTJRG5FzxTNpMtWmq8hkVx3">
+  要检索数据的压缩帐户的 Solana 公钥
+</ParamField>
+
+<ParamField body="hash" type="string">
+  如果地址不可用，压缩 Solana 帐户的数据哈希标识符
+</ParamField>

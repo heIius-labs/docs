@@ -4,19 +4,18 @@ og:title: getProgramAccountsV2 Solana RPC 方法
 sidebarTitle: getProgramAccountsV2
 description: getProgramAccounts 的增强版本，支持基于游标的分页和 changedSinceSlot，用于高效查询由特定
   Solana 程序拥有的大量账户，并进行增量更新。
-og:description: 获取免费 RPC 并探索支持分页的 getProgramAccountsV2 RPC
-  方法。包括请求参数、响应示例、代码片段，以及在 Solana 主网和 Devnet 上的浏览器内测试。
+og:description: 增强的getProgramAccounts调用，具有光标分页和大规模Solana程序账户集的增量更新
 openapi: /zh/openapi/rpc-http/getProgramAccountsV2.yaml POST /
 ---
 
 ## 概述
 
-`getProgramAccountsV2` 是标准 `getProgramAccounts` 方法的增强版本，专为需要高效查询特定 Solana 程序拥有的大量账户的应用而设计。此方法引入了基于游标的分页和增量更新功能。
+`getProgramAccountsV2` 是标准 `getProgramAccounts` 方法的增强版本，专为需要有效查询特定Solana程序拥有的大量账户集的应用程序而设计。此方法引入了基于光标的分页和增量更新功能。
 
 <Info>
-**V2 中的新功能：**
-- **基于游标的分页**：每次请求可配置限制为 1 到 10,000 个账户
-- **增量更新**：使用 `changedSinceSlot` 获取最近修改的账户
+**V2中的新功能：**
+- **基于光标的分页**：每个请求可配置限制为1到10,000个账户
+- **增量更新**：使用 `changedSinceSlot` 仅获取最近修改的账户
 - **更好的性能**：防止超时并减少大数据集的内存使用
 - **向后兼容**：支持所有现有的 `getProgramAccounts` 参数
 </Info>
@@ -25,23 +24,23 @@ openapi: /zh/openapi/rpc-http/getProgramAccountsV2.yaml POST /
 
 <CardGroup cols={2}>
   <Card title="可扩展查询" icon="chart-line">
-    通过高效分页处理拥有数百万账户的程序
+    通过有效分页处理拥有数百万个账户的程序
   </Card>
   <Card title="实时同步" icon="arrows-rotate">
     使用 `changedSinceSlot` 进行增量更新和实时数据同步
   </Card>
   <Card title="防止超时" icon="clock">
-    以前超时的大型查询现在可以通过分页可靠地工作
+    以前超时的大型查询现在通过分页可靠运行
   </Card>
   <Card title="内存高效" icon="microchip">
-    分块处理数据，而不是一次将所有数据加载到内存
+    分块处理数据而不是一次性加载所有内容到内存
   </Card>
 </CardGroup>
 
 ## 分页最佳实践
 
 <Warning>
-**重要分页行为**：分页结束仅在**没有返回账户**时指示。由于过滤的原因，API 返回的账户可能少于您的限制 - 始终继续分页直到 `paginationKey` 是 `null`。
+**重要的分页行为**：分页结束仅在**没有返回账户**时指示。由于过滤，API返回的账户可能少于限制 - 始终继续分页，直到 `paginationKey` 是 `null`。
 </Warning>
 
 ### 基本分页模式
@@ -105,11 +104,11 @@ const incrementalUpdate = await fetch(`https://mainnet.helius-rpc.com/?api-key=$
 **最佳限制大小**：对于大多数用例，每次请求 1,000-5,000 个账户的限制提供了性能和可靠性的最佳平衡。
 </Tip>
 
-- **从较小的限制开始** (1000) 并根据您的网络性能进行增加
-- **使用适当的编码**：`jsonParsed` 方便，`base64` 性能最佳
-- **应用过滤器** 在分页前减少数据集大小
-- **存储 `paginationKey`** 以便在查询中断时恢复
-- **监控响应时间** 并相应调整限制
+- **从较小的限制开始**（1000），并根据网络性能增加
+- **使用合适的编码**：便捷使用 `jsonParsed`，性能使用 `base64`
+- **应用过滤器**在分页前减少数据集大小
+- **存储 `paginationKey`** 以便查询中断时恢复
+- **监控响应时间**并相应调整限制
 
 ## 从 getProgramAccounts 迁移
 
@@ -142,3 +141,60 @@ const incrementalUpdate = await fetch(`https://mainnet.helius-rpc.com/?api-key=$
     用于查询代币账户的 V2 方法
   </Card>
 </CardGroup>
+
+## 请求参数
+
+<ParamField body="address" type="string" required>
+  要查询账户的Solana程序公钥（地址），以base-58编码的字符串表示。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最低槽位。
+</ParamField>
+
+<ParamField body="withContext" type="boolean">
+  将结果包装在一个RpcResponse JSON对象中。
+</ParamField>
+
+<ParamField body="encoding" type="string">
+  返回账户数据的编码格式。
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+  - `base64+zstd`
+</ParamField>
+
+<ParamField body="dataSlice" type="object">
+  请求账户数据的一个片段。
+</ParamField>
+
+<ParamField body="dataSlice.length" type="number">
+  返回的字节数。
+</ParamField>
+
+<ParamField body="dataSlice.offset" type="number">
+  开始读取的字节偏移量。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  每个请求返回的最大账户数（1-10,000）。
+</ParamField>
+
+<ParamField body="paginationKey" type="string">
+  用于获取后续页面的base-58编码分页游标。使用之前响应中的paginationKey。
+</ParamField>
+
+<ParamField body="changedSinceSlot" type="number">
+  仅返回在此槽位编号或之后修改的账户。对增量更新很有用。
+</ParamField>
+
+<ParamField body="filters" type="array">
+  强大的过滤系统，可有效查询特定Solana账户数据模式。
+</ParamField>

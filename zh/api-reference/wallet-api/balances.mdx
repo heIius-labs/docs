@@ -1,0 +1,34 @@
+---
+title: 获取钱包余额
+og:title: 获取钱包余额 - Helius Wallet API
+sidebarTitle: 余额
+description: 检索Solana钱包地址的代币余额和SOL持有量。
+og:description: 获取Solana钱包地址的所有代币余额和SOL持有量
+openapi: /zh/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/balances
+---
+
+## 请求参数
+
+<ParamField body="wallet" type="string" required>
+  Solana钱包地址（base58编码）
+</ParamField>
+
+<ParamField body="page" type="number" default="1">
+  分页页码（从1开始）
+</ParamField>
+
+<ParamField body="limit" type="number" default="100">
+  每页最多代币数量
+</ParamField>
+
+<ParamField body="showZeroBalance" type="boolean" default="false">
+  包括余额为零的代币
+</ParamField>
+
+<ParamField body="showNative" type="boolean" default="true">
+  结果中包括原生SOL
+</ParamField>
+
+<ParamField body="showNfts" type="boolean" default="false">
+  结果中包括NFT（最多100个，仅限首页）
+</ParamField>

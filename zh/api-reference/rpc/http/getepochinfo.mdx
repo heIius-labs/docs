@@ -3,6 +3,18 @@ title: getEpochInfo
 og:title: getEpochInfo Solana RPC 方法
 sidebarTitle: getEpochInfo
 description: 返回当前纪元的信息。
-og:description: 获取免费 RPC 并探索 getEpochInfo RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 获取当前Solana epoch的详细信息，包括插槽索引、进度和交易计数
 openapi: /zh/openapi/rpc-http/getEpochInfo.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可以评估的最小槽位。
+</ParamField>

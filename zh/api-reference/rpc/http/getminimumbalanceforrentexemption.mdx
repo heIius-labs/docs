@@ -3,7 +3,19 @@ title: getMinimumBalanceForRentExemption
 og:title: getMinimumBalanceForRentExemption Solana RPC 方法
 sidebarTitle: getMinimumBalanceForRentExemption
 description: 返回使账户免租金所需的最低余额。
-og:description: 获取免费 RPC 并探索 getMinimumBalanceForRentExemption RPC
-  方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 计算所需的最低SOL数量，以使给定数据大小的Solana帐户免租金
 openapi: /zh/openapi/rpc-http/getMinimumBalanceForRentExemption.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="address" type="number" required>
+  您需要在Solana区块链上存储的帐户数据大小（以字节为单位）。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+  - `processed`
+</ParamField>

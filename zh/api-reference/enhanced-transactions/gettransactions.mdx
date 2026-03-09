@@ -1,14 +1,16 @@
 ---
 title: 获取增强交易
+og:title: 获取增强交易 - Helius 增强交易 API
 sidebarTitle: 获取交易
 description: 解析一个或多个Solana交易签名为人类可读的格式，包括NFT销售、代币交换、转账和DeFi操作
+og:description: 将 Solana 交易签名解析为人类可读的格式
 openapi: /zh/openapi/openapi-definition.yaml POST /v0/transactions
 ---
 
 ## 请求参数
 
 <ParamField body="commitment" type="string">
-  区块必须达到的最终状态才能包含在搜索中。如果未提供，默认使用"finalized" commitment。注意，不支持"processed"级别的commitment。
+  一个区块必须具有的最终状态以便包含在搜索中。如果未提供，将默认为“finalized”状态。注意，不支持“processed”级别的状态。
   - `finalized`
   - `confirmed`
 </ParamField>

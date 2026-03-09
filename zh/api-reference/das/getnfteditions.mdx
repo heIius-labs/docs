@@ -1,5 +1,21 @@
 ---
 title: getNftEditions
+og:title: getNftEditions - Helius DAS API
 description: 检索 Solana NFT 主版的所有版本和印刷品，包括版本编号和元数据，并支持分页
+og:description: 通过分页检索Solana NFT主版本的所有版本和印刷版
 openapi: /zh/openapi/das-api/getNftEditions.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="mint" type="string" required>
+  要检索所有版本的Solana主版本NFT的铸造地址。
+</ParamField>
+
+<ParamField body="page" type="number">
+  用于分页浏览Solana NFT版本结果的页面编号。
+</ParamField>
+
+<ParamField body="limit" type="number">
+  单次请求返回的Solana NFT版本的最大数量。
+</ParamField>

@@ -461,7 +461,11 @@ const analyzeFees = async (address) => {
 - **`mint` 字段**：代币铸币地址（或本地 SOL 使用 `"SOL"`）
 - **`decimals` 字段**：代币的小数位数
 
-### 示例余额变化
+<Note>
+所有 `amount` 值在 `balanceChanges` 中是**可读的** —— 已经被 `decimals` 分割。例如，`-0.05` 意味着 −0.05 SOL，而不是 −0.05 lamports。此端点不包括原始 `amountRaw` 字段。
+</Note>
+
+### 示例余额变动
 
 ```javascript
 // Swap: Sold 0.05 SOL, received 5 USDC
@@ -483,20 +487,20 @@ const analyzeFees = async (address) => {
 ## 最佳实践
 
 <AccordionGroup>
-  <Accordion title="使用分页获取完整历史">
-    在获取完整交易历史时总是实施分页。某些钱包可能有数十万条交易记录。
+  <Accordion title="使用分页获取完整历史记录">
+    在获取完整的交易历史时，始终实施分页。一些钱包有数十万笔交易。
   </Accordion>
 
   <Accordion title="缓存历史数据">
-    历史交易永不变更。将它们缓存到本地，只获取新交易。
+    历史交易从未改变。在本地缓存它们，仅获取新交易。
   </Accordion>
 
   <Accordion title="处理失败的交易">
-    检查 `error` 字段，以区分成功和失败的交易。失败的交易仍然会产生费用。
+    检查 `error` 字段区分成功和失败的交易。失败的交易仍然会产生费用。
   </Accordion>
 
-  <Accordion title="使用时间戳进行日期过滤">
-    时间戳以 Unix 秒为单位。转换为本地日期进行显示和过滤。
+  <Accordion title="使用时间戳进行日期筛选">
+    时间戳为 Unix 秒。转换为本地日期以便显示和筛选。
   </Accordion>
 </AccordionGroup>
 
@@ -504,17 +508,17 @@ const analyzeFees = async (address) => {
 
 | 错误代码 | 描述 | 解决方案 |
 |------------|-------------|----------|
-| 400 | 无效的钱包地址格式 | 验证地址是有效的 base58 Solana 地址 |
-| 401 | 缺少或无效的 API 密钥 | 确保您的 API 密钥包含在请求中 |
+| 400 | 无效的钱包地址格式 | 验证地址是否为有效的 base58 Solana 地址 |
+| 401 | 缺少或无效的 API 密钥 | 确保在请求中包含 API 密钥 |
 | 429 | 超出速率限制 | 减少请求频率或升级您的计划 |
 
 ## 需要帮助？
 
 <CardGroup cols={2}>
   <Card title="API 参考" icon="code" href="/zh/api-reference/wallet-api/history">
-    查看详细的 API 规范和请求/响应模式
+    查看详细的 API 规范和请求/响应架构
   </Card>
   <Card title="联系支持" icon="headset" href="/zh/support/contact-support">
-    获得我们团队的帮助
+    获取我们团队的帮助
   </Card>
 </CardGroup>

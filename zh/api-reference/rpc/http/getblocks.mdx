@@ -3,6 +3,22 @@ title: getBlocks
 og:title: getBlocks Solana RPC 方法
 sidebarTitle: getBlocks
 description: 返回两个插槽之间的已确认区块列表。
-og:description: 获取免费 RPC 并探索 getBlocks RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana 主网和 Devnet 的浏览器内测试。
+og:description: 列出两个插槽之间确认的Solana区块插槽号
 openapi: /zh/openapi/rpc-http/getBlocks.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="slot" type="number" required>
+  起始插槽（必需）。
+</ParamField>
+
+<ParamField body="slot" type="number" required>
+  结束插槽（可选，必须与起始插槽相隔≤500,000个区块）。
+</ParamField>
+
+<ParamField body="commitment" type="string" default="finalized">
+  请求的承诺级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>

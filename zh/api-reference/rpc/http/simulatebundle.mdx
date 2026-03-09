@@ -3,6 +3,68 @@ title: simulateBundle
 og:title: simulateBundle Solana RPC 方法
 sidebarTitle: simulateBundle
 description: 模拟一个 JITO bundle，而不在区块链上执行它。
-og:description: 获取一个免费的 RPC 并探索 simulateBundle RPC 方法。包括请求参数、响应示例、代码片段和浏览器内测试。
+og:description: 模拟 Solana 交易的 Jito bundle，而不在链上执行它们
 openapi: /zh/openapi/rpc-http/simulateBundle.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="params[0]" type="object" required>
+  第一个配置对象。包含用于模拟的编码交易。
+</ParamField>
+
+<ParamField body="params[0].encodedTransactions" type="array">
+  用于模拟的编码、序列化交易数组。编码由 `transactionEncoding` 字段决定（默认 base-64）。
+</ParamField>
+
+<ParamField body="params[1]" type="object">
+  第二个配置对象。可选。
+</ParamField>
+
+<ParamField body="params[1].preExecutionAccountsConfigs" type="array" required>
+  指定模拟期间要捕获的账户。
+</ParamField>
+
+这将在交易执行*之前*捕获账户状态。
+
+数组中的元素在索引处配置与 bundle 中相同索引的交易。
+
+对于 bundle 中的每笔交易：
+  - 如果不希望返回任何账户状态，请传递 `null`。
+  - 或者，提供一个描述要返回的账户的对象。
+
+数组长度必须等于 bundle 中交易的数量。
+</ParamField>
+
+<ParamField body="params[1].postExecutionAccountsConfigs" type="array" required>
+  指定模拟期间要捕获的账户。
+</ParamField>
+
+这将在交易执行*之后*捕获账户状态。
+
+数组中的元素在索引处配置与 bundle 中相同索引的交易。
+
+对于 bundle 中的每笔交易：
+  - 如果不希望返回任何账户状态，请传递 `null`。
+  - 或者，提供一个描述要返回的账户的对象。
+
+数组长度必须等于 bundle 中交易的数量。
+</ParamField>
+
+<ParamField body="params[1].transactionEncoding" type="string" default="base64">
+  `encodedTransactions` 中使用的交易编码。
+  - `base64`
+  - `base58`
+</ParamField>
+
+<ParamField body="params[1].simulationBank" type="any">
+  指定要在哪个银行运行模拟。可以是尖端、槽位或承诺级别。
+</ParamField>
+
+<ParamField body="params[1].skipSigVerify" type="boolean" default="false">
+  是否在模拟之前跳过签名验证。
+</ParamField>
+
+<ParamField body="params[1].replaceRecentBlockhash" type="boolean" default="false">
+  是否用最新的区块哈希替换模拟交易的最近区块哈希。
+</ParamField>

@@ -3,7 +3,22 @@ title: getFeeForMessage
 og:title: getFeeForMessage Solana RPC 方法
 sidebarTitle: getFeeForMessage
 description: 获取网络对特定消息收取的费用。
-og:description: 获取免费 RPC 并探索 getFeeForMessage RPC 方法。包括请求参数、响应示例、代码片段，以及在 Solana
-  主网和 Devnet 上的浏览器内测试。
+og:description: 在提交Solana交易消息之前，计算网络费用
 openapi: /zh/openapi/rpc-http/getFeeForMessage.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="transaction" type="string" required>
+  Base-64编码的序列化Solana交易消息，用于计算确切费用。
+</ParamField>
+
+<ParamField body="commitment" type="string">
+  请求的确认级别。
+  - `confirmed`
+  - `finalized`
+</ParamField>
+
+<ParamField body="minContextSlot" type="number">
+  请求可在评估的最小槽位。
+</ParamField>

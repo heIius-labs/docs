@@ -3,7 +3,41 @@ title: getBlock
 og:title: getBlock Solana RPC 方法
 sidebarTitle: getBlock
 description: 返回分类账中已确认区块的身份和交易信息。
-og:description: 获取免费 RPC 并探索 getBlock RPC 方法。包括请求参数、响应示例、代码片段，以及 Solana Mainnet
-  和 Devnet 的浏览器内测试。
+og:description: 获取完整区块数据，包括交易、奖励和元数据，通过其槽位号确认的Solana区块
 openapi: /zh/openapi/rpc-http/getBlock.yaml POST /
 ---
+
+## 请求参数
+
+<ParamField body="slot" type="number" required>
+  槽位号为 `u64` 整数。
+</ParamField>
+
+<ParamField body="commitment" type="string" default="finalized">
+  请求的承诺级别。
+  - `finalized`
+</ParamField>
+
+<ParamField body="encoding" type="string" default="json">
+  每个返回交易的编码格式。
+  - `json`
+  - `jsonParsed`
+  - `base58`
+  - `base64`
+</ParamField>
+
+<ParamField body="transactionDetails" type="string" default="full">
+  返回的交易细节级别。如果请求账户，交易细节仅包括签名和每笔交易的账户注释列表。交易元数据仅包括：fee, err, pre_balances, post_balances, pre_token_balances, 和 post_token_balances。
+  - `full`
+  - `accounts`
+  - `signatures`
+  - `none`
+</ParamField>
+
+<ParamField body="maxSupportedTransactionVersion" type="number">
+  响应中返回的最大交易版本。如果请求的区块包含更高版本的交易，将返回错误。如果省略，则仅返回传统交易。
+</ParamField>
+
+<ParamField body="rewards" type="boolean" default="true">
+  是否填充奖励数组。
+</ParamField>

@@ -1,0 +1,22 @@
+---
+title: 获取钱包转账
+og:title: 获取钱包转账 - Helius Wallet API
+sidebarTitle: 转账
+description: 分页检索Solana钱包地址的所有代币和SOL转账。
+og:description: 分页获取Solana钱包地址的所有代币和SOL转账
+openapi: /zh/openapi/wallet-api/openapi.yaml GET /v1/wallet/{wallet}/transfers
+---
+
+## 请求参数
+
+<ParamField body="wallet" type="string" required>
+  Solana钱包地址（base58编码）
+</ParamField>
+
+<ParamField body="limit" type="number" default="50">
+  返回的最大转账数量
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  来自上一个响应的分页游标
+</ParamField>
