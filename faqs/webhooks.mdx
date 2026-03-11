@@ -73,6 +73,34 @@ To handle duplicates, use the transaction signature or a unique event identifier
 It depends on the webhook type. Enhanced webhooks do not send failed transactions, but raw webhooks do include both successful and failed transactions.
 </Accordion>
 
+## Auto-Disabling
+
+<Accordion title="Why was my webhook automatically disabled?">
+Helius monitors endpoint health and automatically disables webhooks with a **≥ 95% delivery failure rate**. Paid plans (Dev and above) are evaluated over a 7-day window, while Free plan webhooks are evaluated over a 24-hour window. This prevents wasted delivery attempts against unreachable endpoints.
+
+Common causes include an unreachable endpoint URL, your server returning consistent error responses, or network/firewall issues blocking Helius deliveries.
+</Accordion>
+
+<Accordion title="How do I re-enable a disabled webhook?">
+1. Fix the underlying issue with your endpoint.
+2. Log in to the [Helius Dashboard](https://dashboard.helius.dev/webhooks).
+3. Find the disabled webhook and toggle it back on.
+
+You can also re-enable webhooks programmatically via the [Toggle Webhook API endpoint](/api-reference/webhooks/toggle-webhook) by sending a PATCH request with `{ "active": true }`.
+</Accordion>
+
+<Accordion title="Will my webhook get disabled again right after I re-enable it?">
+No. After re-enabling, the webhook enters a **24-hour grace period** during which it will not be automatically disabled. This gives you time to verify your endpoint is healthy before the next evaluation.
+</Accordion>
+
+<Accordion title="Will I be notified when a webhook is auto-disabled?">
+Yes — users on the **Dev plan and above** receive an email notification when a webhook is automatically disabled. Free plan users can monitor webhook status in the [Helius Dashboard](https://dashboard.helius.dev/webhooks).
+</Accordion>
+
+<Accordion title="Can I disable a webhook without deleting it?">
+Yes. You can toggle webhooks on and off from the [Helius Dashboard](https://dashboard.helius.dev/webhooks) or via the [Toggle Webhook API endpoint](/api-reference/webhooks/toggle-webhook). This lets you temporarily pause deliveries without losing your webhook configuration.
+</Accordion>
+
 ## Troubleshooting Webhooks
 
 <Accordion title="Why is my webhook dropping data?">

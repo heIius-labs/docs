@@ -596,6 +596,7 @@
                       "api-reference/webhooks/get-webhook",
                       "api-reference/webhooks/get-all-webhooks",
                       "api-reference/webhooks/update-webhook",
+                      "api-reference/webhooks/toggle-webhook",
                       "api-reference/webhooks/delete-webhook"
                     ]
                   }
@@ -1262,6 +1263,7 @@
                       "zh/api-reference/webhooks/get-webhook",
                       "zh/api-reference/webhooks/get-all-webhooks",
                       "zh/api-reference/webhooks/update-webhook",
+                      "zh/api-reference/webhooks/toggle-webhook",
                       "zh/api-reference/webhooks/delete-webhook"
                     ]
                   }
