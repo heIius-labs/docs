@@ -96,7 +96,7 @@ Solana WebSocket subscriptions for streaming real-time data. Powered by LaserStr
 https://www.helius.dev/docs/api-reference/rpc/websocket/llms.txt
 
 ### Helius Enhanced WebSockets
-Powered by LaserStream with advanced filtering and automatic transaction parsing. Available on Business+ plans.
+Powered by LaserStream with advanced filtering and automatic transaction parsing. Available on Developer+ plans.
 https://www.helius.dev/docs/enhanced-websockets/llms.txt
 
 ### Solana DAS API

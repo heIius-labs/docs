@@ -190,39 +190,51 @@ Unlike regular credits that assign credits per call, data streaming products lik
   </thead>
   <tbody>
     <tr>
+      <td><strong>Standard WebSockets</strong></td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>Per 0.1 MB of streamed data (uncompressed). All plans.</td>
+    </tr>
+    <tr>
       <td><strong>LaserStream gRPC</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
+      <td style={{textAlign: 'center'}}>2</td>
       <td>Per 0.1 MB of streamed data (uncompressed)</td>
     </tr>
     <tr>
       <td><strong>Enhanced WebSockets</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
-      <td>Per 0.1 MB of streamed data (uncompressed). For users who upgrade to Business or Professional plans after October 16, 2025</td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>Per 0.1 MB of streamed data (uncompressed). All plans with Enhanced WSS access (Developer+).</td>
     </tr>
     <tr>
       <td><strong>Data Add-on (Pro Plan only)</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
+      <td style={{textAlign: 'center'}}>2</td>
       <td>Per 0.1 MB after included allowance (5-100TB). Applies to LaserStream and Enhanced WebSockets usage.</td>
     </tr>
   </tbody>
 </table>
 
-### Enhanced WebSockets
-[Enhanced WebSockets](/enhanced-websockets) are available on Business and Professional plans. 
+### Standard WebSockets
+All WebSocket streaming at Helius is now [powered by LaserStream infrastructure](https://www.helius.dev/blog/laserstream-websockets). Standard WSS traffic is metered at **2 credits per 0.1 MB** across all plans.
 
-Users who upgrade after October 16, 2025 pay 3 credits per 0.1 MB. Users on these plans before this date remain unmetered.
+<Warning>
+**WSS Metering Grace Period**: WSS metering activates for all projects on **April 12, 2026**. A 30-day grace period is in effect from the announcement date (March 12, 2026). Previously unmetered WSS traffic will be billed at the unified rate of 2 credits per 0.1 MB after the grace period ends.
+</Warning>
+
+### Enhanced WebSockets
+[Enhanced WebSockets](/enhanced-websockets) are available on Developer, Business, and Professional plans.
+
+All Enhanced WSS usage is metered at **2 credits per 0.1 MB**.
 
 ### LaserStream
-[LaserStream](/laserstream) is available on Professional plans only for accessing Solana Mainnet-beta. 
+[LaserStream](/laserstream) Mainnet is available on Business and Professional plans.
 
-LaserStream access for Solana Devnet is available on Developer and Business plans. 
+LaserStream Devnet is available on Developer, Business, and Professional plans.
 
-All users pay 3 credits per 0.1 MB usage.
+All users pay **2 credits per 0.1 MB** usage.
 
 ### Data Add-ons
-If you're on a Professional plan, you may purchase [Data Add-ons](/billing/plans#data-add-ons) between 5TB-100TB per month to be used for both Enhanced WebSockets and LaserStream. 
+If you're on a Professional plan, you may purchase [Data Add-ons](/billing/plans#data-add-ons) between 5TB-100TB per month to be used for both Enhanced WebSockets and LaserStream.
 
-Overages will be billed at 3 credits per 0.1 MB.
+Overages will be billed at 2 credits per 0.1 MB.
 
 ### Data Size 
 Billing for data streaming products is based on uncompressed message size. 

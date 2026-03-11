@@ -26,8 +26,8 @@ Complete guide to Helius plans, pricing, credits, rate limits, autoscaling, and 
 | **DAS API** | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
 | **Enhanced APIs** | 2 req/s | 10 req/s | 50 req/s | 100 req/s |
 | **WebSockets** | Yes | Yes | Yes | Yes |
-| **Enhanced WebSockets** | No | No | Yes | Yes |
-| **LaserStream gRPC** | No | Devnet | Devnet | Devnet + Mainnet |
+| **Enhanced WebSockets** | No | Yes | Yes | Yes |
+| **LaserStream gRPC** | No | Devnet | Devnet + Mainnet | Devnet + Mainnet |
 | **Wallet API** | Yes | Yes | Yes | Yes |
 | **Support** | Community | Chat | Priority Chat | Slack/Telegram |
 
@@ -37,8 +37,8 @@ Transform pay-per-use into predictable costs. Covers LaserStream gRPC and Enhanc
 
 | Data | 5TB | 10TB | 25TB | 50TB | 100TB |
 |------|-----|------|------|------|-------|
-| **Price** | $500/mo | $900/mo | $2,000/mo | $2,500/mo | $4,500/mo |
-| **Overage** | 3 credits/0.1MB | 3 credits/0.1MB | 3 credits/0.1MB | 3 credits/0.1MB | 3 credits/0.1MB |
+| **Price** | $400/mo | $750/mo | $1,750/mo | $3,250/mo | $6,000/mo |
+| **Overage** | 2 credits/0.1MB | 2 credits/0.1MB | 2 credits/0.1MB | 2 credits/0.1MB | 2 credits/0.1MB |
 
 Need more than 100TB? Contact sales: https://www.helius.dev/contact
 

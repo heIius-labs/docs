@@ -49,12 +49,12 @@ await subscribe(config, subscriptionRequest, handleData, handleError);
 | Plan | Monthly Price | Networks | Max Pubkeys | Active Connections |
 |------|----------|-------------|--------------------|
 | Free | $0 | — | — | — |
-| Developer | $49 | Devnet | 10M | 100 |
-| Business | $499 | Devnet | 10M | 100 |
+| Developer | $49 | Devnet | 10M | — |
+| Business | $499 | Devnet, Mainnet | 10M | 10 |
 | Professional | $999 | Devnet, Mainnet | 10M | 100 |
 
 ## Credits
-- 3 credits per 0.1 MB of streamed data (uncompressed)
+- 2 credits per 0.1 MB of streamed data (uncompressed)
 
 ## Endpoints
 
