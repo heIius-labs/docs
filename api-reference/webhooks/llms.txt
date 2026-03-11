@@ -171,6 +171,44 @@ await fetch(`https://api-mainnet.helius-rpc.com/v0/webhooks/${WEBHOOK_ID}?api-ke
 
 Response: Returns updated webhook object.
 
+### Toggle Webhook
+
+PATCH /v0/webhooks/{webhookID}?api-key=YOUR_API_KEY
+
+Enable or disable a webhook without deleting it. Use this to re-enable a webhook that was automatically disabled due to a high endpoint failure rate, or to temporarily pause deliveries.
+
+#### Parameters
+- `active` (required): `true` to enable, `false` to disable
+
+#### Request
+
+```javascript
+const response = await fetch(`https://api-mainnet.helius-rpc.com/v0/webhooks/${WEBHOOK_ID}?api-key=YOUR_API_KEY`, {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ active: true })
+});
+
+const webhook = await response.json();
+```
+
+#### Response (200 OK)
+
+```json
+{
+  "webhookID": "wh_abc123",
+  "wallet": "your-wallet-address",
+  "webhookURL": "https://your-server.com/webhook",
+  "webhookType": "enhanced",
+  "accountAddresses": ["ADDRESS_1", "ADDRESS_2"],
+  "transactionTypes": ["SWAP", "NFT_SALE", "TRANSFER"],
+  "authHeader": "Bearer your-secret-token",
+  "active": true
+}
+```
+
+After re-enabling, the webhook enters a 24-hour grace period during which it will not be automatically disabled again.
+
 ### Delete Webhook
 
 DELETE /v0/webhooks/{webhookID}?api-key=YOUR_API_KEY
@@ -363,6 +401,9 @@ A: Helius retries with exponential backoff for up to 24 hours. Check webhook log
 Q: Can I test webhooks locally?
 A: Use ngrok or similar tools to expose localhost. Update webhook URL to the ngrok URL.
 
+Q: My webhook was automatically disabled. What happened and how do I fix it?
+A: Helius auto-disables webhooks with a ≥95% delivery failure rate (evaluated over 7 days for paid plans, 24 hours for free plans). Fix the issue with your endpoint, then re-enable the webhook from the Helius Dashboard (https://dashboard.helius.dev/webhooks) or via the PATCH /v0/webhooks/{webhookID} endpoint with `{ "active": true }`. After re-enabling, a 24-hour grace period prevents immediate re-disable. Users on Dev plan and above receive an email when a webhook is auto-disabled.
+
 All Webhooks FAQs: /docs/faqs/webhooks.md
 
 ## SDKs
@@ -383,6 +424,10 @@ const webhook = await helius.createWebhook({
 
 // Get all webhooks
 const webhooks = await helius.getAllWebhooks();
+
+// Toggle webhook on/off
+await helius.editWebhook('WEBHOOK_ID', { active: true });
+await helius.editWebhook('WEBHOOK_ID', { active: false });
 
 // Delete webhook
 await helius.deleteWebhook('WEBHOOK_ID');

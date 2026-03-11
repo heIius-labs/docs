@@ -580,41 +580,6 @@ Stream updates for specific transaction types directly to a designated Discord c
 ```
 </Accordion>
 
-## Automatic Disabling of Failing Webhooks
-
-Helius monitors webhook endpoint health and automatically disables webhooks that consistently fail to receive deliveries. This prevents wasted delivery attempts against unreachable or broken endpoints.
-
-### How It Works
-
-- **Paid plans (Dev and above):** Webhooks with a **≥ 95% failure rate over 7 days** are automatically disabled.
-- **Free plan:** Webhooks are evaluated over a **24-hour window** with the same failure threshold.
-
-The system checks webhook health every 4 hours. When a webhook is disabled, deliveries stop within seconds.
-
-### Email Notifications
-
-Users on the **Dev plan and above** receive an email notification when a webhook is automatically disabled.
-
-### Re-enabling a Disabled Webhook
-
-<Steps>
-  <Step title="Fix your endpoint">
-    Resolve the issue causing delivery failures (e.g., server downtime, incorrect URL, endpoint errors).
-  </Step>
-  <Step title="Log in to the Helius Dashboard">
-    Go to the [Helius Dashboard](https://dashboard.helius.dev/webhooks).
-  </Step>
-  <Step title="Re-enable the webhook">
-    Find the disabled webhook and toggle it back on.
-  </Step>
-</Steps>
-
-You can also re-enable webhooks programmatically via the [Toggle Webhook API endpoint](/api-reference/webhooks/toggle-webhook).
-
-<Note>
-After re-enabling, the webhook enters a **24-hour grace period** during which it will not be automatically disabled again. This gives you time to verify that your endpoint is healthy.
-</Note>
-
 ## Quick Start
 
 We provide three convenient methods to create, edit, and manage webhooks on Helius.
@@ -654,6 +619,41 @@ The easiest—and most enjoyable—way to interact with Helius webhooks is throu
 </CardGroup>
 
 The SDKs provide powerful abstractions that enhance the functionality of webhooks.
+
+## Automatic Disabling of Failing Webhooks
+
+Helius monitors webhook endpoint health and automatically disables webhooks that consistently fail to receive deliveries. This prevents wasted delivery attempts against unreachable or broken endpoints.
+
+### How It Works
+
+- **Paid plans (Dev and above):** Webhooks with a **≥ 95% failure rate over 7 days** are automatically disabled.
+- **Free plan:** Webhooks are evaluated over a **24-hour window** with the same failure threshold.
+
+The system checks webhook health every 4 hours. When a webhook is disabled, deliveries stop within seconds.
+
+### Email Notifications
+
+Users on the **Dev plan and above** receive an email notification when a webhook is automatically disabled.
+
+### Re-enabling a Disabled Webhook
+
+<Steps>
+  <Step title="Fix your endpoint">
+    Resolve the issue causing delivery failures (e.g., server downtime, incorrect URL, endpoint errors).
+  </Step>
+  <Step title="Log in to the Helius Dashboard">
+    Go to the [Helius Dashboard](https://dashboard.helius.dev/webhooks).
+  </Step>
+  <Step title="Re-enable the webhook">
+    Find the disabled webhook and toggle it back on.
+  </Step>
+</Steps>
+
+You can also re-enable webhooks programmatically via the [Toggle Webhook API endpoint](/api-reference/webhooks/toggle-webhook).
+
+<Note>
+After re-enabling, the webhook enters a **24-hour grace period** during which it will not be automatically disabled again. This gives you time to verify that your endpoint is healthy.
+</Note>
 
 ## Example Uses
 
