@@ -13,6 +13,7 @@
  *   - TechArticle      → guides, tutorials, how-tos
  *   - FAQPage          → /faqs/* pages (when Q&A pairs are present)
  *   - SoftwareApplication → product overview pages
+ *   - WebPage + Offers  → pricing page (/billing/plans)
  *   - WebPage          → everything else
  */
 (() => {
@@ -159,6 +160,38 @@
       image: PRODUCT_IMAGE,
     },
   };
+
+  // Speakable specification — signals AI models which content is quotable
+  const SPEAKABLE = {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", 'meta[name="description"]'],
+  };
+
+  // Pricing tiers for the billing/plans page
+  const PRICING_TIERS = [
+    {
+      name: "Free",
+      price: "0",
+      description: "1M monthly credits, 10 RPC req/s, community support",
+    },
+    {
+      name: "Developer",
+      price: "49",
+      description: "10M monthly credits, 50 RPC req/s, chat support",
+    },
+    {
+      name: "Business",
+      price: "499",
+      description:
+        "100M monthly credits, 200 RPC req/s, Enhanced WebSockets, priority chat support",
+    },
+    {
+      name: "Professional",
+      price: "999",
+      description:
+        "200M monthly credits, 500 RPC req/s, LaserStream mainnet, Slack/Telegram support",
+    },
+  ];
 
   // ── Helpers ──────────────────────────────────────────────────────────
 
@@ -317,6 +350,8 @@
 
   const isFaqPage = (path) => path.indexOf("/faqs") === 0;
 
+  const isPricingPage = (path) => path === "/billing/plans";
+
   // ── Determine the programmingModel for API reference pages ───────────
 
   const getProgrammingModel = (path) => {
@@ -361,6 +396,7 @@
       publisher: { "@id": "https://www.helius.dev/#organization" },
       targetPlatform: "Solana",
       programmingModel: getProgrammingModel(normalizedPath),
+      speakable: SPEAKABLE,
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
@@ -382,6 +418,7 @@
       mainEntityOfPage: { "@type": "WebPage", "@id": getCanonicalUrl() },
       isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       publisher: { "@id": "https://www.helius.dev/#organization" },
+      speakable: SPEAKABLE,
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
@@ -427,6 +464,7 @@
       url: getCanonicalUrl(),
       isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       mainEntity: questions,
+      speakable: SPEAKABLE,
       inLanguage: getLanguage(),
     };
     if (desc) schema.description = desc;
@@ -457,6 +495,45 @@
     };
 
     return schema;
+  };
+
+  const buildPricingSchema = () => {
+    const offers = PRICING_TIERS.map(function (tier) {
+      return {
+        "@type": "Offer",
+        name: "Helius " + tier.name,
+        price: tier.price,
+        priceCurrency: "USD",
+        description: tier.description,
+        url: BASE_URL + "/billing/plans",
+        availability: "https://schema.org/InStock",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: tier.price,
+          priceCurrency: "USD",
+          billingDuration: "P1M",
+        },
+      };
+    });
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: getPageTitle(),
+      url: getCanonicalUrl(),
+      description: getMetaDescription(),
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
+      publisher: { "@id": "https://www.helius.dev/#organization" },
+      speakable: SPEAKABLE,
+      mainEntity: {
+        "@type": "SoftwareApplication",
+        name: "Helius",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Solana",
+        offers: offers,
+      },
+      inLanguage: getLanguage(),
+    };
   };
 
   const buildWebPageSchema = () => {
@@ -516,6 +593,8 @@
         }, 800);
         injectJsonLd(buildWebPageSchema());
       }
+    } else if (isPricingPage(normalizedPath)) {
+      injectJsonLd(buildPricingSchema());
     } else if (isProductOverview(normalizedPath)) {
       injectJsonLd(buildProductSchema(normalizedPath));
     } else if (isGuide(normalizedPath)) {
