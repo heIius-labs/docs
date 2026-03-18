@@ -168,6 +168,10 @@
   };
 
   // Pricing tiers for the billing/plans page
+  //     Source of truth: https://dashboard.helius.dev and /billing/plans.mdx
+  //     Update this array whenever plan names, prices, or limits change.
+  //     priceValidUntil signals search engines when to re-check pricing.
+  const PRICE_VALID_UNTIL = "2026-12-31";
   const PRICING_TIERS = [
     {
       name: "Free",
@@ -179,7 +183,7 @@
       name: "Agent",
       price: "1",
       description:
-        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support. 1 USDC payment for programmatic signup via CLI or MCP to prevent automated abuse",
+        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support. 1 USDC one-time signup fee, programmatic access via CLI or MCP",
     },
     {
       name: "Developer",
@@ -512,6 +516,7 @@
         name: "Helius " + tier.name,
         price: tier.price,
         priceCurrency: "USD",
+        priceValidUntil: PRICE_VALID_UNTIL,
         description: tier.description + " (billed monthly)",
         url: BASE_URL + "/billing/plans",
         availability: "https://schema.org/InStock",
