@@ -504,24 +504,18 @@
         name: "Helius " + tier.name,
         price: tier.price,
         priceCurrency: "USD",
-        description: tier.description,
+        description: tier.description + " (billed monthly)",
         url: BASE_URL + "/billing/plans",
         availability: "https://schema.org/InStock",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: tier.price,
-          priceCurrency: "USD",
-          billingDuration: "P1M",
-        },
       };
     });
 
-    return {
+    const desc = getMetaDescription();
+    const schema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: getPageTitle(),
       url: getCanonicalUrl(),
-      description: getMetaDescription(),
       isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       publisher: { "@id": "https://www.helius.dev/#organization" },
       speakable: SPEAKABLE,
@@ -534,6 +528,9 @@
       },
       inLanguage: getLanguage(),
     };
+    if (desc) schema.description = desc;
+
+    return schema;
   };
 
   const buildWebPageSchema = () => {
