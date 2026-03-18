@@ -172,24 +172,32 @@
     {
       name: "Free",
       price: "0",
-      description: "1M monthly credits, 10 RPC req/s, community support",
+      description:
+        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support",
+    },
+    {
+      name: "Agent",
+      price: "1",
+      description:
+        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support. 1 USDC payment for programmatic signup via CLI or MCP to prevent automated abuse",
     },
     {
       name: "Developer",
       price: "49",
-      description: "10M monthly credits, 50 RPC req/s, chat support",
+      description:
+        "10M monthly credits, 50 RPC req/s, 10 DAS & Enhanced API req/s, standard WebSockets, LaserStream devnet, chat support",
     },
     {
       name: "Business",
       price: "499",
       description:
-        "100M monthly credits, 200 RPC req/s, Enhanced WebSockets, priority chat support",
+        "100M monthly credits, 200 RPC req/s, 50 DAS & Enhanced API req/s, Enhanced WebSockets, LaserStream devnet, priority chat support",
     },
     {
       name: "Professional",
       price: "999",
       description:
-        "200M monthly credits, 500 RPC req/s, LaserStream mainnet, Slack/Telegram support",
+        "200M monthly credits, 500 RPC req/s, 100 DAS & Enhanced API req/s, Enhanced WebSockets, LaserStream mainnet + devnet, Slack/Telegram support",
     },
   ];
 
