@@ -58,6 +58,24 @@ Find these in:
 - **npm package**: `helius-mcp/system-prompts/<skill>/`
 
 <Tabs>
+  <Tab title="Vercel Skills CLI">
+    Install skills directly into your AI coding agent using the [Vercel Skills CLI](https://skills.sh/). Works with Claude Code, Cursor, Copilot, Codex, and more.
+
+    ```bash
+    # Install a single skill
+    npx skills add helius-labs/core-ai --skill build
+
+    # Browse all available Helius skills
+    npx skills add helius-labs/core-ai --list
+    ```
+
+    | Skill | Install Command |
+    |-------|-----------------|
+    | **build** — Core Solana dev (Sender, DAS, WebSockets, LaserStream, webhooks) | `npx skills add helius-labs/core-ai --skill build` |
+    | **dflow** — Trading apps (swaps, prediction markets, streaming, KYC) | `npx skills add helius-labs/core-ai --skill dflow` |
+    | **phantom** — Frontend dApps (Phantom Connect, React, token gating) | `npx skills add helius-labs/core-ai --skill phantom` |
+    | **svm** — Protocol internals (SVM engine, consensus, account model) | `npx skills add helius-labs/core-ai --skill svm` |
+  </Tab>
   <Tab title="Claude Code Plugin">
     The [Helius plugin](/agents/claude-code-plugin) bundles all skills + MCP servers in one install:
 
