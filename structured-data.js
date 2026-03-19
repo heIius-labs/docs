@@ -14,7 +14,7 @@
  *   - FAQPage          → /faqs/* pages (when Q&A pairs are present)
  *   - SoftwareApplication → product overview pages
  *   - WebPage + Offers  → pricing page (/billing/plans)
- *   - WebPage          → everything else
+ *   - WebPage (enriched) → everything else (with speakable + dates)
  */
 (() => {
   "use strict";
@@ -350,6 +350,10 @@
     "/staking/",
     "/shred-delivery/",
     "/agents/",
+    "/billing/",
+    "/support/",
+    "/orb/",
+    "/airship/",
   ];
 
   const GUIDE_EXACT = ["/grpc", "/agents", "/quickstart", "/getting-data", "/data-streaming"];
@@ -546,7 +550,8 @@
     return schema;
   };
 
-  const buildWebPageSchema = () => {
+  const buildWebPageSchema = (options) => {
+    var enriched = options && options.enriched;
     const lang = getLanguage();
     const desc = getMetaDescription();
     const schema = {
@@ -559,6 +564,12 @@
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
+    if (enriched) {
+      schema.speakable = SPEAKABLE;
+      var dates = getPageDates();
+      if (dates.datePublished) schema.datePublished = dates.datePublished;
+      if (dates.dateModified) schema.dateModified = dates.dateModified;
+    }
     return schema;
   };
 
@@ -614,7 +625,7 @@
     } else if (isGuide(normalizedPath)) {
       injectJsonLd(buildTechArticleSchema());
     } else {
-      injectJsonLd(buildWebPageSchema());
+      injectJsonLd(buildWebPageSchema({ enriched: true }));
     }
   };
 
