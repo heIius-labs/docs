@@ -57,18 +57,36 @@ description: 与模型无关的指令集，教会AI助手如何使用Helius在So
 - **npm 包**：`helius-mcp/system-prompts/<skill>/`
 
 <Tabs>
+  <Tab title="Vercel Skills CLI">
+    使用 [Vercel Skills CLI](https://skills.sh/) 将技能直接安装到您的AI编码代理中。适用于Claude Code、Cursor、Copilot、Codex等。
+
+    ```bash
+    # Install a single skill
+    npx skills add helius-labs/core-ai --skill build
+
+    # Browse all available Helius skills
+    npx skills add helius-labs/core-ai --list
+    ```
+
+    | Skill | Install Command |
+    |-------|-----------------|
+    | **build** — 核心Solana开发（Sender、DAS、WebSockets、LaserStream、webhooks） | `npx skills add helius-labs/core-ai --skill build` |
+    | **dflow** — 交易应用（交换、预测市场、流媒体、KYC） | `npx skills add helius-labs/core-ai --skill dflow` |
+    | **phantom** — 前端dApps（Phantom Connect、React、token gating） | `npx skills add helius-labs/core-ai --skill phantom` |
+    | **svm** — 协议内部（SVM引擎、共识、账户模型） | `npx skills add helius-labs/core-ai --skill svm` |
+  </Tab>
   <Tab title="Claude Code Plugin">
-    [Helius 插件](/zh/agents/claude-code-plugin)将所有技能 + MCP 服务器打包在一次安装中：
+    [Helius插件](/zh/agents/claude-code-plugin)将所有技能和MCP服务器打包在一个安装中：
 
     ```
     /plugin marketplace add helius-labs/core-ai
     /plugin install helius@helius-labs
     ```
 
-    技能通过 `/helius:build`、`/helius:phantom`、`/helius:dflow` 或 `/helius:svm` 进行调用。
+    技能通过`/helius:build`、`/helius:phantom`、`/helius:dflow`或`/helius:svm`调用。
   </Tab>
   <Tab title="Claude Code Standalone">
-    每个技能可以使用其 `install.sh` 脚本独立安装：
+    每个技能都可以使用其`install.sh`脚本独立安装：
 
     ```bash
     git clone https://github.com/helius-labs/core-ai.git
@@ -77,20 +95,20 @@ description: 与模型无关的指令集，教会AI助手如何使用Helius在So
     ./helius/install.sh --project  # Or install to current project
     ```
 
-    独立技能作为代理技能自动调用——无需斜杠命令。
+    独立技能会自动作为Agent Skills调用，无需斜杠命令。
   </Tab>
   <Tab title="Codex CLI">
-    Codex 会在项目根目录的 `.agents/skills/` 中自动发现技能：
+    Codex自动从项目根目录的`.agents/skills/`中发现技能：
 
     ```bash
     # Copy the .agents/ directory into your project
     cp -r /path/to/core-ai/.agents/ your-project/
     ```
 
-   当您的任务匹配时，技能会被隐式触发，或通过 `$helius`、`$helius-dflow`、`$helius-phantom` 或 `$svm` 显式触发。
+    当您的任务匹配时，技能会被隐式触发，或者通过`$helius`、`$helius-dflow`、`$helius-phantom`或`$svm`显式触发。
   </Tab>
   <Tab title="OpenAI API">
-    使用 `openai.developer.md` 作为 `developer` 消息：
+    使用`openai.developer.md`作为`developer`消息：
 
     ```python
     from openai import OpenAI
@@ -107,10 +125,10 @@ description: 与模型无关的指令集，教会AI助手如何使用Helius在So
     )
     ```
 
-    也适用于使用 `{"role": "developer", "content": skill_prompt}` 的聊天完成。
+    也可以使用`{"role": "developer", "content": skill_prompt}`进行聊天补全。
   </Tab>
   <Tab title="Claude API">
-    使用 `claude.system.md` 作为系统提示：
+    使用`claude.system.md`作为系统提示：
 
     ```python
     import anthropic
@@ -132,25 +150,25 @@ description: 与模型无关的指令集，教会AI助手如何使用Helius在So
 
   </Tab>
   <Tab title="Cursor / ChatGPT">
-    使用 `full.md` — 它内联了所有参考文件，因此没有外部依赖。
+    使用`full.md` — 它内联所有参考文件，因此没有外部依赖。
 
-    **Cursor:** 复制到 `.cursor/rules/helius.md`：
+    **Cursor:** 复制到`.cursor/rules/helius.md`：
 
     ```bash
     cp .agents/skills/helius/prompts/full.md .cursor/rules/helius.md
     ```
 
-    **ChatGPT 自定义说明:** 使用核心 `SKILL.md` 内容（`full.md` 可能超过 ChatGPT 的 8,000 字符限制，对于较大的技能）。
+    **ChatGPT Custom Instructions:** 使用核心`SKILL.md`内容（`full.md`可能会超过ChatGPT的8,000字符限制，用于较大的技能）。
   </Tab>
 </Tabs>
 
 ## 先决条件
 
-所有技能都需要运行 [Helius MCP 服务器](/zh/agents/mcp)（或在代理框架中配置的等效工具）。DFlow 技能还需要 [DFlow MCP 服务器](https://pond.dflow.net/build/mcp)。Phantom 技能还需要一个 [Phantom Portal](https://phantom.com/portal) 账户用于嵌入钱包。
+所有技能需要运行[Helius MCP服务器](/zh/agents/mcp)（或在您的代理框架中配置等效工具）。DFlow技能还需要[DFlow MCP服务器](https://pond.dflow.net/build/mcp)。Phantom技能还需要[Phantom Portal](https://phantom.com/portal)账户以嵌入钱包。
 
-| 技能 | 需求 | 是否需要 API 密钥 |
+| 技能 | 需求 | 需要 API 密钥 |
 |-------|----------|----------------|
 | [Build](/zh/agents/skills/build) | Helius MCP | 是 (Helius) |
 | [Phantom](/zh/agents/skills/phantom) | Helius MCP | 是 (Helius) |
-| [DFlow](/zh/agents/skills/dflow) | Helius MCP + DFlow MCP | 是 (Helius + DFlow 用于生产) |
+| [DFlow](/zh/agents/skills/dflow) | Helius MCP + DFlow MCP | 是 (生产环境需要 Helius + DFlow) |
 | [SVM](/zh/agents/skills/svm) | Helius MCP | 否 |

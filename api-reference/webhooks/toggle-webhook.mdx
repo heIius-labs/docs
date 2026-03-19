@@ -26,3 +26,13 @@ After re-enabling, the webhook enters a **24-hour grace period** during which it
 <Note>
 You can also toggle webhooks on and off from the [Helius Dashboard](https://dashboard.helius.dev/webhooks).
 </Note>
+
+## Request Parameters
+
+<ParamField body="webhookID" type="string" required>
+  The webhook ID — a UUIDv4 that uniquely identifies the webhook.
+</ParamField>
+
+<ParamField body="active" type="boolean" required>
+  Set to true to enable the webhook or false to disable it.
+</ParamField>
