@@ -604,6 +604,10 @@
         injectJsonLd(buildWebPageSchema());
       }
     } else if (isPricingPage(normalizedPath)) {
+      injectJsonLd(buildWebPageSchema());
+      // Also inject FAQ schema if the pricing page has accordion Q&A pairs
+      var pricingFaq = buildFaqSchema();
+      if (pricingFaq) injectJsonLd(pricingFaq);
       injectJsonLd(buildPricingSchema());
     } else if (isProductOverview(normalizedPath)) {
       injectJsonLd(buildProductSchema(normalizedPath));
