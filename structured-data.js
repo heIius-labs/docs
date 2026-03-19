@@ -317,6 +317,8 @@
 
   const isFaqPage = (path) => path.indexOf("/faqs") === 0;
 
+  const isPricingPage = (path) => path === "/billing/plans";
+
   // ── Determine the programmingModel for API reference pages ───────────
 
   const getProgrammingModel = (path) => {
@@ -516,6 +518,11 @@
         }, 800);
         injectJsonLd(buildWebPageSchema());
       }
+    } else if (isPricingPage(normalizedPath)) {
+      injectJsonLd(buildWebPageSchema());
+      // Also inject FAQ schema if the pricing page has accordion Q&A pairs
+      var pricingFaq = buildFaqSchema();
+      if (pricingFaq) injectJsonLd(pricingFaq);
     } else if (isProductOverview(normalizedPath)) {
       injectJsonLd(buildProductSchema(normalizedPath));
     } else if (isGuide(normalizedPath)) {
