@@ -4,9 +4,11 @@ sidebarTitle: Overview
 description: "Monitor Solana blockchain events with real-time webhooks. Get instant notifications for NFT sales, token transfers, and transactions sent to your endpoints."
 ---
 
-Helius Webhooks enable seamless monitoring of Solana on-chain events, such as sales, listings, swaps, and more. We offer a user-friendly interface, programmatic API, and SDK access for easily creating and managing webhooks.
+## What are Solana webhooks?
 
-For frequently asked questions about webhooks, please refer to our [Webhooks FAQ](/faqs/webhooks).
+Solana webhooks are real-time HTTP notifications sent to your application when on-chain events occur. Instead of continuously polling the blockchain, Helius pushes parsed transaction data directly to your endpoint whenever a wallet transfers funds, an NFT sells, or any monitored transaction type fires. Use webhooks to power trading bots, analytics dashboards, compliance pipelines, and event-driven automation.
+
+We offer a user-friendly interface, programmatic API, and SDK access for easily creating and managing webhooks. For frequently asked questions, see the [Webhooks FAQ](/faqs/webhooks).
 
 <Warning>
 Helius may retry webhook deliveries if your server does not respond successfully, and you might receive duplicate events. For details on retries and handling duplicates, see the [Webhooks FAQ](/faqs/webhooks#retries).
