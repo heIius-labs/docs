@@ -750,7 +750,7 @@
             "icon": "book",
             "groups": [
               {
-                "group": "入门",
+                "group": "快速开始",
                 "pages": [
                   "zh/index",
                   "zh/billing/plans",
@@ -763,7 +763,7 @@
                 "pages": [
                   "zh/rpc/overview",
                   {
-                    "group": "Gatekeeper (测试版)",
+                    "group": "Gatekeeper（测试版）",
                     "pages": [
                       "zh/gatekeeper/overview",
                       "zh/gatekeeper/migration-guide"
@@ -831,12 +831,12 @@
                 ]
               },
               {
-                "group": "数据流和事件监听",
+                "group": "数据流与事件监听",
                 "pages": [
                   "zh/data-streaming",
                   "zh/data-streaming/quickstart",
                   {
-                    "group": "Shred Delivery",
+                    "group": "Shred 传递",
                     "pages": [
                       "zh/shred-delivery/index"
                     ]
@@ -905,7 +905,7 @@
                   "zh/sending-transactions/overview",
                   "zh/sending-transactions/send-manually",
                   {
-                    "group": "Helius Sender (适用于交易者)",
+                    "group": "Helius Sender（针对交易员）",
                     "pages": [
                       "zh/sending-transactions/sender",
                       "zh/sending-transactions/jupiter-swap-api-via-sender"
@@ -929,7 +929,7 @@
                   "zh/getting-data",
                   "zh/rpc/gettransactionsforaddress",
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "pages": [
                       "zh/das-api",
                       "zh/das/get-tokens",
@@ -940,7 +940,7 @@
                     ]
                   },
                   {
-                    "group": "索引和历史数据",
+                    "group": "索引与历史数据",
                     "pages": [
                       "zh/rpc/historical-data",
                       "zh/rpc/how-to-index-solana-data"
@@ -955,7 +955,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (测试版)",
+                    "group": "钱包 API（测试版）",
                     "pages": [
                       "zh/wallet-api/overview",
                       "zh/wallet-api/identity",
@@ -997,7 +997,7 @@
                 ]
               },
               {
-                "group": "计费",
+                "group": "账单",
                 "pages": [
                   "zh/billing/autoscaling",
                   "zh/billing/pay-with-crypto"
@@ -1145,7 +1145,7 @@
                     ]
                   },
                   {
-                    "group": "数字资产标准 (DAS)",
+                    "group": "数字资产标准（DAS）",
                     "icon": "hexagon-image",
                     "pages": [
                       "zh/api-reference/das",
@@ -1180,7 +1180,7 @@
                     ]
                   },
                   {
-                    "group": "钱包 API (测试版)",
+                    "group": "钱包 API（测试版）",
                     "icon": "wallet",
                     "pages": [
                       "zh/api-reference/wallet-api",
@@ -1226,7 +1226,7 @@
                 ]
               },
               {
-                "group": "数据流 APIs",
+                "group": "数据流 API",
                 "pages": [
                   {
                     "group": "LaserStream gRPC",
@@ -1270,7 +1270,7 @@
                 ]
               },
               {
-                "group": "弃用的 APIs",
+                "group": "已弃用 APIs",
                 "pages": [
                   {
                     "group": "代币元数据",
@@ -1295,7 +1295,7 @@
             "icon": "robot",
             "groups": [
               {
-                "group": "对于代理",
+                "group": "为代理",
                 "pages": [
                   "zh/agents/overview",
                   {
@@ -1354,14 +1354,14 @@
                 ]
               },
               {
-                "group": "账户和计费",
+                "group": "账户与账单",
                 "pages": [
                   "zh/faqs/accounts",
                   "zh/faqs/billing"
                 ]
               },
               {
-                "group": "基础设施和节点",
+                "group": "基础设施与节点",
                 "pages": [
                   "zh/faqs/rpc",
                   "zh/faqs/dedicated-nodes",
@@ -1377,7 +1377,7 @@
                 ]
               },
               {
-                "group": "交易和费用 API",
+                "group": "交易与费用 APIs",
                 "pages": [
                   "zh/faqs/priority-fee",
                   "zh/faqs/sender",
@@ -1385,7 +1385,7 @@
                 ]
               },
               {
-                "group": "数据 API",
+                "group": "数据 APIs",
                 "pages": [
                   "zh/faqs/das-api",
                   "zh/faqs/zk-compression"

@@ -257,6 +257,26 @@ description: Helius 计划和定价的完整指南。确定哪个计划适合您
 
 ---
 
+## 常见问题
+
+<Accordion title="哪个 Helius 套餐适合我？">
+这取决于您的用例。**免费**计划非常适合进行原型设计和开发，提供每月 100 万的额度和 10 RPC req/s。**开发者**计划（$49/月）适合需要更高吞吐量的生产应用，提供 50 RPC req/s 和聊天支持。**商业**计划（$499/月）增加了增强型 WebSockets 和 200 RPC req/s，适合高吞吐量应用。**专业**计划（$999/月）专为交易公司和高流量工作负载设计，提供 LaserStream 主网访问、500 RPC req/s 和直接的 Slack/Telegram 支持。对于超出这些级别的需求，请[联系销售](https://www.helius.dev/contact)以获取自定义企业计划。
+</Accordion>
+
+<Accordion title="Agent 计划和免费计划有什么区别？">
+这两个计划包含相同的功能：每月 100 万的额度、10 RPC req/s、2 DAS 和增强型 API req/s、标准 WebSockets 和社区支持。区别在于注册方式。免费计划可以通过 [Helius Dashboard](https://dashboard.helius.dev) 访问。Agent 计划则是通过 [Helius CLI](/zh/agents/cli) 或 [MCP 服务器](/zh/agents/mcp) 进行编程注册，并需要 1 USDC 的付款以防止自动账户创建滥用。
+</Accordion>
+
+<Accordion title="什么是数据附加包？">
+数据附加包是对 [LaserStream gRPC](/zh/laserstream/grpc) 和 [增强型 WebSockets](/zh/enhanced-websockets) 使用的固定每月数据限额，仅适用于专业计划。他们通过从 $500/月的 5 TB 到 $6,000/月的 100 TB 提供可预测的每月成本，替代按使用计费。超出配额的使用按每 0.1 MB 收取 3 点数费用。对于超过 100 TB 的配额，请[联系销售](https://www.helius.dev/contact)。
+</Accordion>
+
+<Accordion title="我可以随时更换计划吗？">
+可以。您可以随时通过[billing dashboard](https://dashboard.helius.dev/billing)升级或降级您的计划。升级会立即生效，并按比例计费到您的剩余周期。加密货币订阅的降级会立即生效，并在下一个计费周期中应用按比例计算的积分。对于法币订阅的降级，请通过[billing dashboard](https://dashboard.helius.dev/billing)进行管理。
+</Accordion>
+
+---
+
 ## 开始使用
 
 <CardGroup cols={3}>
@@ -268,13 +288,13 @@ description: Helius 计划和定价的完整指南。确定哪个计划适合您
     免费注册，随时升级。
   </Card>
   <Card title="设置自动扩展" icon="arrow-trend-up" href="/zh/billing/autoscaling">
-    按需添加积分，以避免停机。
+    按需添加积分以避免停机。
   </Card>
   <Card
-    title="咨询企业方案"
+    title="询问企业版"
     icon="building"
     href="https://www.helius.dev/contact"
   >
-    联系销售获取企业定价信息。
+    联系销售以获取企业版定价。
   </Card>
 </CardGroup>

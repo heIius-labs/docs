@@ -33,8 +33,8 @@ description: 获取关于 webhooks 的最常见问题的答案，包括管理、
 
 ## 使用 Webhooks
 
-<Accordion title="如何验证 webhook 来自 Helius？">
-在创建或更新 webhook 时设置一个授权 header。Helius 在向您的 webhook 端点发送数据时会在 `Authorization` header 中回显此值，从而允许您验证请求的真实性。
+<Accordion title="我如何验证 webhook 来自 Helius？">
+在创建或更新 webhook 时设置授权 header。在将数据发送到您的 webhook 端点时，Helius 会在 `Authorization` header 中回显此值，从而允许您验证请求的真实性。
 </Accordion>
 
 <Accordion title="'原始'和'增强'webhooks有什么区别？">
@@ -73,18 +73,46 @@ Helius可能会多次传递相同的webhook事件。这可能是由于重试逻�
 这取决于webhook的类型。增强型webhook不发送失败的交易，但原始webhook会包括成功和失败的交易。
 </Accordion>
 
-## webhook故障排除
+## 自动禁用
 
-<Accordion title="为什么我的webhook丢失数据？">
-数据丢失通常发生在您的端点遇到错误时，导致webhook重试最终失败并导致数据丢失。检查您在[仪表板](https://dashboard.helius.dev/webhooks)中的webhook日志，确保有足够的客户端日志记录，如果问题仍然存在，请[联系支持](/zh/support/contact-support)。
+<Accordion title="为什么我的 webhook 会自动禁用？">
+Helius 监控端点健康状况，并自动禁用交付失败率达到 **≥ 95%** 的 webhook。付费计划（Dev 及以上）在 7 天窗口期内评估，而免费计划的 webhook 在 24 小时内评估。这可以防止对无法访问的端点进行无效投递尝试。
+
+常见原因包括端点 URL 不可访问、您的服务器返回一致的错误响应或网络/防火墙问题阻止 Helius 的交付。
+</Accordion>
+
+<Accordion title="如何重新启用已禁用的 webhook？">
+1. 修复端点的根本问题。
+2. 登录 [Helius Dashboard](https://dashboard.helius.dev/webhooks)。
+3. 找到被禁用的 webhook 并将其重新启用。
+
+您还可以通过发送带有 `{ "active": true }` 的 PATCH 请求，通过 [Toggle Webhook API 端点](/zh/api-reference/webhooks/toggle-webhook) 以编程方式重新启用 webhooks。
+</Accordion>
+
+<Accordion title="重新启用后我的 webhook 会再次被禁用吗？">
+不会。在重新启用后，webhook 进入 **24 小时宽限期**，在此期间不会被自动禁用。这给您时间以验证您的端点是否健康，然后再进行下一次评估。
+</Accordion>
+
+<Accordion title="当 webhook 自动禁用时我会收到通知吗？">
+会——**Dev 计划及以上**的用户会在 webhook 自动禁用时收到电子邮件通知。免费计划用户可以在 [Helius Dashboard](https://dashboard.helius.dev/webhooks) 中监控 webhook 状态。
+</Accordion>
+
+<Accordion title="我可以在不删除的情况下禁用 webhook 吗？">
+可以。您可以从 [Helius Dashboard](https://dashboard.helius.dev/webhooks) 或通过 [Toggle Webhook API endpoint](/zh/api-reference/webhooks/toggle-webhook) 切换 webhooks 的开关。这使您可以在不丢失 webhook 配置的情况下临时暂停传递。
+</Accordion>
+
+## 排查 Webhooks 问题
+
+<Accordion title="为什么我的 webhook 会丢弃数据？">
+数据丢失通常发生在您的端点遇到错误时，导致 webhook 重试最终失败并导致数据丢失。检查您在 [dashboard](https://dashboard.helius.dev/webhooks) 中的 webhook 日志，确保有足够的客户端日志记录，如果问题持续存在，请 [联系支持](/zh/support/contact-support)。
 </Accordion>
 
 <Accordion title="为什么我的 webhooks 不工作？">
-确保所选的交易类型与您正在监控的交易匹配。首先使用 "ANY" 交易类型来确定这是一个普遍问题还是类型不匹配。使用 [webhook.site](http://webhook.site/) 测试问题是否出在您的端点配置上。
+确保选择的事务类型与您正在监控的事务匹配。首先使用 “ANY” 事务类型以确定是否是常规问题或类型不匹配。使用 [webhook.site](http://webhook.site/) 测试问题是否出在端点配置上。
 </Accordion>
 
-<Accordion title="为什么我的 webhook 没有发送所有某类型的交易（例如 TOKEN_MINT）？">
-`TOKEN_MINT` webhook 仅针对特定程序触发，如 Candy Machine V1 和 Solana Program Library。它不涵盖整个区块链上的所有代币铸造事件。要进行更广泛的监控，请考虑通过 webhooks 使用“ANY”交易类型过滤来订阅更通用的账户或程序。
+<Accordion title="为什么我的 webhook 没有发送给我某一类型的所有事务（例如 TOKEN_MINT）？">
+`TOKEN_MINT` webhook 仅触发特定程序，如 Candy Machine V1 和 Solana Program Library。它不涵盖整个区块链的所有代币铸造事件。要进行更广泛的监控，可以考虑通过具有 “ANY” 事务类型过滤的 webhooks 使用更通用的账户或程序订阅。
 </Accordion>
 
 ---
@@ -97,7 +125,7 @@ Helius可能会多次传递相同的webhook事件。这可能是由于重试逻�
     icon="headset"
     href="/zh/support/contact-support"
   >
-    通过 Discord、聊天或电子邮件支持从我们的团队获取帮助。
+    通过 Discord、聊天或电子邮件支持获取我们团队的帮助。
   </Card>
   <Card
     title="状态页面"

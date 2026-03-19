@@ -1,0 +1,38 @@
+---
+title: 切换 Webhook
+og:title: 切换 Webhook - Helius Webhooks
+sidebarTitle: 切换 Webhook
+description: 启用或禁用 webhook 而不删除它。可用于重新启用自动禁用的 webhooks 或暂时暂停传递。
+og:description: 启用或禁用 webhook 而不删除它
+openapi: /zh/openapi/webhooks.yaml PATCH /v0/webhooks/{webhookID}
+---
+
+## 请求参数
+
+<ParamField path="webhookID" type="string" required>
+  Webhook ID — 唯一标识该 webhook 的 UUIDv4。
+</ParamField>
+
+<ParamField body="active" type="boolean" required>
+  设置为 `true` 以启用 webhook 或 `false` 以禁用它。
+</ParamField>
+
+## 重新启用自动禁用的 Webhooks
+
+Helius 会自动禁用高端点失败率的 webhooks。当这种情况发生时，可以在修复端点的问题后使用此端点重新启用 webhook。
+
+重新启用后，webhook 会进入一个 **24 小时宽限期**，在此期间不会再次自动禁用。这为您提供了验证端点健康状况的时间。
+
+<Note>
+您也可以在 [Helius Dashboard](https://dashboard.helius.dev/webhooks) 上切换 webhooks 的启用和禁用状态。
+</Note>
+
+## 请求参数
+
+<ParamField body="webhookID" type="string" required>
+  Webhook ID — 唯一标识该 webhook 的 UUIDv4。
+</ParamField>
+
+<ParamField body="active" type="boolean" required>
+  设置为 true 以启用 webhook 或 false 以禁用它。
+</ParamField>
