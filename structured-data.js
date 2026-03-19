@@ -551,7 +551,7 @@
   };
 
   const buildWebPageSchema = (options) => {
-    var enriched = options && options.enriched;
+    const enriched = options && options.enriched;
     const lang = getLanguage();
     const desc = getMetaDescription();
     const schema = {
@@ -566,7 +566,7 @@
     if (desc) schema.description = desc;
     if (enriched) {
       schema.speakable = SPEAKABLE;
-      var dates = getPageDates();
+      const dates = getPageDates();
       if (dates.datePublished) schema.datePublished = dates.datePublished;
       if (dates.dateModified) schema.dateModified = dates.dateModified;
     }
