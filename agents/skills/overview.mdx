@@ -63,10 +63,7 @@ Find these in:
 
     ```bash
     # Install a single skill
-    npx skills add helius-labs/core-ai/helius-skills/helius
-
-    # Or use the @filter syntax
-    npx skills add helius-labs/core-ai@helius
+    npx skills add helius-labs/core-ai --skill build
 
     # Browse all available Helius skills
     npx skills add helius-labs/core-ai --list
@@ -74,10 +71,10 @@ Find these in:
 
     | Skill | Install Command |
     |-------|-----------------|
-    | **helius** — Core Solana dev (Sender, DAS, WebSockets, LaserStream, webhooks) | `npx skills add helius-labs/core-ai/helius-skills/helius` |
-    | **helius-dflow** — Trading apps (swaps, prediction markets, streaming, KYC) | `npx skills add helius-labs/core-ai/helius-skills/helius-dflow` |
-    | **helius-phantom** — Frontend dApps (Phantom Connect, React, token gating) | `npx skills add helius-labs/core-ai/helius-skills/helius-phantom` |
-    | **svm** — Protocol internals (SVM engine, consensus, account model) | `npx skills add helius-labs/core-ai/helius-skills/svm` |
+    | **build** — Core Solana dev (Sender, DAS, WebSockets, LaserStream, webhooks) | `npx skills add helius-labs/core-ai --skill build` |
+    | **dflow** — Trading apps (swaps, prediction markets, streaming, KYC) | `npx skills add helius-labs/core-ai --skill dflow` |
+    | **phantom** — Frontend dApps (Phantom Connect, React, token gating) | `npx skills add helius-labs/core-ai --skill phantom` |
+    | **svm** — Protocol internals (SVM engine, consensus, account model) | `npx skills add helius-labs/core-ai --skill svm` |
   </Tab>
   <Tab title="Claude Code Plugin">
     The [Helius plugin](/agents/claude-code-plugin) bundles all skills + MCP servers in one install:
