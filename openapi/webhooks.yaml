@@ -539,22 +539,28 @@ components:
       properties:
         webhookID:
           type: string
+          description: Unique identifier for the webhook.
         wallet:
           type: string
+          description: The wallet address (API key owner) that created this webhook.
         webhookURL:
           type: string
+          description: The URL that receives webhook POST deliveries.
         transactionTypes:
           type: array
+          description: Transaction types that trigger this webhook. Only applies to enhanced webhooks.
           items:
             $ref: '#/components/schemas/TransactionType'
         accountAddresses:
           type: array
+          description: Solana account addresses monitored by this webhook. Transactions involving any of these addresses trigger a delivery.
           items:
             type: string
         webhookType:
           $ref: '#/components/schemas/WebhookType'
         authHeader:
           type: string
+          description: Optional authorization header value included in webhook deliveries for verifying the sender.
         active:
           type: boolean
           description: Whether the webhook is actively receiving deliveries. Defaults to true. Webhooks may be automatically disabled if the endpoint has a high failure rate.
