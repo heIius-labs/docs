@@ -6,6 +6,10 @@ description: Helius DAS（数字资产标准）端点的完整API参考。在Sol
 og:description: Helius DAS 端点的完整参考。查询 Solana NFT、压缩 NFT、可替代代币、所有权、元数据和交易历史。
 ---
 
+## 什么是 DAS API？
+
+数字资产标准 (DAS) API 是一个用于查询所有 Solana 数字资产的统一接口——NFT、压缩 NFT (cNFT)、可替代代币和 Token-2022 资产。DAS 在一次调用中返回解析后的元数据、所有权、合集信息和交易历史，省去了手动解码原始账户数据的需求。查看 [DAS 概述](/zh/das-api) 以获取指南和教程。
+
 <CardGroup cols={2}>
   <Card title="getAsset" href="/zh/api-reference/das/getasset">
     根据资产 ID 检索特定资产的信息。
@@ -26,10 +30,10 @@ og:description: Helius DAS 端点的完整参考。查询 Solana NFT、压缩 NF
     检索由特定创建者地址创建的资产。
   </Card>
   <Card title="getAssetsByGroup" href="/zh/api-reference/das/getassetsbygroup">
-    返回属于特定组的资产。
+    返回属于特定分组的资产。
   </Card>
   <Card title="getAssetsByOwner" href="/zh/api-reference/das/getassetsbyowner">
-    列出由特定地址拥有的所有资产。
+    列出特定地址拥有的所有资产。
   </Card>
   <Card title="getNftEditions" href="/zh/api-reference/das/getnfteditions">
     检索有关 NFT 版本的信息。
@@ -38,9 +42,9 @@ og:description: Helius DAS 端点的完整参考。查询 Solana NFT、压缩 NF
     返回涉及特定资产的交易签名。
   </Card>
   <Card title="getTokenAccounts" href="/zh/api-reference/das/gettokenaccounts">
-    根据指定参数检索代币账户。
+    根据指定的参数检索代币账户。
   </Card>
   <Card title="searchAssets" href="/zh/api-reference/das/searchassets">
-    根据各种标准搜索资产。
+    根据各种条件搜索资产。
   </Card>
 </CardGroup>

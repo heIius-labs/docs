@@ -493,22 +493,28 @@ components:
       properties:
         webhookID:
           type: string
+          description: Webhook的唯一标识符。
         wallet:
           type: string
+          description: 创建此webhook的钱包地址（API密钥所有者）。
         webhookURL:
           type: string
+          description: 接收webhook POST投递的URL。
         transactionTypes:
           type: array
+          description: 触发此webhook的交易类型。仅适用于增强型webhook。
           items:
             $ref: '#/components/schemas/TransactionType'
         accountAddresses:
           type: array
+          description: 此webhook监控的Solana账户地址。涉及任何这些地址的交易会触发传递。
           items:
             type: string
         webhookType:
           $ref: '#/components/schemas/WebhookType'
         authHeader:
           type: string
+          description: 包含在webhook传递中的可选授权头值，用于验证发送者。
         active:
           type: boolean
           description: webhook 是否正在主动接收传递。默认值为 true。如果端点故障率高，webhook 可能会被自动禁用。
