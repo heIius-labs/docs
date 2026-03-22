@@ -24,9 +24,9 @@ You can connect either directly with `@yellowstone-grpc` or use the performance-
 **Performance Notice**: If you experience any lag or performance issues with your LaserStream connection, please refer to the [Troubleshooting section](#troubleshooting-%2F-faq) for common causes and solutions.
 </Warning>
 
-<Warning>
-**Compression**: We highly discourage using gZip compression and recommend using **zstd** instead. gZip has incredibly slow compression and decompression speeds that will bottleneck your stream processing. zstd provides similar compression ratios while offering significantly faster compression and decompression bandwidth. **gZip support will be deprecated in the future.**
-</Warning>
+<Note>
+**No Compression**: To minimize latency, LaserStream does not compress gRPC response messages. Setting `Accept-Encoding` with gzip or zstd will have no effect — responses are always returned uncompressed.
+</Note>
 
 <Divider />
 

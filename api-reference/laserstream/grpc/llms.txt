@@ -54,7 +54,7 @@ await subscribe(config, subscriptionRequest, handleData, handleError);
 | Professional | $999 | Devnet, Mainnet | 10M | 100 |
 
 ## Credits
-- 3 credits per 0.1 MB of streamed data (uncompressed)
+- 3 credits per 0.1 MB of streamed data
 
 ## Endpoints
 
