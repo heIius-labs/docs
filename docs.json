@@ -671,6 +671,12 @@
                       "agents/rust-sdk/best-practices",
                       "agents/rust-sdk/api-reference"
                     ]
+                  },
+                  {
+                    "group": "Guides",
+                    "pages": [
+                      "agents/guides/personalized-swap-ui"
+                    ]
                   }
                 ]
               }

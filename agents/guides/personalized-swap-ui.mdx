@@ -1,0 +1,197 @@
+---
+title: "Personalized Swap UI"
+description: "Build a personalized swap interface for agents."
+---
+
+## Introduction
+
+This guide walks through an AI-assisted development flow for a token swap UI on Solana. Its standout feature -- and what makes it personalized -- is quick one-click access to trading pairs you’ve used recently.
+
+Each section shows the exact prompts that were used, what the model produced as a output and how we used the Helius AI toolkit.
+
+In this guide, we will showcase the following technologies:
+- Phantom wallet integration
+- DFlow for quotes and swaps
+- Helius Sender for fast transaction sending
+- Helius Enhanced Transactions for transaction parsing
+
+## Final result
+
+## Setup
+
+Before you start, install the [Helius Claude Code plugin](/agents/claude-code-plugin) for Claude Code:
+
+```
+/plugin marketplace add helius-labs/core-ai
+/plugin install helius@helius-labs
+```
+
+In this guide, we are using Opus 4.6, so please switch if necessary.
+
+<Warning>
+This guide is intended as a demonstration. Large language model (LLM) output is inherently variable, so results may differ between runs even with identical prompts. But you should still see broadly similar results, even if the exact outcomes are different.
+</Warning>
+
+## Initial prompt
+
+Use this prompt to define the full UI and behavior in one pass:
+
+**Prompt:**
+Build a personalized token swap interface for Solana.
+
+Add a token swap UI in the regular style: a centered box with two token selectors and a swap button.
+
+To its right, display a list of token pairs the user can pick directly. Display the logo of each token alongside its name.
+
+To compute the list, do this: After a user connects their wallet, look at their swap history and extract the 10 most recent trading pairs they used. Sort them by frequency of swaps.
+
+This prompt establishes:
+- The core layout (swap box + recent pair rail)
+- The personalization rule (wallet history)
+- The ranking strategy (frequency from recent usage)
+
+## AI scaffold response
+
+The model then proposed this implementation direction:
+
+> Let me scaffold the project. I'll create a Vite + React + TypeScript app with Phantom wallet connection, DFlow swaps via Helius Sender, and swap history from the Helius Wallet API.
+
+This is a sensible stack split:
+- Vite + React + TypeScript for fast iteration and type-safe UI logic
+- Phantom for wallet connection and signature UX
+- DFlow for quote routing
+- Helius APIs for history and transaction send path
+
+Follow-up summary from the run:
+
+It uses DFlow to get the best quotes, Helius Sender for the fastest send and wraps it into a beautiful app in Vite
+
+## Run instructions used
+
+These are the exact run instructions from the flow:
+
+```text
+To run
+
+cp .env.example .env    # add your Helius API key
+npm run dev
+
+Set VITE_HELIUS_API_KEY in .env with your Helius API key. The DFlow Trade API
+is proxied through Vite's dev server to handle CORS.
+```
+
+Then:
+
+**Prompt:** I added the API key. Run it
+
+## First issue: recent pairs mismatch
+
+Observed bug report:
+
+**Prompt:** It's not showing Bonk / SOL as Recent Pair even though it has recent swaps. Can you check why? 2BnyMbNYLjYorNwbPjhUBHSQBTbCTjuqouQwZiYY6auh
+
+Why this happens in practice:
+- Many pipelines over-trust parsed swap events only
+- Some transactions include token movement patterns that are not captured as a clean `events.swap`
+- Pair extraction can miss valid swaps unless transfer-level data is also analyzed
+
+## Debugging approach used
+
+The model investigated with MCP transaction tools:
+
+To analyze this problem, it decided to use two Helius MCP tools directly: getTransactionHistory and parseTransactions
+
+Then it identified the extraction flaw:
+
+```text
+[...] The code relies solely on events.swap instead of analyzing actual token transfers.
+
+Let me fix the swap history extraction to use tokenTransfers and
+nativeTransfers directly.
+```
+
+Applied approach:
+
+We now simply check which tokens are transferred in and out of the wallet and infer trading pairs based on that.
+
+This improves reliability because token/native transfers are the ground-truth movement layer for swap inference.
+
+## UI refinement prompt
+
+Design correction prompt:
+
+**Prompt:** Fix the design of the token selector box: Put the token selector on the right. Make the width of the input field for the amount flexible so that it fits neatly into the box.
+
+Expected result:
+- Selector placement matches standard swap ergonomics
+- Amount field avoids clipping and awkward whitespace
+- Box remains balanced across different token symbol lengths
+
+## Quote visibility prompt
+
+Feature prompt:
+
+**Prompt:** We'd like to see how much of the other token we're getting in return.
+
+Implementation prompt:
+
+**Prompt:** When the user has entered an amount for one token, get a quote and display the output amount for the other token.
+
+Outcome note:
+
+The AI went through DFlow's documentation and found the right endpoint to fetch
+
+This is the key UX upgrade from static form to actionable swap preview.
+
+## Transaction landing issues
+
+Failure report:
+
+**Prompt:** When I tried to swap, the transactions failed. Since Helius Sender has a lot of conditions that need to be met, maybe it has something to do with it?
+
+Then:
+
+**Prompt:**
+At the moment, swap transactions don't work yet. Are you sure you're using Helius Sender correctly?
+
+[still didn't work]
+
+Investigation prompt:
+
+**Prompt:** Why is no tip added to the transaction?
+
+Model response in the thread:
+
+```text
+- A 0.0002 SOL transfer to 4vieeGHPYPG2MmyPRcYjdiDmmhN3ww7hsFNap8pVN3Ey (a
+  Jito tip account)
+
+  So the tip is there — DFlow bakes it into the transaction it returns. Adding
+  another tip on top would be a duplicate charge.
+```
+
+User correction:
+
+**Prompt:** I checked Phantom logs. It's not there. The tip must be a transfer instruction to a Helius Sender tip account and be added as the last instruction in the transaction. DFlow is not going to do that automatically.
+
+Model correction:
+
+⏺ You're right, I was wrong to assume DFlow handles the tip. Let me add the Jito
+   tip as the last instruction. Since DFlow returns a VersionedTransaction, I
+  need to decompile it, append the tip, and recompile.
+
+Then:
+
+**Prompt:** It still doesn't work. confirmation timed out. What could be the cause?
+
+Final fix prompt:
+
+**Prompt:** Sender does not need an api key. Remove it from the URL
+
+## Final quality prompt
+
+After swap success behavior is fixed, request this output improvement:
+
+**Prompt:** Please print the full transaction signature once the swap is successful. Also link it to an explorer.
+
+This makes verification immediate for users and simplifies support/debug handoff.
