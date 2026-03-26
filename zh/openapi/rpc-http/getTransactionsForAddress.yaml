@@ -357,6 +357,7 @@ paths:
                               required:
                                 - signature
                                 - slot
+                                - transactionIndex
                               additionalProperties: false
                             - type: object
                               description: 带有状态元数据的完整交易（当transactionDetails为"full"时）。
@@ -383,6 +384,7 @@ paths:
                                   description: 估计的生产时间，以Unix时间戳表示（自纪元以来的秒数），如果不可用则为null。
                               required:
                                 - slot
+                                - transactionIndex
                                 - transaction
                       paginationToken:
                         oneOf:

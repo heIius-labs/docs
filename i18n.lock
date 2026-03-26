@@ -1827,7 +1827,7 @@ checksums:
     content/3: 013a5e2c8558599bfaac44f25d542ea0
     content/4: b80406a46f44a4a5ed91b2314321348d
     content/5: da062b972347d42717276eeeb7fec5df
-    content/6: 504ccc8601e07d85ebb4196a715f0855
+    content/6: 4456dad24ade8b415700f5f3d88331e5
     content/7: 095a3088891e95caf01cd8448c4f95f5
     content/8: 82c2c462bd927511a51762d09214c61f
     content/9: f484d203d71348a4f4357d11ff6fe6b5
@@ -22797,6 +22797,7 @@ checksums:
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/0/properties/confirmationStatus/example: afc448f586d098438db2d99c0247d4a2
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/0/required/0: 244563684c17074352da118882cb4084
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/0/required/1: e10b20ed714700baad8f9e13a9f61bc6
+    paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/0/required/2: 0ff69f63f264f930df032a41cee4679b
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/type: 811182c8103bfdc38b5b2bee904ea48f
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/description: a15dee0efa01c9a802db4bc9aa498acc
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/properties/slot/type: a12c0bb194322fbe35d40eab62a5c738
@@ -22812,7 +22813,8 @@ checksums:
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/properties/blockTime/oneOf/1/type: 3ba6edf1eda7ab0bf25c7603c0d4aa64
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/properties/blockTime/description: 5b7eab6203fdd6b8e13d90edf5ca45a0
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/required/0: e10b20ed714700baad8f9e13a9f61bc6
-    paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/required/1: 6d0ed8bd1ee22b46aaa3992d0090b157
+    paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/required/1: 0ff69f63f264f930df032a41cee4679b
+    paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/data/items/oneOf/1/required/2: 6d0ed8bd1ee22b46aaa3992d0090b157
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/paginationToken/oneOf/0/type: 5ced04b015d1cba7174fd50fb8d53038
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/paginationToken/oneOf/0/description: 7152adf4c4e059a0cac59c96a8913afd
     paths/%2F/post/responses/200/content/application%2Fjson/schema/properties/result/properties/paginationToken/oneOf/1/type: 3ba6edf1eda7ab0bf25c7603c0d4aa64
