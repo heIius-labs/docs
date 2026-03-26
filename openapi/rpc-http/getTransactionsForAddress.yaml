@@ -360,6 +360,7 @@ paths:
                               required:
                                 - signature
                                 - slot
+                                - transactionIndex
                               additionalProperties: false
                             - type: object
                               description: Full transaction with status metadata (when transactionDetails is "full").
@@ -386,6 +387,7 @@ paths:
                                   description: Estimated production time as Unix timestamp (seconds since epoch), or null if not available.
                               required:
                                 - slot
+                                - transactionIndex
                                 - transaction
                       paginationToken:
                         oneOf:
