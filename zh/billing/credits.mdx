@@ -116,189 +116,91 @@ description: Helius 额度的完整指南，包括额度成本、额度的工作
 
 一个例外是 [/rpc/gettransactionsforaddress](`getTransactionsForAddress`)，费用为 **100 积分**。
 
-<table>
-   <thead align="left">
-     <tr>
-       <th style={{width: '200px'}}>方法</th>
-       <th style={{width: '100px', textAlign: 'center'}}>积分</th>
-       <th>描述</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code>getBlock</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>检索指定槽位的区块数据和交易</td>
-     </tr>
-     <tr>
-       <td><code>getBlocks</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取两个槽位之间的区块列表</td>
-     </tr>
-     <tr>
-       <td><code>getBlocksWithLimit</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>从给定槽位开始获取区块并设定限制</td>
-     </tr>
-     <tr>
-       <td><code>getSignaturesForAddress</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取地址的交易签名</td>
-     </tr>
-     <tr>
-       <td><code>getTransaction</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>检索指定签名的交易详情</td>
-     </tr>
-     <tr>
-       <td><code>getBlockTime</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取区块的预计生成时间</td>
-     </tr>
-     <tr>
-       <td><code>getSignatureStatuses</code></td>
-       <td style={{textAlign: 'center'}}>10 / 1</td>
-       <td>获取交易签名的状态。费用取决于 <code>searchTransactionHistory</code> 参数：启用时为 10 积分（搜索历史数据），禁用时为 1 积分（仅搜索最近的区块）</td>
-     </tr>
-     <tr>
-       <td><code>getInflationReward</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取一个纪元内地址列表的通胀奖励</td>
-     </tr>
-     <tr>
-       <td><code>getTransactionsForAddress</code></td>
-       <td style={{textAlign: 'center'}}>100</td>
-       <td>增强的交易历史，具有高级筛选和排序功能。返回 100 个完整交易或 1,000 个签名。</td>
-     </tr>
-   </tbody>
- </table>
-
-<Warning>
-**计划要求**：`getTransactionsForAddress` 仅在开发者计划及以上可用。免费计划用户尝试使用此端点时将收到错误。
-</Warning>
-
-<table>
-   <thead align="left">
-     <tr>
-       <th style={{width: '200px'}}>方法</th>
-       <th style={{width: '100px', textAlign: 'center'}}>积分</th>
-       <th>描述</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code>getBlock</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>检索指定槽位的区块数据和交易</td>
-     </tr>
-     <tr>
-       <td><code>getBlocks</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取两个槽位之间的区块列表</td>
-     </tr>
-     <tr>
-       <td><code>getBlocksWithLimit</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>从给定槽位开始获取区块，带有限制</td>
-     </tr>
-     <tr>
-       <td><code>getSignaturesForAddress</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取地址的交易签名</td>
-     </tr>
-     <tr>
-       <td><code>getTransaction</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>检索指定签名的交易详情</td>
-     </tr>
-     <tr>
-       <td><code>getBlockTime</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取区块的预计生成时间</td>
-     </tr>
-     <tr>
-       <td><code>getSignatureStatuses</code></td>
-       <td style={{textAlign: 'center'}}>10 / 1</td>
-       <td>获取交易签名的状态。费用取决于 <code>searchTransactionHistory</code> 参数：启用时（搜索历史数据）为 10 积分，禁用时（仅搜索最近区块）为 1 积分</td>
-     </tr>
-     <tr>
-       <td><code>getInflationReward</code></td>
-       <td style={{textAlign: 'center'}}>10</td>
-       <td>获取一个纪元内一组地址的通胀奖励</td>
-     </tr>
-     <tr>
-       <td><code>getTransactionsForAddress</code></td>
-       <td style={{textAlign: 'center'}}>100</td>
-       <td>增强的交易历史，具有高级过滤和排序功能。返回 100 个完整交易或 1,000 个签名。</td>
-     </tr>
-   </tbody>
- </table>
-
-<Warning>
-**计划要求**：`getTransactionsForAddress` 仅在开发者计划及以上可用。免费计划用户尝试使用此端点时将收到错误。
-</Warning>
-
 ## 数据流积分
-与每次调用分配积分的常规积分不同，数据流产品如增强 WebSockets 和 LaserStream 按消耗的数据量分配积分。
+<Note>
+**价格和计划变更将于2026年4月7日生效。** 下述费率和计划可用性将于2026年4月7日生效。
+</Note>
+
+与为每次调用分配积分的常规积分不同，数据流产品（如增强WebSockets和LaserStream）根据消耗的数据量分配积分。
 
 <table>
   <thead>
     <tr>
       <th style={{width: '200px'}}>服务</th>
       <th style={{width: '50px'}}>积分</th>
-      <th style={{width: '470px'}}>备注</th>
+      <th style={{width: '470px'}}>注释</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td><strong>标准WebSockets</strong></td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>每0.1 MB流数据（未压缩）。所有计划。</td>
+    </tr>
+    <tr>
       <td><strong>LaserStream gRPC</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
-      <td>每 0.1 MB 流数据（未压缩）</td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>每0.1 MB流数据（未压缩）</td>
     </tr>
     <tr>
-      <td><strong>增强 WebSockets</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
-      <td>每 0.1 MB 流数据（未压缩）。适用于 2025 年 10 月 16 日后升级到商业或专业计划的用户</td>
+      <td><strong>增强WebSockets</strong></td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>每0.1 MB流数据（未压缩）。所有计划均提供增强WSS访问（开发者及以上）。</td>
     </tr>
     <tr>
-      <td><strong>数据附加包（仅限专业计划）</strong></td>
-      <td style={{textAlign: 'center'}}>3</td>
-      <td>超过包含的配额（5-100TB）后的每 0.1 MB。适用于 LaserStream 和增强 WebSockets 的使用。</td>
+      <td><strong>数据附加功能（仅限专业计划）</strong></td>
+      <td style={{textAlign: 'center'}}>2</td>
+      <td>超过包含的额度后每0.1 MB（5-100TB）。适用于LaserStream和增强WebSockets使用。</td>
     </tr>
   </tbody>
 </table>
 
-### 增强型 WebSockets
-[增强型 WebSockets](/zh/enhanced-websockets) 可在商业和专业计划中使用。
+### 标准WebSockets
+Helius的所有WebSocket流现在都由[LaserStream基础设施](https://www.helius.dev/blog/laserstream-websockets)提供支持。所有计划的标准WSS流量以每0.1 MB **2积分**计费。
 
-2025年10月16日之后升级的用户每0.1 MB支付3个积分。在此日期之前的用户仍然不计量。
+<Warning>
+**WSS计费宽限期**：WSS计费将于**2026年5月1日**对所有项目激活。从公告日（2026年3月31日）开始，提供30天的宽限期。宽限期结束后，之前未计费的WSS流量将按统一费率每0.1 MB 2积分计费。
+</Warning>
+
+### 增强WebSockets
+[增强WebSockets](/zh/enhanced-websockets)可在开发者、企业和专业计划中使用。
+
+所有增强WSS使用以每0.1 MB **2积分**计费。
 
 ### LaserStream
-[LaserStream](/zh/laserstream) 仅在专业计划中可用于访问 Solana Mainnet-beta。
+[LaserStream](/zh/laserstream)主网可在企业和专业计划中使用。
 
-Solana Devnet 的 LaserStream 访问可在开发者和商业计划中使用。
+LaserStream Devnet 可在 Developer、Business 和 Professional 计划中使用。
 
-所有用户每使用0.1 MB支付3个积分。
+所有用户支付 **2 积分每 0.1 MB** 使用。
 
-### 数据附加包
-如果您使用的是专业计划，您可以购买每月5TB-100TB的[数据附加包](/zh/billing/plans#data-add-ons)，用于增强型 WebSockets 和 LaserStream。
+### 数据附加服务
+如果您使用 Professional 计划，您可以购买每月 5TB-100TB 的[数据附加服务](/zh/billing/plans#data-add-ons)，用于增强型 WebSockets 和 LaserStream。
 
-超出部分将按每0.1 MB 3个积分计费。
+超出部分将按 2 积分每 0.1 MB 计费。
 
 ### 数据大小
 数据流产品的计费基于未压缩的消息大小。
 
+典型大小包括：
+
+<ul>
+  <li>块（约 4MB）</li>
+  <li>账户（约 0.0004MB）</li>
+  <li>交易（约 0.0006MB）</li>
+</ul>
+
 <Warning>
-**这些只是粗略估计。** 实际数据使用量取决于您的具体使用情况，包括账户大小、交易类型、您正在监听的程序以及交易元数据大小。您应根据自己的流量来估计使用情况。将上述值视为方向性估计，而不是保证。
+**这些只是粗略估计。** 实际数据使用取决于您的具体应用，包括账户大小、交易类型、您正在监听的程序和交易元数据大小。您应该根据自己的流量估算使用量。将上述值视为方向性估计，而非保证。
 </Warning>
 
-## 交易提交点数
-Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactions/sender)，这是我们专为交易者和低延迟应用程序设计的交易着陆服务；以及 [Staked Connections](/zh/sending-transactions/overview)（默认）确保快速可靠的着陆率。
+## 交易提交积分
+Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactions/sender)，我们为交易员和低延迟应用提供的专用交易登录服务；和[Staked Connections](/zh/sending-transactions/overview)（默认）以实现快速、可靠的着陆率。
   <table>
     <thead>
       <tr>
-        <th style={{width: '300px'}}>方式</th>
-        <th style={{width: '100px'}}>点数</th>
+        <th style={{width: '300px'}}>方法</th>
+        <th style={{width: '100px'}}>积分</th>
         <th style={{width: '320px'}}>描述</th>
       </tr>
     </thead>
@@ -317,11 +219,11 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
   </table>
     
 <Info>
-**抵押交易现在是所有付费计划的默认选项**: 所有通过 `mainnet.helius-rpc.com` 的交易自动使用抵押连接以获得最高成功率。
+**对所有付费计划 Staked Transactions 现在为默认设置**：通过 `mainnet.helius-rpc.com` 的所有交易都自动使用 staked connections 以获得最高成功率。
 </Info>
 
-## DAS API 点数
-所有 [DAS API](/zh/api-reference/das) 请求每个耗费 **10 点数**：
+## DAS API 积分
+所有 [DAS API](/zh/api-reference/das) 请求费用为 **10 积分** 每次：
      
   <CardGroup cols={2}>
        <Card title="资产信息">
@@ -348,15 +250,15 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
 
 ---
 
-## Wallet API 点数
+## 钱包 API 余额
 
-所有 [Wallet API](/zh/api-reference/wallet-api) 请求每个耗费 **100 点数**：
+所有 [钱包 API](/zh/api-reference/wallet-api) 请求每次消耗 **100 余额**：
 
 <table>
   <thead>
     <tr>
       <th style={{width: '200px'}}>服务</th>
-      <th style={{width: '50px'}}>点数</th>
+      <th style={{width: '50px'}}>余额</th>
       <th style={{width: '470px'}}>备注</th>
     </tr>
   </thead>
@@ -369,17 +271,17 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
     <tr>
       <td><strong>批量身份查询</strong></td>
       <td style={{textAlign: 'center'}}>100</td>
-      <td>在一次请求中查询最多 100 个地址</td>
+      <td>在单个请求中查询最多 100 个地址</td>
     </tr>
     <tr>
       <td><strong>钱包余额</strong></td>
       <td style={{textAlign: 'center'}}>100</td>
-      <td>获取代币和 NFT 余额及美元价值</td>
+      <td>获取代币和 NFT 余额及其美元价值</td>
     </tr>
     <tr>
       <td><strong>钱包历史</strong></td>
       <td style={{textAlign: 'center'}}>100</td>
-      <td>获取交易历史及余额变化</td>
+      <td>获取交易历史及余额变动</td>
     </tr>
     <tr>
       <td><strong>代币转账</strong></td>
@@ -389,22 +291,22 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
     <tr>
       <td><strong>钱包资金来源</strong></td>
       <td style={{textAlign: 'center'}}>100</td>
-      <td>发现谁最初资助了钱包</td>
+      <td>发现最初资助钱包的人</td>
     </tr>
   </tbody>
 </table>
 
-有关使用 Wallet API 的更多信息，请阅读我们的[Wallet API 文档](/zh/wallet-api/overview)。
+有关使用钱包 API 的更多信息，请阅读我们的 [钱包 API 文档](/zh/wallet-api/overview)。
 
 ---
 
-## Webhook 积分
+## Webhook 余额
 
 <table>
   <thead>
     <tr>
       <th style={{width: '200px'}}>服务</th>
-      <th style={{width: '50px'}}>积分</th>
+      <th style={{width: '50px'}}>余额</th>
       <th style={{width: '470px'}}>备注</th>
     </tr>
   </thead>
@@ -412,7 +314,7 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
     <tr>
       <td><strong>Webhook 事件</strong></td>
       <td style={{textAlign: 'center'}}>1</td>
-      <td>每个事件由 Helius 发送，无论是成功还是失败的端点响应</td>
+      <td>每个事件由 Helius 发送，无论端点响应成功或失败</td>
     </tr>
     <tr>
       <td><strong>Webhook 管理</strong></td>
@@ -422,13 +324,11 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
   </tbody>
 </table>
 
-有关使用 webhooks 的更多信息，请阅读我们的[快速入门指南](/zh/webhooks)。
+有关使用 webhooks 的更多信息，请阅读我们的 [快速入门指南](/zh/webhooks)。
 
-## ZK 压缩积分
+## ZK 压缩余额
 
-每次调用 [ZK Compression API](/zh/api-reference/zk-compression) 都消耗 **10 积分**。
-
-有一个例外，`getValidityProof` 每个请求消耗 100 积分，因为它计算量大。
+所有 [ZK 压缩 API](/zh/api-reference/zk-compression) 调用每次消耗 **10 余额**。
 
 <table>
   <thead>
@@ -451,5 +351,7 @@ Helius 提供两种主要的交易提交方法：[Sender](/zh/sending-transactio
     </tr>
   </tbody>
 </table>
+
+---
 
 ---

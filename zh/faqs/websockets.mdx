@@ -5,56 +5,61 @@ description: 获取关于 WebSockets 的最常见问题的答案，包括增强�
 
 ## 计费和速率限制
 
-<Accordion title="WebSocket 事件消耗多少积分？">
-打开一个新的 WebSocket 连接消耗 1 积分。通过标准 WebSocket 传输数据是免费的，无论数据量多少。对于增强型 WebSocket，您的数据消耗是按量计费的，每 0.1 MB 消耗 3 积分。
+<Note>
+**自2026年4月7日起生效。** WebSocket定价和计划限制更改如下，将于2026年4月7日生效。
+</Note>
+
+<Accordion title="WebSocket事件消耗多少积分？">
+建立新的WebSocket连接将消耗1个积分。所有WebSocket流数据（标准和增强）以每0.1 MB 2个积分计费。标准WSS计费将在2026年4月12日，经过30天的宽限期后启动。
 </Accordion>
 
-<Accordion title="增强型 WebSockets 比普通 WebSockets 快多少？">
-增强型 WebSockets 平均比标准 WebSockets 快 1.5 倍到 2 倍。它们通过优化的基础设施和直接访问 Helius 的流媒体后端提供更快的响应时间，非常适合需要低延迟数据的高性能应用程序。
+<Accordion title="增强WebSockets比普通WebSockets快多少？">
+增强WebSockets平均比标准WebSockets快1.5到2倍。它们通过优化的基础设施和对Helius流后端的直接访问提供更快的响应时间，非常适合需要低延迟数据的高性能应用程序。
 </Accordion>
 
 ## 断开连接和重试
 
-<Accordion title="为什么我的增强型 WebSockets 连接会断开？">
-增强型 WebSockets 具有 10 分钟的不活动计时器，会断开空闲连接。为了防止断开连接：
+<Accordion title="为什么我的增强WebSockets连接会断开？">
+增强WebSockets有一个10分钟的非活动计时器，会断开空闲连接。为了防止断开连接：
 
-1. **实施健康检查**：每分钟发送 ping 以保持连接
-2. **添加重连逻辑**：在发生断开连接时自动重连
-3. **使用适当的连接管理**：遵循我们[增强型 WebSockets 文档](/zh/enhanced-websockets/transaction-subscribe)中显示的模式
+1. **实施健康检查**：每分钟发送ping以保持连接
+2. **添加重连逻辑**：遇到断开连接时自动重新连接
+3. **使用正确的连接管理**：遵循我们[增强WebSockets文档](/zh/enhanced-websockets/transaction-subscribe)中的模式
 
-按照我们文档中显示的方式实现重连和 ping 逻辑，然后在此基础上添加您的应用程序逻辑。
+
+按照我们的文档实现重连和ping逻辑，然后在此基础上添加您的应用程序逻辑。
 </Accordion>
 
-## 使用 WebSockets
+## 使用WebSockets
 
-<Accordion title="我应该使用哪些端点用于 WebSockets？">
-标准和增强的 WebSockets 现在使用相同的端点分别用于 Solana 主网和 Devnet: `wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` 和 `wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`。对于最快的 Solana WebSockets，请尝试新的 [Gatekeeper (Beta)](https://www.helius.dev/docs/gatekeeper/overview) WebSockets 端点: `wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`。
+<Accordion title="我应该使用哪些WebSockets端点？">
+标准和增强WebSockets现在分别对Solana Mainnet和Devnet使用相同的端点：`wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`和`wss://devnet.helius-rpc.com/?api-key=YOUR_API_KEY`。对于最快的Solana WebSockets，请尝试新的[Gatekeeper (Beta)](https://www.helius.dev/docs/gatekeeper/overview) WebSockets端点：`wss://beta.helius-rpc.com/?api-key=YOUR_API_KEY`。
 </Accordion>
 
-<Accordion title="原始的增强 WebSockets 端点会继续被支持吗？">
-是的，我们将继续支持原始的 `wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY` 和 `wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY` 增强 WebSockets 端点。然而，我们鼓励开发者迁移到新的，[统一的 WebSockets 端点](https://www.helius.dev/docs/api-reference/endpoints#solana-websocket-endpoints)以简化使用。
+<Accordion title="原始的增强WebSockets端点是否会继续支持？">
+是的，我们将继续支持原始的`wss://atlas-mainnet.helius-rpc.com/?api-key=YOUR_API_KEY`和`wss://atlas-devnet.helius-rpc.com/?api-key=YOUR_API_KEY`端点用于增强WebSockets。然而，我们鼓励开发人员迁移到新的，[统一的WebSockets端点](https://www.helius.dev/docs/api-reference/endpoints#solana-websocket-endpoints)，以简化操作。
 </Accordion>
 
-<Accordion title="标准和增强型 WebSockets 有什么区别？">
-历史上，标准 WebSockets 通过 RPC 提供服务，并支持所有标准的 Solana 订阅方法（例如，账户、程序、日志等），而增强型 WebSockets 通过 Geyser 提供服务，仅支持 `accountSubscribe` 和 `transactionSubscribe`。如今，标准 WSS 和增强型 WSS 都由 LaserStream 驱动，并可以从相同的 API 端点使用。我们建议所有开发者使用[统一 WSS 端点](https://www.helius.dev/docs/api-reference/endpoints)以简化使用。
+<Accordion title="标准 WebSockets 和增强 WebSockets 有什么区别？">
+历史上，标准 WebSockets 通过 RPC 提供服务，支持所有标准的 Solana 订阅方法（例如，账户、程序、日志等）。而增强 WebSockets 通过 Geyser 提供服务，仅支持 `accountSubscribe` 和 `transactionSubscribe`。如今，标准 WSS 和增强 WSS 都由 LaserStream 提供支持，并且可以从同一 API 端点使用。我们建议所有开发者使用[统一的 WSS 端点](https://www.helius.dev/docs/api-reference/endpoints)，以简化操作。
 </Accordion>
 
-<Accordion title="最大活动 WebSocket 连接数是多少？">
-在免费计划中，您可以建立 5 个同时进行的 WebSocket 连接。在开发者计划中，可以建立 150 个连接。对于商业和专业计划，您可以建立 250 个 WebSocket 连接。
+<Accordion title="最大活跃 WebSocket 连接数是多少？">
+在免费计划中，您可以建立 5 个同时的 WebSocket 连接。在开发者计划中，可以建立 150 个连接。在商业计划中，您可以建立 250 个连接，而在专业版中，可以达到 1000 个 WebSocket 连接。
 </Accordion>
 
-<Accordion title="为什么我的客户端没有收到某些 WebSocket 更新？">
-客户端需要跟上来自 WebSocket 服务器的传入消息的速度。
+<Accordion title="为什么我的客户端没有接收到某些 WebSocket 更新？">
+客户端需要跟上来自 WebSocket 服务器的消息速率。
 
-客户端丢失 WebSocket 更新的常见原因包括：网络带宽不足、客户端处理速度过慢（例如，编程语言太慢）或阻塞主线程的处理逻辑。
+导致客户端错过 WebSocket 更新的常见原因包括：网络带宽不足、客户端处理速度太慢（例如，使用速度太慢的编程语言）或阻塞主线程的处理逻辑。
 </Accordion>
 
-<Accordion title="我可以使用相同的 WebSocket 连接订阅多个账户吗？">
-是的，您可以使用相同的 WebSocket 连接创建多个对 `accountSubscribe` 的订阅。
+<Accordion title="我可以使用同一个 WebSocket 连接订阅多个账户吗？">
+可以，您可以使用同一个 WebSocket 连接创建多个对 `accountSubscribe` 的订阅。
 </Accordion>
 
 <Accordion title="如何使用 WebSockets 订阅完整交易？">
-**对于增强型 WebSockets**，请在订阅选项中设置 `transactionDetails: "full"`：
+**对于增强 WebSockets**，请在您的订阅选项中设置 `transactionDetails: "full"`：
 
 ```javascript
 const subscriptionRequest = {
@@ -77,7 +82,7 @@ const subscriptionRequest = {
 };
 ```
 
-**对于标准 WebSockets**，根据您的监控需求使用 `logsSubscribe` 或 `signatureSubscribe` 方法。请参阅我们的 [WebSocket 指南](/zh/rpc/websocket)，以获取每种订阅类型的详细示例。
+**对于标准 WebSockets**，根据您的监控需求使用 `logsSubscribe` 或 `signatureSubscribe` 方法。有关每种订阅类型的详细示例，请参阅我们的 [WebSocket 指南](/zh/rpc/websocket)。
 </Accordion>
 
 ---
@@ -90,7 +95,7 @@ const subscriptionRequest = {
     icon="headset"
     href="/zh/support/contact-support"
   >
-    通过 Discord、聊天或电子邮件支持从我们的团队获得帮助。
+    通过 Discord、聊天或电子邮件支持从我们的团队获取帮助。
   </Card>
   <Card
     title="状态页面"

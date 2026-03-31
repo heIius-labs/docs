@@ -12,38 +12,42 @@ og:description: 通过 LaserStream 流式传输解析过的 Solana 交易的最�
 预处理交易目前处于测试阶段。要申请访问，请通过[Telegram](https://t.me/helius_help)或[Discord](https://discord.com/invite/6GXdee3gBj)联系Helius团队。
 </Warning>
 
-预处理交易是接收Solana交易的最快方式。与等待完整交易处理相比，LaserStream直接从碎片到达验证器时解码交易，使您能够比标准订阅更早地获得交易数据，以毫秒计算。
+<Note>
+**计划要求**：预处理交易需要**专业计划**或更高版本，并以标准的LaserStream费率计费，即每0.1 MB使用**3个积分**。
+</Note>
 
-本指南解释了何时使用预处理交易、可用的数据以及如何在所有LaserStream SDK中实现它们。
+预处理交易是接收Solana交易的最快方式。LaserStream直接从抵达验证器时的分片中解码交易，而不是等待完整的交易处理，使您能够比标准订阅早几毫秒获取交易数据。
+
+本指南解释了何时使用预处理交易、有哪些数据可用以及如何在所有LaserStream SDK中实现它们。
 
 ## 什么是预处理交易？
 
-在Solana的体系结构中，交易在完全处理之前需要经过多个阶段：
+在Solana的架构中，交易在完全处理之前会经过几个阶段：
 
-1. **Shred 接收** → 验证者接收交易碎片（数据片段）
-2. **Shred 解码** → 将碎片解码为原始交易 ← **预处理交易在这里可用**
-3. **交易执行** → 由运行时执行交易
+1. **分片接收** → 验证器接收交易分片（数据碎片）
+2. **分片解码** → 分片被解码为原始交易 ← **预处理交易可在此处获取**
+3. **交易执行** → 交易由运行时执行
 4. **元数据生成** → 计算前/后余额、日志和错误信息
-5. **承诺** → 交易达到已处理/确认/最终状态
+5. **确认** → 交易达到处理/确认/最终状态
 
-标准交易订阅在第5阶段提供数据 - 完整执行和元数据生成后。预处理订阅在第2阶段提供 - 碎片解码后立即提供，在执行完成之前。
+标准交易订阅在第5阶段提供数据 - 即在完整执行和元数据生成之后。预处理订阅在第2阶段提供 - 即在分片解码后立即，执行完成之前。
 
-**权衡：** 您可以提前几毫秒收到交易数据，但没有执行元数据，如余额变化、日志或错误信息。
+**权衡：** 您可以提前几毫秒接收到交易数据，但没有执行元数据，如余额变化、日志或错误信息。
 
 <Tip>
-需要原始Solana数据片吗？试试[Helius Shred Delivery](/zh/shred-delivery)并申请[免费试用](https://www.helius.dev/shreds-contact)。
+需要原始Solana分片？试试[Helius分片交付](/zh/shred-delivery)并申请[免费试用](https://www.helius.dev/shreds-contact)。
 </Tip>
 
 ## 尽力交付保证
-预处理交易交付是尽力而为，没有保证。我们的目标是99.99%的交付率，但在以下情况下，某些交易可能会丢失：
+预处理交易的交付是尽力而为，不保证。我们目标是99.99%的交付率，但在以下情况下可能会丢失一些交易：
 
 - 基础设施更新和重新部署
-- 网络问题或验证者连接问题
-- 碎片解码或处理中的边缘情况
+- 网络问题或验证器连接问题
+- 分片解码或处理中的边缘情况
 
-对于需要保证交付的关键应用，建议使用标准的[交易订阅](/zh/laserstream/guides/decoding-transaction-data)。
+对于需要确保交付的关键应用程序，请使用标准[事务订阅](/zh/laserstream/guides/decoding-transaction-data)。
 
-## 可用数据是什么？
+## 可用的数据是什么？
 
 预处理交易包括完整的交易消息，但缺少执行元数据：
 
@@ -52,24 +56,24 @@ og:description: 通过 LaserStream 流式传输解析过的 Solana 交易的最�
 - ✅ **交易签名** - 唯一的交易标识符
 - ✅ **账户密钥** - 交易引用的所有账户
 - ✅ **指令** - 完整的指令数据和程序调用
-- ✅ **最近区块哈希** - 交易过期参考
+- ✅ **最近的区块哈希** - 交易过期的参考
 - ✅ **签名** - 所有交易签名
-- ✅ **是否为投票交易** - 是否是投票交易
-- ✅ **槽位号** - 该交易所在的槽位
+- ✅ **是否为投票交易** - 该交易是否为投票交易
+- ✅ **槽号** - 该交易所在的槽
 
-### 数据缺失
+### 缺失数据
 
-- ❌ **交易元数据** - 代币余额变动、前/后余额、交易状态
+- ❌ **交易元数据** - 代币余额变化，前/后余额，交易状态
 - ❌ **交易错误** - 我们无法确定交易是否失败
-- ❌ **内部指令** - 不包括跨程序调用（CPI）
-- ❌ **日志消息** - 程序执行期间生成的日志
-- ❌ **消耗的计算单元** - 执行指标不可用
+- ❌ **内部指令** - 不包括跨程序调用(CPI)
+- ❌ **日志消息** - 执行期间生成的程序日志
+- ❌ **消耗的计算单位** - 执行指标不可用
 
-将预处理交易视为收到“提案”而没有“结果”。你会看到用户尝试做什么，但不知道实际发生了什么。
+可以将预处理交易视为收到“提案”而没有“结果”。您可以看到用户的尝试，但看不到实际发生的情况。
 
 ## SDK 支持和版本要求
 
-所有 LaserStream SDK 均支持预处理交易订阅：
+预处理交易订阅在所有 LaserStream SDK 中都得到支持：
 
 <CardGroup cols={3}>
   <Card title="JavaScript/TypeScript" icon="js" href="https://github.com/helius-labs/laserstream-sdk/tree/main/javascript">
@@ -89,7 +93,7 @@ og:description: 通过 LaserStream 流式传输解析过的 Solana 交易的最�
 
 ### JavaScript/TypeScript
 
-JavaScript SDK 提供了具有自动重新连接的专用 `subscribePreprocessed` 函数：
+JavaScript SDK 提供了一个带有自动重新连接功能的专用`subscribePreprocessed`函数：
 
 ```typescript [expandable]
 import {
@@ -288,7 +292,7 @@ func main() {
 
 ### 请求结构
 
-预处理订阅请求的结构类似于标准订阅，但具有重点过滤器集：
+预处理订阅请求遵循与标准订阅相似的结构，但具有集中的过滤器集：
 
 ```typescript
 interface SubscribePreprocessedRequest {
@@ -309,7 +313,7 @@ interface SubscribePreprocessedRequestFilterTransactions {
 
 ### 响应结构
 
-更新包含完整的交易消息和基本元数据：
+更新会附带完整的交易消息和基本元数据：
 
 ```typescript
 interface SubscribePreprocessedUpdate {
@@ -334,7 +338,7 @@ interface SubscribePreprocessedTransactionInfo {
 
 `transaction.transaction` 字段包含完整的 Solana 交易结构，包括：
 
-- **消息** - 账户密钥、指令、最近的区块哈希
+- **消息** - 帐户密钥、指令、最近的区块哈希
 - **签名** - 所有交易签名
 - **地址表查找** - 用于版本化交易
 
