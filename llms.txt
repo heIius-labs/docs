@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs
-last_updated: 2026-03-11
+last_updated: 2026-03-31
 ---
 
 # Helius Documentation
