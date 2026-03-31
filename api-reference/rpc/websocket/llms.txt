@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/api-reference/rpc/websocket-methods
-last_updated: 2026-02-13
+last_updated: 2026-03-31
 ---
 
 # Standard WebSockets API
@@ -55,7 +55,7 @@ ws.on('message', (data) => {
 - Powered by the same infrastructure that powers LaserStream
 - Up to ~200 ms faster than RPC-based WebSockets
 - Full Solana WebSocket API compatibility
-- Up to 250 concurrent connections (plan dependent)
+- Up to 1,000 concurrent connections (plan dependent)
 
 ## Quick Reference
 - Mainnet: wss://mainnet.helius-rpc.com/?api-key=YOUR_API_KEY
@@ -64,7 +64,7 @@ ws.on('message', (data) => {
 
 ## Credits
 
-WebSockets cost 0 credits.
+All WebSocket streaming is metered at 2 credits per 0.1 MB. Opening a connection costs 1 credit.
 
 ## Connections and Rate Limits
 
@@ -73,7 +73,7 @@ WebSockets cost 0 credits.
 | Free | 5 | 10 req/s |
 | Developer | 150 | 50 req/s |
 | Business | 250 | 200 req/s |
-| Professional | 250 | 500 req/s |
+| Professional | 1,000 | 500 req/s |
 
 ## Methods
 

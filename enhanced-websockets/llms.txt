@@ -1,6 +1,6 @@
 ---
 url: https://www.helius.dev/docs/enhanced-websockets
-last_updated: 2026-02-13
+last_updated: 2026-03-31
 ---
 
 # Enhanced WebSockets API
@@ -71,12 +71,12 @@ ws.on('message', (data) => {
 | Plan | Availability | Concurrent Connections |
 |------|-----------|------------------------|
 | Free | — | — |
-| Developer | — | — |
+| Developer | ✓ | 150 |
 | Business | ✓ | 250 |
-| Professional | ✓ | 250 |
+| Professional | ✓ | 1,000 |
 
 ## Credits
-- 3 credits per 0.1 MB of streamed data (uncompressed)
+- 2 credits per 0.1 MB of streamed data (uncompressed)
 
 ## Methods
 
@@ -379,7 +379,7 @@ Q: Can I filter by transaction type?
 A: Transaction type filtering is applied after receiving. Filter in your message handler based on `tx.type`.
 
 Q: Why am I not receiving any messages?
-A: Verify you're using the Enhanced endpoint (the new `wss://mainnet.helius-rpc.com` or the old endpoint `wss://atlas-mainnet.helius-rpc.com`) and that your plan supports Enhanced WebSockets (Business plan and higher).
+A: Verify you're using the Enhanced endpoint (the new `wss://mainnet.helius-rpc.com` or the old endpoint `wss://atlas-mainnet.helius-rpc.com`) and that your plan supports Enhanced WebSockets (Developer plan and higher).
 
 ## SDKs
 

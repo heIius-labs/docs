@@ -6,7 +6,7 @@ description: "Get answers to the most common questions about WebSockets includin
 ## Billing and Rate Limits
 
 <Accordion title="How many credits does WebSocket events consume?">
-Opening a new WebSocket connection costs 1 credit. Streaming data through Standard WebSockets is free for any amount of data. For Enhanced WebSockets, your data consumption is metered and costs 3 credits per 0.1 MB.  
+Opening a new WebSocket connection costs 1 credit. All WebSocket streaming data (Standard and Enhanced) is metered at 2 credits per 0.1 MB. Standard WSS metering activates on April 12, 2026 after a 30-day grace period.
 </Accordion>
 
 <Accordion title="How much faster are Enhanced Websockets vs. normal WebSockets?">
@@ -40,7 +40,7 @@ Historically, Standard WebSockets were served via RPCs and supported  all standa
 </Accordion>
 
 <Accordion title="What is the maximum number of active WebSocket connections?">
-On the Free plan, you can make 5 simultaneous WebSocket connections. On the Developer Plan, 150 connections are possible. For Business and Professional, you can make 250 WebSocket connections.
+On the Free plan, you can make 5 simultaneous WebSocket connections. On the Developer plan, 150 connections are possible. On Business, you can make 250 connections, and on Professional, up to 1,000 WebSocket connections.
 </Accordion>
 
 <Accordion title="Why is my client not receiving some WebSocket updates?">
