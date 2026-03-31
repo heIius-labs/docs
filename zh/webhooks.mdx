@@ -4,29 +4,31 @@ sidebarTitle: 概览
 description: 通过实时 Webhooks 监控 Solana 区块链事件。获取 NFT 销售、代币转账和交易的即时通知，直接发送到您的端点。
 ---
 
-Helius Webhooks 使监控 Solana 链上事件（如销售、上架、交换等）变得无缝便捷。我们提供用户友好的界面、可编程的 API 和 SDK 访问，轻松创建和管理 Webhooks。
+## 什么是 Solana webhooks？
 
-有关 Webhooks 的常见问题，请参阅我们的 [Webhooks 常见问题解答](/zh/faqs/webhooks)。
+Solana webhooks 是当链上事件发生时，实时通过 HTTP 通知发送到您的应用程序。与其不断轮询区块链，Helius 会在钱包转移资金、NFT 销售或任何监控的交易类型触发时，将解析的交易数据直接推送到您的端点。使用 webhooks 来支持交易机器人、分析仪表盘、合规流水线和事件驱动的自动化。
+
+我们提供了用户友好的界面、程序化 API 和 SDK 访问，以便轻松创建和管理 webhooks。有关常见问题，请参见 [Webhooks FAQ](/zh/faqs/webhooks)。
 
 <Warning>
-如果您的服务器未成功响应，Helius 可能会重试 webhook 传递，您可能会收到重复的事件。有关重试和处理重复的详细信息，请参阅 [Webhooks FAQ](/zh/faqs/webhooks#retries)。
+如果您的服务器未成功响应，Helius 可能会重试 webhook 的传送，并且您可能会收到重复事件。有关重试和处理重复的详细信息，请参阅 [Webhooks FAQ](/zh/faqs/webhooks#retries)。
 </Warning>
 
-## 定价
+## 价格
 
-当 Helius 处理并将事件发送到您的端点时，webhook 事件将收取 **1 个信用**。无论您的端点是否成功处理 webhook，您都将被收费。通过 API 编辑、添加或删除 webhook 将花费 100 个信用/请求。
+当 Helius 处理并将事件发送到您的端点时，Webhook 事件会收取 **1 个信用**。无论您的端点是否成功处理了 webhook，您都会被收取费用。通过 API 编辑、添加或删除 webhook 将花费 100 个信用/请求。
 
 ## Webhooks 类型
 
 我们目前提供几种针对不同需求定制的 webhooks 类型：
 
-### 增强版交易 Webhooks
+### 增强交易 Webhooks
 
-提供特定交易类型（例如 NFT 销售）的可读解析数据，相关到您监控的地址。如果您需要过滤后的可操作洞察，这是理想选择。
+提供与您监控的地址相关的特定交易类型（例如，NFT 销售）的人可读解析数据。如果您想要过滤后的可操作见解，这是理想的选择。
 
 ### 原始交易 Webhooks
 
-此选项为所有涉及您监控地址的交易提供原始交易数据。它不允许按交易类型过滤。
+此选项为您监控的地址涉及的所有交易提供原始交易数据。它不允许按交易类型进行过滤。
 
 <Info>
 原始交易 Webhooks 提供较低延迟，因为它们不涉及事件类型解析。
@@ -34,11 +36,11 @@ Helius Webhooks 使监控 Solana 链上事件（如销售、上架、交换等�
 
 ### Discord Webhooks
 
-将特定交易类型的更新直接流式传输到指定的 Discord 频道，作为格式化消息。要使用此选项，您必须提交您的 Discord Webhook URL。
+将特定交易类型的流更新直接作为格式化消息发送到指定的Discord频道。要使用此选项，您必须提交您的Discord Webhook URL。
 
-### 事件负载示例
+### 事件有效负载示例
 
-<Accordion title="增强版">
+<Accordion title="增强">
 
 ```json
 [
@@ -586,68 +588,103 @@ Helius Webhooks 使监控 Solana 链上事件（如销售、上架、交换等�
 
 ## 快速开始
 
-我们提供三种方便的方法来创建、编辑和管理 Helius 上的 webhooks。
+我们提供三种方便的方法来创建、编辑和管理Helius上的webhooks。
 
-### 通过 Helius 控制台
+### 通过Helius仪表板
 
-如果您喜欢无需代码的解决方案，并且具有查看日志和发送测试 webhook 事件等附加功能，Helius UI 是理想选择。您可以直接通过我们的[控制台](https://dashboard.helius.dev/webhooks)访问。您可以通过控制台添加最多 25 个地址。要监控超过 25 个地址，您可以使用我们的 API 或 SDK。
+如果您喜欢无代码解决方案以及查看日志和发送测试webhook事件等附加功能，Helius UI是理想选择。您可以通过我们的[仪表板](https://dashboard.helius.dev/webhooks)直接访问。您可以通过仪表板添加最多25个地址。要监控超过25个地址，可以使用我们的API或SDK。
 
-<Accordion title="通过控制台">
-  您可以直接从控制台创建 webhook：
+<Accordion title="通过仪表板">
+  您可以直接从仪表板创建一个webhook：
 
-  1. 导航到 [Helius 控制台](https://dashboard.helius.dev/webhooks)
-  2. 点击 "Add Webhook"
+  1. 进入[Helius仪表板](https://dashboard.helius.dev/webhooks)
+  2. 点击"添加Webhook"
   3. 完成必填字段
-  4. 点击 "Create Webhook"
+  4. 点击"创建Webhook"
 </Accordion>
 
-### 通过 Helius API
+### 通过Helius API
 
-如果您不使用 Typescript 或 Javascript，您需要通过 REST API 与我们的 webhooks 进行交互：
+如果您不使用Typescript或Javascript，您需要通过REST API与我们的webhooks进行交互：
 
-<Card title="API 参考" icon="code" href="/zh/api-reference/webhooks">
-  了解 Webhooks API 端点及其用法。
+<Card title="API参考" icon="code" href="/zh/api-reference/webhooks">
+  了解Webhooks API端点及其使用方法。
 </Card>
 
-### 通过 Helius SDK
+### 通过Helius SDK
 
-与 Helius webhooks 交互的最简单且最愉悦的方式是通过我们的官方 SDK。目前我们提供 **TypeScript** 和 **Rust** 的 SDK。
+通过我们的官方SDK与Helius webhooks进行交互是最简单且最愉快的方式。我们目前提供**TypeScript**和**Rust**的SDK。
 
 <CardGroup cols={2}>
   <Card title="TypeScript SDK" icon="js" href="https://github.com/helius-labs/helius-sdk#webhooks">
-    TypeScript SDK 提供强大的 webhooks 抽象。
+    TypeScript SDK提供了强大的webhook抽象功能。
   </Card>
   <Card title="Rust SDK" icon="rust" href="https://github.com/helius-labs/helius-rust-sdk">
-    我们的 Rust SDK 为 Helius webhooks 提供原生 Rust 支持。
+    我们的Rust SDK为Helius webhooks提供原生Rust支持。
   </Card>
 </CardGroup>
 
-这些 SDK 提供强大的抽象，增强了 webhooks 的功能。
+SDK提供了强大的抽象，增强了webhook的功能。
 
-## 使用示例
+## 自动禁用故障Webhook
+
+Helius监控Webhook端点健康状况，并自动禁用持续无法接收投递的Webhook。这可以防止对不可访问或故障端点的浪费投递尝试。
+
+### 工作原理
+
+- **付费计划（开发及以上）：** 超过7天内**失败率≥ 95%**的Webhook会自动禁用。
+- **免费计划：** Webhook在**24小时窗口**内根据相同的失败阈值进行评估。
+
+系统每4小时检查一次Webhook的健康状况。Webhook被禁用时，投递会在几秒钟内停止。
+
+### 电子邮件通知
+
+**开发计划及以上**的用户在Webhook被自动禁用时会收到电子邮件通知。
+
+### 重新启用已禁用的Webhook
+
+<Steps>
+  <Step title="修复您的端点">
+    解决导致投递失败的问题（例如，服务器停机、URL错误、端点错误）。
+  </Step>
+  <Step title="登录到Helius Dashboard">
+    转到[Helius Dashboard](https://dashboard.helius.dev/webhooks)。
+  </Step>
+  <Step title="重新启用Webhook">
+    找到已禁用的Webhook并重新启用它。
+  </Step>
+</Steps>
+
+您还可以通过[Toggle Webhook API端点](/zh/api-reference/webhooks/toggle-webhook)以编程方式重新启用Webhook。
+
+<Note>
+重新启用后，Webhook进入**24小时宽限期**，在此期间不会自动禁用。这为您验证端点健康提供了时间。
+</Note>
+
+## 示例用途
 
 ### 机器人
 
-- 当 NFT 在市场 X 上市时，触发“购买 NFT”操作。
+- 当NFT在市场X上被列出时，触发“购买NFT”操作。
 - 当保证金头寸不健康时，触发“清算”操作。
 
 ### 监控与警报
 
-- 当程序发出某个日志时，触发 PagerDuty 集成。
-- 当代币账户余额变化超过 X% 时，使用 Dialect 传达警告操作。
+- 当程序发出某个日志时，会触发PagerDuty集成。
+- 当代币账户余额变化超过X%时，使用Dialect进行警告操作。
 
 ### 事件驱动的索引
 
-- 当给定程序发生任何交易时，直接将其发送到您的数据库或后台。
+- 当给定程序发生任何交易时，直接将其发送到您的数据库或后端。
 
-### 通知与活动追踪
+### 通知和活动跟踪
 
-- 从钱包 X 向钱包 Y 转账时，发送 Slack 通知或电子邮件。
+- 从钱包 X 转移到钱包 Y 时——发送 Slack 通知或电子邮件。
 
-### 分析与日志
+### 分析和日志
 
-- 当事件 X 发生时，将其发送到 ETL 管道或直接保存在 Helius 上以查看时间趋势。
+- 当事件 X 发生时，将其发送到 ETL 管道或直接在 Helius 上存储，以随时间查看趋势。
 
 ### 工作流程自动化
 
-- 当事件 X 发生时，触发任何一组操作。
+- 当事件 X 发生时，触发任何动作集。

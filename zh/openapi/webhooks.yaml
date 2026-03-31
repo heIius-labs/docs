@@ -242,6 +242,53 @@ paths:
         connectionId: PLACEHOLDER_VPC_LINK_ID
         requestParameters:
           integration.request.path.webhookID: method.request.path.webhookID
+    patch:
+      tags:
+        - Webhooks
+      summary: 切换 webhook 开关。
+      operationId: toggleWebhook
+      description: |-
+        启用或禁用 webhook 而不删除它。使用此功能重新启用由于端点失败率高而自动禁用的 webhook，或者暂时暂停传递。重新启用后，webhook 进入24小时宽限期，在此期间不会再次自动禁用。
+      parameters:
+        - $ref: '#/components/parameters/webhookIDParam'
+        - $ref: '#/components/parameters/apiKeyParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToggleWebhookRequest'
+      responses:
+        "200":
+          description: 更新后的 webhook。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+        "400":
+          $ref: '#/components/responses/400-BadRequest'
+        "401":
+          $ref: '#/components/responses/401-Unauthorized'
+        "403":
+          $ref: '#/components/responses/403-Forbidden'
+        "404":
+          $ref: '#/components/responses/404-NotFound'
+        "429":
+          $ref: '#/components/responses/429-TooManyRequests'
+        "500":
+          $ref: '#/components/responses/500-InternalServerError'
+        "503":
+          $ref: '#/components/responses/503-ServiceUnavailable'
+        "504":
+          $ref: '#/components/responses/504-GatewayTimeout'
+      x-amazon-apigateway-integration:
+        httpMethod: PATCH
+        type: http_proxy
+        uri: http://PLACEHOLDER_VIEW_LAYER_DNS_NAME/webhooks/{webhookID}
+        connectionType: VPC_LINK
+        connectionId: PLACEHOLDER_VPC_LINK_ID
+        requestParameters:
+          integration.request.path.webhookID: method.request.path.webhookID
 components:
   securitySchemes:
     ApiKeyQuery:
@@ -446,22 +493,39 @@ components:
       properties:
         webhookID:
           type: string
+          description: Webhook的唯一标识符。
         wallet:
           type: string
+          description: 创建此webhook的钱包地址（API密钥所有者）。
         webhookURL:
           type: string
+          description: 接收webhook POST投递的URL。
         transactionTypes:
           type: array
+          description: 触发此webhook的交易类型。仅适用于增强型webhook。
           items:
             $ref: '#/components/schemas/TransactionType'
         accountAddresses:
           type: array
+          description: 此webhook监控的Solana账户地址。涉及任何这些地址的交易会触发传递。
           items:
             type: string
         webhookType:
           $ref: '#/components/schemas/WebhookType'
         authHeader:
           type: string
+          description: 包含在webhook传递中的可选授权头值，用于验证发送者。
+        active:
+          type: boolean
+          description: webhook 是否正在主动接收传递。默认值为 true。如果端点故障率高，webhook 可能会被自动禁用。
+    ToggleWebhookRequest:
+      type: object
+      required:
+        - active
+      properties:
+        active:
+          type: boolean
+          description: 设置为true以启用webhook，或设置为false以禁用它。
     WebhookType:
       type: string
       enum:

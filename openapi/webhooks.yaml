@@ -262,6 +262,57 @@ paths:
         requestParameters:
           integration.request.path.webhookID: method.request.path.webhookID
 
+    patch:
+      tags:
+        - Webhooks
+      summary: Toggle a webhook on or off.
+      operationId: toggleWebhook
+      description: |
+        Enable or disable a webhook without deleting it. Use this to re-enable a webhook that
+        was automatically disabled due to a high endpoint failure rate, or to temporarily pause
+        deliveries. After re-enabling, the webhook enters a 24-hour grace period during which it
+        will not be automatically disabled again.
+      parameters:
+        - $ref: '#/components/parameters/webhookIDParam'
+        - $ref: '#/components/parameters/apiKeyParam'
+      requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToggleWebhookRequest'
+      responses:
+        200:
+          description: The updated webhook.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Webhook'
+        400:
+          $ref: '#/components/responses/400-BadRequest'
+        401:
+          $ref: '#/components/responses/401-Unauthorized'
+        403:
+          $ref: '#/components/responses/403-Forbidden'
+        404:
+          $ref: '#/components/responses/404-NotFound'
+        429:
+          $ref: '#/components/responses/429-TooManyRequests'
+        500:
+          $ref: '#/components/responses/500-InternalServerError'
+        503:
+          $ref: '#/components/responses/503-ServiceUnavailable'
+        504:
+          $ref: '#/components/responses/504-GatewayTimeout'
+      x-amazon-apigateway-integration:
+        httpMethod: PATCH
+        type: http_proxy
+        uri: http://PLACEHOLDER_VIEW_LAYER_DNS_NAME/webhooks/{webhookID}
+        connectionType: VPC_LINK
+        connectionId: PLACEHOLDER_VPC_LINK_ID
+        requestParameters:
+          integration.request.path.webhookID: method.request.path.webhookID
+
 ##### COMPONENTS #####
 
 components:
@@ -488,23 +539,41 @@ components:
       properties:
         webhookID:
           type: string
+          description: Unique identifier for the webhook.
         wallet:
           type: string
+          description: The wallet address (API key owner) that created this webhook.
         webhookURL:
           type: string
+          description: The URL that receives webhook POST deliveries.
         transactionTypes:
           type: array
+          description: Transaction types that trigger this webhook. Only applies to enhanced webhooks.
           items:
             $ref: '#/components/schemas/TransactionType'
         accountAddresses:
           type: array
+          description: Solana account addresses monitored by this webhook. Transactions involving any of these addresses trigger a delivery.
           items:
             type: string
         webhookType:
           $ref: '#/components/schemas/WebhookType'
         authHeader:
           type: string
-        
+          description: Optional authorization header value included in webhook deliveries for verifying the sender.
+        active:
+          type: boolean
+          description: Whether the webhook is actively receiving deliveries. Defaults to true. Webhooks may be automatically disabled if the endpoint has a high failure rate.
+
+    ToggleWebhookRequest:
+      type: object
+      required:
+        - active
+      properties:
+        active:
+          type: boolean
+          description: Set to true to enable the webhook or false to disable it.
+
     WebhookType:
       type: string
       enum:

@@ -13,7 +13,8 @@
  *   - TechArticle      → guides, tutorials, how-tos
  *   - FAQPage          → /faqs/* pages (when Q&A pairs are present)
  *   - SoftwareApplication → product overview pages
- *   - WebPage          → everything else
+ *   - WebPage + Offers  → pricing page (/billing/plans)
+ *   - WebPage (enriched) → everything else (with speakable + dates)
  */
 (() => {
   "use strict";
@@ -160,6 +161,50 @@
     },
   };
 
+  // Speakable specification — signals AI models which content is quotable
+  const SPEAKABLE = {
+    "@type": "SpeakableSpecification",
+    cssSelector: ["h1", 'meta[name="description"]'],
+  };
+
+  // Pricing tiers for the billing/plans page
+  //     Source of truth: https://dashboard.helius.dev and /billing/plans.mdx
+  //     Update this array whenever plan names, prices, or limits change.
+  //     priceValidUntil signals search engines when to re-check pricing.
+  const PRICE_VALID_UNTIL = "2026-12-31";
+  const PRICING_TIERS = [
+    {
+      name: "Free",
+      price: "0",
+      description:
+        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support",
+    },
+    {
+      name: "Agent",
+      price: "1",
+      description:
+        "1M monthly credits, 10 RPC req/s, 2 DAS & Enhanced API req/s, standard WebSockets, community support. 1 USDC one-time signup fee, programmatic access via CLI or MCP",
+    },
+    {
+      name: "Developer",
+      price: "49",
+      description:
+        "10M monthly credits, 50 RPC req/s, 10 DAS & Enhanced API req/s, standard WebSockets, LaserStream devnet, chat support",
+    },
+    {
+      name: "Business",
+      price: "499",
+      description:
+        "100M monthly credits, 200 RPC req/s, 50 DAS & Enhanced API req/s, Enhanced WebSockets, LaserStream devnet, priority chat support",
+    },
+    {
+      name: "Professional",
+      price: "999",
+      description:
+        "200M monthly credits, 500 RPC req/s, 100 DAS & Enhanced API req/s, Enhanced WebSockets, LaserStream mainnet + devnet, Slack/Telegram support",
+    },
+  ];
+
   // ── Helpers ──────────────────────────────────────────────────────────
 
   /** Strip /docs prefix, optional /zh/ lang prefix, and trailing slash */
@@ -305,6 +350,10 @@
     "/staking/",
     "/shred-delivery/",
     "/agents/",
+    "/billing/",
+    "/support/",
+    "/orb/",
+    "/airship/",
   ];
 
   const GUIDE_EXACT = ["/grpc", "/agents", "/quickstart", "/getting-data", "/data-streaming"];
@@ -316,6 +365,8 @@
     });
 
   const isFaqPage = (path) => path.indexOf("/faqs") === 0;
+
+  const isPricingPage = (path) => path === "/billing/plans";
 
   // ── Determine the programmingModel for API reference pages ───────────
 
@@ -361,6 +412,7 @@
       publisher: { "@id": "https://www.helius.dev/#organization" },
       targetPlatform: "Solana",
       programmingModel: getProgrammingModel(normalizedPath),
+      speakable: SPEAKABLE,
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
@@ -382,6 +434,7 @@
       mainEntityOfPage: { "@type": "WebPage", "@id": getCanonicalUrl() },
       isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       publisher: { "@id": "https://www.helius.dev/#organization" },
+      speakable: SPEAKABLE,
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
@@ -427,6 +480,7 @@
       url: getCanonicalUrl(),
       isPartOf: { "@id": "https://www.helius.dev/docs#website" },
       mainEntity: questions,
+      speakable: SPEAKABLE,
       inLanguage: getLanguage(),
     };
     if (desc) schema.description = desc;
@@ -459,7 +513,45 @@
     return schema;
   };
 
-  const buildWebPageSchema = () => {
+  const buildPricingSchema = () => {
+    const offers = PRICING_TIERS.map(function (tier) {
+      return {
+        "@type": "Offer",
+        name: "Helius " + tier.name,
+        price: tier.price,
+        priceCurrency: "USD",
+        priceValidUntil: PRICE_VALID_UNTIL,
+        description: tier.description + " (billed monthly)",
+        url: BASE_URL + "/billing/plans",
+        availability: "https://schema.org/InStock",
+      };
+    });
+
+    const desc = getMetaDescription();
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: getPageTitle(),
+      url: getCanonicalUrl(),
+      isPartOf: { "@id": "https://www.helius.dev/docs#website" },
+      publisher: { "@id": "https://www.helius.dev/#organization" },
+      speakable: SPEAKABLE,
+      mainEntity: {
+        "@type": "SoftwareApplication",
+        name: "Helius",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Solana",
+        offers: offers,
+      },
+      inLanguage: getLanguage(),
+    };
+    if (desc) schema.description = desc;
+
+    return schema;
+  };
+
+  const buildWebPageSchema = (options) => {
+    const enriched = options && options.enriched;
     const lang = getLanguage();
     const desc = getMetaDescription();
     const schema = {
@@ -472,6 +564,12 @@
       inLanguage: lang,
     };
     if (desc) schema.description = desc;
+    if (enriched) {
+      schema.speakable = SPEAKABLE;
+      const dates = getPageDates();
+      if (dates.datePublished) schema.datePublished = dates.datePublished;
+      if (dates.dateModified) schema.dateModified = dates.dateModified;
+    }
     return schema;
   };
 
@@ -516,12 +614,18 @@
         }, 800);
         injectJsonLd(buildWebPageSchema());
       }
+    } else if (isPricingPage(normalizedPath)) {
+      injectJsonLd(buildWebPageSchema());
+      // Also inject FAQ schema if the pricing page has accordion Q&A pairs
+      var pricingFaq = buildFaqSchema();
+      if (pricingFaq) injectJsonLd(pricingFaq);
+      injectJsonLd(buildPricingSchema());
     } else if (isProductOverview(normalizedPath)) {
       injectJsonLd(buildProductSchema(normalizedPath));
     } else if (isGuide(normalizedPath)) {
       injectJsonLd(buildTechArticleSchema());
     } else {
-      injectJsonLd(buildWebPageSchema());
+      injectJsonLd(buildWebPageSchema({ enriched: true }));
     }
   };
 
