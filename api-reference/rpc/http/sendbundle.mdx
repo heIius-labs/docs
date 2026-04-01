@@ -1,0 +1,20 @@
+---
+title: "sendBundle"
+"og:title": "sendBundle Solana RPC Method"
+sidebarTitle: "sendBundle"
+description: "Submit a Jito bundle for atomic, ordered transaction execution on Solana."
+"og:description": "Submit a Jito bundle of Solana transactions for atomic, ordered execution on-chain."
+openapi: "/openapi/rpc-http/sendBundle.yaml POST /"
+---
+
+## Request Parameters
+
+<ParamField body="transactions" type="array" required>
+  Array of encoded, serialized transactions to execute as a bundle. Maximum of 5 transactions. Transactions are executed sequentially and atomically — if any transaction fails, the entire bundle is dropped. One of the transactions must include a tip to a Jito tip account.
+</ParamField>
+
+<ParamField body="encoding" type="string" default="base64">
+  The encoding used for the transaction strings.
+  - `base58`
+  - `base64`
+</ParamField>
